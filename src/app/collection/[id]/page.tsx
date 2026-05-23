@@ -3,7 +3,7 @@ import { ProductDetailsMain } from '@/components/sections/ProductDetailsMain';
 import { extractIdFromSlug, generateProductSlug } from '@/lib/utils';
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 // Next.js dynamic metadata generation

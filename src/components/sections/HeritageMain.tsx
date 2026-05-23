@@ -318,13 +318,15 @@ export function HeritageMain() {
             </FadeIn>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-              <FadeIn delay={100} className="space-y-6 text-[#E8E0D0]/80 font-light leading-relaxed text-base md:text-lg" style={{ fontFamily: '"Spectral", serif' }}>
-                <p>
-                  The third generation did not inherit <span className="text-accent font-bold">MF Khan International</span> by succession plan. He entered it by choice. Mohammed Akbar Ali Khan stepped into the house his grandfather had founded — as a professional understanding that a legacy requires active stewardship.
-                </p>
-                <p>
-                  Under his vision, the atelier grew into Visakhapatnam’s largest men’s wedding wear destination: a 9,000 sq ft flagship at Rednam Gardens, built not just for scale, but for the experience a discerning groom deserves.
-                </p>
+              <FadeIn delay={100} className="space-y-6 text-[#E8E0D0]/80 font-light leading-relaxed text-base md:text-lg">
+                <div style={{ fontFamily: '"Spectral", serif' }} className="space-y-6">
+                  <p>
+                    The third generation did not inherit <span className="text-accent font-bold">MF Khan International</span> by succession plan. He entered it by choice. Mohammed Akbar Ali Khan stepped into the house his grandfather had founded — as a professional understanding that a legacy requires active stewardship.
+                  </p>
+                  <p>
+                    Under his vision, the atelier grew into Visakhapatnam’s largest men’s wedding wear destination: a 9,000 sq ft flagship at Rednam Gardens, built not just for scale, but for the experience a discerning groom deserves.
+                  </p>
+                </div>
               </FadeIn>
 
               <FadeIn delay={200} className="relative aspect-[4/5] w-full shadow-2xl border border-white/10 overflow-hidden">

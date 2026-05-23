@@ -15,7 +15,7 @@ export function Footer() {
   }, []);
 
   // Hide footer on admin pages
-  if (pathname.startsWith('/admin')) return null;
+  if (pathname && pathname.startsWith('/admin')) return null;
 
   return (
     <footer className="bg-[#000000] border-t border-white/5 pt-12 pb-10 px-6 md:px-12">
