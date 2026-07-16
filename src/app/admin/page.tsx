@@ -16,7 +16,11 @@ export default function AdminDashboard() {
   // Inquiries state
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'inquiries' | 'blogs'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'inquiries' | 'blogs' | 'measurements'>('inventory');
+  
+  // Measurements state
+  const [measurements, setMeasurements] = useState<any[]>([]);
+  const [loadingMeasurements, setLoadingMeasurements] = useState(false);
   
   // Blogs state
   const [blogs, setBlogs] = useState<any[]>([]);
@@ -52,8 +56,6 @@ export default function AdminDashboard() {
     { id: 'formals/blazers', label: 'Formals > Blazers' },
     { id: 'formals/shirts', label: 'Formals > Shirts' },
     { id: 'custom-tailoring/international-fabrics', label: 'Custom > International Fabrics' },
-    { id: 'custom-tailoring/fittings', label: 'Custom > Fittings' },
-    { id: 'custom-tailoring/hand-work', label: 'Custom > Hand Work' },
   ];
 
   const fetchProducts = async () => {
@@ -89,10 +91,32 @@ export default function AdminDashboard() {
     setLoadingBlogs(false);
   };
 
+  const fetchMeasurements = async () => {
+    setLoadingMeasurements(true);
+    try {
+      const res = await fetch('/api/measurements');
+      if (res.ok) {
+        const data = await res.json();
+        setMeasurements(data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    setLoadingMeasurements(false);
+  };
+
+  const handleDeleteMeasurement = async (id: string) => {
+    if (confirm('Are you sure you want to delete this measurement profile?')) {
+      await fetch(`/api/measurements/${id}`, { method: 'DELETE' });
+      fetchMeasurements();
+    }
+  };
+
   useEffect(() => {
     fetchProducts();
     fetchInquiries();
     fetchBlogs();
+    fetchMeasurements();
   }, []);
 
 
@@ -328,6 +352,14 @@ export default function AdminDashboard() {
           }`}
         >
           Journal &amp; Blogs
+        </button>
+        <button
+          onClick={() => setActiveTab('measurements')}
+          className={`px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-colors ${
+            activeTab === 'measurements' ? 'bg-accent text-black' : 'text-white/50 border border-white/20 hover:text-white hover:border-white/40'
+          }`}
+        >
+          Custom Measurements ({measurements.length})
         </button>
       </div>
 
@@ -687,6 +719,84 @@ export default function AdminDashboard() {
                )}
              </div>
            </div>
+        )}
+
+        {activeTab === 'measurements' && (
+          <div className="space-y-8">
+            <div className="flex justify-between items-center border-b border-white/10 pb-4">
+              <div>
+                <h2 className="text-2xl font-serif text-[#E8E0D0]">Custom Tailoring Measurement Submissions</h2>
+                <p className="text-xs text-white/50 mt-1">Anatomical benchmarks submitted by users from the Atelier portal</p>
+              </div>
+              <button onClick={fetchMeasurements} className="px-4 py-2 border border-white/20 text-xs uppercase text-white hover:border-accent transition-colors">
+                Refresh
+              </button>
+            </div>
+
+            {loadingMeasurements ? (
+              <p className="text-accent italic">Loading measurement profiles...</p>
+            ) : measurements.length === 0 ? (
+              <div className="bg-[#111] border border-white/5 p-12 text-center text-white/40 font-light">
+                No custom measurement submissions yet. Submissions from the Anatomy of a Suit portal will appear here immediately.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6">
+                {measurements.map(item => (
+                  <div key={item.id} className="bg-[#111] border border-white/10 p-6 space-y-6 relative hover:border-accent/40 transition-colors">
+                    {/* Top Bar: User Details */}
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-4 gap-4">
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <h3 className="text-xl font-serif text-white">{item.fullName}</h3>
+                          {item.orderId && <span className="bg-accent/20 text-accent text-[10px] uppercase font-mono px-2 py-0.5 border border-accent/30">Order: {item.orderId}</span>}
+                        </div>
+                        <p className="text-xs text-white/60 font-mono mt-1">
+                          Email: <a href={`mailto:${item.email}`} className="text-accent hover:underline">{item.email}</a> | Mobile: <a href={`tel:${item.mobile}`} className="text-white/80">{item.mobile}</a>
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-4 self-end md:self-auto">
+                        <span className="text-[10px] text-white/40 font-mono">Submitted: {item.submittedAt ? new Date(item.submittedAt).toLocaleString() : 'Recent'}</span>
+                        <button onClick={() => handleDeleteMeasurement(item.id)} className="px-3 py-1 bg-red-950/40 hover:bg-red-900 border border-red-500/30 text-red-300 text-xs transition-colors">
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Dimensions Grid */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+                      {/* Jacket */}
+                      <div className="bg-black/50 p-4 border border-white/5 space-y-3">
+                        <h4 className="text-accent text-[10px] uppercase tracking-widest font-mono border-b border-white/5 pb-2">Men&apos;s Jacket Dimensions (cm)</h4>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+                          <div><span className="text-white/40 block">Length</span><span className="text-white font-bold">{item.jacketLength || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Shoulder</span><span className="text-white font-bold">{item.jacketShoulder || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Chest</span><span className="text-white font-bold">{item.jacketChest || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Sleeves</span><span className="text-white font-bold">{item.jacketSleeves || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Stomach</span><span className="text-white font-bold">{item.jacketStomach || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Hip</span><span className="text-white font-bold">{item.jacketHip || '-'} cm</span></div>
+                          <div className="col-span-2 sm:col-span-2"><span className="text-white/40 block">Total Suit Length</span><span className="text-accent font-bold">{item.jacketSuitLength || '-'} cm</span></div>
+                        </div>
+                      </div>
+
+                      {/* Pants */}
+                      <div className="bg-black/50 p-4 border border-white/5 space-y-3">
+                        <h4 className="text-accent text-[10px] uppercase tracking-widest font-mono border-b border-white/5 pb-2">Men&apos;s Pants Dimensions (cm)</h4>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+                          <div><span className="text-white/40 block">Waist</span><span className="text-white font-bold">{item.pantsWaist || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Hips</span><span className="text-white font-bold">{item.pantsHips || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Knee</span><span className="text-white font-bold">{item.pantsKnee || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Thigh</span><span className="text-white font-bold">{item.pantsThigh || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Bottom</span><span className="text-white font-bold">{item.pantsBottom || '-'} cm</span></div>
+                          <div><span className="text-white/40 block">Rise</span><span className="text-white font-bold">{item.pantsRise || '-'} cm</span></div>
+                          <div className="col-span-2 sm:col-span-2"><span className="text-white/40 block">Total Pant Length</span><span className="text-accent font-bold">{item.pantsLength || '-'} cm</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         )}
 
     </div>

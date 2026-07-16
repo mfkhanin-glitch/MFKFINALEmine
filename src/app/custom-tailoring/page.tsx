@@ -20,26 +20,15 @@ const sections = [
     ]
   },
   {
-    title: "Precision Fittings",
-    link: "/custom-tailoring/fittings",
-    caption: "Architecture for the individual",
-    desc: "We do not believe in a one-size template. Whether you demand a razor-sharp slim fit, a balanced tailored fit, or a traditional classic fit, the garment is engineered around your frame.",
+    title: "Guide / Process",
+    link: "/custom-tailoring/process",
+    caption: "The path to your personalized silhouette",
+    desc: "Experience an uncompromised custom tailoring journey. From initial consultation and exact measurement capturing to master drafting and final fitting.",
     items: [
-      { name: "Slim Fit", image: "/images/fitting-slim.jpg", desc: "Modern silhouette", link: "/custom-tailoring/fittings#slim" },
-      { name: "Tailored Fit", image: "/images/fitting-tailored.jpg", desc: "Balanced structure", link: "/custom-tailoring/fittings#tailored" },
-      { name: "Classic Fit", image: "/images/fitting-classic.jpg", desc: "Maximum comfort", link: "/custom-tailoring/fittings#classic" }
-    ]
-  },
-  {
-    title: "Hand Work & Details",
-    link: "/custom-tailoring/hand-work",
-    caption: "True luxury whispers",
-    desc: "From the shape of the lapel to the final stitch of embroidery. Personalize every element to make your absolute mark in gold.",
-    items: [
-      { name: "Lapel Styles", image: "/images/handwork-lapel1.jpg", desc: "Notch, Peak, or Shawl", link: "/custom-tailoring/hand-work#lapels" },
-      { name: "Embroidery", image: "/images/handwork-lapel2.jpg", desc: "Intricate thread work", link: "/custom-tailoring/hand-work#embroidery" },
-      { name: "Monograms", image: "/images/handwork-button.jpg", desc: "Your initials woven", link: "/custom-tailoring/hand-work#monograms" },
-      { name: "Finishing", image: "/images/handwork-notch.jpg", desc: "Horn & pearl accents", link: "/custom-tailoring/hand-work#finishing" }
+      { name: "Consultation", image: "/images/fitting-tailored.jpg", desc: "Style & design exploration", link: "/custom-tailoring/process#consultation" },
+      { name: "Measurements", image: "/images/fitting-slim.jpg", desc: "Precise anatomy mapping", link: "/custom-tailoring/process#measurements" },
+      { name: "Master Drafting", image: "/images/handwork-lapel1.jpg", desc: "Hand-cut paper patterns", link: "/custom-tailoring/process#drafting" },
+      { name: "Final Fitting", image: "/images/fitting-classic.jpg", desc: "Flawless adjustment & delivery", link: "/custom-tailoring/process#fitting" }
     ]
   }
 ];

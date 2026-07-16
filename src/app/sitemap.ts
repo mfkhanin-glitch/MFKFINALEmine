@@ -21,8 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/formals/shirts',
     '/custom-tailoring',
     '/custom-tailoring/international-fabrics',
-    '/custom-tailoring/fittings',
-    '/custom-tailoring/hand-work',
+    '/custom-tailoring/process',
     '/contact',
     '/wishlist'
   ].map((route) => ({

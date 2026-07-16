@@ -97,9 +97,7 @@ export function Header() {
       name: 'Custom Tailoring',
       href: '/custom-tailoring',
       dropdown: [
-        { name: 'Fabric Collections', href: '/custom-tailoring#fabric-collections' },
-        { name: 'Fittings', href: '/custom-tailoring/fittings' },
-        { name: 'Hand Work', href: '/custom-tailoring/hand-work' },
+        { name: 'Fabric Collections', href: '/custom-tailoring/fabric-collections' },
         { name: 'Guide / Process', href: '/custom-tailoring/process' },
       ]
     },

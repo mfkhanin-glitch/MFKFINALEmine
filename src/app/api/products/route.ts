@@ -11,9 +11,7 @@ const categoryPrefixes: Record<string, string> = {
   'formals/business-suits': '20',
   'formals/blazers': '21',
   'formals/shirts': '22',
-  'custom-tailoring/international-fabrics': '30',
-  'custom-tailoring/fittings': '31',
-  'custom-tailoring/hand-work': '32'
+  'custom-tailoring/international-fabrics': '30'
 };
 
 const dataFilePath = path.join(process.cwd(), 'data', 'products.json');

@@ -1,0 +1,34 @@
+{
+  "blogs": [
+    {
+      "id": "1720000000001",
+      "title": "The Art of Bespoke: Why Cut Rules Over Fabric",
+      "slug": "art-of-bespoke-cut-over-fabric",
+      "category": "Master Atelier",
+      "date": "2026-07-10",
+      "excerpt": "While world-class textile is the prerequisite of luxury suiting, the master pattern drafting and anatomical equilibrium dictate whether the silhouette breathes with the wearer.",
+      "content": "<p>In the realm of true custom tailoring, a common misconception is that the quality of Super 180s worsted wool or pure cashmere alone defines the garment. At MFKhan International, we believe that the cloth is only the canvas.</p><p>When a master cutter drafts a bespoke pattern, they take over twenty distinct anatomical measurements. From the pitch of the shoulder blade to the natural hollow of the lower back, every curve must be mathematically balanced so that when the gentleman extends his arm or fastens his jacket, the lapels remain flush and the shoulders maintain an effortless commanding posture.</p><p>We invite you to experience the difference between made-to-measure and uncompromised bespoke drafting in our private atelier.</p>",
+      "images": [
+        "/images/fitting-tailored.jpg",
+        "/images/handwork-lapel1.jpg"
+      ],
+      "image": "/images/fitting-tailored.jpg",
+      "createdAt": "2026-07-10T10:00:00.000Z"
+    },
+    {
+      "id": "1720000000002",
+      "title": "Curating the Fall Suiting Wardrobe: Flannel vs. High-Twist Gabardine",
+      "slug": "fall-suiting-wardrobe-flannel-gabardine",
+      "category": "Textile Guide",
+      "date": "2026-07-01",
+      "excerpt": "Selecting the right weave weight for seasonal transitions between crisp European mornings and formal evening affairs.",
+      "content": "<p>As the season turns, the weight and drape of your suiting fabric must adapt. Our archive features two legendary contenders for autumn and winter excellence: brushed wool flannel and high-twist worsted gabardine.</p><p>Flannel offers an unmistakable soft, matte texture that absorbs light beautifully, creating a rich silhouette perfect for double-breasted jackets. Conversely, our Italian double-twist gabardines resist wrinkling during long transatlantic flights while providing a razor-sharp trouser crease that holds from morning boardroom meetings to evening banquets.</p>",
+      "images": [
+        "/images/wedding-navy-blazer.jpg",
+        "/images/fitting-classic.jpg"
+      ],
+      "image": "/images/wedding-navy-blazer.jpg",
+      "createdAt": "2026-07-01T14:00:00.000Z"
+    }
+  ]
+}

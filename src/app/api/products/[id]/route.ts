@@ -1,35 +1,60 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/lib/firebase';
-import { collection, query, where, getDocs, updateDoc, deleteDoc, doc } from 'firebase/firestore';
+import fs from 'fs';
+import path from 'path';
+
+const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
+
+function getLocalProducts() {
+  try {
+    const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
+    const data = JSON.parse(fileContent);
+    return data.products || [];
+  } catch (error) {
+    console.error("Error reading local products:", error);
+    return [];
+  }
+}
+
+function saveLocalProducts(products: any[]) {
+  try {
+    fs.writeFileSync(dataFilePath, JSON.stringify({ products }, null, 2), 'utf-8');
+    return true;
+  } catch (error) {
+    console.error("Error writing local products:", error);
+    return false;
+  }
+}
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const id = (await params).id;
     const body = await request.json();
     
-    // Find the product by its custom 'id' field
-    const productsRef = collection(db, 'products');
-    const q = query(productsRef, where('id', '==', id));
-    const querySnapshot = await getDocs(q);
+    const products = getLocalProducts();
+    const index = products.findIndex((p: any) => p.id === id || p.fid === id);
     
-    if (querySnapshot.empty) {
+    if (index === -1) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
     
-    // There should only be one match, we update the first one
-    const docToUpdate = querySnapshot.docs[0];
-    const docRef = doc(db, 'products', docToUpdate.id);
-    
-    // Sync the `image` field with the first element of `images` to ensure thumbnail updates
-    const updatedData = { 
-      ...body, 
-      image: body.images && body.images.length > 0 ? body.images[0] : (body.image || ''),
-      updatedAt: new Date().toISOString() 
+    const imagesArray = body.images && body.images.length > 0 ? body.images : (body.image ? [body.image] : []);
+    const updatedProduct = {
+      ...products[index],
+      ...body,
+      id: products[index].id,
+      images: imagesArray,
+      image: imagesArray[0] || products[index].image || '',
+      updatedAt: new Date().toISOString()
     };
     
-    await updateDoc(docRef, updatedData);
+    products[index] = updatedProduct;
+    const saved = saveLocalProducts(products);
     
-    return NextResponse.json({ ...updatedData, id, fid: docToUpdate.id });
+    if (!saved) {
+      return NextResponse.json({ error: 'Failed to save to local file' }, { status: 500 });
+    }
+    
+    return NextResponse.json({ ...updatedProduct, fid: updatedProduct.id });
   } catch (error: any) {
     console.error("PUT Products Error: ", error);
     return NextResponse.json({ error: 'Failed to update product in database' }, { status: 500 });
@@ -39,20 +64,19 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const id = (await params).id;
+    const products = getLocalProducts();
+    const index = products.findIndex((p: any) => p.id === id || p.fid === id);
     
-    // Find the product by its custom 'id' field
-    const productsRef = collection(db, 'products');
-    const q = query(productsRef, where('id', '==', id));
-    const querySnapshot = await getDocs(q);
-    
-    if (querySnapshot.empty) {
+    if (index === -1) {
        return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
     
-    const docToDelete = querySnapshot.docs[0];
-    const docRef = doc(db, 'products', docToDelete.id);
+    products.splice(index, 1);
+    const saved = saveLocalProducts(products);
     
-    await deleteDoc(docRef);
+    if (!saved) {
+       return NextResponse.json({ error: 'Failed to save to local file' }, { status: 500 });
+    }
     
     return NextResponse.json({ success: true });
   } catch (error: any) {
