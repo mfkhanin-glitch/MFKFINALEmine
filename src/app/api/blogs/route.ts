@@ -1,44 +1,59 @@
 import { NextResponse } from 'next/server';
+import { supabase } from '@/lib/supabase/client';
 import fs from 'fs';
 import path from 'path';
 
 const dataFilePath = path.join(process.cwd(), 'data', 'blogs.json');
 
-function getLocalBlogs() {
+// Memory cache to maintain edits during Vercel serverless session when read-only mode prevents disk writes
+let memoryCacheBlogs: any[] | null = null;
+
+function getLocalBlogs(): any[] {
+  if (memoryCacheBlogs !== null) return memoryCacheBlogs;
   try {
     if (!fs.existsSync(dataFilePath)) {
-      fs.writeFileSync(dataFilePath, JSON.stringify({ blogs: [] }, null, 2), 'utf-8');
-      return [];
+      try { fs.writeFileSync(dataFilePath, JSON.stringify({ blogs: [] }, null, 2), 'utf-8'); } catch (e) {}
+      memoryCacheBlogs = [];
+      return memoryCacheBlogs || [];
     }
     const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
     const data = JSON.parse(fileContent);
     const blogs = data.blogs || [];
     blogs.sort((a: any, b: any) => new Date(b.date || b.createdAt || 0).getTime() - new Date(a.date || a.createdAt || 0).getTime());
-    return blogs;
+    memoryCacheBlogs = blogs;
+    return memoryCacheBlogs || [];
   } catch (error) {
     console.error("Error reading local blogs:", error);
-    return [];
+    return memoryCacheBlogs || [];
   }
 }
 
 function saveLocalBlogs(blogs: any[]) {
+  memoryCacheBlogs = blogs;
   try {
     fs.writeFileSync(dataFilePath, JSON.stringify({ blogs }, null, 2), 'utf-8');
     return true;
   } catch (error) {
-    console.error("Error writing local blogs:", error);
+    console.warn("Vercel read-only filesystem check: saved to memory cache instead of disk:", error);
     return false;
   }
 }
 
 export async function GET() {
-  try {
-    const blogs = getLocalBlogs();
-    return NextResponse.json(blogs);
-  } catch (error: any) {
-    console.error("GET Blogs Error: ", error);
-    return NextResponse.json({ error: 'Failed to fetch blogs from local data' }, { status: 500 });
+  // 1. Try Supabase Database if configured
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('blogs').select('*').order('created_at', { ascending: false });
+      if (!error && data && data.length > 0) {
+        return NextResponse.json(data);
+      }
+    } catch (supaErr) {
+      console.warn("Supabase GET blogs error:", supaErr);
+    }
   }
+
+  const blogs = getLocalBlogs();
+  return NextResponse.json(blogs);
 }
 
 export async function POST(request: Request) {
@@ -47,6 +62,7 @@ export async function POST(request: Request) {
     const blogs = getLocalBlogs();
     
     let slug = body.slug || (body.title ? body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') : `journal-${Date.now()}`);
+    
     if (blogs.some((b: any) => b.slug === slug)) {
       slug = `${slug}-${Date.now()}`;
     }
@@ -62,16 +78,24 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString()
     };
     
-    blogs.push(newBlog);
-    const saved = saveLocalBlogs(blogs);
-    
-    if (!saved) {
-      throw new Error("Failed to save to local file");
+    // 1. Try Supabase Database if configured
+    if (supabase) {
+      try {
+        const { data, error } = await supabase.from('blogs').insert(newBlog).select().single();
+        if (!error && data) {
+          return NextResponse.json(data, { status: 201 });
+        }
+      } catch (supaErr) {
+        console.warn("Supabase POST blog error:", supaErr);
+      }
     }
+
+    blogs.push(newBlog);
+    saveLocalBlogs(blogs);
     
     return NextResponse.json(newBlog, { status: 201 });
   } catch (error: any) {
     console.error("POST Blogs Error: ", error);
-    return NextResponse.json({ error: 'Failed to add blog to local data' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to add blog' }, { status: 500 });
   }
 }

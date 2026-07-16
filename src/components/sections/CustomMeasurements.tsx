@@ -82,7 +82,7 @@ export function CustomMeasurements() {
   };
 
   return (
-    <section className="py-24 md:py-32 px-6 md:px-12 bg-black border-t border-white/10 text-[#E8E0D0]">
+    <section id="process" className="py-24 md:py-32 px-6 md:px-12 bg-black border-t border-white/10 text-[#E8E0D0] scroll-mt-28">
       <div className="max-w-7xl mx-auto space-y-24">
         
         {/* Header & Intro */}
@@ -94,7 +94,7 @@ export function CustomMeasurements() {
           </p>
         </FadeIn>
 
-        {/* Anatomy of a Suit Full-Width Showcase */}
+        {/* Anatomy of a Suit Compact Showcase */}
         <FadeIn delay={100} className="space-y-6 pt-8 border-t border-white/10">
           <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-4 gap-4">
             <div>
@@ -105,15 +105,15 @@ export function CustomMeasurements() {
               Reference our golden anatomical diagram below when taking your custom measurements for Jacket (#1 to #7) and Trouser benchmarks.
             </p>
           </div>
-          <div className="relative w-full border border-accent/20 bg-[#070707] rounded-lg p-6 md:p-10 shadow-[0_0_50px_rgba(232,224,208,0.05)] flex items-center justify-center group overflow-hidden">
+          <div className="max-w-3xl mx-auto border border-accent/20 bg-[#070707] rounded-lg p-4 md:p-6 shadow-2xl flex items-center justify-center group overflow-hidden">
              <img 
                src="/images/measuremented.png" 
                onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/suit-measurement-guide.png"; }}
                alt="Anatomy of a Suit Measurement Guide" 
-               className="w-full max-h-[800px] object-contain opacity-95 group-hover:opacity-100 transition-all duration-700 scale-[0.99] group-hover:scale-100" 
+               className="max-h-[450px] w-auto object-contain opacity-95 group-hover:opacity-100 transition-all duration-700 scale-[0.99] group-hover:scale-100" 
              />
           </div>
-          <div className="flex flex-wrap items-center justify-between text-[10px] text-accent/70 uppercase tracking-widest font-mono pt-2">
+          <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-between text-[10px] text-accent/70 uppercase tracking-widest font-mono pt-2">
             <span>[1] Chest &bull; [2] Stomach &bull; [3] Waist &bull; [4] Hip &bull; [5] Shoulder &bull; [6] Sleeves &bull; [7] Length</span>
             <span>Pants: Waist/Hip &bull; Rise &bull; Inseam &bull; Bottom Ankle &bull; Full Length</span>
           </div>

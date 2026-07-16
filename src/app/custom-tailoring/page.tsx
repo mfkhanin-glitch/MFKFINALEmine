@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { CustomMeasurements } from '@/components/sections/CustomMeasurements';
 
 const sections = [
   {
@@ -21,14 +22,14 @@ const sections = [
   },
   {
     title: "Guide / Process",
-    link: "/custom-tailoring/process",
+    link: "#process",
     caption: "The path to your personalized silhouette",
     desc: "Experience an uncompromised custom tailoring journey. From initial consultation and exact measurement capturing to master drafting and final fitting.",
     items: [
-      { name: "Consultation", image: "/images/fitting-tailored.jpg", desc: "Style & design exploration", link: "/custom-tailoring/process#consultation" },
-      { name: "Measurements", image: "/images/fitting-slim.jpg", desc: "Precise anatomy mapping", link: "/custom-tailoring/process#measurements" },
-      { name: "Master Drafting", image: "/images/handwork-lapel1.jpg", desc: "Hand-cut paper patterns", link: "/custom-tailoring/process#drafting" },
-      { name: "Final Fitting", image: "/images/fitting-classic.jpg", desc: "Flawless adjustment & delivery", link: "/custom-tailoring/process#fitting" }
+      { name: "Consultation", image: "/images/fitting-tailored.jpg", desc: "Style & design exploration", link: "#process" },
+      { name: "Measurements", image: "/images/fitting-slim.jpg", desc: "Precise anatomy mapping", link: "#process" },
+      { name: "Master Drafting", image: "/images/handwork-lapel1.jpg", desc: "Hand-cut paper patterns", link: "#process" },
+      { name: "Final Fitting", image: "/images/fitting-classic.jpg", desc: "Flawless adjustment & delivery", link: "#process" }
     ]
   }
 ];
@@ -100,6 +101,11 @@ export default function CustomTailoringPage() {
           ))}
         </div>
         
+        {/* Guide / Process & Custom Measurements Portal */}
+        <div className="pt-16">
+          <CustomMeasurements />
+        </div>
+
         <FadeIn className="text-center mt-32 border-t border-white/5 pt-16 mb-16">
           <span className="text-accent text-[10px] uppercase tracking-[0.3em] font-bold block mb-4">Choose Your Path To The Perfect Garment</span>
           <h2 className="text-3xl md:text-5xl font-serif text-[#E8E0D0] mb-12">Designer Collection or Custom Tailored</h2>

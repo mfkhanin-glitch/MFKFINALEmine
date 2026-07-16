@@ -195,7 +195,7 @@ export function FabricCollectionsView() {
                       <div className="pt-4 border-t border-white/5 flex items-center justify-between">
                         <span className="text-[10px] text-white/40 uppercase tracking-widest">Available for Bespoke</span>
                         <Link 
-                          href="/custom-tailoring/process" 
+                          href="/custom-tailoring#process" 
                           className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent hover:text-white transition-colors flex items-center gap-1.5"
                         >
                           Select in Process &rarr;
@@ -220,7 +220,7 @@ export function FabricCollectionsView() {
               Digital swatches provide a glimpse, but true luxury is experienced by hand. Visit our master studio to explore over 5,000 physical cloth swatches under natural daylight.
             </p>
             <div className="pt-4 flex flex-wrap justify-center gap-6">
-              <Link href="/custom-tailoring/process" className="hero-btn-secondary px-10 py-4 text-xs tracking-widest">
+              <Link href="/custom-tailoring#process" className="hero-btn-secondary px-10 py-4 text-xs tracking-widest">
                 Explore Custom Process
               </Link>
               <Link href="/contact" className="px-10 py-4 border border-white/20 hover:border-white text-white text-xs uppercase tracking-widest transition-colors">

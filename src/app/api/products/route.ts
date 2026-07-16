@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { supabase } from '@/lib/supabase/client';
 import fs from 'fs';
 import path from 'path';
 
@@ -16,63 +17,68 @@ const categoryPrefixes: Record<string, string> = {
 
 const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
 
-function getLocalProducts() {
+// Memory cache to maintain edits during Vercel serverless session when read-only mode prevents disk writes
+let memoryCacheProducts: any[] | null = null;
+
+function getLocalProducts(): any[] {
+  if (memoryCacheProducts !== null) return memoryCacheProducts;
   try {
     const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
     const data = JSON.parse(fileContent);
-    return data.products || [];
+    memoryCacheProducts = data.products || [];
+    return memoryCacheProducts || [];
   } catch (error) {
     console.error("Error reading local products:", error);
-    return [];
+    return memoryCacheProducts || [];
   }
 }
 
 function saveLocalProducts(products: any[]) {
+  memoryCacheProducts = products;
   try {
     fs.writeFileSync(dataFilePath, JSON.stringify({ products }, null, 2), 'utf-8');
     return true;
   } catch (error) {
-    console.error("Error writing local products:", error);
+    console.warn("Vercel read-only filesystem check: saved to memory cache instead of disk:", error);
     return false;
   }
 }
 
-export async function GET(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const category = searchParams.get('category');
-    
-    let products = getLocalProducts();
-    
-    if (category) {
-      products = products.filter((p: any) => p.categoryId === category);
+export async function GET() {
+  // 1. Try Supabase Database if configured
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('products').select('*');
+      if (!error && data && data.length > 0) {
+        return NextResponse.json(data);
+      }
+    } catch (supaErr) {
+      console.warn("Supabase GET products error:", supaErr);
     }
-    
-    return NextResponse.json(products);
-  } catch (error: any) {
-    console.error("GET Products Error: ", error);
-    return NextResponse.json({ error: 'Failed to fetch products from local data' }, { status: 500 });
   }
+
+  const products = getLocalProducts();
+  return NextResponse.json(products);
 }
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    
     const products = getLocalProducts();
     
-    let proposedId = body.id;
-
-    // Generate consecutive ID if none is provided
-    if (!proposedId || proposedId.trim() === '') {
-      const prefix = categoryPrefixes[body.categoryId] || '99';
-      const categoryProducts = products.filter((p: any) => p.categoryId === body.categoryId && p.id && p.id.startsWith(prefix));
+    let proposedId = body.id || body.styleCode || '';
+    
+    if (!proposedId) {
+      const category = body.category || 'wedding/designer-suits';
+      const prefix = categoryPrefixes[category] || '99';
       
       let maxNum = 0;
-      categoryProducts.forEach((p: any) => {
-        const numPart = parseInt(p.id.substring(prefix.length), 10);
-        if (!isNaN(numPart) && numPart > maxNum) {
-          maxNum = numPart;
+      products.forEach((p: any) => {
+        if (typeof p.id === 'string' && p.id.startsWith(prefix)) {
+          const numPart = parseInt(p.id.slice(prefix.length), 10);
+          if (!isNaN(numPart) && numPart > maxNum) {
+            maxNum = numPart;
+          }
         }
       });
       
@@ -80,9 +86,8 @@ export async function POST(request: Request) {
       proposedId = `${prefix}${String(nextNum).padStart(2, '0')}`;
     }
 
-    // Check for uniqueness
     if (products.some((p: any) => p.id === proposedId)) {
-      return NextResponse.json({ error: 'A piece with this Unique Style Code already exists. Please choose a different code, or leave it blank to auto-generate.' }, { status: 400 });
+      return NextResponse.json({ error: 'A piece with this Unique Style Code already exists. Please choose a different code.' }, { status: 400 });
     }
     
     const imagesArray = body.images && body.images.length > 0 ? body.images : (body.image ? [body.image] : []);
@@ -95,16 +100,24 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString()
     };
     
-    products.push(newProduct);
-    const saved = saveLocalProducts(products);
-    
-    if (!saved) {
-      throw new Error("Failed to save to local file");
+    // 1. Try Supabase Database if configured
+    if (supabase) {
+      try {
+        const { data, error } = await supabase.from('products').insert(newProduct).select().single();
+        if (!error && data) {
+          return NextResponse.json({ ...data, fid: data.id }, { status: 201 });
+        }
+      } catch (supaErr) {
+        console.warn("Supabase POST error:", supaErr);
+      }
     }
+
+    products.push(newProduct);
+    saveLocalProducts(products);
     
     return NextResponse.json({ ...newProduct, fid: newProduct.id }, { status: 201 });
   } catch (error: any) {
     console.error("POST Products Error: ", error);
-    return NextResponse.json({ error: 'Failed to add product to local data' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to add product' }, { status: 500 });
   }
 }
