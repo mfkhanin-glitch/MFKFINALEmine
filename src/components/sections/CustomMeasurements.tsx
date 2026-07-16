@@ -94,25 +94,35 @@ export function CustomMeasurements() {
           </p>
         </FadeIn>
 
-        {/* Visual Guide & Size Charts Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start pt-10 border-t border-white/5">
-          
-          {/* Anatomy of a Suit Guide Image */}
-          <FadeIn delay={100} className="space-y-6">
-            <h3 className="text-accent text-sm tracking-widest uppercase font-serif border-b border-white/10 pb-4">Anatomy of a Suit</h3>
-            <div className="relative aspect-square w-full border border-white/10 bg-[#0a0a0a] p-4 flex items-center justify-center group overflow-hidden">
-               <img 
-                 src="/images/measuremented.png" 
-                 onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/suit-measurement-guide.png"; }}
-                 alt="Anatomy of a Suit Measurement Guide" 
-                 className="w-full h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-700" 
-               />
+        {/* Anatomy of a Suit Full-Width Showcase */}
+        <FadeIn delay={100} className="space-y-6 pt-8 border-t border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-4 gap-4">
+            <div>
+              <span className="text-accent text-[10px] uppercase tracking-widest font-mono">Visual Guide 01</span>
+              <h3 className="text-2xl md:text-3xl text-white font-serif mt-1">Anatomy of a Suit</h3>
             </div>
-            <p className="text-[10px] text-white/40 uppercase tracking-widest font-mono text-center">Precise Anatomical Benchmarks</p>
-          </FadeIn>
+            <p className="text-xs text-white/50 font-light max-w-md">
+              Reference our golden anatomical diagram below when taking your custom measurements for Jacket (#1 to #7) and Trouser benchmarks.
+            </p>
+          </div>
+          <div className="relative w-full border border-accent/20 bg-[#070707] rounded-lg p-6 md:p-10 shadow-[0_0_50px_rgba(232,224,208,0.05)] flex items-center justify-center group overflow-hidden">
+             <img 
+               src="/images/measuremented.png" 
+               onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/suit-measurement-guide.png"; }}
+               alt="Anatomy of a Suit Measurement Guide" 
+               className="w-full max-h-[800px] object-contain opacity-95 group-hover:opacity-100 transition-all duration-700 scale-[0.99] group-hover:scale-100" 
+             />
+          </div>
+          <div className="flex flex-wrap items-center justify-between text-[10px] text-accent/70 uppercase tracking-widest font-mono pt-2">
+            <span>[1] Chest &bull; [2] Stomach &bull; [3] Waist &bull; [4] Hip &bull; [5] Shoulder &bull; [6] Sleeves &bull; [7] Length</span>
+            <span>Pants: Waist/Hip &bull; Rise &bull; Inseam &bull; Bottom Ankle &bull; Full Length</span>
+          </div>
+        </FadeIn>
 
+        {/* Size Charts Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start pt-10 border-t border-white/5">
           {/* Size Charts */}
-          <FadeIn delay={200} className="space-y-12">
+          <FadeIn delay={200} className="space-y-12 lg:col-span-2">
             <h3 className="text-accent text-sm tracking-widest uppercase font-serif border-b border-white/10 pb-4">Standard Size Charts</h3>
             
             <div className="space-y-8">
