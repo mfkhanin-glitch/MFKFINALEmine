@@ -38,8 +38,7 @@ export function Hero() {
           loop
           muted
           playsInline
-          className="object-cover w-full h-full opacity-75 scale-110"
-          poster="/images/designer-suit-collections.jpg"
+          className="object-cover w-full h-full opacity-75 scale-110 bg-[#0a0a09]"
         >
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>

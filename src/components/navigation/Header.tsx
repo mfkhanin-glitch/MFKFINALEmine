@@ -171,11 +171,17 @@ export function Header() {
               <video
                 src="/images/logoloop.mp4"
                 autoPlay
-                loop
                 muted
                 playsInline
                 preload="auto"
                 className="w-full h-full object-cover scale-125 bg-black"
+                onTimeUpdate={(e) => {
+                  const v = e.currentTarget;
+                  if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
+                    v.currentTime = 0;
+                    v.play();
+                  }
+                }}
               />
             </div>
           </Link>

@@ -44,13 +44,24 @@ function saveLocalProducts(products: any[]) {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const categoryParam = searchParams.get('category');
+
   // 1. Try Supabase Database if configured
   if (supabase) {
     try {
-      const { data, error } = await supabase.from('products').select('*');
+      let query = supabase.from('products').select('*');
+      if (categoryParam) {
+        query = query.eq('categoryId', categoryParam);
+      }
+      const { data, error } = await query;
       if (!error && data && data.length > 0) {
-        return NextResponse.json(data);
+        // Fallback filter just in case the column is named differently
+        const filteredData = categoryParam 
+          ? data.filter(p => p.categoryId === categoryParam || p.category === categoryParam)
+          : data;
+        return NextResponse.json(filteredData);
       }
     } catch (supaErr) {
       console.warn("Supabase GET products error:", supaErr);
@@ -58,7 +69,11 @@ export async function GET() {
   }
 
   const products = getLocalProducts();
-  return NextResponse.json(products);
+  const filteredProducts = categoryParam 
+    ? products.filter(p => p.categoryId === categoryParam || p.category === categoryParam)
+    : products;
+
+  return NextResponse.json(filteredProducts);
 }
 
 export async function POST(request: Request) {

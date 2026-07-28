@@ -97,11 +97,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <video
             src="/images/logoloop.mp4"
             autoPlay
-            loop
             muted
             playsInline
             preload="auto"
             className="w-full h-full object-cover scale-125"
+            onTimeUpdate={(e) => {
+              const v = e.currentTarget;
+              if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
+                v.currentTime = 0;
+                v.play();
+              }
+            }}
           />
         </div>
 
@@ -165,11 +171,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <video
             src="/images/logoloop.mp4"
             autoPlay
-            loop
             muted
             playsInline
             preload="auto"
             className="w-full h-full object-cover scale-125"
+            onTimeUpdate={(e) => {
+              const v = e.currentTarget;
+              if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
+                v.currentTime = 0;
+                v.play();
+              }
+            }}
           />
         </div>
 
