@@ -8,6 +8,9 @@ const globalForProducts = globalThis as unknown as {
 };
 
 export function getLocalProducts(): any[] {
+  if (globalForProducts.productsCache && Array.isArray(globalForProducts.productsCache)) {
+    return globalForProducts.productsCache;
+  }
   try {
     if (fs.existsSync(dataFilePath)) {
       const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
@@ -15,7 +18,8 @@ export function getLocalProducts(): any[] {
       globalForProducts.productsCache = data.products || [];
       return globalForProducts.productsCache || [];
     }
-    return globalForProducts.productsCache || [];
+    globalForProducts.productsCache = [];
+    return [];
   } catch (error) {
     console.error("Error reading local products file:", error);
     return globalForProducts.productsCache || [];

@@ -8,6 +8,9 @@ const globalForBlogs = globalThis as unknown as {
 };
 
 export function getLocalBlogs(): any[] {
+  if (globalForBlogs.blogsCache && Array.isArray(globalForBlogs.blogsCache)) {
+    return globalForBlogs.blogsCache;
+  }
   try {
     if (fs.existsSync(dataFilePath)) {
       const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
@@ -17,7 +20,8 @@ export function getLocalBlogs(): any[] {
       globalForBlogs.blogsCache = blogs;
       return globalForBlogs.blogsCache || [];
     }
-    return globalForBlogs.blogsCache || [];
+    globalForBlogs.blogsCache = [];
+    return [];
   } catch (error) {
     console.error("Error reading local blogs file:", error);
     return globalForBlogs.blogsCache || [];
