@@ -220,15 +220,60 @@ export default function AdminDashboard() {
     }
   };
 
+  // Helper to compress image in browser if larger than 1.5MB or >1920px resolution
+  const compressImageIfNeeded = async (file: File, maxDimension = 1920, quality = 0.85): Promise<File> => {
+    if (!file.type.startsWith('image/') || file.size <= 1.5 * 1024 * 1024) {
+      return file;
+    }
+    return new Promise((resolve) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let { width, height } = img;
+        if (width > maxDimension || height > maxDimension) {
+          if (width > height) {
+            height = Math.round((height * maxDimension) / width);
+            width = maxDimension;
+          } else {
+            width = Math.round((width * maxDimension) / height);
+            height = maxDimension;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return resolve(file);
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) return resolve(file);
+            const compressedFile = new File([blob], file.name.replace(/\.[^/.]+$/, ".jpg"), {
+              type: 'image/jpeg',
+              lastModified: Date.now(),
+            });
+            resolve(compressedFile);
+          },
+          'image/jpeg',
+          quality
+        );
+      };
+      img.onerror = () => resolve(file);
+      img.src = url;
+    });
+  };
+
   // Upload a single File to Cloudinary via the server-side API route
   const uploadToCloudinary = async (file: File, folder = 'mfk-products'): Promise<string> => {
+    const fileToUpload = await compressImageIfNeeded(file);
     const form = new FormData();
-    form.append('file', file);
+    form.append('file', fileToUpload);
     form.append('folder', folder);
     const res = await fetch('/api/upload', { method: 'POST', body: form });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Upload failed');
+      throw new Error(err.error || `Upload failed with status ${res.status}`);
     }
     const data = await res.json();
     return data.url as string;
