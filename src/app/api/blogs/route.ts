@@ -1,43 +1,8 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase/client';
-import fs from 'fs';
-import path from 'path';
+import { getLocalBlogs, saveLocalBlogs } from '@/lib/blogs-store';
 
-const dataFilePath = path.join(process.cwd(), 'data', 'blogs.json');
-
-// Memory cache to maintain edits during Vercel serverless session when read-only mode prevents disk writes
-let memoryCacheBlogs: any[] | null = null;
-
-function getLocalBlogs(): any[] {
-  if (memoryCacheBlogs !== null) return memoryCacheBlogs;
-  try {
-    if (!fs.existsSync(dataFilePath)) {
-      try { fs.writeFileSync(dataFilePath, JSON.stringify({ blogs: [] }, null, 2), 'utf-8'); } catch (e) {}
-      memoryCacheBlogs = [];
-      return memoryCacheBlogs || [];
-    }
-    const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
-    const data = JSON.parse(fileContent);
-    const blogs = data.blogs || [];
-    blogs.sort((a: any, b: any) => new Date(b.date || b.createdAt || 0).getTime() - new Date(a.date || a.createdAt || 0).getTime());
-    memoryCacheBlogs = blogs;
-    return memoryCacheBlogs || [];
-  } catch (error) {
-    console.error("Error reading local blogs:", error);
-    return memoryCacheBlogs || [];
-  }
-}
-
-function saveLocalBlogs(blogs: any[]) {
-  memoryCacheBlogs = blogs;
-  try {
-    fs.writeFileSync(dataFilePath, JSON.stringify({ blogs }, null, 2), 'utf-8');
-    return true;
-  } catch (error) {
-    console.warn("Vercel read-only filesystem check: saved to memory cache instead of disk:", error);
-    return false;
-  }
-}
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   // 1. Try Supabase Database if configured

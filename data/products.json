@@ -5,44 +5,50 @@
       "categoryId": "wedding/designer-suits",
       "name": "Wedding Designer Suit No. 1",
       "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
+      "image": "/uploads/1785519595697-832023868.png",
       "createdAt": "2026-04-08T07:47:53.020Z",
       "images": [
+        "/uploads/1785519595697-832023868.png",
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "updatedAt": "2026-07-31T17:40:01.844Z"
     },
     {
       "id": "1002",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
+      "name": "Ombre",
+      "desc": "Luxe designer suit",
+      "image": "/uploads/1785519888271-236063753.png",
       "createdAt": "2026-04-08T07:47:53.020Z",
       "images": [
+        "/uploads/1785519888271-236063753.png",
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "updatedAt": "2026-07-31T17:45:11.485Z"
     },
     {
       "id": "1003",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
+      "name": "Galaxy",
+      "desc": "Galaxy ",
+      "image": "/uploads/1785519924785-717382834.png",
       "createdAt": "2026-04-08T07:47:53.020Z",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/uploads/1785519924785-717382834.png"
+      ],
+      "updatedAt": "2026-07-31T17:45:53.181Z"
     },
     {
       "id": "1004",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
+      "name": "Viraaj",
+      "desc": "Viraaj luxe collection",
+      "image": "/uploads/1785519965619-39827338.png",
       "createdAt": "2026-04-08T07:47:53.020Z",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/uploads/1785519965619-39827338.png"
+      ],
+      "updatedAt": "2026-07-31T17:46:23.672Z"
     },
     {
       "id": "1005",
@@ -281,35 +287,39 @@
     {
       "id": "1102",
       "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
+      "name": "Viraaj",
+      "desc": "the Viraaj Signature Detail Collection 2026",
+      "image": "/uploads/1785520125358-623105707.png",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
+        "/uploads/1785520125358-623105707.png"
+      ],
+      "updatedAt": "2026-07-31T17:49:01.680Z"
     },
     {
       "id": "1103",
       "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
+      "name": "the Peacock",
+      "desc": "the peacock",
+      "image": "/uploads/1785520166341-903099644.png",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
+        "/uploads/1785520166341-903099644.png",
         "/images/wedding-sherwani.jpg"
-      ]
+      ],
+      "updatedAt": "2026-07-31T17:49:43.081Z"
     },
     {
       "id": "1104",
       "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
+      "name": "Phantom",
+      "desc": "phantom",
+      "image": "/uploads/1785520196016-2268205.png",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
+        "/uploads/1785520196016-2268205.png"
+      ],
+      "updatedAt": "2026-07-31T17:50:24.772Z"
     },
     {
       "id": "1105",

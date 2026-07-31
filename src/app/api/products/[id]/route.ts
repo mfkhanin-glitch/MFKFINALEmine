@@ -1,37 +1,8 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase/client';
-import fs from 'fs';
-import path from 'path';
+import { getLocalProducts, saveLocalProducts } from '@/lib/products-store';
 
-const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
-
-// Memory cache to maintain edits during Vercel serverless session when read-only mode prevents disk writes
-let memoryCacheProducts: any[] | null = null;
-
-function getLocalProducts(): any[] {
-  if (memoryCacheProducts !== null) return memoryCacheProducts;
-  try {
-    const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
-    const data = JSON.parse(fileContent);
-    memoryCacheProducts = data.products || [];
-    return memoryCacheProducts || [];
-  } catch (error) {
-    console.error("Error reading local products:", error);
-    return memoryCacheProducts || [];
-  }
-}
-
-function saveLocalProducts(products: any[]) {
-  memoryCacheProducts = products;
-  try {
-    fs.writeFileSync(dataFilePath, JSON.stringify({ products }, null, 2), 'utf-8');
-    return true;
-  } catch (error) {
-    // Vercel serverless read-only mode check
-    console.warn("Vercel read-only filesystem check: saved to memory cache instead of disk:", error);
-    return false;
-  }
-}
+export const dynamic = 'force-dynamic';
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -55,7 +26,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     }
 
     const products = getLocalProducts();
-    const index = products.findIndex((p: any) => p.id === id || p.fid === id);
+    const index = products.findIndex((p: any) => String(p.id) === String(id) || String(p.fid) === String(id));
     
     if (index === -1) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
@@ -95,7 +66,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
     }
 
     const products = getLocalProducts();
-    const index = products.findIndex((p: any) => p.id === id || p.fid === id);
+    const index = products.findIndex((p: any) => String(p.id) === String(id) || String(p.fid) === String(id));
     
     if (index === -1) {
        return NextResponse.json({ error: 'Product not found' }, { status: 404 });

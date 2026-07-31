@@ -1,19 +1,35 @@
 {
   "blogs": [
     {
+      "title": "MF .Khan is expanding its jailroad store",
+      "slug": "mf-khan",
+      "excerpt": "best place for suits",
+      "content": "they are now expanding",
+      "category": "Journal",
+      "date": "2026-07-31",
+      "images": [
+        "/uploads/1785519823236-961960339.jpeg"
+      ],
+      "id": "1785519825162",
+      "image": "/uploads/1785519823236-961960339.jpeg",
+      "createdAt": "2026-07-31T17:43:45.162Z",
+      "updatedAt": "2026-07-31T17:51:28.442Z"
+    },
+    {
       "id": "1720000000001",
       "title": "The Art of Bespoke: Why Cut Rules Over Fabric",
       "slug": "art-of-bespoke-cut-over-fabric",
       "category": "Master Atelier",
       "date": "2026-07-10",
       "excerpt": "While world-class textile is the prerequisite of luxury suiting, the master pattern drafting and anatomical equilibrium dictate whether the silhouette breathes with the wearer.",
-      "content": "<p>In the realm of true custom tailoring, a common misconception is that the quality of Super 180s worsted wool or pure cashmere alone defines the garment. At MFKhan International, we believe that the cloth is only the canvas.</p><p>When a master cutter drafts a bespoke pattern, they take over twenty distinct anatomical measurements. From the pitch of the shoulder blade to the natural hollow of the lower back, every curve must be mathematically balanced so that when the gentleman extends his arm or fastens his jacket, the lapels remain flush and the shoulders maintain an effortless commanding posture.</p><p>We invite you to experience the difference between made-to-measure and uncompromised bespoke drafting in our private atelier.</p>",
+      "content": "<p>MF.Khan In the realm of true custom tailoring, a common misconception is that the quality of Super 180s worsted wool or pure cashmere alone defines the garment. At MFKhan International, we believe that the cloth is only the canvas.</p><p>When a master cutter drafts a bespoke pattern, they take over twenty distinct anatomical measurements. From the pitch of the shoulder blade to the natural hollow of the lower back, every curve must be mathematically balanced so that when the gentleman extends his arm or fastens his jacket, the lapels remain flush and the shoulders maintain an effortless commanding posture.</p><p>We invite you to experience the difference between made-to-measure and uncompromised bespoke drafting in our private atelier.</p>",
       "images": [
         "/images/fitting-tailored.jpg",
         "/images/handwork-lapel1.jpg"
       ],
       "image": "/images/fitting-tailored.jpg",
-      "createdAt": "2026-07-10T10:00:00.000Z"
+      "createdAt": "2026-07-10T10:00:00.000Z",
+      "updatedAt": "2026-07-31T17:51:45.110Z"
     },
     {
       "id": "1720000000002",

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase/client';
-import fs from 'fs';
-import path from 'path';
+import { getLocalProducts, saveLocalProducts } from '@/lib/products-store';
+
+export const dynamic = 'force-dynamic';
 
 const categoryPrefixes: Record<string, string> = {
   'wedding/designer-suits': '10',
@@ -14,35 +15,6 @@ const categoryPrefixes: Record<string, string> = {
   'formals/shirts': '22',
   'custom-tailoring/international-fabrics': '30'
 };
-
-const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
-
-// Memory cache to maintain edits during Vercel serverless session when read-only mode prevents disk writes
-let memoryCacheProducts: any[] | null = null;
-
-function getLocalProducts(): any[] {
-  if (memoryCacheProducts !== null) return memoryCacheProducts;
-  try {
-    const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
-    const data = JSON.parse(fileContent);
-    memoryCacheProducts = data.products || [];
-    return memoryCacheProducts || [];
-  } catch (error) {
-    console.error("Error reading local products:", error);
-    return memoryCacheProducts || [];
-  }
-}
-
-function saveLocalProducts(products: any[]) {
-  memoryCacheProducts = products;
-  try {
-    fs.writeFileSync(dataFilePath, JSON.stringify({ products }, null, 2), 'utf-8');
-    return true;
-  } catch (error) {
-    console.warn("Vercel read-only filesystem check: saved to memory cache instead of disk:", error);
-    return false;
-  }
-}
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

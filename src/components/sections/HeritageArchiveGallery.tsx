@@ -142,14 +142,37 @@ export function HeritageArchiveGallery() {
           ))}
         </FadeIn>
 
+        {/* JSON-LD Structured Data for Google Image Search Indexing */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ImageGallery",
+              "name": "The MFKhan Historical Archives",
+              "description": "Historical photograph gallery of MFKhan International in Visakhapatnam, featuring Chairman Ahmed Ali Khan, celebrity patrons Kapil Dev, Jackie Shroff, Azharuddin, and global textile expeditions.",
+              "url": "https://www.mfkhaninternational.com/heritage",
+              "image": filteredImages.map((img, i) => ({
+                "@type": "ImageObject",
+                "contentUrl": `https://www.mfkhaninternational.com${img.src}`,
+                "name": `${img.title} (${i + 1})`,
+                "caption": `${img.title} - ${img.description}`,
+                "description": img.description
+              }))
+            })
+          }}
+        />
+
         {/* Dynamic Masonry-like Grid Layout */}
         <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
-          {filteredImages.map((img, idx) => (
+          {filteredImages.map((img, idx) => {
+            const descriptiveAlt = `${img.title} - ${img.description} | MFKhan Heritage Archives Vizag`;
+            return (
             <FadeIn key={`${img.src}-${idx}-${activeTab}`} delay={(idx % 6) * 100} className="break-inside-avoid">
               <div className="relative group overflow-hidden border border-white/5 bg-[#111] transition-colors hover:border-accent/30 cursor-pointer">
                 <Image 
                   src={img.src} 
-                  alt={img.title}
+                  alt={descriptiveAlt}
                   width={600} 
                   height={800} 
                   className="w-full h-auto object-cover grayscale-0 opacity-100 md:grayscale md:opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-[800ms] ease-out group-hover:scale-110" 
@@ -170,7 +193,7 @@ export function HeritageArchiveGallery() {
                 )}
               </div>
             </FadeIn>
-          ))}
+          )})}
         </div>
       </div>
     </section>

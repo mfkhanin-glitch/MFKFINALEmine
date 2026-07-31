@@ -6,7 +6,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState<string | null>(null);
   
-  // Search state
+  const [isSaving, setIsSaving] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
   // Drag and drop state
@@ -60,9 +60,13 @@ export default function AdminDashboard() {
 
   const fetchProducts = async () => {
     setLoading(true);
-    const res = await fetch('/api/products');
-    const data = await res.json();
-    setProducts(data);
+    try {
+      const res = await fetch(`/api/products?t=${Date.now()}`, { cache: 'no-store' });
+      const data = await res.json();
+      setProducts(data);
+    } catch (e) {
+      console.error(e);
+    }
     setLoading(false);
   };
 
@@ -83,7 +87,7 @@ export default function AdminDashboard() {
   const fetchBlogs = async () => {
     setLoadingBlogs(true);
     try {
-      const res = await fetch('/api/blogs');
+      const res = await fetch(`/api/blogs?t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) setBlogs(await res.json());
     } catch (e) {
       console.error(e);
@@ -122,35 +126,43 @@ export default function AdminDashboard() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    let res;
-    
-    // Safety check
     if (formData.images.length === 0) {
       alert("Please upload at least 1 image for the piece.");
       return;
     }
 
-    if (editingId) {
-      res = await fetch(`/api/products/${editingId}`, {
-        method: 'PUT',
-        body: JSON.stringify(formData),
-      });
-    } else {
-      res = await fetch('/api/products', {
-        method: 'POST',
-        body: JSON.stringify(formData),
-      });
-    }
-    
-    if (!res.ok) {
-      const errorData = await res.json();
-      alert(errorData.error || 'Failed to save piece');
-      return;
-    }
+    setIsSaving(true);
+    try {
+      let res;
+      if (editingId) {
+        res = await fetch(`/api/products/${editingId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        });
+      } else {
+        res = await fetch('/api/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        });
+      }
+      
+      if (!res.ok) {
+        const errorData = await res.json();
+        alert(errorData.error || 'Failed to save piece');
+        return;
+      }
 
-    setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' });
-    setEditingId(null);
-    fetchProducts();
+      alert(editingId ? "Piece updated successfully!" : "New piece added successfully!");
+      setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' });
+      setEditingId(null);
+      await fetchProducts();
+    } catch (err: any) {
+      alert(err?.message || "An error occurred while saving.");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleEdit = (product: any) => {
@@ -267,11 +279,13 @@ export default function AdminDashboard() {
     if (editingBlogId) {
       res = await fetch(`/api/blogs/${editingBlogId}`, {
         method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
     } else {
       res = await fetch('/api/blogs', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
     }
@@ -281,9 +295,10 @@ export default function AdminDashboard() {
       return;
     }
 
+    alert(editingBlogId ? "Blog post updated successfully!" : "Blog post published successfully!");
     setBlogFormData({ title: '', slug: '', excerpt: '', content: '', category: 'Journal', date: new Date().toISOString().split('T')[0], images: [] });
     setEditingBlogId(null);
-    fetchBlogs();
+    await fetchBlogs();
   };
 
   const handleBlogMultipleImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -530,10 +545,10 @@ export default function AdminDashboard() {
               )}
               <button 
                 type="submit" 
-                disabled={!!uploadProgress || formData.images.length === 0} 
+                disabled={isSaving || !!uploadProgress || formData.images.length === 0} 
                 className="hero-btn-secondary flex-1 md:flex-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {editingId ? 'Update Piece' : 'Upload Piece'}
+                {isSaving ? (editingId ? 'Updating...' : 'Uploading...') : (editingId ? 'Update Piece' : 'Upload Piece')}
               </button>
             </div>
           </form>
