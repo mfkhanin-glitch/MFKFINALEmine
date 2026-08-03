@@ -161,7 +161,7 @@ export function Footer() {
       {/* SEO Footer */}
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5">
         <p className="text-[#E8E0D0]/40 text-xs leading-relaxed max-w-4xl" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-          <Link href="/contact" className="hover:text-accent transition-colors">MFKhan International</Link> is Vizag&apos;s largest men&apos;s wedding wear destination — a 9,000 square foot showroom on Jail Road, Visakhapatnam, built to be the city&apos;s definitive destination for the discerning Indian man. Established in 1940, the <Link href="/contact" className="hover:text-accent transition-colors">MF Khan International</Link> legacy has been practiced without interruption for over eight decades.
+          <Link href="/contact" className="hover:text-accent transition-colors">MFKhan International</Link> is Vizag&apos;s largest Men&apos;s wedding wear destination — a 9,000 square foot showroom on Jail Road, Visakhapatnam, built to be the city&apos;s definitive destination for the discerning Indian man. Established in 1940, the <Link href="/contact" className="hover:text-accent transition-colors">MF Khan International</Link> legacy has been practiced without interruption for over eight decades.
         </p>
       </div>
 

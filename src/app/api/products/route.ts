@@ -10,10 +10,19 @@ const categoryPrefixes: Record<string, string> = {
   'wedding/sherwani': '12',
   'wedding/pattu-dhoti': '14',
   'wedding/designer-shirts': '13',
+  'wedding/jodhpuri-suits': '13',
   'formals/business-suits': '20',
   'formals/blazers': '21',
   'formals/shirts': '22',
   'custom-tailoring/international-fabrics': '30'
+};
+
+const isCategoryMatch = (pCat: string | undefined, queryCat: string) => {
+  if (!pCat) return false;
+  if (pCat === queryCat) return true;
+  if (queryCat === 'wedding/jodhpuri-suits' && pCat === 'wedding/designer-shirts') return true;
+  if (queryCat === 'wedding/designer-shirts' && pCat === 'wedding/jodhpuri-suits') return true;
+  return false;
 };
 
 export async function GET(request: Request) {
@@ -29,9 +38,8 @@ export async function GET(request: Request) {
       }
       const { data, error } = await query;
       if (!error && data && data.length > 0) {
-        // Fallback filter just in case the column is named differently
         const filteredData = categoryParam 
-          ? data.filter(p => p.categoryId === categoryParam || p.category === categoryParam)
+          ? data.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
           : data;
         return NextResponse.json(filteredData);
       }
@@ -42,7 +50,7 @@ export async function GET(request: Request) {
 
   const products = getLocalProducts();
   const filteredProducts = categoryParam 
-    ? products.filter(p => p.categoryId === categoryParam || p.category === categoryParam)
+    ? products.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
     : products;
 
   return NextResponse.json(filteredProducts);

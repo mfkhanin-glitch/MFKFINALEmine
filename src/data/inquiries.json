@@ -61,5 +61,88 @@
     "interest": "Designer Suit",
     "message": "Waiting for my first visit",
     "timestamp": "2026-04-09T15:42:43.732Z"
+  },
+  {
+    "id": "1785758066410",
+    "firstName": "Mohammed",
+    "lastName": "",
+    "fullName": "Mohammed",
+    "email": "mfkhan.in@gmail.com",
+    "phone": "9988393389",
+    "whatsapp": "9988393389",
+    "city": "Visakhapatnam",
+    "eventDate": "",
+    "occasion": "Reception",
+    "preferredContactMethod": "WhatsApp",
+    "preferredAppointmentDate": "",
+    "additionalNotes": "shared store locaiton",
+    "selectedCollection": {
+      "id": "col-3piece",
+      "name": "Three Piece Suit",
+      "category": "Wedding Collection",
+      "image": "/images/fitting-tailored.jpg",
+      "shortDesc": "Structured vest, precision trousers, and sculpted jacket cut from high-twist wool.",
+      "timeline": "12 - 16 Days",
+      "occasions": [
+        "Wedding",
+        "Reception",
+        "Engagement",
+        "Business",
+        "Corporate"
+      ],
+      "slug": "three-piece-suits"
+    },
+    "selectedFabric": {
+      "id": "fab-w1",
+      "name": "Midnight Barathea Silk Wool 160s",
+      "category": "Wedding Suit Fabrics",
+      "image": "/images/wedding-sherwani.jpg",
+      "description": "Heavy matte Barathea weave woven with 15% Mulberry silk for midnight tuxedos.",
+      "composition": "85% Super 160s Merino Wool, 15% Mulberry Silk",
+      "weight": "320g/m",
+      "season": "All-Season",
+      "recommendedGarments": [
+        "Tuxedo Suit",
+        "Jodhpuri Suit",
+        "Three Piece Suit"
+      ],
+      "color": "Midnight Black",
+      "pattern": "Solid",
+      "fabricType": "Barathea Weave",
+      "availability": "In Stock",
+      "priceRange": "Exclusive Reserve",
+      "origin": "Biella, Italy",
+      "suitableOccasions": [
+        "Wedding",
+        "Reception",
+        "Cocktail"
+      ]
+    },
+    "customization": {
+      "type": "Suit",
+      "options": {
+        "fit": "Tailored",
+        "jacketStyle": "Single Breasted",
+        "lapelStyle": "Shawl",
+        "ventStyle": "Double",
+        "buttons": "2 Button",
+        "pocketStyle": "Flap",
+        "sleeveButtons": "4 Buttons (Kissing)",
+        "liningColor": "Contrast Gold",
+        "monogram": "mfk",
+        "trouserFit": "Tailored",
+        "trouserPleats": "Double Pleat",
+        "trouserAdjusters": "Side Adjusters",
+        "trouserHem": "Clean Finish"
+      }
+    },
+    "specialRequests": "i am from the usa",
+    "measurementChoice": {
+      "type": "showroom",
+      "manualDetails": {}
+    },
+    "submissionDate": "2026-08-03T11:54:26.023Z",
+    "leadStatus": "New Enquiry",
+    "timestamp": "2026-08-03T11:54:26.410Z"
   }
 ]

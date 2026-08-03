@@ -88,7 +88,7 @@ export function ContactMain() {
           <FadeIn delay={400} className="mt-12 text-center pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between gap-6">
             <div>
               <p className="text-[9px] uppercase tracking-widest text-[#E8E0D0]/30 mb-1">Direct Line</p>
-              <p className="text-white text-xs font-light">+91 99883 93389</p>
+              <p className="text-white text-xs font-light">+91 91821 67662</p>
             </div>
             <div>
               <p className="text-[9px] uppercase tracking-widest text-[#E8E0D0]/30 mb-1">Our Atelier</p>

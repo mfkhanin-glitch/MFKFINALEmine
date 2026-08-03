@@ -118,16 +118,16 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
               <button
                 key={idx}
                 onClick={() => setActiveImage(thumb)}
-                className={`relative w-full aspect-[3/4] border ${activeImage === thumb ? 'border-accent' : 'border-white/10 shrink-0 opacity-60 hover:opacity-100'} transition-all`}
+                className={`relative w-full aspect-[3/4] rounded-lg overflow-hidden border ${activeImage === thumb ? 'border-accent' : 'border-white/20 shrink-0 opacity-100'} transition-all`}
                 aria-label={`View image ${idx + 1}`}
               >
-                <Image src={thumb} alt={`MF Khan ${name} detail ${idx + 1}`} fill className="object-cover" />
+                <Image src={thumb} alt={`MF Khan ${name} detail ${idx + 1}`} fill className="object-cover opacity-100" />
               </button>
             ))}
           </div>
 
           {/* Main Image */}
-          <div className="lg:col-span-6 relative aspect-[3/4] bg-[#111] overflow-hidden group shadow-2xl">
+          <div className="lg:col-span-6 relative aspect-[3/4] bg-[#111] overflow-hidden rounded-2xl border border-accent/40 shadow-2xl group">
             {activeImage && (
               <>
                 <Image
@@ -136,7 +136,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-1000 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
                 <WishlistButton
@@ -158,10 +158,10 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
               <button
                 key={idx}
                 onClick={() => setActiveImage(thumb)}
-                className={`relative w-24 aspect-[3/4] shrink-0 border ${activeImage === thumb ? 'border-accent' : 'border-white/10 opacity-60'}`}
+                className={`relative w-24 aspect-[3/4] shrink-0 rounded-lg overflow-hidden border ${activeImage === thumb ? 'border-accent' : 'border-white/20 opacity-100'}`}
                 aria-label={`View image ${idx + 1}`}
               >
-                <Image src={thumb} alt={`MF Khan ${name} mobile thumbnail ${idx + 1}`} fill className="object-cover" />
+                <Image src={thumb} alt={`MF Khan ${name} mobile thumbnail ${idx + 1}`} fill className="object-cover opacity-100" />
               </button>
             ))}
           </div>
@@ -223,13 +223,13 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
               {relatedProducts.map((rp, idx) => (
                 <FadeIn key={rp.id} delay={idx * 100}>
                   <Link href={`/collection/${generateProductSlug(rp.name, rp.id)}`} className="group block focus:outline-none">
-                    <div className="relative aspect-[3/4] bg-[#1a1a1a] overflow-hidden rounded-sm border border-white/5 mb-4">
+                    <div className="relative aspect-[3/4] bg-[#1a1a1a] overflow-hidden rounded-2xl border border-accent/40 shadow-[0_0_15px_rgba(196,172,94,0.1)] group-hover:border-accent transition-colors duration-500 mb-4">
                       {rp.image && (
                         <Image
                           src={rp.image!}
                           alt={`MF Khan ${rp.name}`}
                           fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out opacity-80 group-hover:opacity-100"
+                          className="object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out opacity-100"
                           sizes="(max-width: 768px) 50vw, 20vw"
                         />
                       )}

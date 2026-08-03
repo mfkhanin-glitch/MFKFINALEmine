@@ -16,11 +16,42 @@ export function Header() {
   const [expandedLink, setExpandedLink] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [products, setProducts] = useState<any[]>([]);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
   const autoCloseTimer = useRef<NodeJS.Timeout | null>(null);
 
   const pathname = usePathname();
   const { items } = useWishlist();
+
+  // Automatically close mobile menu whenever route/pathname changes
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Directional scroll effect: Vanish on scroll-down, reveal on scroll-up (disabled on homepage)
+  useEffect(() => {
+    const isHomePage = pathname === '/';
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      if (isHomePage || currentScrollY < 60) {
+        setIsHeaderVisible(true);
+      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling DOWN -> vanish on non-homepage routes
+        setIsHeaderVisible(false);
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling UP -> reveal
+        setIsHeaderVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
+      setIsScrolled(currentScrollY > 80);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY, pathname]);
 
   // Reset auto-close timer
   const resetAutoClose = () => {
@@ -78,7 +109,7 @@ export function Header() {
         { name: 'Indo-Western', href: '/wedding/indo-western' },
         { name: 'Sherwani', href: '/wedding/sherwani' },
         { name: 'Pattu-Dhoti', href: '/wedding/pattu-dhoti' },
-        { name: 'Designer Shirts', href: '/wedding/designer-shirts' },
+        { name: 'Jodhpuri Suits', href: '/wedding/jodhpuri-suits' },
       ]
     },
     {
@@ -111,14 +142,20 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none pt-6 px-6 md:px-12">
+      <header 
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 pointer-events-none pt-6 px-6 md:px-12 transition-all duration-500 ease-out transform",
+          (isHeaderVisible && isVisible) || pathname === '/' || mobileMenuOpen || isSearchOpen
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0"
+        )}
+      >
         <div
           className={cn(
             'mx-auto w-full transition-all duration-700 pointer-events-auto flex items-center justify-between',
             isScrolled
               ? 'max-w-6xl bg-black/90 backdrop-blur-3xl border border-white/10 py-2 px-8 shadow-2xl translate-y-[-0.25rem] rounded-full'
-              : 'max-w-7xl bg-transparent border-transparent py-4 px-4',
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"
+              : 'max-w-7xl bg-transparent border-transparent py-4 px-4'
           )}
         >
           {/* Left Links */}
@@ -158,33 +195,56 @@ export function Header() {
           </div>
 
           {/* Center Logo Stack */}
-          <Link href="/" className={cn(
-            "absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex flex-col items-center flex-shrink-0 group md:mx-12 transition-all duration-700",
-            !isScrolled && "mt-6 md:mt-0"
-          )}>
-            <div
-              className={cn(
-                "relative transition-all duration-700 group-hover:scale-105 rounded-full overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center bg-black",
-                isScrolled ? "h-[95px] w-[95px] md:h-[80px] md:w-[80px]" : "h-[135px] w-[135px] md:h-[120px] md:w-[120px]"
-              )}
-            >
-              <video
-                src="/images/logoloop.mp4"
-                autoPlay
-                muted
-                playsInline
-                preload="auto"
-                className="w-full h-full object-cover scale-125 bg-black"
-                onTimeUpdate={(e) => {
-                  const v = e.currentTarget;
-                  if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
-                    v.currentTime = 0;
-                    v.play();
-                  }
-                }}
-              />
-            </div>
-          </Link>
+          {(() => {
+            const isCollectionPage = 
+              pathname.includes('/collection') || 
+              pathname.includes('/collections') || 
+              pathname.includes('/wedding') || 
+              pathname.includes('/formals') || 
+              pathname.includes('/groom') || 
+              pathname.includes('/custom-tailoring');
+
+            return (
+              <Link href="/" className={cn(
+                "absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex flex-col items-center flex-shrink-0 group md:mx-12 transition-all duration-700",
+                !isScrolled && "mt-6 md:mt-0"
+              )}>
+                <div
+                  className={cn(
+                    "relative transition-all duration-700 group-hover:scale-105 rounded-full overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center bg-black",
+                    isScrolled ? "h-[95px] w-[95px] md:h-[80px] md:w-[80px]" : "h-[135px] w-[135px] md:h-[120px] md:w-[120px]"
+                  )}
+                >
+                  <video
+                    ref={(el) => {
+                      if (el) {
+                        if (isCollectionPage) {
+                          el.pause();
+                          el.currentTime = 0;
+                        } else {
+                          el.play().catch(() => {});
+                        }
+                      }
+                    }}
+                    src="/images/logoloop.mp4"
+                    autoPlay={!isCollectionPage}
+                    muted
+                    playsInline
+                    preload="auto"
+                    className="w-full h-full object-cover scale-125 bg-black"
+                    onTimeUpdate={(e) => {
+                      if (isCollectionPage) return;
+                      const v = e.currentTarget;
+                      if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
+                        v.currentTime = 0;
+                        v.play();
+                      }
+                    }}
+                  />
+                </div>
+              </Link>
+            );
+          })()}
 
           {/* Right Links */}
           <div className="flex-1 flex justify-end items-center">
@@ -340,145 +400,145 @@ export function Header() {
             </div>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Menu Sidebar */}
+      {/* Mobile Menu Sidebar */}
+      <div
+        className={cn(
+          "md:hidden fixed inset-0 z-[100] transition-all duration-500",
+          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        )}
+      >
+        {/* Overlay */}
+        <div
+          className="absolute inset-0 bg-black/80 backdrop-blur-md"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+
+        {/* Sidebar */}
         <div
           className={cn(
-            "md:hidden fixed inset-0 z-[100] transition-all duration-500",
-            mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            "fixed top-0 left-0 bottom-0 w-[85%] max-w-sm bg-[#0a0a09] border-r border-white/10 flex flex-col transition-transform duration-500 shadow-2xl z-[110]",
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
           )}
         >
-          {/* Overlay */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setMobileMenuOpen(false)}
-          />
+          {/* Sidebar Header */}
+          <div className="p-10 border-b border-white/5 bg-white/5 flex items-center justify-between">
+            <Link href="/contact" className="flex items-center gap-4 group">
+              <div className="w-10 h-10 flex-shrink-0 rounded-full border border-accent/20 flex items-center justify-center bg-accent/5 group-hover:bg-accent/20 transition-colors">
+                <ArrowRight className="w-4 h-4 text-accent" />
+              </div>
+              <div className="text-left">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold mb-1">Welcome to</p>
+                <span className="text-xs uppercase tracking-[0.2em] text-[#E8E0D0] font-bold group-hover:text-accent transition-colors">MF Khan International</span>
+              </div>
+            </Link>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="absolute top-8 right-8 p-3 text-white/60 hover:text-white bg-white/5 rounded-full"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
 
-          {/* Sidebar */}
-          <div
-            className={cn(
-              "absolute top-0 left-0 bottom-0 w-[85%] max-w-sm bg-black border-r border-white/10 flex flex-col transition-transform duration-500",
-              mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-            )}
-          >
-            {/* Sidebar Header */}
-            <div className="p-10 border-b border-white/5 bg-white/5 flex items-center justify-between">
-              <Link href="/contact" className="flex items-center gap-4 group">
-                <div className="w-10 h-10 flex-shrink-0 rounded-full border border-accent/20 flex items-center justify-center bg-accent/5 group-hover:bg-accent/20 transition-colors">
-                  <ArrowRight className="w-4 h-4 text-accent" />
-                </div>
-                <div className="text-left">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold mb-1">Welcome to</p>
-                  <span className="text-xs uppercase tracking-[0.2em] text-[#E8E0D0] font-bold group-hover:text-accent transition-colors">MF Khan International</span>
-                </div>
-              </Link>
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="absolute top-8 right-8 p-3 text-white/60 hover:text-white bg-white/5 rounded-full"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
+          {/* Links Section */}
+          <div className="flex-grow overflow-y-auto hide-scrollbar px-6 py-8">
+            <div className="flex flex-col">
+              {allLinks.map((link) => {
+                const isExpanded = expandedLink === link.name;
+                const hasDropdown = link.dropdown && link.dropdown.length > 0;
 
-            {/* Links Section */}
-            <div className="flex-grow overflow-y-auto px-6 py-8">
-              <div className="flex flex-col">
-                {allLinks.map((link) => {
-                  const isExpanded = expandedLink === link.name;
-                  const hasDropdown = link.dropdown && link.dropdown.length > 0;
-
-                  return (
-                    <div key={link.name} className="border-b border-white/5">
-                      <div className="flex items-center justify-between py-5">
-                        <Link
-                          href={link.href}
-                          onClick={() => !hasDropdown && setMobileMenuOpen(false)}
-                          className="text-sm tracking-[0.2em] text-[#E8E0D0] uppercase font-medium hover:text-accent transition-colors"
-                          style={{ fontFamily: '"Times New Roman", serif' }}
-                        >
-                          {link.name}
-                        </Link>
-                        {hasDropdown && (
-                          <button
-                            onClick={() => setExpandedLink(isExpanded ? null : link.name)}
-                            className="p-2 text-white/40"
-                          >
-                            {isExpanded ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                          </button>
-                        )}
-                      </div>
-
-                      {/* Collapsible Sub-menu */}
+                return (
+                  <div key={link.name} className="border-b border-white/5">
+                    <div className="flex items-center justify-between py-5">
+                      <Link
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="text-sm tracking-[0.2em] text-[#E8E0D0] uppercase font-medium hover:text-accent transition-colors"
+                        style={{ fontFamily: '"Times New Roman", serif' }}
+                      >
+                        {link.name}
+                      </Link>
                       {hasDropdown && (
-                        <div
-                          className={cn(
-                            "overflow-hidden transition-all duration-300",
-                            isExpanded ? "max-h-[500px] pb-6 opacity-100" : "max-h-0 opacity-0"
-                          )}
+                        <button
+                          onClick={() => setExpandedLink(isExpanded ? null : link.name)}
+                          className="p-2 text-white/40"
                         >
-                          <div className="flex flex-col gap-5 pl-4 border-l border-accent/20">
-                            {link.dropdown?.map(sub => (
-                              <Link
-                                key={sub.name}
-                                href={sub.href}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="text-[10px] uppercase tracking-[0.2em] text-white/60 hover:text-accent font-medium flex items-center gap-3"
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent/30" />
-                                {sub.name}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
+                          {isExpanded ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                        </button>
                       )}
                     </div>
-                  );
-                })}
 
-                <Link
-                  href="/wishlist"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-5 border-b border-white/5 flex items-center justify-between group"
-                >
-                  <span className="text-sm tracking-[0.2em] text-[#E8E0D0] uppercase font-medium flex items-center gap-3">
-                    <Heart className="w-4 h-4 text-accent" />
-                    Wishlist
-                  </span>
-                  <span className="text-[10px] text-accent font-bold px-2 py-0.5 border border-accent/30 rounded-full">
-                    {items.length}
-                  </span>
-                </Link>
+                    {/* Collapsible Sub-menu */}
+                    {hasDropdown && (
+                      <div
+                        className={cn(
+                          "overflow-hidden transition-all duration-300",
+                          isExpanded ? "max-h-[500px] pb-6 opacity-100" : "max-h-0 opacity-0"
+                        )}
+                      >
+                        <div className="flex flex-col gap-5 pl-4 border-l border-accent/20">
+                          {link.dropdown?.map(sub => (
+                            <Link
+                              key={sub.name}
+                              href={sub.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="text-[10px] uppercase tracking-[0.2em] text-white/60 hover:text-accent font-medium flex items-center gap-3"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-accent/30" />
+                              {sub.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              <Link
+                href="/wishlist"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-5 border-b border-white/5 flex items-center justify-between group"
+              >
+                <span className="text-sm tracking-[0.2em] text-[#E8E0D0] uppercase font-medium flex items-center gap-3">
+                  <Heart className="w-4 h-4 text-accent" />
+                  Wishlist
+                </span>
+                <span className="text-[10px] text-accent font-bold px-2 py-0.5 border border-accent/30 rounded-full">
+                  {items.length}
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Sidebar Footer */}
+          <div className="p-8 border-t border-white/10 bg-[#050505] space-y-8">
+            {/* Inquiry */}
+            <div className="flex items-center gap-4">
+              <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
+                <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+              </div>
+              <div>
+                <p className="text-[8px] uppercase tracking-[0.3em] text-white/30 mb-1">Inquiry </p>
+                <p className="text-sm text-white font-bold tracking-widest">+91 91821 67662</p>
               </div>
             </div>
 
-            {/* Sidebar Footer */}
-            <div className="p-8 border-t border-white/10 bg-[#050505] space-y-8">
-              {/* Inquiry */}
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                </div>
-                <div>
-                  <p className="text-[8px] uppercase tracking-[0.3em] text-white/30 mb-1">Inquiry </p>
-                  <p className="text-sm text-white font-bold tracking-widest">+91 91821 67662</p>
-                </div>
+            {/* Region Select Mockup */}
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/5 rounded-sm text-white/50 text-[9px] uppercase font-bold tracking-[0.2em]">
+                <span>Ship To: INDIA</span>
+                <ChevronDown className="w-3 h-3 opacity-30" />
               </div>
-
-              {/* Region Select Mockup */}
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/5 rounded-sm text-white/50 text-[9px] uppercase font-bold tracking-[0.2em]">
-                  <span>Ship To: INDIA</span>
-                  <ChevronDown className="w-3 h-3 opacity-30" />
-                </div>
-                <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/5 rounded-sm text-white/50 text-[9px] uppercase font-bold tracking-[0.2em]">
-                  <span>Currency: INR</span>
-                  <ChevronDown className="w-3 h-3 opacity-30" />
-                </div>
+              <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/5 rounded-sm text-white/50 text-[9px] uppercase font-bold tracking-[0.2em]">
+                <span>Currency: INR</span>
+                <ChevronDown className="w-3 h-3 opacity-30" />
               </div>
             </div>
           </div>
         </div>
-      </header>
+      </div>
     </>
   );
 }

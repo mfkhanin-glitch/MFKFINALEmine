@@ -51,7 +51,7 @@ export default function AdminDashboard() {
     { id: 'wedding/indo-western', label: 'Wedding > Indo-Western' },
     { id: 'wedding/sherwani', label: 'Wedding > Sherwani' },
     { id: 'wedding/pattu-dhoti', label: 'Wedding > Pattu-Dhoti' },
-    { id: 'wedding/designer-shirts', label: 'Wedding > Designer Shirts' },
+    { id: 'wedding/jodhpuri-suits', label: 'Wedding > Jodhpuri Suits' },
     { id: 'formals/business-suits', label: 'Formals > Business Suits' },
     { id: 'formals/blazers', label: 'Formals > Blazers' },
     { id: 'formals/shirts', label: 'Formals > Shirts' },
@@ -658,35 +658,100 @@ export default function AdminDashboard() {
 
         {activeTab === 'inquiries' && (
            <div className="space-y-6">
-             <h2 className="text-2xl font-serif text-[#E8E0D0] border-b border-white/10 pb-4">Recent Inquiries & Consultations</h2>
+             <div className="flex justify-between items-center border-b border-white/10 pb-4">
+               <div>
+                 <h2 className="text-2xl font-serif text-[#E8E0D0]">Atelier Bespoke Consultations & Inquiries</h2>
+                 <p className="text-xs text-white/50 mt-1">Direct bespoke tailoring leads submitted via the 7-Step Custom Experience</p>
+               </div>
+               <button onClick={fetchInquiries} className="px-4 py-2 border border-white/20 text-xs uppercase text-white hover:border-accent transition-colors">
+                 Refresh Leads
+               </button>
+             </div>
              
              {loadingInquiries ? (
                <p className="text-accent italic">Loading inquiries...</p>
              ) : (
-               <div className="grid grid-cols-1 gap-4">
-                 {inquiries.slice().reverse().map((inquiry, idx) => (
-                   <div key={`inq-${idx}`} className="bg-[#111] border border-white/5 p-6 space-y-4 hover:border-white/20 transition-colors">
-                     <div className="flex justify-between items-start border-b border-white/5 pb-4">
-                       <div>
-                         <h3 className="text-xl text-accent font-serif">{inquiry.firstName} {inquiry.lastName}</h3>
-                         <a href={`mailto:${inquiry.email}`} className="text-sm text-white/50 hover:text-white underline">{inquiry.email}</a>
+               <div className="grid grid-cols-1 gap-6">
+                 {inquiries.slice().reverse().map((inquiry, idx) => {
+                   const isBespoke = inquiry.occasion || inquiry.selectedCollection || inquiry.selectedFabric;
+                   const clientName = inquiry.fullName || `${inquiry.firstName || ''} ${inquiry.lastName || ''}`.trim() || 'Valued Client';
+                   const clientPhone = inquiry.phone || inquiry.whatsapp || inquiry.mobile || '';
+
+                   return (
+                     <div key={`inq-${idx}`} className="bg-[#111] border border-white/10 p-6 space-y-6 hover:border-accent/40 transition-colors relative">
+                       
+                       {/* Header Bar */}
+                       <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-4 gap-4">
+                         <div>
+                           <div className="flex items-center gap-3">
+                             <h3 className="text-xl text-accent font-serif">{clientName}</h3>
+                             {isBespoke && (
+                               <span className="bg-accent text-black text-[9px] font-mono uppercase font-bold px-2 py-0.5 tracking-wider">
+                                 Bespoke Lead
+                               </span>
+                             )}
+                             <span className="bg-white/10 text-white/70 text-[9px] font-mono uppercase px-2 py-0.5">
+                               Status: {inquiry.leadStatus || 'New Enquiry'}
+                             </span>
+                           </div>
+
+                           <p className="text-xs text-white/60 font-mono mt-1">
+                             Email: <a href={`mailto:${inquiry.email}`} className="text-accent hover:underline">{inquiry.email}</a> 
+                             {clientPhone && <> | Phone: <a href={`tel:${clientPhone}`} className="text-white/80">{clientPhone}</a></>}
+                             {inquiry.city && <> | City: <span className="text-white/80">{inquiry.city}</span></>}
+                           </p>
+                         </div>
+
+                         <div className="flex items-center gap-3">
+                           {clientPhone && (
+                             <a
+                               href={`https://wa.me/${clientPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hello ${clientName}, this is MFKhan International Atelier contacting you regarding your ${inquiry.occasion || 'custom tailoring'} enquiry.`)}`}
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               className="px-3 py-1.5 bg-[#25D366]/20 border border-[#25D366]/50 text-white text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 hover:bg-[#25D366]/30"
+                             >
+                               WhatsApp Client
+                             </a>
+                           )}
+                           <span className="text-[10px] uppercase tracking-widest text-white/30 font-mono">
+                             {new Date(inquiry.submissionDate || inquiry.timestamp || Date.now()).toLocaleString()}
+                           </span>
+                         </div>
                        </div>
-                       <span className="text-[10px] uppercase tracking-widest text-white/30">
-                         {new Date(inquiry.timestamp).toLocaleString()}
-                       </span>
-                     </div>
-                     <div className="space-y-2">
-                       <p className="text-xs uppercase tracking-widest text-white/40">Interest: <span className="text-white normal-case text-sm tracking-normal">{inquiry.interest || 'Not specified'}</span></p>
-                       <div className="bg-black/50 p-4 border border-white/5">
-                         <p className="text-sm text-white/80 whitespace-pre-wrap">{inquiry.message || 'No additional message provided.'}</p>
+
+                       {/* Tailoring Selections Summary */}
+                       {isBespoke && (
+                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-black/60 p-4 border border-white/5 text-xs font-mono">
+                           <div>
+                             <span className="text-accent text-[9px] uppercase block">Occasion</span>
+                             <span className="text-white font-serif text-sm">{inquiry.occasion || 'General Tailoring'}</span>
+                           </div>
+                           <div>
+                             <span className="text-accent text-[9px] uppercase block">Collection Silhouette</span>
+                             <span className="text-white font-serif text-sm">{inquiry.selectedCollection?.name || 'Custom Silhouette'}</span>
+                           </div>
+                           <div>
+                             <span className="text-accent text-[9px] uppercase block">Chosen Fabric</span>
+                             <span className="text-white font-serif text-sm truncate block">{inquiry.selectedFabric?.name || 'Selected Swatch'}</span>
+                           </div>
+                         </div>
+                       )}
+
+                       {/* Message or Special Notes */}
+                       <div className="space-y-2">
+                         <span className="text-[10px] uppercase tracking-widest text-white/40 font-mono">Client Message / Notes:</span>
+                         <div className="bg-black/40 p-4 border border-white/5 text-xs font-mono text-white/80">
+                           {inquiry.additionalNotes || inquiry.message || inquiry.interest || 'No additional notes provided.'}
+                         </div>
                        </div>
+
                      </div>
-                   </div>
-                 ))}
+                   );
+                 })}
 
                  {inquiries.length === 0 && (
-                   <p className="text-white/50 text-sm py-8 text-center bg-[#111] border border-white/5">
-                     No inquiries found.
+                   <p className="text-white/50 text-sm py-8 text-center bg-[#111] border border-white/5 font-mono">
+                     No consultation leads found in the database.
                    </p>
                  )}
                </div>

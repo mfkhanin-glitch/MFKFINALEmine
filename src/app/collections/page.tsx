@@ -42,11 +42,11 @@ export default function CollectionsPage() {
                alt={col.title}
                fill 
                priority
-               className="object-cover opacity-60 group-hover:opacity-80 transition-all duration-[2000ms] ease-in-out" 
+               className="object-cover opacity-100 transition-all duration-[2000ms] ease-in-out" 
             />
             
             {/* The Solid Stretched SVG Letter */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 bg-[#0a0a09] group-hover:bg-transparent transition-colors duration-1000 ease-out">
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 bg-transparent transition-colors duration-1000 ease-out">
                <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" className="w-full h-full p-1 md:p-2">
                   <text 
                      x="50" 
@@ -66,7 +66,7 @@ export default function CollectionsPage() {
             </div>
             
             {/* Hover Text Data Overlays */}
-            <div className="absolute inset-0 z-20 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-[2000ms] pointer-events-none drop-shadow-2xl bg-black/40">
+            <div className="absolute inset-0 z-20 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-[2000ms] pointer-events-none drop-shadow-2xl">
                <span className="gold-text tracking-[0.3em] md:tracking-[0.4em] uppercase text-[7px] md:text-xs font-bold mb-2 md:mb-4 transition-transform duration-[2000ms] ease-in-out group-hover:-translate-y-2">
                  {col.sub}
                </span>

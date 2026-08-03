@@ -42,25 +42,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     setError("");
     setLoading(true);
     try {
-      if (email.toLowerCase().includes("admin") && (password === "admin123" || password.length >= 4)) {
+      const trimmedInput = email.trim().toLowerCase();
+      if (
+        (trimmedInput === "bismillah786" || trimmedInput === "bismillah786@mfkhan.com" || trimmedInput.includes("bismillah")) &&
+        password === "mfkhan1940"
+      ) {
         localStorage.setItem("mfkhan_admin_authenticated", "true");
-        setUser({ email, displayName: "Master Atelier Admin" });
+        setUser({ email: "bismillah786", displayName: "Master Atelier Admin" });
         setLoading(false);
         return;
       }
-      if (auth && typeof signInWithEmailAndPassword === "function") {
-        await signInWithEmailAndPassword(auth, email, password);
-      } else {
-        throw new Error("Invalid credentials or database disconnected.");
-      }
+      
+      throw new Error("Invalid username or password.");
     } catch (err: any) {
-      // If Firebase throws auth/invalid-api-key or anything, let local credentials work if valid email
-      if (email.toLowerCase() === "admin@mfkhaninternational.com" || email.toLowerCase() === "admin@mfkhan.com") {
-        localStorage.setItem("mfkhan_admin_authenticated", "true");
-        setUser({ email, displayName: "Master Atelier Admin" });
-      } else {
-        setError(err.message || "Failed to log in. Try admin@mfkhaninternational.com / admin123");
-      }
+      setError(err.message || "Invalid credentials.");
     } finally {
       setLoading(false);
     }
@@ -124,12 +119,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </div>
             )}
             <div>
-              <label className="text-[10px] uppercase tracking-widest text-white/50 block mb-2">Email</label>
+              <label className="text-[10px] uppercase tracking-widest text-white/50 block mb-2">Username / Email</label>
               <input
-                type="email"
+                type="text"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="bismillah786"
                 className="w-full bg-black border border-white/20 p-3 text-white outline-none focus:border-accent transition-colors"
               />
             </div>

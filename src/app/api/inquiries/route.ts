@@ -6,6 +6,10 @@ const DB_PATH = path.join(process.cwd(), 'src/data/inquiries.json');
 
 // Helper to ensure database file exists
 function ensureDb() {
+  const dir = path.dirname(DB_PATH);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
   if (!fs.existsSync(DB_PATH)) {
     fs.writeFileSync(DB_PATH, JSON.stringify([]));
   }
@@ -15,8 +19,8 @@ export async function POST(req: Request) {
   try {
     const data = await req.json();
     
-    // Server-side validation
-    if (!data.email || !data.firstName) {
+    // Server-side validation (supports both contact forms with firstName/lastName and tailoring forms with fullName)
+    if (!data.email || (!data.firstName && !data.fullName)) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -24,8 +28,13 @@ export async function POST(req: Request) {
     
     const currentData = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
     
+    const firstName = data.firstName || (data.fullName ? data.fullName.split(' ')[0] : 'Client');
+    const lastName = data.lastName || (data.fullName ? data.fullName.split(' ').slice(1).join(' ') : '');
+
     const newInquiry = {
       id: Date.now().toString(),
+      firstName,
+      lastName,
       ...data,
       timestamp: new Date().toISOString(),
     };

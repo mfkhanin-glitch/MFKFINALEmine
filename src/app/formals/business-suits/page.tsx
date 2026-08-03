@@ -26,11 +26,9 @@ export default function BusinessSuitsPage() {
           <p className="text-lg text-accent font-serif italic">Command respect in every ballroom.</p>
         </FadeIn>
 
-        <FadeIn delay={100} className="border-t border-white/10 pt-8 mb-16 text-center max-w-3xl mx-auto">
-          <p className="text-sm md:text-base text-white/50 leading-relaxed font-light tracking-wide" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-            MFKhan International has been tailoring formal men&apos;s suits in Visakhapatnam since 1940. Our suiting collection offers half-canvas and full-canvas construction options for the precise drape and structure you need — whether for corporate, formal events, or special occasions. Browse our collection online and build your wardrobe with three generations of Vizag tailoring expertise.
-          </p>
-        </FadeIn>
+        <p className="sr-only">
+          MFKhan International has been tailoring formal men&apos;s suits in Visakhapatnam since 1940. Our suiting collection offers half-canvas and full-canvas construction options for the precise drape and structure you need — whether for corporate, formal events, or special occasions. Browse our collection online and build your wardrobe with three generations of Vizag tailoring expertise.
+        </p>
 
         {loading ? (
            <div className="flex justify-center items-center h-64">
@@ -45,9 +43,9 @@ export default function BusinessSuitsPage() {
                   className="flex flex-col group cursor-pointer"
                 >
                   <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#111] mb-4">
-                    <Image src={item.image} alt={item.name} fill className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <span className="text-white border border-white/50 bg-black/40 backdrop-blur-sm px-6 py-2 text-xs uppercase tracking-[0.2em]">View Details</span>
+                    <Image src={item.image} alt={item.name} fill className="object-cover opacity-100 group-hover:scale-105 transition-all duration-700" />
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                      <span className="text-white border border-accent bg-black/70 backdrop-blur-sm px-6 py-2 text-xs uppercase tracking-[0.2em] gold-text">View Details</span>
                     </div>
                   </div>
                   <div className="flex flex-col items-center text-center space-y-1.5 px-2">

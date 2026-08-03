@@ -1,27 +1,21 @@
 const fs = require('fs');
-const path = require('path');
 
-const filePath = path.join(process.cwd(), 'data', 'products.json');
-const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+const file = 'data/products.json';
+if (fs.existsSync(file)) {
+  let content = fs.readFileSync(file, 'utf8');
+  content = content.replace(/"wedding\/designer-shirts"/g, '"wedding/jodhpuri-suits"');
+  content = content.replace(/"Designer Shirt No. /g, '"Jodhpuri Suit No. ');
+  content = content.replace(/\/images\/wedding-designer-shirt\.jpg/g, '/images/wedding-jodhpuri.jpg');
+  fs.writeFileSync(file, content, 'utf8');
+  console.log('Successfully updated data/products.json');
+}
 
-const mappings = {
-  'wedding/designer-suits': '/images/wedding-jodhpuri.jpg',
-  'wedding/indo-western': '/images/wedding-sherwani.jpg',
-  'wedding/sherwani': '/images/wedding-embroidery.jpg',
-  'wedding/designer-shirts': '/images/wedding-designer-shirt.jpg',
-  'formals/business-suits': '/images/formals-suit.jpg',
-  'formals/blazers': '/images/formals-blazer.jpg',
-  'formals/shirts': '/images/formals-shirt.jpg',
-  'custom-tailoring/international-fabrics': '/images/fabric-wool.jpg',
-  'custom-tailoring/fittings': '/images/fitting-classic.jpg',
-  'custom-tailoring/hand-work': '/images/handwork-lapel1.jpg'
-};
-
-data.products = data.products.map(p => ({
-  ...p,
-  image: mappings[p.categoryId] || p.image,
-  images: [mappings[p.categoryId] || p.image]
-}));
-
-fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-console.log('Successfully updated product images');
+const remoteFile = 'tmp_remote_products.json';
+if (fs.existsSync(remoteFile)) {
+  let content = fs.readFileSync(remoteFile, 'utf8');
+  content = content.replace(/"wedding\/designer-shirts"/g, '"wedding/jodhpuri-suits"');
+  content = content.replace(/"Designer Shirt No. /g, '"Jodhpuri Suit No. ');
+  content = content.replace(/\/images\/wedding-designer-shirt\.jpg/g, '/images/wedding-jodhpuri.jpg');
+  fs.writeFileSync(remoteFile, content, 'utf8');
+  console.log('Successfully updated tmp_remote_products.json');
+}

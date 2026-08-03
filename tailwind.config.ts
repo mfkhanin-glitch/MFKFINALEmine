@@ -14,7 +14,9 @@ export default {
         body: ['"Spectral"', 'serif'],
         serif: ['"Cormorant Garamond"', 'serif'],
         cursive: ['"Cormorant Garamond"', 'serif'],
-        code: ['monospace'],
+        cinzel: ['"Cinzel"', 'serif'],
+        mono: ['"Cinzel"', 'serif'],
+        code: ['"Cinzel"', 'serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

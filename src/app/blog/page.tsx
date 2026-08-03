@@ -49,7 +49,7 @@ export default function BlogPage() {
                           src={post.images ? post.images[0] : post.image}
                           alt={post.title}
                           fill
-                          className="object-cover transition-transform duration-[2s] group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                          className="object-cover transition-transform duration-[2s] group-hover:scale-105 opacity-100"
                         />
                       ) : (
                         <div className="absolute inset-0 bg-[#0a0a09]" />

@@ -215,19 +215,19 @@ export function CustomMeasurements() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label className="text-xs uppercase tracking-widest text-white/60 block mb-2 font-mono">Full Name *</label>
-                        <input required type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="e.g. Alexander Khan" className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
+                        <input required type="text" name="fullName" value={formData.fullName} onChange={handleChange} className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
                       </div>
                       <div>
                         <label className="text-xs uppercase tracking-widest text-white/60 block mb-2 font-mono">Email Address *</label>
-                        <input required type="email" name="email" value={formData.email} onChange={handleChange} placeholder="alexander@domain.com" className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
+                        <input required type="email" name="email" value={formData.email} onChange={handleChange} className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
                       </div>
                       <div>
                         <label className="text-xs uppercase tracking-widest text-white/60 block mb-2 font-mono">Mobile No . *</label>
-                        <input required type="tel" name="mobile" value={formData.mobile} onChange={handleChange} placeholder="+91 98765 43210" className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
+                        <input required type="tel" name="mobile" value={formData.mobile} onChange={handleChange} className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
                       </div>
                       <div>
                         <label className="text-xs uppercase tracking-widest text-white/60 block mb-2 font-mono">Order ID (Optional)</label>
-                        <input type="text" name="orderId" value={formData.orderId} onChange={handleChange} placeholder="e.g. MFK-ORD-8821" className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
+                        <input type="text" name="orderId" value={formData.orderId} onChange={handleChange} className="w-full bg-black border border-white/20 text-white p-3.5 outline-none focus:border-accent transition-colors text-sm" />
                       </div>
                     </div>
                   </div>

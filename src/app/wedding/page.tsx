@@ -16,7 +16,10 @@ export default function WeddingPage() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <FadeIn className="text-center space-y-6 mb-24">
           <h1 className="text-5xl md:text-7xl font-serif font-italic text-[#E8E0D0]">Discover your <span className="text-accent">Dream Wedding</span> Collection</h1>
-          <p className="text-xl text-white/70 tracking-wide font-light max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
+          <p className="text-lg md:text-xl font-serif italic text-accent/90 tracking-wide max-w-2xl mx-auto font-light">
+            Curated Ceremonial Attire & Royal Bespoke Tailoring for the Modern Groom
+          </p>
+          <p className="sr-only">
             Since 1940, MF Khan has dressed three generations of Visakhapatnam grooms. Today, MFKhan International houses the city&apos;s most extensive ceremonial wardrobe in our 9,000 square foot flagship — from ready-to-wear to fine custom tailoring in international fabrics. Select from our curated collections below, or commission a garment built to your exact specifications in our atelier.
           </p>
         </FadeIn>
@@ -28,14 +31,14 @@ export default function WeddingPage() {
             { title: 'Indo-Western', href: '/wedding/indo-western', desc: 'Fusion garments', image: '/images/207 01.jpg' },
             { title: 'Sherwani', href: '/wedding/sherwani', desc: 'Traditional wedding wear', image: '/images/sherwani-collections.jpg' },
             { title: 'Pattu-Dhoti', href: '/wedding/pattu-dhoti', desc: 'Traditional South Indian wear', image: '/images/pattu-dhoti-2.png' },
-            { title: 'Designer Shirts', href: '/wedding/designer-shirts', desc: 'Supporting pieces', image: '/images/Arkive17june-2328 copy.jpg' }
+            { title: 'Jodhpuri Suits', href: '/wedding/jodhpuri-suits', desc: 'Royal Bandhgala Attire', image: '/images/wedding-jodhpuri.jpg' }
           ].map((c, i) => (
             <Link key={c.title} href={c.href} className={cn(
-              "group relative border border-white/5 hover:border-accent/50 p-4 md:p-8 flex flex-col justify-end transition-all duration-[3000ms] ease-in-out bg-black/40 overflow-hidden aspect-[3/4.5] lg:aspect-auto lg:flex-1 lg:hover:flex-[2.5]",
+              "group relative border border-accent/40 hover:border-accent shadow-[0_0_15px_rgba(196,172,94,0.1)] rounded-2xl p-4 md:p-8 flex flex-col justify-end transition-all duration-[1000ms] ease-in-out bg-black/40 overflow-hidden aspect-[3/4.5] lg:aspect-auto lg:flex-1 lg:hover:flex-[2.5]",
               i === 4 ? "col-span-2 lg:col-span-1 aspect-[2/1] lg:aspect-auto" : ""
             )}>
-              <Image src={c.image} alt={c.title} fill className="object-cover opacity-60 group-hover:opacity-80 transition-all duration-[3000ms] ease-in-out group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent z-0" />
+              <Image src={c.image} alt={c.title} fill className="object-cover opacity-100 transition-all duration-[1000ms] ease-in-out group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent z-0" />
               <div className="relative z-10 w-full overflow-hidden flex flex-col justify-end h-full">
                 <div className="mt-auto">
                   <h3 className="text-xl md:text-3xl font-serif text-[#E8E0D0] leading-tight">{c.title}</h3>

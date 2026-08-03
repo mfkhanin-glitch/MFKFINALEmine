@@ -11,12 +11,12 @@ import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { BlogPreview } from '@/components/sections/BlogPreview';
 
 export const metadata: Metadata = {
-  title: 'Best Wedding Suits & Bespoke Tailoring in Visakhapatnam | MF Khan International',
-  description: 'MF Khan International: The absolute destination for high-end wedding suits, designer sherwanis, and luxury custom tailoring in Vizag. Quality conscious since 1940.',
+  title: "MFKhan International | Wedding Suits, Sherwanis & Tuxedos in Vizag",
+  description: "Explore wedding suits, sherwanis, tuxedos and groom wear at MFKhan International, Vizag's destination for wedding fashion since 1940.",
   keywords: ['best wedding suits in visakhapatnam', 'bespoke tailoring vizag', 'wedding sherwani visakhapatnam', 'suit shop in vizag', 'custom made suits visakhapatnam'],
   openGraph: {
-    title: 'Best Wedding Suits & Bespoke Tailoring in Visakhapatnam | MF Khan International',
-    description: 'Vizag’s premier destination for luxury menswear and wedding attire since 1940.',
+    title: "MFKhan International | Wedding Suits, Sherwanis & Tuxedos in Vizag",
+    description: "Explore wedding suits, sherwanis, tuxedos and groom wear at MFKhan International, Vizag's destination for wedding fashion since 1940.",
     images: ['/og-home.jpg'],
   }
 };
@@ -33,13 +33,13 @@ export default function Home() {
           <div className="max-w-4xl mx-auto text-center space-y-8 relative z-10">
             <FadeIn>
               <h2 className="text-2xl md:text-4xl text-[#E8E0D0] font-light leading-relaxed font-serif">
-                Since <span className="italic text-accent">1940</span>, the <Link href="/contact" className="hover:text-accent transition-colors">MF Khan International</Link> name has stood for one thing in Visakhapatnam — <span className="font-medium">uncompromising quality.</span>
+                Since <span className="italic text-accent">1940</span>, the <Link href="/contact" className="hover:text-accent transition-colors">MF Khan</Link> name has stood for one thing in Visakhapatnam — <span className="font-medium">uncompromising quality.</span>
               </h2>
             </FadeIn>
 
             <FadeIn delay={100}>
               <p className="text-white/60 text-sm md:text-base leading-loose max-w-3xl mx-auto font-light" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-                <span className="text-white/90">MFKhan International</span> is Vizag&apos;s largest men&apos;s wear destination — a 9,000 square foot showroom on Jail Road, Visakhapatnam, built to be the city&apos;s definitive destination for the discerning Indian man.
+                <span className="text-white/90">MFKhan International</span> is Vizag&apos;s largest Men&apos;s wear destination — a 9,000 square foot showroom on Jail Road, Visakhapatnam, built to be the city&apos;s definitive destination for the discerning Indian man.
               </p>
             </FadeIn>
 
@@ -47,7 +47,7 @@ export default function Home() {
               <p className="text-white/60 text-sm md:text-base leading-loose max-w-3xl mx-auto font-light mb-8" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
                 Under one roof, every groom finds what his wedding demands from <Link href="/wedding/designer-suits" className="text-accent hover:underline">designer suits</Link>, hand-embroidered reception wear, <Link href="/wedding/sherwani" className="text-accent hover:underline">sherwanis</Link> to Indo-Western fusion wear, and an extensive international fabric library sourced from the world's finest mills.
                 <br /><br />
-                Walk in and select from our collections, or commission a garment built to your exact measurements through our fine custom tailoring atelier. Where the <Link href="/contact" className="text-accent hover:underline">MF Khan International</Link> legacy has been practiced without interruption for over eight decades.
+                Walk in and select from our collections, or commission a garment built to your exact measurements through our fine custom tailoring atelier. Where the <a href="https://maps.app.goo.gl/CvW6fPhqtD71xzRN8" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">MF Khan International</a> legacy has been practiced without interruption for over eight decades.
               </p>
             </FadeIn>
 

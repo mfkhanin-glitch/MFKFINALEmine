@@ -63,6 +63,7 @@ export const metadata: Metadata = {
 
 import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/navigation/Footer';
+import { FloatingChatbot } from '@/components/navigation/FloatingChatbot';
 import { WishlistProvider } from '@/context/WishlistContext';
 
 export default function RootLayout({
@@ -136,6 +137,7 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <FloatingChatbot />
           </WishlistProvider>
         </div>
         <Toaster />

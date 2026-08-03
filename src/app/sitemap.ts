@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/wedding/indo-western',
     '/wedding/sherwani',
     '/wedding/pattu-dhoti',
-    '/wedding/designer-shirts',
+    '/wedding/jodhpuri-suits',
     '/formals',
     '/formals/business-suits',
     '/formals/blazers',

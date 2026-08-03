@@ -28,7 +28,7 @@ export function ExperienceSection() {
               src="/images/WhatsApp Image 2026-04-26 at 11.12.49 PM.jpeg"
               alt="Designer Collection"
               fill
-              className="object-cover transition-transform duration-[3s] group-hover:scale-110 opacity-60 group-hover:opacity-80"
+              className="object-cover transition-transform duration-[3s] group-hover:scale-110 opacity-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
             <div className="absolute inset-0 p-8 flex flex-col justify-end">
@@ -48,7 +48,7 @@ export function ExperienceSection() {
               src="/images/Arkive17june-1559 copy.jpg"
               alt="Custom Tailored"
               fill
-              className="object-cover transition-transform duration-[3s] group-hover:scale-110 opacity-60 group-hover:opacity-80"
+              className="object-cover transition-transform duration-[3s] group-hover:scale-110 opacity-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
             <div className="absolute inset-0 p-8 flex flex-col justify-end">

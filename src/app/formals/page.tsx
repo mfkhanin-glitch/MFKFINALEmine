@@ -29,7 +29,7 @@ export default function FormalsPage() {
                 "group relative border border-white/5 hover:border-accent/50 p-4 md:p-8 flex flex-col justify-end transition-all duration-[3000ms] ease-in-out bg-black/40 overflow-hidden aspect-[3/4.5] lg:aspect-auto lg:flex-1 lg:hover:flex-[2]",
                 i === 2 ? "col-span-2 lg:col-span-1 aspect-[2/1] lg:aspect-auto" : ""
               )}>
-                 <Image src={c.image} alt={c.title} fill className="object-cover opacity-60 group-hover:opacity-80 transition-all duration-[3000ms] ease-in-out group-hover:scale-105" />
+                 <Image src={c.image} alt={c.title} fill className="object-cover opacity-100 transition-all duration-[1000ms] ease-in-out group-hover:scale-105" />
                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent z-0" />
                  <div className="relative z-10 w-full overflow-hidden flex flex-col justify-end h-full">
                    <div className="mt-auto">

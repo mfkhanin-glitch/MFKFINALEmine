@@ -7,6 +7,7 @@ import { FadeIn } from '@/components/animations/FadeIn';
 
 export function Hero() {
   const [isReady, setIsReady] = useState(false);
+  const [showJust, setShowJust] = useState(false);
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bg');
 
   useEffect(() => {
@@ -26,6 +27,16 @@ export function Hero() {
     window.addEventListener('loadingComplete', handleLoadingComplete);
     return () => window.removeEventListener('loadingComplete', handleLoadingComplete);
   }, []);
+
+  useEffect(() => {
+    if (isReady) {
+      // Trigger "just" transition after "Designed for you" is displayed
+      const timer = setTimeout(() => setShowJust(true), 1200);
+      return () => clearTimeout(timer);
+    } else {
+      setShowJust(false);
+    }
+  }, [isReady]);
 
   return (
     <section className="relative h-[100vh] w-full overflow-hidden bg-[#0a0a09]">
@@ -57,7 +68,7 @@ export function Hero() {
                   className="block whitespace-nowrap"
                   style={{
                     fontFamily: '"Cormorant Garamond", serif',
-                    fontSize: 'clamp(32px, 8vw, 85px)',
+                    fontSize: 'clamp(24px, 7.5vw, 85px)',
                     fontWeight: 100,
                     letterSpacing: '-0.02em',
                     color: '#E8E0D0',
@@ -67,94 +78,108 @@ export function Hero() {
                 </span>
               </FadeIn>
 
-              <span className="block mt-2">
+              <span className="block mt-2 whitespace-nowrap">
                 <FadeIn delay={500} className="inline-block">
-                  <span
-                    style={{
-                      fontFamily: '"Cormorant Garamond", serif',
-                      fontSize: 'clamp(42px, 6vw, 90px)',
-                      fontWeight: 'normal',
-                      letterSpacing: '-0.02em',
-                      color: '#E8E0D0',
-                    }}
-                  >
-                    Designed {' '}
-                  </span>
-                </FadeIn>
+                  <span className="inline-flex items-baseline justify-center gap-[0.2em] md:gap-[0.25em]">
+                    <span
+                      style={{
+                        fontFamily: '"Cormorant Garamond", serif',
+                        fontSize: 'clamp(26px, 7vw, 85px)',
+                        fontWeight: 'normal',
+                        letterSpacing: '-0.02em',
+                        color: '#E8E0D0',
+                      }}
+                    >
+                      Designed
+                    </span>
 
-                <FadeIn delay={1500} className="inline-block mx-4" direction="none">
-                  <span
-                    style={{
-                      fontFamily: '"Cormorant Garamond", serif',
-                      fontSize: 'clamp(48px, 7vw, 85px)',
-                      fontWeight: 'regular',
-                      fontStyle: 'italic',
-                      letterSpacing: '-0.02em',
-                      color: 'hsl(var(--accent))',
-                    }}
-                  >
-                    just
-                  </span>
-                </FadeIn>
+                    <span
+                      style={{
+                        display: 'inline-grid',
+                        gridTemplateColumns: showJust ? '1fr' : '0fr',
+                        transition: 'grid-template-columns 950ms cubic-bezier(0.16, 1, 0.3, 1)',
+                        verticalAlign: 'baseline',
+                      }}
+                    >
+                      <span className="overflow-hidden inline-block py-1">
+                        <span
+                          className="px-3 md:px-5 inline-block"
+                          style={{
+                            fontFamily: '"Cormorant Garamond", serif',
+                            fontSize: 'clamp(26px, 7vw, 85px)',
+                            fontWeight: 'regular',
+                            fontStyle: 'italic',
+                            color: 'hsl(var(--accent))',
+                            whiteSpace: 'nowrap',
+                            lineHeight: 1.2,
+                            opacity: showJust ? 1 : 0,
+                            filter: showJust ? 'blur(0px)' : 'blur(10px)',
+                            transform: showJust ? 'translateY(0px) scale(1)' : 'translateY(12px) scale(0.9)',
+                            letterSpacing: showJust ? '-0.02em' : '0.08em',
+                            textShadow: showJust ? '0 0 25px rgba(212, 175, 55, 0.5)' : '0 0 0px transparent',
+                            transition:
+                              'opacity 800ms ease-out 180ms, filter 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms, letter-spacing 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms, text-shadow 1000ms ease-out 180ms',
+                          }}
+                        >
+                          just
+                        </span>
+                      </span>
+                    </span>
 
-                <FadeIn delay={500} className="inline-block">
-                  <span
-                    style={{
-                      fontFamily: '"Cormorant Garamond", serif',
-                      fontSize: 'clamp(48px, 7vw, 85px)',
-                      fontWeight: 'normal',
-                      letterSpacing: '-0.02em',
-                      color: '#E8E0D0',
-                    }}
-                  >
-                    for you
+                    <span
+                      style={{
+                        fontFamily: '"Cormorant Garamond", serif',
+                        fontSize: 'clamp(26px, 7vw, 85px)',
+                        fontWeight: 'normal',
+                        letterSpacing: '-0.02em',
+                        color: '#E8E0D0',
+                      }}
+                    >
+                      for you
+                    </span>
                   </span>
                 </FadeIn>
               </span>
             </h2>
 
-            <FadeIn delay={800}>
-              <div className="mt-4 flex flex-col items-center">
-                <div
-                  className="bg-accent/30 mb-6 md:mb-8"
-                  style={{ width: '40px', height: '1px' }}
-                />
-                <span
-                  style={{
-                    fontFamily: '"Cinzel", serif',
-                    fontSize: 'clamp(14px, 1.5vw, 24px)',
-                    letterSpacing: '0.1em',
-                    fontWeight: 400,
-                    textTransform: 'uppercase',
-                    color: 'hsl(var(--accent))',
-                  }}
-                >
-                  Quality Conscious Since 1940
-                </span>
-                <span
-                  className="mt-2 text-[#E8E0D0]/50 tracking-[0.1em] text-[9px] md:text-xs uppercase font-light"
-                  style={{ fontFamily: '"Spectral", serif' }}
-                >
-                  Experience finished garments in-store or have them tailored to you.
-                </span>
-              </div>
-            </FadeIn>
+            <div className="mt-4 flex flex-col items-center">
+              <div
+                className="bg-accent/30 mb-6 md:mb-8"
+                style={{ width: '40px', height: '1px' }}
+              />
+              <span
+                style={{
+                  fontFamily: '"Cinzel", serif',
+                  fontSize: 'clamp(14px, 1.5vw, 24px)',
+                  letterSpacing: '0.1em',
+                  fontWeight: 400,
+                  textTransform: 'uppercase',
+                  color: 'hsl(var(--accent))',
+                }}
+              >
+                Quality Conscious Since 1940
+              </span>
+              <span
+                className="mt-2 text-[#E8E0D0]/50 tracking-[0.1em] text-[9px] md:text-xs uppercase font-light"
+                style={{ fontFamily: '"Spectral", serif' }}
+              >
+                Experience finished garments in-store or have them tailored to you.
+              </span>
+            </div>
 
-            <FadeIn delay={1200}>
-              <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
-                <a 
-                  href="https://wa.me/919988393389" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hero-btn-primary flex items-center gap-3"
-                >
-                  CONTACT US
-                </a>
-                <Link href="#home-collections" className="hero-btn-secondary">
-                  View Collections
-                </Link>
-              </div>
-            </FadeIn>
+            <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
+              <a 
+                href="https://wa.me/919988393389" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hero-btn-primary flex items-center gap-3"
+              >
+                CONTACT US
+              </a>
+              <Link href="#home-collections" className="hero-btn-secondary">
+                View Collections
+              </Link>
+            </div>
           </>
         )}
       </div>

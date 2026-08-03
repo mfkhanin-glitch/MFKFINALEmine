@@ -93,21 +93,21 @@ export function CollectionPageTemplate({ data }: { data: CollectionPageData }) {
       {/* 2.5 SERVICE CATEGORIZATION (Task 11) */}
       <section className="py-16 md:py-24 px-6 bg-[#0d0d0c] border-y border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
-          <div className="space-y-6 p-8 border border-white/5 bg-white/[0.02]">
+          <div className="space-y-6 p-8 border border-white/5 bg-white/[0.02] rounded-2xl">
             <span className="gold-text uppercase tracking-widest text-[10px] font-bold">Category 01</span>
             <h3 className="text-2xl md:text-4xl font-serif italic text-white leading-tight">Readymade Excellence</h3>
             <p className="text-white/50 text-base font-light leading-relaxed">
               Explore our finished designer gallery. Perfect for those who seek immediate luxury without compromising on the MFKhan standard. Available for in-store trials and instant acquisition.
             </p>
-            <Link href="#gallery" className="hero-btn-secondary w-fit inline-block">Browse Readymade</Link>
+            <Link href="#gallery" className="hero-btn-secondary w-fit inline-block rounded-xl">Browse Readymade</Link>
           </div>
-          <div className="space-y-6 p-8 border border-white/5 bg-white/[0.02]">
+          <div className="space-y-6 p-8 border border-white/5 bg-white/[0.02] rounded-2xl">
             <span className="gold-text uppercase tracking-widest text-[10px] font-bold">Category 02</span>
             <h3 className="text-2xl md:text-4xl font-serif italic text-white leading-tight">Stitched to Precision</h3>
             <p className="text-white/50 text-base font-light leading-relaxed">
               Our hallmark service. Each garment is cut and stitched from your chosen fabric by our in-house master tailors. Refined over multiple fittings to ensure a perfect second-skin experience.
             </p>
-            <a href="https://wa.me/919988393389" target="_blank" className="hero-btn-secondary w-fit inline-block">Book Custom Stitch</a>
+            <a href="https://wa.me/919988393389" target="_blank" className="hero-btn-secondary w-fit inline-block rounded-xl">Book Custom Stitch</a>
           </div>
         </div>
       </section>
@@ -141,14 +141,14 @@ export function CollectionPageTemplate({ data }: { data: CollectionPageData }) {
         
         <div className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-12 hide-scrollbar snap-x snap-mandatory">
           {data.occasionUses.map((use, idx) => (
-            <div key={idx} className="min-w-[280px] md:min-w-[400px] h-[400px] md:h-[500px] relative group overflow-hidden snap-center flex-shrink-0">
+            <div key={idx} className="min-w-[280px] md:min-w-[400px] h-[400px] md:h-[500px] relative group overflow-hidden snap-center flex-shrink-0 rounded-2xl border border-white/10">
               <Image 
                 src={use.image} 
                 alt={use.label} 
                 fill 
-                className="object-cover transition-transform duration-1000 group-hover:scale-110 opacity-80 group-hover:opacity-100" 
+                className="object-cover transition-transform duration-1000 group-hover:scale-110 opacity-100" 
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09]/90 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09]/80 to-transparent" />
               <WishlistButton item={{ id: use.image, image: use.image, title: use.label, category: data.seoHero.title }} />
               <div className="absolute bottom-8 left-8">
                 <span className="text-xs tracking-[0.3em] font-bold uppercase gold-text block mb-2">Occasion</span>
@@ -185,12 +185,12 @@ export function CollectionPageTemplate({ data }: { data: CollectionPageData }) {
         <h2 className="text-3xl font-light text-center mb-16">Gallery</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
           {data.gallery.map((img, idx) => (
-            <div key={idx} className={`relative group overflow-hidden bg-white/5 cursor-pointer ${idx === 0 ? 'col-span-2 row-span-2 min-h-[400px] md:min-h-[600px]' : 'min-h-[200px] md:min-h-[300px]'}`}>
+            <div key={idx} className={`relative group overflow-hidden bg-white/5 cursor-pointer rounded-2xl border border-white/10 ${idx === 0 ? 'col-span-2 row-span-2 min-h-[400px] md:min-h-[600px]' : 'min-h-[200px] md:min-h-[300px]'}`}>
               <Image 
                 src={img} 
                 alt="Gallery detail" 
                 fill 
-                className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100" 
+                className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-100" 
               />
               <WishlistButton item={{ id: img, image: img, title: `Gallery Piece ${idx + 1}`, category: data.seoHero.title }} />
             </div>
