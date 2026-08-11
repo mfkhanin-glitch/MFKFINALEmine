@@ -40,7 +40,7 @@ export function Hero() {
 
   return (
     <section className="relative h-[100vh] w-full overflow-hidden bg-[#0a0a09]">
-      <h1 className="sr-only">MF Khan International, Visakhapatnam - Quality Conscious Men's Tailoring Since 1940</h1>
+      <h1 className="sr-only">MF.Khan International, Visakhapatnam - Quality Conscious Men's Tailoring Since 1940</h1>
 
       {/* ── Background Video ── */}
       <div className="absolute inset-0 z-0">

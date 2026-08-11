@@ -2,8 +2,8 @@ import { CustomMeasurements } from '@/components/sections/CustomMeasurements';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Custom Tailoring Process & Guide | MFKhan International',
-  description: 'Explore our standard benchmarks and precise measurement guidelines for custom menswear tailoring at MFKhan International.',
+  title: 'Custom Tailoring Process & Guide | MF Khan International',
+  description: 'Explore our standard benchmarks and precise measurement guidelines for custom menswear tailoring at MF Khan International.',
 };
 
 export default function ProcessGuidePage() {

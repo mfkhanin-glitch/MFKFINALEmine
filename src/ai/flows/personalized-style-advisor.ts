@@ -71,7 +71,7 @@ const personalizedStyleAdvisorPrompt = ai.definePrompt({
   name: 'personalizedStyleAdvisorPrompt',
   input: { schema: PersonalizedStyleAdvisorInputSchema },
   output: { schema: PersonalizedStyleAdvisorOutputSchema.omit({ images: true }) },
-  prompt: `You are an expert style advisor for MFKhan International, a luxury hand-crafted tailoring house. Your goal is to provide personalized recommendations for suit styles, color palettes, and fabric combinations based on a client's specific needs.
+  prompt: `You are an expert style advisor for MF.Khan International, a luxury hand-crafted tailoring house. Your goal is to provide personalized recommendations for suit styles, color palettes, and fabric combinations based on a client's specific needs.
 
 The client is planning for a "{{{eventType}}}" event.
 Their aesthetic preference is "{{{aestheticPreferences}}}".

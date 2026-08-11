@@ -1057,7 +1057,7 @@ export function CustomTailoringStudio() {
             <span className="text-accent text-[10px] uppercase tracking-[0.3em] font-mono">Step 07</span>
             <h3 className="text-3xl md:text-4xl font-serif text-[#E8E0D0]">Review Your Bespoke Summary</h3>
             <p className="text-white/60 text-sm max-w-xl mx-auto font-light">
-              Review your selections before submitting your consultation request to MFKhan International.
+              Review your selections before submitting your consultation request to MF.Khan International.
             </p>
           </div>
 
@@ -1171,7 +1171,7 @@ export function CustomTailoringStudio() {
 
             <div className="flex gap-4">
               <a
-                href={`https://wa.me/919988393389?text=${encodeURIComponent(`Hi MFKhan Atelier, I would like information on fabric swatch: ${sampleModalFabric.name}`)}`}
+                href={`https://wa.me/919988393389?text=${encodeURIComponent(`Hi MF.Khan Atelier, I would like information on fabric swatch: ${sampleModalFabric.name}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 text-center bg-[#25D366]/20 border border-[#25D366]/50 text-white p-3 font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2"

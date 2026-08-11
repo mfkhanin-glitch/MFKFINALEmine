@@ -43,7 +43,7 @@ export default function GroomPage() {
                 </h2>
                 <div className="space-y-6 text-[#E8E0D0]/70 text-lg leading-relaxed font-light">
                   <p>
-                    Most grooms are asked to decide their wedding outfit from a fabric swatch. At MFKhan International, you experience the full look before making a decision.
+                    Most grooms are asked to decide their wedding outfit from a fabric swatch. At MF.Khan International, you experience the full look before making a decision.
                   </p>
                   <p>
                     Our showroom features a wide range of finished sherwanis, jodhpuris, and tuxedos — available for trial.

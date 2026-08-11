@@ -16,7 +16,7 @@ export function ExperienceSection() {
           <div className="space-y-4 max-w-2xl mx-auto">
             <h3 className="text-accent text-[10px] uppercase tracking-[0.4em] font-bold">Choose Your Path to the Perfect Garment</h3>
             <p className="text-white/60 text-sm md:text-base font-light leading-relaxed">
-              Most tailoring begins with imagination. At MFKhan International, it begins with experience.
+              Most tailoring begins with imagination. At MF.Khan International, it begins with experience.
             </p>
           </div>
         </div>

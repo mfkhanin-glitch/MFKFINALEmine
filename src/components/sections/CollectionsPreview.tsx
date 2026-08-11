@@ -25,7 +25,7 @@ export function CollectionsPreview() {
             <div className="absolute inset-0 rounded-2xl overflow-hidden border border-accent/40 shadow-[0_0_15px_rgba(196,172,94,0.1)] group-hover:border-accent transition-colors duration-500">
               <Image
                 src="/images/designer-suit-collections.jpg"
-                alt="Bespoke Designer Suits - MFKhan International Vizag"
+                alt="Bespoke Designer Suits - MF.Khan International Vizag"
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-110"
               />
@@ -49,7 +49,7 @@ export function CollectionsPreview() {
             <div className="absolute inset-0 rounded-2xl overflow-hidden border border-accent/40 shadow-[0_0_15px_rgba(196,172,94,0.1)] group-hover:border-accent transition-colors duration-500">
               <Image
                 src="/images/sherwani-collections.jpg"
-                alt="Luxury Groom Sherwani - MFKhan International Visakhapatnam"
+                alt="Luxury Groom Sherwani - MF.Khan International Visakhapatnam"
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-110"
               />

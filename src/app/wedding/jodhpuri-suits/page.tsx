@@ -28,7 +28,7 @@ export default function WeddingJodhpuriSuitsPage() {
         </FadeIn>
 
         <p className="sr-only">
-          MFKhan International presents an exclusive royal Jodhpuri and Bandhgala suit collection in Visakhapatnam for grooms seeking timeless aristocratic elegance. Since 1940, our master craftsmen have tailored structured Bandhgalas in premium wool blends, handwoven raw silk, and velvet accents for three generations of weddings across Vizag. Experience personalized fittings at our 9,000 sq ft flagship showroom on Old Jail Road.
+          MF.Khan International presents an exclusive royal Jodhpuri and Bandhgala suit collection in Visakhapatnam for grooms seeking timeless aristocratic elegance. Since 1940, our master craftsmen have tailored structured Bandhgalas in premium wool blends, handwoven raw silk, and velvet accents for three generations of weddings across Vizag. Experience personalized fittings at our 9,000 sq ft flagship showroom on Old Jail Road.
         </p>
 
         <p className="sr-only">

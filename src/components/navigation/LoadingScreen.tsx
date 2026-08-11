@@ -58,7 +58,7 @@ export function LoadingScreen() {
       )}>
         <Image 
           src="/loading-logo.png" 
-          alt="MFKhan International" 
+          alt="MF.Khan International" 
           width={220} 
           height={220} 
           className="object-contain"

@@ -7,16 +7,21 @@ import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.mfkhaninternational.com'),
-  applicationName: 'MF Khan International',
+  applicationName: 'MF.Khan International',
   title: {
-    default: 'Best Wedding Suits & Tailoring in Visakhapatnam | MF Khan International',
-    template: '%s | MF Khan International'
+    default: 'Best Wedding Suits & Tailoring in Visakhapatnam | MF.Khan International',
+    template: '%s | MF.Khan International'
   },
-  description: 'MF Khan International: Vizag\'s premier destination for luxury wedding suits, designer sherwanis, and bespoke tailoring. Experience 85 years of quality conscious heritage since 1940.',
+  description: 'MF.Khan International: Vizag\'s premier destination for luxury wedding suits, designer sherwanis, and bespoke tailoring. Experience 85 years of quality conscious heritage since 1940.',
   keywords: [
-    'mf khan', 'mf khan vizag', 'mf khan visakhapatnam', 'wedding suits in vizag',
-    'best wedding suits visakhapatnam', 'designer suits vizag', 'bespoke tailoring vizag',
-    'largest tailoring store visakhapatnam', 'MFKhan International', 'men\'s wedding wear vizag',
+    'mf khan', 'mf khan vizag', 'mf khan visakhapatnam', 'MF Khan International',
+    'mf.khan', 'mf.khan vizag', 'mf.khan visakhapatnam', 'MF.Khan International',
+    'MFKhan International', 'sherwani', 'sherwani vizag', 'sherwani visakhapatnam',
+    'indo western', 'indo western vizag', 'indo western visakhapatnam',
+    'embroidery suits', 'embroidery suits vizag', 'hand embroidery suits vizag',
+    'designer suits', 'designer suits vizag', 'designer suits visakhapatnam',
+    'wedding suits', 'wedding suits vizag', 'wedding suits in vizag', 'best wedding suits visakhapatnam',
+    'bespoke tailoring vizag', 'largest tailoring store visakhapatnam', 'men\'s wedding wear vizag',
     'ceremonial wear visakhapatnam', 'custom sherwani vizag', 'tuxedo rental vizag',
     'raymond tailoring vizag', 'siyaram tailoring vizag', 'luxury fabrics vizag'
   ],
@@ -31,16 +36,16 @@ export const metadata: Metadata = {
     apple: '/finalfav.png',
   },
   openGraph: {
-    title: 'MF Khan International | Luxury Menswear Heritage Since 1940',
-    description: 'Vizag’s largest men’s wear tailoring destination. MFKhan since 1940, providing the best wedding suits and designer garments in Visakhapatnam.',
+    title: 'MF.Khan International | Luxury Menswear Heritage Since 1940',
+    description: 'Vizag’s largest men’s wear tailoring destination. MF.Khan since 1940, providing the best wedding suits and designer garments in Visakhapatnam.',
     url: 'https://www.mfkhaninternational.com',
-    siteName: 'MF Khan International',
+    siteName: 'MF.Khan International',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'MF Khan International Flagship Showroom Vizag',
+        alt: 'MF.Khan International Flagship Showroom Vizag',
       },
     ],
     locale: 'en_IN',
@@ -48,12 +53,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MF Khan International | Quality Conscious Since 1940',
+    title: 'MF.Khan International | Quality Conscious Since 1940',
     description: 'The definitive luxury menswear destination in Visakhapatnam with over 80 years of sartorial legacy.',
     images: ['/og-image.jpg'],
   },
   appleWebApp: {
-    title: 'MF Khan International',
+    title: 'MF.Khan International',
     statusBarStyle: 'black-translucent',
   },
   verification: {
@@ -85,14 +90,14 @@ export default function RootLayout({
               {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
-                "name": "MF Khan International",
-                "alternateName": ["MFKhan International", "M.F. Khan", "MF Khan"],
+                "name": "MF.Khan International",
+                "alternateName": ["MF Khan", "MF Khan Vizag", "MF Khan International", "MF.Khan International", "MF.Khan", "M.F. Khan", "MFKhan"],
                 "url": "https://www.mfkhaninternational.com/"
               },
               {
                 "@context": "https://schema.org",
                 "@type": "ClothingStore",
-                "name": "MFKhan International",
+                "name": "MF.Khan International",
                 "image": "https://www.mfkhaninternational.com/icon.png",
                 "url": "https://www.mfkhaninternational.com",
                 "telephone": "+91 91821 67662",
@@ -109,10 +114,10 @@ export default function RootLayout({
                   "latitude": 17.7208,
                   "longitude": 83.3039
                 },
-                "description": "Vizag's largest men's wear tailoring destination and proud descendant of the MFKhan Lineage. Best providers for Wedding Suits and Designer Suits in Visakhapatnam since 1940.",
+                "description": "Vizag's largest men's wear tailoring destination and proud descendant of the MF.Khan Lineage. Best providers for Wedding Suits and Designer Suits in Visakhapatnam since 1940.",
                 "brand": {
                   "@type": "Brand",
-                  "name": "MF Khan International"
+                  "name": "MF.Khan International"
                 },
                 "foundingDate": "1940",
                 "founder": {
@@ -121,7 +126,7 @@ export default function RootLayout({
                 },
                 "parentOrganization": {
                   "@type": "Organization",
-                  "name": "MF Khan"
+                  "name": "MF.Khan"
                 },
                 "knowsAbout": ["Wedding wear", "Ceremonial tailoring", "Luxury menswear", "Bespoke tailoring"]
               }])

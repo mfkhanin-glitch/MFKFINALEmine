@@ -27,7 +27,7 @@ export default function BusinessSuitsPage() {
         </FadeIn>
 
         <p className="sr-only">
-          MFKhan International has been tailoring formal men&apos;s suits in Visakhapatnam since 1940. Our suiting collection offers half-canvas and full-canvas construction options for the precise drape and structure you need — whether for corporate, formal events, or special occasions. Browse our collection online and build your wardrobe with three generations of Vizag tailoring expertise.
+          MF.Khan International has been tailoring formal men&apos;s suits in Visakhapatnam since 1940. Our suiting collection offers half-canvas and full-canvas construction options for the precise drape and structure you need — whether for corporate, formal events, or special occasions. Browse our collection online and build your wardrobe with three generations of Vizag tailoring expertise.
         </p>
 
         {loading ? (

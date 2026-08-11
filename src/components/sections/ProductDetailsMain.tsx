@@ -60,7 +60,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
     return (
       <div className="min-h-screen bg-[#0a0a09] flex flex-col items-center justify-center space-y-6">
         <p className="text-white text-2xl font-serif">Piece Not Found</p>
-        <Link href="/" className="text-accent uppercase tracking-widest text-xs border-b border-accent pb-1">Return to MFKhan Home</Link>
+        <Link href="/" className="text-accent uppercase tracking-widest text-xs border-b border-accent pb-1">Return to MF.Khan Home</Link>
       </div>
     );
   }
@@ -85,7 +85,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
             "sku": `MFK-${id}`,
             "brand": {
               "@type": "Brand",
-              "name": "MF Khan International"
+              "name": "MF.Khan International"
             },
             "offers": {
               "@type": "Offer",
@@ -94,26 +94,18 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
               "availability": "https://schema.org/InStock",
               "seller": {
                 "@type": "Organization",
-                "name": "MF Khan International"
+                "name": "MF.Khan International"
               }
             }
           })
         }}
       />
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-
-        {/* Breadcrumbs */}
-        <nav className="text-[10px] uppercase tracking-widest text-white/50 mb-6 border-b border-white/10 pb-3" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link> &nbsp;/&nbsp;
-          <span className="capitalize">{product.categoryId?.split('/')[0]}</span> &nbsp;/&nbsp;
-          <span className="text-accent">{name}</span>
-        </nav>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-
-          {/* Thumbnails (Left - Desktop) */}
-          <div className="hidden lg:flex lg:col-span-1 flex-col gap-3">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Thumbnails (Desktop Left) */}
+          <div className="hidden lg:flex flex-col gap-4 lg:col-span-1 max-h-[600px] overflow-y-auto hide-scrollbar">
             {derivedThumbnails.map((thumb: string, idx: number) => (
               <button
                 key={idx}
@@ -121,7 +113,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                 className={`relative w-full aspect-[3/4] rounded-lg overflow-hidden border ${activeImage === thumb ? 'border-accent' : 'border-white/20 shrink-0 opacity-100'} transition-all`}
                 aria-label={`View image ${idx + 1}`}
               >
-                <Image src={thumb} alt={`MF Khan ${name} detail ${idx + 1}`} fill className="object-cover opacity-100" />
+                <Image src={thumb} alt={`MF.Khan ${name} detail ${idx + 1}`} fill className="object-cover opacity-100" />
               </button>
             ))}
           </div>
@@ -132,7 +124,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
               <>
                 <Image
                   src={activeImage}
-                  alt={`MF Khan International ${name} - Luxury Wedding Wear Visakhapatnam`}
+                  alt={`MF.Khan International ${name} - Luxury Wedding Wear Visakhapatnam`}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -161,7 +153,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                 className={`relative w-24 aspect-[3/4] shrink-0 rounded-lg overflow-hidden border ${activeImage === thumb ? 'border-accent' : 'border-white/20 opacity-100'}`}
                 aria-label={`View image ${idx + 1}`}
               >
-                <Image src={thumb} alt={`MF Khan ${name} mobile thumbnail ${idx + 1}`} fill className="object-cover opacity-100" />
+                <Image src={thumb} alt={`MF.Khan ${name} mobile thumbnail ${idx + 1}`} fill className="object-cover opacity-100" />
               </button>
             ))}
           </div>
@@ -181,7 +173,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
             {/* CTAs */}
             <div className="pt-6 flex flex-wrap gap-3">
               <a
-                href={`https://wa.me/919988393389?text=${encodeURIComponent(`Hello MFKhan International, I am interested in inquiring about the following piece: ${name} (Style Code: MFK-${id}). Please let me know how I can proceed.`)}`}
+                href={`https://wa.me/919988393389?text=${encodeURIComponent(`Hello MF.Khan International, I am interested in inquiring about the following piece: ${name} (Style Code: MFK-${id}). Please let me know how I can proceed.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-[2] min-w-[200px] flex items-center justify-center text-center bg-[#E8E0D0] text-black py-3.5 uppercase tracking-[0.2em] text-[10px] font-bold hover:bg-white transition-all transform hover:scale-[1.01] shadow-lg"
@@ -227,7 +219,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                       {rp.image && (
                         <Image
                           src={rp.image!}
-                          alt={`MF Khan ${rp.name}`}
+                          alt={`MF.Khan ${rp.name}`}
                           fill
                           className="object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out opacity-100"
                           sizes="(max-width: 768px) 50vw, 20vw"

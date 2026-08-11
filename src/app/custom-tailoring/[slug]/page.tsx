@@ -105,12 +105,12 @@ const SEO_GARMENTS_MAP: Record<string, {
 export async function generateMetadata({ params }: GarmentSeoPageProps): Promise<Metadata> {
   const { slug } = await params;
   const config = SEO_GARMENTS_MAP[slug];
-  if (!config) return { title: 'Custom Tailoring | MFKhan International' };
+  if (!config) return { title: 'Custom Tailoring | MF Khan International' };
 
   return {
-    title: `${config.title} | MFKhan International Visakhapatnam`,
+    title: `${config.title} | MF Khan International Visakhapatnam`,
     description: config.metaDesc,
-    keywords: [slug.replace('-', ' '), 'custom tailoring Visakhapatnam', 'MFKhan International', 'bespoke suiting'],
+    keywords: [slug.replace('-', ' '), 'custom tailoring Visakhapatnam', 'MF Khan International', 'MF.Khan International', 'bespoke suiting'],
   };
 }
 

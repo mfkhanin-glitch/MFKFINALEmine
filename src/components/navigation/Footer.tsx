@@ -23,7 +23,7 @@ export function Footer() {
         {/* Brand Column */}
         <div className="space-y-10">
           <Link href="/" className="flex flex-col items-start gap-4">
-            <img src="/footer-logo.png" alt="MFKhan International" className="w-[120px] h-auto object-contain opacity-90 hover:opacity-100 transition-opacity" />
+            <img src="/footer-logo.png" alt="MF.Khan International" className="w-[120px] h-auto object-contain opacity-90 hover:opacity-100 transition-opacity" />
           </Link>
           <p className="text-white/60 text-[10px] uppercase tracking-[0.2em] max-w-xs leading-relaxed font-serif">
             Quality conscious since <span className="text-accent">1940</span>
@@ -60,7 +60,7 @@ export function Footer() {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20 group-hover:opacity-0 transition-opacity duration-500">
               <div className="flex flex-col items-center">
                 <div className="px-5 py-2.5 bg-black/95 border border-accent/30 rounded-full mb-3 shadow-2xl flex items-center justify-center backdrop-blur-md">
-                  <span className="text-[8px] gold-text uppercase tracking-[0.4em] whitespace-nowrap font-mono leading-none">MF KHAN INTERNATIONAL</span>
+                  <span className="text-[8px] gold-text uppercase tracking-[0.4em] whitespace-nowrap font-mono leading-none">MF.KHAN INTERNATIONAL</span>
                 </div>
                 <div className="relative">
                   <div className="w-8 h-8 rounded-full border border-accent bg-accent/10 flex items-center justify-center animate-ping absolute inset-0 opacity-20"></div>
@@ -161,12 +161,12 @@ export function Footer() {
       {/* SEO Footer */}
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5">
         <p className="text-[#E8E0D0]/40 text-xs leading-relaxed max-w-4xl" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-          <Link href="/contact" className="hover:text-accent transition-colors">MFKhan International</Link> is Vizag&apos;s largest Men&apos;s wedding wear destination — a 9,000 square foot showroom on Jail Road, Visakhapatnam, built to be the city&apos;s definitive destination for the discerning Indian man. Established in 1940, the <Link href="/contact" className="hover:text-accent transition-colors">MF Khan International</Link> legacy has been practiced without interruption for over eight decades.
+          <Link href="/contact" className="hover:text-accent transition-colors">MF.Khan International</Link> is Vizag&apos;s largest Men&apos;s wedding wear destination — a 9,000 square foot showroom on Jail Road, Visakhapatnam, built to be the city&apos;s definitive destination for the discerning Indian man. Established in 1940, the <Link href="/contact" className="hover:text-accent transition-colors">MF.Khan International</Link> legacy has been practiced without interruption for over eight decades.
         </p>
       </div>
 
       <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8 text-[8px] text-white/50 uppercase tracking-[0.5em] font-mono" style={{ fontWeight: 400 }}>
-        <p>© {year || 2024} MFKhan International.</p>
+        <p>© {year || 2024} MF.Khan International.</p>
         <div className="flex gap-12">
           <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-accent transition-colors">Terms of Service</Link>

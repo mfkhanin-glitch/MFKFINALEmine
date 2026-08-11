@@ -15,7 +15,7 @@ export function TailoringSuccessModal({ isOpen, onClose, submission }: Tailoring
   if (!isOpen) return null;
 
   const whatsappMessage = encodeURIComponent(
-    `Hello MFKhan International Atelier,\n\nI have just submitted a custom tailoring enquiry on your portal.\n` +
+    `Hello MF.Khan International Atelier,\n\nI have just submitted a custom tailoring enquiry on your portal.\n` +
     `Client: ${submission?.fullName || 'Valued Client'}\n` +
     `Occasion: ${submission?.occasion || 'Custom Tailoring'}\n` +
     `Garment: ${submission?.selectedCollection?.name || 'Bespoke Garment'}\n` +

@@ -24,7 +24,7 @@ const testimonials: Testimonial[] = [
     rating: 5
   },
   {
-    quote: "Got my red suit customized from MF Khan, and I'm obsessed with how perfect it turned out! The fit, the fabric and the overall finish - everything was top notch. Loved the experience ❤️",
+    quote: "Got my red suit customized from MF.Khan, and I'm obsessed with how perfect it turned out! The fit, the fabric and the overall finish - everything was top notch. Loved the experience ❤️",
     author: "Harshitha Nada",
     source: "Google Review",
     rating: 5

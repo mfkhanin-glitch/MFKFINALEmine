@@ -28,7 +28,7 @@ export function HeritageArchiveGallery() {
       if (i === 0) { title = "A Classy Encounter in Vizag"; desc = "Throwback to a candid afternoon with our Chairman and Mohammad Azharuddin."; }
       if (i === 3) { title = "The Four Sons"; desc = "Akbar, Asghar, Anwar, and Amjad Ali Khan"; }
       if (i === 6) { title = "World Cup Memories"; desc = "Chairman Ahmed Ali Khan alongside the legendary Kapil Dev."; }
-      if (i === 7) { title = "Legacy of Excellence"; desc = "Hosting icons who define Indian excellence — Mohammad Azharuddin at MFKhan."; }
+      if (i === 7) { title = "Legacy of Excellence"; desc = "Hosting icons who define Indian excellence — Mohammad Azharuddin at MF.Khan."; }
       if (i === 12) { title = "The Workshop"; desc = "Legacy of technical precision"; }
       if (i === 17) { title = "A Classic Frame"; desc = "Chairman Ahmed Ali Khan with the legendary Jackie Shroff."; }
       
@@ -116,7 +116,7 @@ export function HeritageArchiveGallery() {
           </h2>
           <p className="text-[#E8E0D0]/60 max-w-2xl mx-auto font-light md:text-lg" style={{ fontFamily: '"Spectral", serif' }}>
             A curated visual history encompassing global sourcing expeditions, distinguished celebrity patrons, 
-            and the indelible legacy of the <span className="text-accent font-bold">MF Khan International</span> family across generations.
+            and the indelible legacy of the <span className="text-accent font-bold">MF.Khan International</span> family across generations.
           </p>
         </FadeIn>
 
@@ -149,8 +149,8 @@ export function HeritageArchiveGallery() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ImageGallery",
-              "name": "The MFKhan Historical Archives",
-              "description": "Historical photograph gallery of MFKhan International in Visakhapatnam, featuring Chairman Ahmed Ali Khan, celebrity patrons Kapil Dev, Jackie Shroff, Azharuddin, and global textile expeditions.",
+              "name": "The MF.Khan Historical Archives",
+              "description": "Historical photograph gallery of MF.Khan International in Visakhapatnam, featuring Chairman Ahmed Ali Khan, celebrity patrons Kapil Dev, Jackie Shroff, Azharuddin, and global textile expeditions.",
               "url": "https://www.mfkhaninternational.com/heritage",
               "image": filteredImages.map((img, i) => ({
                 "@type": "ImageObject",
@@ -166,7 +166,7 @@ export function HeritageArchiveGallery() {
         {/* Dynamic Masonry-like Grid Layout */}
         <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
           {filteredImages.map((img, idx) => {
-            const descriptiveAlt = `${img.title} - ${img.description} | MFKhan Heritage Archives Vizag`;
+            const descriptiveAlt = `${img.title} - ${img.description} | MF.Khan Heritage Archives Vizag`;
             return (
             <FadeIn key={`${img.src}-${idx}-${activeTab}`} delay={(idx % 6) * 100} className="break-inside-avoid">
               <div className="relative group overflow-hidden border border-white/5 bg-[#111] transition-colors hover:border-accent/30 cursor-pointer">

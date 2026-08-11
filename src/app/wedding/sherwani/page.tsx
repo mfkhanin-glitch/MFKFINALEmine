@@ -28,7 +28,7 @@ export default function WeddingSherwaniPage() {
         </FadeIn>
 
         <p className="sr-only">
-          MFKhan International presents an exclusive wedding sherwani collection for Visakhapatnam grooms seeking traditional elegance with modern tailoring. Since 1940, our master craftsmen have created sherwanis in heavy silk, rich velvet, and intricate hand-embroidery for three generations of wedding ceremonies across Vizag. Each piece is tailored with structured shoulder lines and customizable embellishments at our 9,000 sq ft flagship showroom on Old Jail Road.
+          MF.Khan International presents an exclusive wedding sherwani collection for Visakhapatnam grooms seeking traditional elegance with modern tailoring. Since 1940, our master craftsmen have created sherwanis in heavy silk, rich velvet, and intricate hand-embroidery for three generations of wedding ceremonies across Vizag. Each piece is tailored with structured shoulder lines and customizable embellishments at our 9,000 sq ft flagship showroom on Old Jail Road.
         </p>
 
         {loading ? (

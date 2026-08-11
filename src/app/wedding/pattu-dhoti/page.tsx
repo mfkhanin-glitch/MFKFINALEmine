@@ -28,7 +28,7 @@ export default function WeddingPattuDhotiPage() {
         </FadeIn>
 
         <p className="sr-only">
-          MFKhan International presents an exclusive pattu-pancha and pattu-dhoti collection in Visakhapatnam, crafted from pure silk with authentic gold zari borders and meticulous hand-weaving. Since 1940, we have dressed three generations across Vizag in traditional South Indian ceremonial wear for weddings, festivals, and special occasions. Browse our handwoven silk collection online or visit our 9,000 sq ft flagship showroom on Old Jail Road.
+          MF.Khan International presents an exclusive pattu-pancha and pattu-dhoti collection in Visakhapatnam, crafted from pure silk with authentic gold zari borders and meticulous hand-weaving. Since 1940, we have dressed three generations across Vizag in traditional South Indian ceremonial wear for weddings, festivals, and special occasions. Browse our handwoven silk collection online or visit our 9,000 sq ft flagship showroom on Old Jail Road.
         </p>
 
         {loading ? (

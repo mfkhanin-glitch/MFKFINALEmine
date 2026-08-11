@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: 'Wedding Collection — Best Sherwanis & Designer Suits in Visakhapatnam | MF Khan International',
-  description: 'Since 1940, MF Khan has dressed three generations of Visakhapatnam grooms. Today, MFKhan International houses the city\'s most extensive ceremonial wardrobe in our 9,000 square foot flagship — from ready-to-wear to fine custom tailoring in international fabrics.',
+  description: 'Since 1940, MF Khan has dressed three generations of Visakhapatnam grooms. Today, MF Khan International houses the city\'s most extensive ceremonial wardrobe in our 9,000 square foot flagship — from ready-to-wear to fine custom tailoring in international fabrics.',
   keywords: ['wedding collection vizag', 'groom sherwani visakhapatnam', 'wedding suits shop vizag', 'reception wear for men vizag', 'indo western wedding wear vizag'],
 };
 
@@ -20,7 +20,7 @@ export default function WeddingPage() {
             Curated Ceremonial Attire & Royal Bespoke Tailoring for the Modern Groom
           </p>
           <p className="sr-only">
-            Since 1940, MF Khan has dressed three generations of Visakhapatnam grooms. Today, MFKhan International houses the city&apos;s most extensive ceremonial wardrobe in our 9,000 square foot flagship — from ready-to-wear to fine custom tailoring in international fabrics. Select from our curated collections below, or commission a garment built to your exact specifications in our atelier.
+            Since 1940, MF.Khan has dressed three generations of Visakhapatnam grooms. Today, MF.Khan International houses the city&apos;s most extensive ceremonial wardrobe in our 9,000 square foot flagship — from ready-to-wear to fine custom tailoring in international fabrics. Select from our curated collections below, or commission a garment built to your exact specifications in our atelier.
           </p>
         </FadeIn>
 

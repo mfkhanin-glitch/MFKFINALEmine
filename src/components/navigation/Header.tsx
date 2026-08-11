@@ -430,7 +430,7 @@ export function Header() {
               </div>
               <div className="text-left">
                 <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold mb-1">Welcome to</p>
-                <span className="text-xs uppercase tracking-[0.2em] text-[#E8E0D0] font-bold group-hover:text-accent transition-colors">MF Khan International</span>
+                <span className="text-xs uppercase tracking-[0.2em] text-[#E8E0D0] font-bold group-hover:text-accent transition-colors">MF.Khan International</span>
               </div>
             </Link>
             <button

@@ -25,7 +25,7 @@ export function Craftsmanship() {
             </div>
             
             <p className="text-base text-muted-foreground leading-relaxed font-light tracking-wide max-w-xl">
-              At MFKhan International, craftsmanship is a sacred duty. Each garment undergoes hundreds of hours of manual labor, utilizing traditional methods that remain unchanged.
+              At MF.Khan International, craftsmanship is a sacred duty. Each garment undergoes hundreds of hours of manual labor, utilizing traditional methods that remain unchanged.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10 border-t border-border/20 pt-12">

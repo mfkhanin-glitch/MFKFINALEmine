@@ -97,7 +97,7 @@ export function CollectionPageTemplate({ data }: { data: CollectionPageData }) {
             <span className="gold-text uppercase tracking-widest text-[10px] font-bold">Category 01</span>
             <h3 className="text-2xl md:text-4xl font-serif italic text-white leading-tight">Readymade Excellence</h3>
             <p className="text-white/50 text-base font-light leading-relaxed">
-              Explore our finished designer gallery. Perfect for those who seek immediate luxury without compromising on the MFKhan standard. Available for in-store trials and instant acquisition.
+              Explore our finished designer gallery. Perfect for those who seek immediate luxury without compromising on the MF.Khan standard. Available for in-store trials and instant acquisition.
             </p>
             <Link href="#gallery" className="hero-btn-secondary w-fit inline-block rounded-xl">Browse Readymade</Link>
           </div>

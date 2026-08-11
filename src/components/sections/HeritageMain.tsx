@@ -40,7 +40,7 @@ export function HeritageMain() {
                         className="object-cover object-top grayscale contrast-125"
                       />
                       <div className="absolute bottom-5 left-0 right-0 text-center z-20">
-                        <p className="text-accent text-[10px] md:text-xs uppercase tracking-widest font-light">MF Khan</p>
+                        <p className="text-accent text-[10px] md:text-xs uppercase tracking-widest font-light">MF.Khan</p>
                       </div>
                     </div>
                   </div>
@@ -51,12 +51,12 @@ export function HeritageMain() {
                     The Man, The Name, The House
                   </h2>
                   <h1 className="text-3xl md:text-5xl lg:text-7xl text-white font-light leading-[1.4] md:leading-[1.2] mb-6 md:mb-8" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
-                    <Link href="/contact" className="text-white hover:text-accent transition duration-500">MF Khan</Link> <br className="hidden md:block" />
+                    <Link href="/contact" className="text-white hover:text-accent transition duration-500">MF.Khan</Link> <br className="hidden md:block" />
                     <span className="text-white/70 text-xl md:text-5xl lg:text-5xl block mt-2 md:mt-0">Quality Conscious Since 1940</span>
                   </h1>
                   <div className="w-px h-12 md:h-16 bg-gradient-to-b from-accent/0 via-accent/40 to-accent/0 mx-auto mb-8 md:mb-10" />
                   <p className="text-[#E8E0D0]/80 text-sm md:text-lg font-light max-w-2xl leading-relaxed mx-auto italic px-4" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
-                    From a 100-rupee beginning in Kakinada to a flagship at Rednam Gardens, MF Khan remains a name that stands for consistency, precision, and trust. Today, clients visit <span className="text-accent font-bold">MF Khan International</span> not just for clothing, but for complete wedding styling.
+                    From a 100-rupee beginning in Kakinada to a flagship at Rednam Gardens, MF.Khan remains a name that stands for consistency, precision, and trust. Today, clients visit <span className="text-accent font-bold">MF.Khan International</span> not just for clothing, but for complete wedding styling.
                   </p>
                 </div>
               </div>
@@ -68,14 +68,14 @@ export function HeritageMain() {
         <section className="bg-[#1a0505] py-20 md:py-28 px-6 md:px-12 border-t border-white/[0.05]">
           <div className="max-w-4xl mx-auto">
             <FadeIn>
-              <h2 className="text-3xl md:text-5xl text-accent font-light text-center mb-16" style={{ fontFamily: '"Cormorant Garamond", serif' }}>Who Is MF Khan?</h2>
+              <h2 className="text-3xl md:text-5xl text-accent font-light text-center mb-16" style={{ fontFamily: '"Cormorant Garamond", serif' }}>Who Is MF.Khan?</h2>
             </FadeIn>
 
             <div className="text-[#E8E0D0]/80 font-light leading-relaxed text-base md:text-lg space-y-8" style={{ fontFamily: '"Spectral", serif' }}>
               <FadeIn delay={100}>
                 <p>
                   <span className="float-left text-5xl md:text-6xl leading-[0.8] pr-2 pt-2 text-accent font-serif">M</span>
-                  <Link href="/contact" className="text-white hover:text-accent transition-colors">F Khan</Link> is the name by which Visakhapatnam's most enduring menswear house is known — and the name is not a brand construct. It is a man's name, abbreviated and passed down through generations as a mark of trust. <Link href="/contact" className="text-accent hover:underline">MF Khan</Link> refers to Mohammed Faizulla Khan, the founder who established MFKHAN & Co. at kurupam market, Visakhapatnam in 1940 — making it one of the oldest continuously operating luxury menswear establishments in Andhra Pradesh.
+                  <Link href="/contact" className="text-white hover:text-accent transition-colors">F Khan</Link> is the name by which Visakhapatnam's most enduring menswear house is known — and the name is not a brand construct. It is a man's name, abbreviated and passed down through generations as a mark of trust. <Link href="/contact" className="text-accent hover:underline">MF.Khan</Link> refers to Mohammed Faizulla Khan, the founder who established MFKHAN & Co. at kurupam market, Visakhapatnam in 1940 — making it one of the oldest continuously operating luxury menswear establishments in Andhra Pradesh.
                 </p>
               </FadeIn>
               <FadeIn delay={200}>
@@ -183,7 +183,7 @@ export function HeritageMain() {
               </FadeIn>
               <FadeIn delay={100}>
                 <p className="text-[#E8E0D0]/80 font-light leading-relaxed text-base md:text-lg" style={{ fontFamily: '"Spectral", serif' }}>
-                  By the time MF Khan's son, Mohammed Ahmed Ali Khan, assumed the next chapter of the house, <Link href="/contact" className="text-accent">MF Khan</Link> had become something that transcends branding: a shorthand for a standard. Clients in Visakhapatnam did not say they were going to buy a suit. They said they were going to <span className="text-accent font-bold">MF Khan International</span>.
+                  By the time MF.Khan's son, Mohammed Ahmed Ali Khan, assumed the next chapter of the house, <Link href="/contact" className="text-accent">MF.Khan</Link> had become something that transcends branding: a shorthand for a standard. Clients in Visakhapatnam did not say they were going to buy a suit. They said they were going to <span className="text-accent font-bold">MF.Khan International</span>.
                 </p>
                 <p className="text-white/50 text-xs uppercase tracking-widest mt-8 font-sans">
                   That compression of a man's name into a city's reference point for quality is the truest measure of what he built.
@@ -223,7 +223,7 @@ export function HeritageMain() {
                   When Mohammed Ahmed Ali Khan assumed leadership of the house his father built, there was no formal ceremony. The transition was marked instead by what remained unchanged: <span className="text-accent italic">the standard.</span>
                 </p>
                 <p className="mt-8 text-center text-white/70 max-w-3xl mx-auto">
-                  What did change — and what defines his contribution to the <span className="text-accent font-bold">MF Khan International</span> legacy — was scale, sourcing, and institutional presence. He applied his father's founding philosophy to a world where luxury had gone global.
+                  What did change — and what defines his contribution to the <span className="text-accent font-bold">MF.Khan International</span> legacy — was scale, sourcing, and institutional presence. He applied his father's founding philosophy to a world where luxury had gone global.
                 </p>
               </FadeIn>
 
@@ -369,7 +369,7 @@ export function HeritageMain() {
             </FadeIn>
             <FadeIn delay={100}>
               <p className="text-[#E8E0D0]/80 md:text-lg leading-relaxed font-light" style={{ fontFamily: '"Spectral", serif' }}>
-                From a 100-rupee beginning in Kakinada to a flagship at <Link href="/contact" className="text-white hover:text-accent underline decoration-white/20">Rednam Gardens</Link>, MF Khan remains a name that stands for consistency, precision, and trust. Today, clients visit <span className="text-accent font-bold">MF Khan International</span> not just for clothing, but for complete wedding styling.
+                From a 100-rupee beginning in Kakinada to a flagship at <Link href="/contact" className="text-white hover:text-accent underline decoration-white/20">Rednam Gardens</Link>, MF.Khan remains a name that stands for consistency, precision, and trust. Today, clients visit <span className="text-accent font-bold">MF.Khan International</span> not just for clothing, but for complete wedding styling.
               </p>
             </FadeIn>
 
