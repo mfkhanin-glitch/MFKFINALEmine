@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MF.Khan International | Wedding Suits, Sherwanis & Tuxedos in Vizag",
     description: "Explore wedding suits, sherwanis, tuxedos and groom wear at MF.Khan International, Vizag's destination for wedding fashion since 1940.",
+    siteName: 'MF.Khan International',
     images: ['/og-home.jpg'],
   }
 };
