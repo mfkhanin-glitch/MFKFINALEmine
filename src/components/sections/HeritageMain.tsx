@@ -35,9 +35,10 @@ export function HeritageMain() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10" />
                       <Image
                         src="/images/archive/faizulla-khan.jpg"
-                        alt="MF Khan, Founder of M.F. KHAN & CO. (1922 - 1980)"
+                        alt="Mohammed Faizulla Khan - Founder of MF.Khan (1940) Visakhapatnam Heritage"
                         fill
                         className="object-cover object-top grayscale contrast-125"
+                        priority
                       />
                       <div className="absolute bottom-5 left-0 right-0 text-center z-20">
                         <p className="text-accent text-[10px] md:text-xs uppercase tracking-widest font-light">MF.Khan</p>
@@ -47,12 +48,12 @@ export function HeritageMain() {
                 </div>
 
                 <div className="relative w-full px-2">
-                  <h2 className="text-white/40 tracking-[0.3em] text-[10px] md:text-sm uppercase font-medium mb-4 md:mb-6" style={{ fontFamily: '"Spectral", serif' }}>
+                  <h2 className="text-accent/80 gold-text tracking-[0.3em] text-[10px] md:text-sm uppercase font-medium mb-4 md:mb-6" style={{ fontFamily: '"Spectral", serif' }}>
                     The Man, The Name, The House
                   </h2>
                   <h1 className="text-3xl md:text-5xl lg:text-7xl text-white font-light leading-[1.4] md:leading-[1.2] mb-6 md:mb-8" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
-                    <Link href="/contact" className="text-white hover:text-accent transition duration-500">MF.Khan</Link> <br className="hidden md:block" />
-                    <span className="text-white/70 text-xl md:text-5xl lg:text-5xl block mt-2 md:mt-0">Quality Conscious Since 1940</span>
+                    <span className="text-accent gold-text block text-2xl md:text-4xl lg:text-5xl font-serif mb-2 uppercase tracking-wider">The MF.Khan Heritage</span>
+                    <Link href="/contact" className="text-white hover:text-accent transition duration-500">Luxury Menswear Legacy Since 1940</Link>
                   </h1>
                   <div className="w-px h-12 md:h-16 bg-gradient-to-b from-accent/0 via-accent/40 to-accent/0 mx-auto mb-8 md:mb-10" />
                   <p className="text-[#E8E0D0]/80 text-sm md:text-lg font-light max-w-2xl leading-relaxed mx-auto italic px-4" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
@@ -140,7 +141,7 @@ export function HeritageMain() {
               <FadeIn className="lg:col-span-7 order-2 lg:order-1">
                 <div className="relative w-full aspect-[4/3] mt-12 lg:mt-0 shadow-2xl bg-[#111] p-2 border border-white/10">
                   <div className="relative w-full h-full">
-                    <Image src="/images/archive/kurupam-store.jpg" alt="Original M.F. KHAN & Co. storefront, Kurupam Market, 1940" fill className="object-contain grayscale opacity-90" />
+                    <Image src="/images/archive/kurupam-store.jpg" alt="MF.Khan Kurupam Market Original Storefront 1940 - Historic Menswear Tailoring Visakhapatnam" fill className="object-contain grayscale opacity-90" />
                   </div>
                 </div>
                 <div className="mt-4 text-center pb-4 border-b border-white/10 max-w-sm mx-auto">
@@ -209,7 +210,7 @@ export function HeritageMain() {
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 z-10" />
                   <Image
                     src="/images/archive/ahmed-ali-khan.jpg"
-                    alt="Mohammed Ahmed Ali Khan"
+                    alt="Mohammed Ahmed Ali Khan - MF.Khan Generation II Chairman Visakhapatnam Heritage"
                     fill
                     className="object-cover object-[center_80%] grayscale contrast-125 opacity-90"
                   />
@@ -243,25 +244,25 @@ export function HeritageMain() {
                   </div>
                   <div className="order-1 md:order-2 relative aspect-[4/5] md:aspect-square w-full shadow-2xl bg-[#111] p-2 border border-white/10">
                     <div className="relative w-full h-full">
-                      <Image src="/images/archive/gen-2-fabrics.jpg" alt="The Fabric Vault" fill className="object-cover grayscale opacity-90" />
+                      <Image src="/images/archive/gen-2-fabrics.jpg" alt="MF.Khan International Luxury Fabric Vault - Sourced Wool, Silk, and Cashmere" fill className="object-cover opacity-95" />
                     </div>
                   </div>
                 </FadeIn>
 
-                {/* 02. Systematic Precision */}
+                {/* 02. Personal Leadership at the Counter */}
                 <FadeIn delay={200} className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
                   <div className="relative aspect-[4/3] w-full shadow-2xl bg-[#111] p-2 border border-white/10">
                     <div className="relative w-full h-full">
-                      <Image src="/images/archive/generation-2-counter.jpg" alt="Systematic Precision" fill className="object-cover grayscale opacity-90" />
+                      <Image src="/images/archive/generation-2-counter.jpg" alt="Chairman Mohammed Ahmed Ali Khan at the Fabric Counter - MF.Khan Visakhapatnam" fill className="object-cover opacity-95" />
                     </div>
                   </div>
                   <div>
                     <h4 className="text-2xl md:text-3xl text-white font-serif mb-6 flex items-center gap-4">
                       <span className="text-xs text-accent border border-accent/20 px-2 py-1 rounded-sm font-sans tracking-widest uppercase">02</span>
-                      Systematic Precision
+                      Hands-on Leadership
                     </h4>
                     <p className="text-[#E8E0D0]/80 leading-relaxed text-base md:text-lg">
-                      He modernized operations, introducing structured inventory systems and expanding tailoring teams, while fiercely refusing to industrialize what his father had kept artisanal. Every garment still required meticulous approval before passing over the counter.
+                      A master merchant who led from the shop floor rather than behind a desk, Chairman Ahmed Ali Khan personally conducted counter sales — guiding clients on weave, drape, and cut with genuine humility, encyclopedic textile expertise, and uncompromising integrity.
                     </p>
                   </div>
                 </FadeIn>
@@ -277,10 +278,10 @@ export function HeritageMain() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="relative aspect-[4/3] w-full shadow-2xl bg-[#111] p-1 border border-white/10">
-                      <Image src="/images/heritage-interior-1.png" alt="MF Khan International Showroom Interior 1" fill className="object-cover" />
+                      <Image src="/images/heritage-interior-1.png" alt="MF.Khan International 9000 sq ft Flagship Showroom Interior - Rednam Gardens Vizag" fill className="object-cover" />
                     </div>
                     <div className="relative aspect-[4/3] w-full shadow-2xl bg-[#111] p-1 border border-white/10">
-                      <Image src="/images/heritege-interior-2.png" alt="MF Khan International Showroom Interior 2" fill className="object-cover" />
+                      <Image src="/images/heritege-interior-2.png" alt="MF.Khan International Wedding Suits and Sherwani Gallery - Visakhapatnam" fill className="object-cover" />
                     </div>
                   </div>
                 </FadeIn>
@@ -333,7 +334,7 @@ export function HeritageMain() {
                 <div className="relative w-full h-full">
                   <Image
                     src="/images/archive/gen-3-akbar.jpg"
-                    alt="Mohammed Akbar Ali Khan"
+                    alt="Mohammed Akbar Ali Khan - MF.Khan International Generation III Steward Visakhapatnam"
                     fill
                     className="object-contain"
                   />
