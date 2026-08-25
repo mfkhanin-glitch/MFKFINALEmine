@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, Heart, Search, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useWishlist } from '@/context/WishlistContext';
@@ -23,26 +24,52 @@ export function Header() {
 
   const pathname = usePathname();
   const { items } = useWishlist();
+  const logoVideoRef = useRef<HTMLVideoElement>(null);
+  const [shouldPlayLogo, setShouldPlayLogo] = useState(pathname !== '/');
 
   // Automatically close mobile menu whenever route/pathname changes
   useEffect(() => {
     setMobileMenuOpen(false);
+    if (pathname === '/') {
+      setShouldPlayLogo(typeof window !== 'undefined' && window.scrollY > 400);
+    } else {
+      setShouldPlayLogo(true);
+    }
   }, [pathname]);
 
-  // Directional scroll effect: Vanish on scroll-down, reveal on scroll-up (disabled on homepage)
+  // Handle logo video play/pause
+  useEffect(() => {
+    if (logoVideoRef.current) {
+      if (shouldPlayLogo) {
+        logoVideoRef.current.play().catch(() => {});
+      } else {
+        logoVideoRef.current.pause();
+        logoVideoRef.current.currentTime = 0;
+      }
+    }
+  }, [shouldPlayLogo]);
+
+  // Directional scroll effect & logo play trigger
   useEffect(() => {
     const isHomePage = pathname === '/';
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
-      if (isHomePage || currentScrollY < 60) {
+      if (isHomePage) {
         setIsHeaderVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // Scrolling DOWN -> vanish on non-homepage routes
-        setIsHeaderVisible(false);
-      } else if (currentScrollY < lastScrollY) {
-        // Scrolling UP -> reveal
-        setIsHeaderVisible(true);
+        // Play logo once scrolled through hero video into "Since 1940" section (scrollY > 400)
+        setShouldPlayLogo(currentScrollY > 400);
+      } else {
+        setShouldPlayLogo(true);
+        if (currentScrollY < 60) {
+          setIsHeaderVisible(true);
+        } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+          // Scrolling DOWN -> vanish on non-homepage routes
+          setIsHeaderVisible(false);
+        } else if (currentScrollY < lastScrollY) {
+          // Scrolling UP -> reveal
+          setIsHeaderVisible(true);
+        }
       }
       
       setLastScrollY(currentScrollY);
@@ -151,12 +178,7 @@ export function Header() {
         )}
       >
         <div
-          className={cn(
-            'mx-auto w-full transition-all duration-700 pointer-events-auto flex items-center justify-between',
-            isScrolled
-              ? 'max-w-6xl bg-black/90 backdrop-blur-3xl border border-white/10 py-2 px-8 shadow-2xl translate-y-[-0.25rem] rounded-full'
-              : 'max-w-7xl bg-transparent border-transparent py-4 px-4'
-          )}
+          className="mx-auto w-full transition-all duration-500 pointer-events-auto flex items-center justify-between max-w-6xl bg-black/90 backdrop-blur-3xl border border-white/10 py-2 px-6 md:px-8 shadow-2xl rounded-full"
         >
           {/* Left Links */}
           <div className="flex-1 flex justify-start items-center">
@@ -195,56 +217,22 @@ export function Header() {
           </div>
 
           {/* Center Logo Stack */}
-          {(() => {
-            const isCollectionPage = 
-              pathname.includes('/collection') || 
-              pathname.includes('/collections') || 
-              pathname.includes('/wedding') || 
-              pathname.includes('/formals') || 
-              pathname.includes('/groom') || 
-              pathname.includes('/custom-tailoring');
-
-            return (
-              <Link href="/" className={cn(
-                "absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex flex-col items-center flex-shrink-0 group md:mx-12 transition-all duration-700",
-                !isScrolled && "mt-6 md:mt-0"
-              )}>
-                <div
-                  className={cn(
-                    "relative transition-all duration-700 group-hover:scale-105 rounded-full overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center bg-black",
-                    isScrolled ? "h-[95px] w-[95px] md:h-[80px] md:w-[80px]" : "h-[135px] w-[135px] md:h-[120px] md:w-[120px]"
-                  )}
-                >
-                  <video
-                    ref={(el) => {
-                      if (el) {
-                        if (isCollectionPage) {
-                          el.pause();
-                          el.currentTime = 0;
-                        } else {
-                          el.play().catch(() => {});
-                        }
-                      }
-                    }}
-                    src="/images/logoloop.mp4"
-                    autoPlay={!isCollectionPage}
-                    muted
-                    playsInline
-                    preload="auto"
-                    className="w-full h-full object-cover scale-125 bg-black"
-                    onTimeUpdate={(e) => {
-                      if (isCollectionPage) return;
-                      const v = e.currentTarget;
-                      if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
-                        v.currentTime = 0;
-                        v.play();
-                      }
-                    }}
-                  />
-                </div>
-              </Link>
-            );
-          })()}
+          <Link 
+            href="/" 
+            className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex flex-col items-center flex-shrink-0 group md:mx-8 transition-all duration-500"
+          >
+            <div className="relative transition-all duration-500 group-hover:scale-105 rounded-full overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center bg-black h-[96px] w-[96px] md:h-[102px] md:w-[102px]">
+              <video
+                ref={logoVideoRef}
+                src="/images/logoloop.mp4#t=0.001"
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover scale-125 bg-black pointer-events-none"
+              />
+            </div>
+          </Link>
 
           {/* Right Links */}
           <div className="flex-1 flex justify-end items-center">
@@ -513,27 +501,15 @@ export function Header() {
           </div>
 
           {/* Sidebar Footer */}
-          <div className="p-8 border-t border-white/10 bg-[#050505] space-y-8">
+          <div className="p-6 border-t border-white/10 bg-[#050505]">
             {/* Inquiry */}
             <div className="flex items-center gap-4">
               <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
                 <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               </div>
               <div>
-                <p className="text-[8px] uppercase tracking-[0.3em] text-white/30 mb-1">Inquiry </p>
-                <p className="text-sm text-white font-bold tracking-widest">+91 91821 67662</p>
-              </div>
-            </div>
-
-            {/* Region Select Mockup */}
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/5 rounded-sm text-white/50 text-[9px] uppercase font-bold tracking-[0.2em]">
-                <span>Ship To: INDIA</span>
-                <ChevronDown className="w-3 h-3 opacity-30" />
-              </div>
-              <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/5 rounded-sm text-white/50 text-[9px] uppercase font-bold tracking-[0.2em]">
-                <span>Currency: INR</span>
-                <ChevronDown className="w-3 h-3 opacity-30" />
+                <p className="text-[8px] uppercase tracking-[0.3em] text-white/30 mb-1">Inquiry</p>
+                <a href="tel:+919182167662" className="text-sm text-white font-bold tracking-widest hover:text-accent transition-colors">+91 91821 67662</a>
               </div>
             </div>
           </div>

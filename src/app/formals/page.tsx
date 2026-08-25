@@ -5,19 +5,22 @@ import Image from 'next/image';
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: 'Formals & Business Suits — Premium Tailoring in Visakhapatnam | MF Khan International',
+  title: 'MF.Khan | Formals & Business Suits, Vizag',
   description: 'The definitive destination for premium formal wear and business suits in Vizag. MF Khan International offers bespoke tailoring and luxury fabrics for the modern professional.',
   keywords: ['business suits vizag', 'formal wear visakhapatnam', 'mens blazers vizag', 'executive tailoring visakhapatnam'],
+  alternates: {
+    canonical: 'https://www.mfkhaninternational.com/formals',
+  },
 };
 
 export default function FormalsPage() {
   return (
-    <div className="min-h-screen pt-56 md:pt-64 pb-24 bg-[#0a0a09]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <FadeIn className="text-center space-y-6 mb-24">
-          <h1 className="text-5xl md:text-7xl font-serif font-light text-[#E8E0D0]">Formal Wear, Tailored for Precision</h1>
-          <p className="text-xl text-white/70 tracking-wide font-light max-w-2xl mx-auto" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Structured garments for professionals leading the room.</p>
-        </FadeIn>
+    <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <div className="text-center space-y-3 mb-8 md:mb-14">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-serif font-light text-[#E8E0D0]">Formal Wear, Tailored for Precision</h1>
+          <p className="text-sm sm:text-base md:text-lg text-white/70 tracking-wide font-light max-w-2xl mx-auto" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Structured garments for professionals leading the room.</p>
+        </div>
 
         <FadeIn className="grid grid-cols-2 lg:flex lg:flex-row w-full gap-2 md:gap-4 mb-32 h-auto lg:h-[70vh]">
           {[
@@ -29,7 +32,14 @@ export default function FormalsPage() {
                 "group relative border border-white/5 hover:border-accent/50 p-4 md:p-8 flex flex-col justify-end transition-all duration-[3000ms] ease-in-out bg-black/40 overflow-hidden aspect-[3/4.5] lg:aspect-auto lg:flex-1 lg:hover:flex-[2]",
                 i === 2 ? "col-span-2 lg:col-span-1 aspect-[2/1] lg:aspect-auto" : ""
               )}>
-                 <Image src={c.image} alt={c.title} fill className="object-cover opacity-100 transition-all duration-[1000ms] ease-in-out group-hover:scale-105" />
+                 <Image 
+                   src={c.image} 
+                   alt={`${c.title} - Executive Formal Tailoring MF Khan International Visakhapatnam`} 
+                   fill 
+                   sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 33vw"
+                   className="object-cover opacity-100 transition-all duration-[1000ms] ease-in-out group-hover:scale-105" 
+                   priority={i < 3}
+                 />
                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent z-0" />
                  <div className="relative z-10 w-full overflow-hidden flex flex-col justify-end h-full">
                    <div className="mt-auto">

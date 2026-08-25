@@ -45,7 +45,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       const trimmedInput = email.trim().toLowerCase();
       if (
         (trimmedInput === "bismillah786" || trimmedInput === "bismillah786@mfkhan.com" || trimmedInput.includes("bismillah")) &&
-        password === "mfkhan1940"
+        password === "Aksh@786"
       ) {
         localStorage.setItem("mfkhan_admin_authenticated", "true");
         setUser({ email: "bismillah786", displayName: "Master Atelier Admin" });

@@ -38,38 +38,40 @@ const steps = [
 
 export function ProcessSteps() {
   return (
-    <section className="pt-16 pb-24 px-6 md:px-12 bg-[#0a0a09] border-y border-white/5">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12 md:mb-20">
+    <section className="py-8 md:py-16 px-4 sm:px-6 md:px-12 bg-[#0a0a09]">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-8 md:mb-14 space-y-2">
           <span
-            className="gold-text italic block mb-2 md:mb-4"
-            style={{ fontFamily: '"Times New Roman", serif', fontSize: 'clamp(28px, 3vw, 45px)', fontWeight: 400 }}
+            className="gold-text italic block"
+            style={{ fontFamily: '"Times New Roman", serif', fontSize: 'clamp(24px, 3vw, 40px)', fontWeight: 400 }}
           >
             The Journey
           </span>
-          <h3 className="text-3xl md:text-5xl font-serif font-light tracking-tight max-w-2xl mx-auto leading-tight text-[#E8E0D0] mb-6">The Art of Hand-Crafted Tailoring</h3>
+          <h3 className="text-2xl md:text-4xl font-serif font-light tracking-tight max-w-2xl mx-auto leading-tight text-[#E8E0D0]">
+            The Art of Hand-Crafted Tailoring
+          </h3>
           <p
-            className="text-[#E8E0D0]/60 leading-relaxed text-sm md:text-base tracking-wide max-w-2xl mx-auto font-light"
+            className="text-[#E8E0D0]/60 leading-relaxed text-xs md:text-sm max-w-xl mx-auto font-light pt-1"
             style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
           >
             At our Rednam Gardens Jail Road atelier in Visakhapatnam, the process of creating a garment for you begins long before the first cut.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12 md:gap-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 md:gap-x-12 gap-y-6 md:gap-y-8">
           {steps.map((step, idx) => (
-            <div key={idx} className="group space-y-4">
-              <div className="flex items-baseline gap-4">
-                <span className="text-accent/60 font-serif text-3xl font-light">0{idx + 1}</span>
-                <h3 className="text-2xl font-light tracking-wide text-white group-hover:text-accent transition-colors duration-500" style={{ fontFamily: '"Playfair Display", serif' }}>
+            <div key={idx} className="group space-y-1.5 md:space-y-2 bg-white/[0.01] p-4 rounded-sm border border-white/5 hover:border-accent/30 transition-colors">
+              <div className="flex items-baseline gap-3">
+                <span className="text-accent font-serif text-xl md:text-2xl font-light">0{idx + 1}</span>
+                <h4 className="text-lg md:text-xl font-light tracking-wide text-white group-hover:text-accent transition-colors duration-300" style={{ fontFamily: '"Playfair Display", serif' }}>
                   {step.title}
-                </h3>
+                </h4>
               </div>
-              <div className="pl-10 md:pl-12 space-y-2">
-                <p className="text-[10px] md:text-sm uppercase tracking-[0.2em] text-muted-foreground/80 font-medium" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
+              <div className="pl-7 md:pl-8 space-y-1">
+                <p className="text-[9px] md:text-xs uppercase tracking-[0.15em] text-white/70 font-medium" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
                   {step.desc}
                 </p>
-                <p className="text-[#E8E0D0]/60 text-xs md:text-sm leading-relaxed font-light italic" style={{ fontFamily: '"Times New Roman", serif' }}>
+                <p className="text-[#E8E0D0]/50 text-xs md:text-xs leading-relaxed font-light italic" style={{ fontFamily: '"Times New Roman", serif' }}>
                   {step.detail}
                 </p>
               </div>

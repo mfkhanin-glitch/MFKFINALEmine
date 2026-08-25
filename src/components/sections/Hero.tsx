@@ -40,7 +40,6 @@ export function Hero() {
 
   return (
     <section className="relative h-[100vh] w-full overflow-hidden bg-[#0a0a09]">
-      <h1 className="sr-only">MF.Khan International, Visakhapatnam - Quality Conscious Men's Tailoring Since 1940</h1>
 
       {/* ── Background Video ── */}
       <div className="absolute inset-0 z-0">
@@ -59,16 +58,32 @@ export function Hero() {
       </div>
 
       {/* ── Main Layout ── */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 pt-32 md:pt-48">
+      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 pt-16 sm:pt-20 md:pt-48">
         {isReady && (
           <>
+            {/* H1 — visible brand name for SEO & design. Appears above the tagline. */}
+            <h1
+              style={{
+                fontFamily: '"Cinzel", serif',
+                fontSize: 'clamp(11px, 1.4vw, 16px)',
+                letterSpacing: '0.55em',
+                fontWeight: 400,
+                textTransform: 'uppercase',
+                color: 'hsl(var(--accent))',
+                marginBottom: '1.5rem',
+                opacity: 0.9,
+              }}
+            >
+              MF.Khan Vizag
+            </h1>
+
             <h2 className="mb-0" style={{ lineHeight: 1.05 }}>
               <FadeIn delay={0}>
                 <span 
                   className="block whitespace-nowrap"
                   style={{
                     fontFamily: '"Cormorant Garamond", serif',
-                    fontSize: 'clamp(24px, 7.5vw, 85px)',
+                    fontSize: 'clamp(32px, 8.5vw, 85px)',
                     fontWeight: 100,
                     letterSpacing: '-0.02em',
                     color: '#E8E0D0',
@@ -84,7 +99,7 @@ export function Hero() {
                     <span
                       style={{
                         fontFamily: '"Cormorant Garamond", serif',
-                        fontSize: 'clamp(26px, 7vw, 85px)',
+                        fontSize: 'clamp(34px, 8.5vw, 85px)',
                         fontWeight: 'normal',
                         letterSpacing: '-0.02em',
                         color: '#E8E0D0',
@@ -106,7 +121,7 @@ export function Hero() {
                           className="px-3 md:px-5 inline-block"
                           style={{
                             fontFamily: '"Cormorant Garamond", serif',
-                            fontSize: 'clamp(26px, 7vw, 85px)',
+                            fontSize: 'clamp(34px, 8.5vw, 85px)',
                             fontWeight: 'regular',
                             fontStyle: 'italic',
                             color: 'hsl(var(--accent))',
@@ -129,7 +144,7 @@ export function Hero() {
                     <span
                       style={{
                         fontFamily: '"Cormorant Garamond", serif',
-                        fontSize: 'clamp(26px, 7vw, 85px)',
+                        fontSize: 'clamp(34px, 8.5vw, 85px)',
                         fontWeight: 'normal',
                         letterSpacing: '-0.02em',
                         color: '#E8E0D0',
@@ -150,7 +165,7 @@ export function Hero() {
               <span
                 style={{
                   fontFamily: '"Cinzel", serif',
-                  fontSize: 'clamp(14px, 1.5vw, 24px)',
+                  fontSize: 'clamp(16px, 2.5vw, 24px)',
                   letterSpacing: '0.1em',
                   fontWeight: 400,
                   textTransform: 'uppercase',

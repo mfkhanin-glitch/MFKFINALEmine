@@ -9,8 +9,27 @@ export default function HeritageLayout({ children }: { children: React.ReactNode
   const schema = [
     {
       "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MF.Khan International",
+          "item": "https://www.mfkhaninternational.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Heritage — Mohammed Faizulla Khan",
+          "item": "https://www.mfkhaninternational.com/heritage"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "MFKHAN International",
+      "name": "MF.Khan International",
+      "alternateName": ["MF Khan", "MFKhan", "Mohammed Faizulla Khan", "MFKHAN"],
       "foundingDate": "1940",
       "foundingLocation": {
         "@type": "Place",
@@ -21,14 +40,14 @@ export default function HeritageLayout({ children }: { children: React.ReactNode
         "name": "Mohammed Faizulla Khan"
       },
       "location": [
-         {
-            "@type": "Place",
-            "name": "Kurupam Market, Visakhapatnam (Original)"
-         },
-         {
-            "@type": "Place",
-            "name": "Rednam Gardens, Visakhapatnam (Current)"
-         }
+        {
+          "@type": "Place",
+          "name": "Kurupam Market, Visakhapatnam (Original)"
+        },
+        {
+          "@type": "Place",
+          "name": "Rednam Gardens, Visakhapatnam (Current)"
+        }
       ],
       "address": {
         "@type": "PostalAddress",
@@ -58,7 +77,7 @@ export default function HeritageLayout({ children }: { children: React.ReactNode
       "jobTitle": "Founder",
       "worksFor": {
         "@type": "Organization",
-        "name": "MFKHAN & Co. Men's Shop"
+        "name": "MF.Khan International"
       },
       "birthPlace": {
         "@type": "Place",
@@ -68,7 +87,7 @@ export default function HeritageLayout({ children }: { children: React.ReactNode
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "MFKHAN International",
+      "name": "MF.Khan International",
       "image": "https://www.mfkhaninternational.com/images/heritage-destination.jpg",
       "telephone": "+91 91821 67662",
       "address": {

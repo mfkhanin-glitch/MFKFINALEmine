@@ -20,11 +20,11 @@ export default function WeddingPattuDhotiPage() {
   }, []);
 
   return (
-    <div className="min-h-screen pt-52 pb-24 bg-[#0a0a09] relative">
+    <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09] relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <FadeIn className="text-center space-y-6 mb-16 max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-serif font-light text-[#E8E0D0] uppercase tracking-widest">Pattu Dhoti & Veshtis</h1>
-          <p className="text-lg text-accent font-serif italic">The soul of South Indian tradition.</p>
+        <FadeIn className="text-center space-y-2 md:space-y-3 mb-8 md:mb-12 max-w-3xl mx-auto">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-[0.15em]">Pattu Dhoti & Veshtis</h1>
+          <p className="text-xs sm:text-sm md:text-base text-accent font-serif italic">Pure silk ceremonial attire for South Indian rituals.</p>
         </FadeIn>
 
         <p className="sr-only">

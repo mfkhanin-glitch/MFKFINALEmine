@@ -127,7 +127,7 @@ export default async function GarmentSeoPage({ params }: GarmentSeoPageProps) {
   return (
     <div className="min-h-screen pt-36 pb-24 bg-[#0a0a09]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        
+
         {/* ── Editorial Hero ── */}
         <FadeIn className="text-center space-y-6 mb-20 border-b border-white/10 pb-16">
           <span className="text-accent text-[11px] uppercase tracking-[0.4em] font-mono">

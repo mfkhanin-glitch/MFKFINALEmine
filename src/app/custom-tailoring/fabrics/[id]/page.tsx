@@ -38,13 +38,13 @@ export default async function FabricDetailPage({ params }: FabricPageProps) {
   return (
     <div className="min-h-screen pt-36 pb-24 bg-[#0a0a09]">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        
+
         <Link href="/custom-tailoring#studio-stepper" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/50 hover:text-accent mb-12 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Custom Tailoring Studio
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          
+
           {/* Large Editorial Fabric Image */}
           <FadeIn className="space-y-4">
             <div className="relative h-[550px] w-full border border-white/10 bg-white/5 overflow-hidden">

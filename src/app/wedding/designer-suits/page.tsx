@@ -20,12 +20,12 @@ export default function WeddingDesignerSuitsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen pt-52 pb-24 bg-[#0a0a09] relative">
+    <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09] relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <FadeIn className="text-center space-y-6 mb-16 max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-serif font-light text-[#E8E0D0] uppercase tracking-widest">Wedding Designer Suits</h1>
-          <p className="text-lg text-accent font-serif italic">Impeccable modern tailoring for the contemporary groom.</p>
-        </FadeIn>
+        <div className="text-center space-y-2 md:space-y-3 mb-8 md:mb-12 max-w-3xl mx-auto">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-[0.15em]">Wedding Designer Suits</h1>
+          <p className="text-xs sm:text-sm md:text-base text-accent font-serif italic">Impeccable modern tailoring for the contemporary groom.</p>
+        </div>
 
         <p className="sr-only">
           MF.Khan International has been crafting wedding designer suits in Visakhapatnam since 1940, dressing three generations of grooms across Vizag&apos;s finest families. Our 9,000 sq ft flagship showroom on Jail Road houses an exclusive collection of designs and finer wool suiting, tailored to contemporary silhouettes with traditional craftsmanship.

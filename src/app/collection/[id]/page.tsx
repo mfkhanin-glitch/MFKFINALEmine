@@ -10,7 +10,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id: slug } = await params;
   const id = extractIdFromSlug(slug);
-  
+
   try {
     // We fetch from the internal API during build/request
     // Note: In production build, fetching from relative URL might fail,

@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export function FinalCTA() {
   return (
-    <section className="py-16 md:py-24 px-6 md:px-12 bg-[#0a0a09] relative overflow-hidden text-[#FAF9F6] border-t border-white/5">
+    <section className="py-16 md:py-24 px-6 md:px-12 bg-[#0a0a09] relative overflow-hidden text-[#FAF9F6]">
       <div className="max-w-4xl mx-auto text-center space-y-8 md:space-y-12 relative z-10">
         <div className="space-y-4">
           <span

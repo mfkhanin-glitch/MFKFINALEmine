@@ -3,543 +3,134 @@
     {
       "id": "1001",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/uploads/1785519595697-832023868.png",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Midnight Botanical Velvet Tuxedo",
+      "desc": "Deep midnight blue micro-velvet dinner jacket adorned with subtle floral motif embroidery and satin shawl collar for timeless evening luxury.",
+      "image": "/images/designer-suits/mf-khan-midnight-botanical-velvet-tuxedo-vizag.jpg",
       "images": [
-        "/uploads/1785519595697-832023868.png",
-        "/images/wedding-jodhpuri.jpg"
+        "/images/designer-suits/mf-khan-midnight-botanical-velvet-tuxedo-vizag.jpg"
       ],
-      "updatedAt": "2026-07-31T17:40:01.844Z"
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1002",
       "categoryId": "wedding/designer-suits",
-      "name": "Ombre",
-      "desc": "Luxe designer suit",
-      "image": "/uploads/1785519888271-236063753.png",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Onyx Paisley Sovereign Bandhgala",
+      "desc": "Midnight black silk-wool bandhgala suit embellished with all-over tone-on-tone paisley embroidery and concealed button placket for an imposing, stately royal appearance.",
+      "image": "/images/designer-suits/mf-khan-onyx-paisley-sovereign-bandhgala-vizag.jpg",
       "images": [
-        "/uploads/1785519888271-236063753.png",
-        "/images/wedding-jodhpuri.jpg"
+        "/images/designer-suits/mf-khan-onyx-paisley-sovereign-bandhgala-vizag.jpg"
       ],
-      "updatedAt": "2026-07-31T17:45:11.485Z"
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1003",
       "categoryId": "wedding/designer-suits",
-      "name": "Galaxy",
-      "desc": "Galaxy ",
-      "image": "/uploads/1785519924785-717382834.png",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Navy Silver Regalia Bandhgala",
+      "desc": "Royal navy blue bandhgala tailored in rich textured jacquard with intricate metallic silver zardozi threadwork along the mandarin collar and cuffs.",
+      "image": "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-1-vizag.jpg",
       "images": [
-        "/uploads/1785519924785-717382834.png"
+        "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-1-vizag.jpg"
       ],
-      "updatedAt": "2026-07-31T17:45:53.181Z"
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1004",
       "categoryId": "wedding/designer-suits",
-      "name": "Viraaj",
-      "desc": "Viraaj luxe collection",
-      "image": "/uploads/1785519965619-39827338.png",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Azure Silver Leaf Dinner Jacket",
+      "desc": "Midnight azure dinner jacket featuring handcrafted silver botanical leaf embroidery across the lapels and shoulders, structured soft shoulders, and tailored black dress trousers.",
+      "image": "/images/designer-suits/mf-khan-azure-silver-leaf-tuxedo-vizag.jpg",
       "images": [
-        "/uploads/1785519965619-39827338.png"
+        "/images/designer-suits/mf-khan-azure-silver-leaf-tuxedo-vizag.jpg"
       ],
-      "updatedAt": "2026-07-31T17:46:23.672Z"
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1005",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Sapphire Fountain Sovereign Bandhgala",
+      "desc": "Regal navy and silver metallic jacquard ceremonial bandhgala jacket cut with structured soft shoulders and signature jewel buttons.",
+      "image": "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-2-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-2-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1006",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 6",
-      "desc": "TRIAL STORE SUIT 1",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Obsidian Pinstripe Velvet Tuxedo",
+      "desc": "Architectural black velvet tuxedo styled with contrast silk lapel piping and tailored half-canvas construction for modern red-carpet celebrations.",
+      "image": "/images/designer-suits/mf-khan-obsidian-pinstripe-velvet-tuxedo-vizag.jpg",
       "images": [
-        "/uploads/1775749561992-491436015.jpeg",
-        "/uploads/1775749562549-509115892.jpeg",
-        "/uploads/1775749563057-450829947.jpeg"
+        "/images/designer-suits/mf-khan-obsidian-pinstripe-velvet-tuxedo-vizag.jpg"
       ],
-      "updatedAt": "2026-04-09T15:46:19.512Z"
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1007",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Imperial Gilded Black Bandhgala",
+      "desc": "Classic royal black bandhgala suit highlighted with antique gold threadwork collar detailing, tailored waist suppression, and structured chest drape.",
+      "image": "/images/designer-suits/mf-khan-imperial-gilded-bandhgala-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-imperial-gilded-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1008",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Classic Midnight Velvet Three-Piece",
+      "desc": "Three-piece formal evening suit featuring a tailored velvet jacket, deep U-cut matching waistcoat, and crisp silk bowtie ensemble.",
+      "image": "/images/designer-suits/mf-khan-classic-midnight-velvet-three-piece-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-classic-midnight-velvet-three-piece-tuxedo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1009",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Burgundy & Emerald Ceremonial Velvet Duo",
+      "desc": "Dual statement luxury velvet tuxedos in rich wine burgundy and deep royal emerald with satin-faced lapels.",
+      "image": "/images/designer-suits/mf-khan-burgundy-emerald-velvet-ceremonial-duo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-burgundy-emerald-velvet-ceremonial-duo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1010",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Burgundy Velvet Grandeur Tuxedo",
+      "desc": "Lustrous wine burgundy Italian velvet evening tuxedo featuring sculpted silk-satin peak lapels and hand-finished satin covered buttons.",
+      "image": "/images/designer-suits/mf-khan-burgundy-velvet-grandeur-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-burgundy-velvet-grandeur-tuxedo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1011",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Aurelia Gilded Crest Evening Tuxedo",
+      "desc": "Grand evening dinner suit with regal gold crest embroidery on the right chest and lapel, tailored from superfine midnight black wool.",
+      "image": "/images/designer-suits/mf-khan-aurelia-gilded-crest-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1012",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1013",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1014",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1015",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1016",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1017",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1018",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1019",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1020",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1021",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1022",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1023",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1024",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1101",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/uploads/indo-western-1101.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/uploads/indo-western-1101.jpg"
-      ]
-    },
-    {
-      "id": "1102",
-      "categoryId": "wedding/indo-western",
-      "name": "Viraaj",
-      "desc": "the Viraaj Signature Detail Collection 2026",
-      "image": "/uploads/1785520125358-623105707.png",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/uploads/1785520125358-623105707.png"
+        "/images/designer-suits/mf-khan-aurelia-gilded-crest-tuxedo-vizag.jpg"
       ],
-      "updatedAt": "2026-07-31T17:49:01.680Z"
-    },
-    {
-      "id": "1103",
-      "categoryId": "wedding/indo-western",
-      "name": "the Peacock",
-      "desc": "the peacock",
-      "image": "/uploads/1785520166341-903099644.png",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/uploads/1785520166341-903099644.png",
-        "/images/wedding-sherwani.jpg"
-      ],
-      "updatedAt": "2026-07-31T17:49:43.081Z"
-    },
-    {
-      "id": "1104",
-      "categoryId": "wedding/indo-western",
-      "name": "Phantom",
-      "desc": "phantom",
-      "image": "/uploads/1785520196016-2268205.png",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/uploads/1785520196016-2268205.png"
-      ],
-      "updatedAt": "2026-07-31T17:50:24.772Z"
-    },
-    {
-      "id": "1105",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1106",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1107",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1108",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1109",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1110",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1111",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1112",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1113",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1114",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1115",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1116",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1117",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1118",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1119",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1120",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1121",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1122",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1123",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1124",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "1201",
@@ -2677,39 +2268,6 @@
       ]
     },
     {
-      "name": "MFK SPECIAL",
-      "categoryId": "wedding/designer-suits",
-      "desc": "First of it's kind",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "id": "1775635290792",
-      "createdAt": "2026-04-08T08:01:30.792Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "name": "MFK SPECIAL 2",
-      "categoryId": "wedding/designer-suits",
-      "desc": "MFK SPECIAL 2",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ],
-      "id": "1025",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T08:07:48.250Z"
-    },
-    {
-      "name": "TRIAL NO 1",
-      "categoryId": "wedding/designer-suits",
-      "desc": "THIS IS FIRST TRIAL",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ],
-      "id": "1026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T13:21:08.367Z"
-    },
-    {
       "name": "BS EXP",
       "categoryId": "formals/business-suits",
       "desc": "EXP 1",
@@ -2752,6 +2310,355 @@
       "id": "1403",
       "image": "/uploads/1775915058704-764009379.jpeg",
       "createdAt": "2026-04-11T13:44:25.747Z"
+    },
+    {
+      "id": "1101",
+      "categoryId": "wedding/indo-western",
+      "name": "Emerald Garden",
+      "desc": "Sage green luxury embroidered Indo-Western ensemble featuring a regal motif waistcoat, raw silk kurta, and tailored trousers. Perfect for morning ceremonies and Sangeet celebrations.",
+      "image": "/images/indo-western/mf-khan-sage-imperial-waistcoat-indo-western-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-sage-imperial-waistcoat-indo-western-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1102",
+      "categoryId": "wedding/indo-western",
+      "name": "Ivory Seraph",
+      "desc": "Minimalist off-white open-front bandhgala sherwani with delicate tonal geometric collar embroidery and coordinated churidar.",
+      "image": "/images/indo-western/mf-khan-ivory-minimalist-open-bandhgala-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-ivory-minimalist-open-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1103",
+      "categoryId": "wedding/indo-western",
+      "name": "Pearl Constellation",
+      "desc": "Opulent ivory open sherwani jacket embellished with intricate mirror work, sequin reflections, and handcrafted bullion embroidery across multiple silhouettes.",
+      "image": "/images/indo-western/mf-khan-regal-mirror-ivory-sherwani-front-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-regal-mirror-ivory-sherwani-front-angle-1.jpg",
+        "/images/indo-western/mf-khan-regal-mirror-ivory-sherwani-side-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-25T19:55:18.155Z"
+    },
+    {
+      "id": "1104",
+      "categoryId": "wedding/indo-western",
+      "name": "Gilded Petal",
+      "desc": "Ivory sherwani adorned with shimmering golden floral vines, sequin highlights, and master-tailored structure for grand ceremonies.",
+      "image": "/images/indo-western/mf-khan-gilded-petal-ivory-sherwani-visakhapatnam.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-gilded-petal-ivory-sherwani-visakhapatnam.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1105",
+      "categoryId": "wedding/indo-western",
+      "name": "Blush Aurora",
+      "desc": "Luxe blush pink and rose-gold Indo-Western sherwani with delicate botanical embroidery, crystal embellishments, and tonal stole for the contemporary groom.",
+      "image": "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-front-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-front-1.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-closeup-3.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-portrait-4.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-full-5.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1106",
+      "categoryId": "wedding/indo-western",
+      "name": "Alabaster Crest",
+      "desc": "Classic off-white bandhgala with refined shoulder silhouette, pearl-finish buttons, and subtle bespoke edge stitch detailing.",
+      "image": "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1107",
+      "categoryId": "wedding/indo-western",
+      "name": "Ivory Cascade",
+      "desc": "Modern cowl-neck draped ivory kurta with an asymmetric fluid fall, paired with an embroidered silk stole and tailored cigarette pants.",
+      "image": "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-1.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-2.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-3.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-4.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-5.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-6.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-7.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-8.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1108",
+      "categoryId": "wedding/indo-western",
+      "name": "Teal Horizon",
+      "desc": "Contemporary layered Indo-Western in teal slate tones with an open overlay jacket and embroidered collar accent.",
+      "image": "/images/indo-western/mf-khan-teal-slate-layered-indo-western-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-teal-slate-layered-indo-western-angle-1.jpg",
+        "/images/indo-western/mf-khan-teal-slate-layered-indo-western-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1109",
+      "categoryId": "wedding/indo-western",
+      "name": "Maharaja Safa",
+      "desc": "Traditional wedding sherwani ensemble styled with a handcrafted crimson pagri (safa), antique gold stole, and royal accessories.",
+      "image": "/images/indo-western/mf-khan-regal-pagri-ivory-sherwani-stole-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-regal-pagri-ivory-sherwani-stole-angle-1.jpg",
+        "/images/indo-western/mf-khan-regal-pagri-ivory-sherwani-stole-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1110",
+      "categoryId": "wedding/indo-western",
+      "name": "Charcoal Woodcraft",
+      "desc": "Deep olive-charcoal textured woven bandhgala suit with rich tactile yarn construction and modern minimalist lines.",
+      "image": "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-2.jpg",
+        "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1111",
+      "categoryId": "wedding/indo-western",
+      "name": "Obsidian Rose",
+      "desc": "Black velvet and silk sherwani featuring vibrant red and pink floral threadwork embroidery across the chest and cuffs.",
+      "image": "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-1.jpg",
+        "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1112",
+      "categoryId": "wedding/indo-western",
+      "name": "Velvet Midnight Crest",
+      "desc": "Royal midnight black velvet bandhgala jacket with high-density gold zari collar and shoulder embroidery.",
+      "image": "/images/indo-western/mf-khan-velvet-midnight-embroidered-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-velvet-midnight-embroidered-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-velvet-midnight-embroidered-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1113",
+      "categoryId": "wedding/indo-western",
+      "name": "Shadow Stripe",
+      "desc": "Sophisticated dark pinstripe kurta pyjama ensemble tailored from lightweight suiting blend with structured placket.",
+      "image": "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-1.jpg",
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-2.jpg",
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-3.jpg",
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-4.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1114",
+      "categoryId": "wedding/indo-western",
+      "name": "Onyx Blossom",
+      "desc": "Charcoal-black luxury bandhgala featuring placement floral embroidery in metallic bronze and silver hues.",
+      "image": "/images/indo-western/mf-khan-onyx-blossom-designer-bandhgala-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-onyx-blossom-designer-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1115",
+      "categoryId": "wedding/indo-western",
+      "name": "Ivory Bloom",
+      "desc": "Off-white bespoke bandhgala jacket enriched with all-over botanical jaal embroidery and delicate pearl threadwork.",
+      "image": "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-1.jpg",
+        "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1116",
+      "categoryId": "wedding/indo-western",
+      "name": "Amethyst Imperial",
+      "desc": "Rich deep purple-amethyst Italian velvet bandhgala jacket with metallic buttons and satin-trimmed besom pockets.",
+      "image": "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-2.jpg",
+        "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1117",
+      "categoryId": "wedding/indo-western",
+      "name": "Peacock Silk",
+      "desc": "Lustrous dark teal-green silk sherwani with an artistic asymmetric chest drape and high mandarin collar.",
+      "image": "/images/indo-western/mf-khan-peacock-silk-draped-sherwani-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-peacock-silk-draped-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1118",
+      "categoryId": "wedding/indo-western",
+      "name": "Azure Drape",
+      "desc": "Vibrant blue Indo-Western bandhgala with an integrated asymmetric pleated cowl panel for fashion-forward evening receptions.",
+      "image": "/images/indo-western/mf-khan-teal-asymmetric-draped-bandhgala-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-teal-asymmetric-draped-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1119",
+      "categoryId": "wedding/indo-western",
+      "name": "Silver Mist",
+      "desc": "Champagne-silver self-textured jacquard bandhgala featuring metallic thread weave and handcrafted gemstone buttons.",
+      "image": "/images/indo-western/mf-khan-silver-mist-textured-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-silver-mist-textured-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-silver-mist-textured-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1120",
+      "categoryId": "wedding/indo-western",
+      "name": "Coral Dawn",
+      "desc": "Vibrant coral-red textured Nehru waistcoat layered over an ivory kurta and trousers for celebratory Sangeet & Haldi occasions.",
+      "image": "/images/indo-western/mf-khan-coral-dawn-nehru-jacket-set-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-coral-dawn-nehru-jacket-set-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1121",
+      "categoryId": "wedding/indo-western",
+      "name": "Pastel Mandala",
+      "desc": "Soft pastel pink bandhgala jacket with an exclusive embroidered medallion crest on the chest and contrasting dark trousers.",
+      "image": "/images/indo-western/mf-khan-pastel-mandala-emblem-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-pastel-mandala-emblem-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-pastel-mandala-emblem-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1122",
+      "categoryId": "wedding/indo-western",
+      "name": "Obsidian Stardust",
+      "desc": "Jet black evening sherwani with micro-shimmer sparkle weave, crystal button accents, and sharp architectural shoulders.",
+      "image": "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-1.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-3.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-4.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-5.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1123",
+      "categoryId": "wedding/indo-western",
+      "name": "Charcoal Sovereign",
+      "desc": "Subtle textured dark jacquard bandhgala suit with structured tailoring, velvet collar piping, and double vents.",
+      "image": "/images/indo-western/mf-khan-charcoal-jacquard-textured-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-charcoal-jacquard-textured-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-charcoal-jacquard-textured-bandhgala-angle-2.jpg",
+        "/images/indo-western/mf-khan-charcoal-navy-jacquard-duo-sherwani-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1124",
+      "categoryId": "wedding/indo-western",
+      "name": "Navy Imperial",
+      "desc": "Deep midnight navy jacquard bandhgala jacket with micro-geometric weave and polished onyx metal buttons.",
+      "image": "/images/indo-western/mf-khan-navy-jacquard-textured-bandhgala-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-navy-jacquard-textured-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1125",
+      "categoryId": "wedding/indo-western",
+      "name": "Emerald Heritage",
+      "desc": "Regal deep emerald green velvet bandhgala jacket tailored with gold button closures and hand-finished pick stitching.",
+      "image": "/images/indo-western/mf-khan-emerald-heritage-velvet-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-emerald-heritage-velvet-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-emerald-heritage-velvet-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "1126",
+      "categoryId": "wedding/indo-western",
+      "name": "Gilded Dynasty",
+      "desc": "Brown-bronze bandhgala jacket embellished with antique gold threadwork vines and hand-placed sequin highlights.",
+      "image": "/images/indo-western/mf-khan-gilded-dynasty-embroidered-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-gilded-dynasty-embroidered-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-gilded-dynasty-embroidered-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z"
     }
   ]
 }

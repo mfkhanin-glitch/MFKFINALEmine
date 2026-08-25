@@ -39,7 +39,7 @@ const testimonials: Testimonial[] = [
 
 export function Testimonials() {
   return (
-    <section className="py-12 md:py-20 px-6 md:px-12 bg-[#0a0a09] border-y border-white/5 overflow-hidden">
+    <section className="py-12 md:py-20 px-6 md:px-12 bg-[#0a0a09] overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="mb-10 md:mb-16 text-center">
           <span className="gold-text uppercase tracking-[0.4em] text-[10px] block mb-2 font-body" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Client Appreciations</span>

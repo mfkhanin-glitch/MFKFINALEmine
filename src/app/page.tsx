@@ -9,6 +9,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { BlogPreview } from '@/components/sections/BlogPreview';
+import { LuxuryDivider } from '@/components/ui/LuxuryDivider';
 
 export const metadata: Metadata = {
   title: "MF.Khan International | Wedding Suits & Sherwanis, Vizag",
@@ -40,12 +41,68 @@ export const metadata: Metadata = {
   }
 };
 
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is MF Khan in Vizag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MF.Khan International is located at 10-12-1, Jail Road, Rednam Gardens, Visakhapatnam, Andhra Pradesh 530002. It is Vizag's largest men's wear showroom — a 9,000 sq ft flagship store open 10 AM to 9:30 PM daily."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is MF Khan Visakhapatnam?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MF Khan refers to MF.Khan International, founded by Mohammed Faizulla Khan in 1940 in Visakhapatnam. With over 85 years of heritage, MF.Khan International is Vizag's most trusted destination for bespoke wedding suits, designer sherwanis, Indo-Western wear, and custom tailoring."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is MF Khan International known for in Vizag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MF.Khan International is Visakhapatnam's most trusted menswear destination, known for luxury wedding suits, designer sherwanis, Indo-Western wear, and precision custom tailoring. Established in 1940 by Mohammed Faizulla Khan, the showroom at Rednam Gardens spans 9,000 sq ft and has dressed three generations of Vizag grooms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does MF Khan International do custom tailoring in Vizag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. MF.Khan International offers full custom tailoring services in Visakhapatnam — from fabric selection across 200+ international mill fabrics to precision bespoke fitting. Wedding suits, sherwanis, business suits, and tuxedos can all be custom-made."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is MF Khan International a Manyavar alternative in Vizag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MF.Khan International is the premium local alternative to Manyavar in Visakhapatnam. Unlike Manyavar, MF.Khan International offers bespoke custom tailoring, exclusive hand-embroidered pieces, and an in-house fabric library — all within a 9,000 sq ft showroom at Rednam Gardens, Vizag."
+      }
+    }
+  ]
+};
+
 export default function Home() {
   return (
     <div className="flex flex-col bg-[#0a0a09]">
       <Hero />
 
-      {/* Section 2: Heritage Info */}
+      <LuxuryDivider />
+
+      <FadeIn>
+        <CollectionsPreview />
+      </FadeIn>
+
+      <LuxuryDivider />
+
+      {/* Section: Heritage Info */}
       <div className="px-4 md:px-8 py-8 bg-[#0a0a09]">
         <section className="pt-20 pb-16 px-6 md:px-12 bg-[#0d0606] border border-accent/40 rounded-sm relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
@@ -64,7 +121,7 @@ export default function Home() {
 
             <FadeIn delay={200}>
               <p className="text-white/60 text-sm md:text-base leading-loose max-w-3xl mx-auto font-light mb-8" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-                Under one roof, every groom finds what his wedding demands from <Link href="/wedding/designer-suits" className="text-accent hover:underline">designer suits</Link>, hand-embroidered reception wear, <Link href="/wedding/sherwani" className="text-accent hover:underline">sherwanis</Link> to Indo-Western fusion wear, and an extensive international fabric library sourced from the world's finest mills.
+                Under one roof, every groom finds what his wedding demands from <Link href="/wedding/designer-suits" className="text-accent hover:underline">Designer Suits</Link>, <Link href="/wedding/sherwani" className="text-accent hover:underline">Sherwanis</Link> to <Link href="/wedding/indo-western" className="text-accent hover:underline">Indo-Western</Link> fusion wear, and an extensive International Fabric Collection sourced from the World&apos;s Finest Mills.
                 <br /><br />
                 Walk in and select from our collections, or commission a garment built to your exact measurements through our fine custom tailoring atelier. Where the <a href="https://maps.app.goo.gl/CvW6fPhqtD71xzRN8" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">MF.Khan International</a> legacy has been practiced without interruption for over eight decades.
               </p>
@@ -79,12 +136,10 @@ export default function Home() {
         </section>
       </div>
 
-      <FadeIn>
-        <CollectionsPreview />
-      </FadeIn>
+      <LuxuryDivider />
 
       {/* INSTA Reel Link Section */}
-      <section className="py-24 px-6 md:px-12 bg-[#0d0606] border-t border-white/5">
+      <section className="py-24 px-6 md:px-12 bg-[#0d0606]">
         <div className="max-w-[1400px] mx-auto space-y-12">
           <FadeIn className="text-center space-y-4">
             <span className="gold-text uppercase tracking-[0.4em] text-[10px]" style={{ fontFamily: '"Spectral", serif' }}>Behind The Scenes</span>
@@ -126,20 +181,25 @@ export default function Home() {
         </div>
       </section>
 
+      <LuxuryDivider />
+
       <ExperienceSection />
 
-      <section className="pt-8 md:pt-12 pb-10 md:pb-16 px-6 md:px-12 bg-[#0a0a09]">
-        <div className="max-w-7xl mx-auto space-y-8 md:space-y-16">
+      <LuxuryDivider />
+
+      <section className="pt-6 md:pt-10 pb-6 md:pb-12 px-4 md:px-12 bg-[#0a0a09]">
+        <div className="max-w-6xl mx-auto space-y-6 md:space-y-10">
 
           {/* Reputation Section Header */}
-          <FadeIn className="text-center flex flex-col items-center mb-0 md:mb-6">
+          <FadeIn className="text-center flex flex-col items-center mb-0 md:mb-4">
             <h2
               className="gold-text italic"
               style={{
                 fontFamily: '"Times New Roman", serif',
-                fontSize: 'clamp(28px, 5vw, 65px)',
+                fontSize: 'clamp(26px, 4.5vw, 56px)',
                 letterSpacing: '0.0005em',
                 fontWeight: 400,
+                lineHeight: 1.15,
               }}
             >
               A reputation built<br className="md:hidden" /> over generations.
@@ -147,67 +207,67 @@ export default function Home() {
           </FadeIn>
 
           {/* Content Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-10 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 md:gap-y-8 max-w-5xl mx-auto">
 
             {/* Item 1 */}
-            <FadeIn delay={100} className="space-y-4 md:space-y-6">
+            <FadeIn delay={100} className="space-y-2 md:space-y-2.5">
               <h3
-                className="text-2xl md:text-3xl text-white font-light leading-snug"
+                className="text-xl md:text-2xl text-white font-light leading-snug"
                 style={{ fontFamily: '"Playfair Display", serif' }}
               >
-                Craftsmanship <span className="block italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.2em', lineHeight: '0.8', marginLeft: '5%' }}>That Endures</span>
+                Craftsmanship <span className="italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.1em' }}>That Endures</span>
               </h3>
               <p
-                className="text-[#E8E0D0]/60 leading-relaxed text-sm md:text-base tracking-wide"
-                style={{ fontFamily: 'Helvetica, Arial, sans-serif', fontWeight: 'regular' }}
+                className="text-[#E8E0D0]/70 leading-relaxed text-xs md:text-sm"
+                style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
               >
-                Every garment at <Link href="/contact" className="hover:text-accent transition-colors">MF.Khan International</Link> is individually cut, constructed, and finished with the attention that eighty-five years of sartorial practice produces. Not one piece leaves our workroom without it.
+                Every garment at <Link href="/contact" className="hover:text-accent transition-colors text-white/90 underline decoration-accent/40">MF.Khan International</Link> is individually cut, constructed, and finished with the attention that eighty-five years of sartorial practice produces. Not one piece leaves our workroom without it.
               </p>
             </FadeIn>
 
             {/* Item 2 */}
-            <FadeIn delay={200} className="space-y-4 md:space-y-6">
+            <FadeIn delay={200} className="space-y-2 md:space-y-2.5">
               <h3
-                className="text-2xl md:text-3xl text-white font-light leading-snug"
+                className="text-xl md:text-2xl text-white font-light leading-snug"
                 style={{ fontFamily: '"Playfair Display", serif' }}
               >
-                A Name <span className="block italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.2em', lineHeight: '0.8', marginLeft: '5%' }}>the City Trusts</span>
+                A Name <span className="italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.1em' }}>the City Trusts</span>
               </h3>
               <p
-                className="text-[#E8E0D0]/60 leading-relaxed text-sm md:text-base tracking-wide"
-                style={{ fontFamily: 'Helvetica, Arial, sans-serif', fontWeight: 'regular' }}
+                className="text-[#E8E0D0]/70 leading-relaxed text-xs md:text-sm"
+                style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
               >
-                Three generations of Visakhapatnam's families have chosen <Link href="/contact" className="hover:text-accent transition-colors">MF.Khan International</Link> for their most important occasions. When a father brings his son to us, it is because his own father brought him first.
+                Three generations of Visakhapatnam's families have chosen <Link href="/contact" className="hover:text-accent transition-colors text-white/90 underline decoration-accent/40">MF.Khan International</Link> for their most important occasions. When a father brings his son to us, it is because his own father brought him first.
               </p>
             </FadeIn>
 
             {/* Item 3 */}
-            <FadeIn delay={300} className="space-y-4 md:space-y-6">
+            <FadeIn delay={300} className="space-y-2 md:space-y-2.5">
               <h3
-                className="text-2xl md:text-3xl text-white font-light leading-snug"
+                className="text-xl md:text-2xl text-white font-light leading-snug"
                 style={{ fontFamily: '"Playfair Display", serif' }}
               >
-                A Personalized <span className="block italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.2em', lineHeight: '0.8', marginLeft: '5%' }}>Experience</span>
+                A Personalized <span className="italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.1em' }}>Experience</span>
               </h3>
               <p
-                className="text-[#E8E0D0]/60 leading-relaxed text-sm md:text-base tracking-wide"
-                style={{ fontFamily: 'Helvetica, Arial, sans-serif', fontWeight: 'regular' }}
+                className="text-[#E8E0D0]/70 leading-relaxed text-xs md:text-sm"
+                style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
               >
-                Every client at <Link href="/contact" className="hover:text-accent transition-colors">MF.Khan International</Link> is guided through a one-on-one consultation — for fit, for occasion, for intent. M. Akbar Ali Khan personally oversees the experience our wedding clients receive.
+                Every client at <Link href="/contact" className="hover:text-accent transition-colors text-white/90 underline decoration-accent/40">MF.Khan International</Link> is guided through a one-on-one consultation — for fit, for occasion, for intent. M. Akbar Ali Khan personally oversees the experience our wedding clients receive.
               </p>
             </FadeIn>
 
             {/* Item 4 */}
-            <FadeIn delay={400} className="space-y-4 md:space-y-6">
+            <FadeIn delay={400} className="space-y-2 md:space-y-2.5">
               <h3
-                className="text-2xl md:text-3xl text-white font-light leading-snug"
+                className="text-xl md:text-2xl text-white font-light leading-snug"
                 style={{ fontFamily: '"Playfair Display", serif' }}
               >
-                Recommended <span className="block italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.2em', lineHeight: '0.8', marginLeft: '5%' }}>by Clients</span>
+                Recommended <span className="italic text-accent" style={{ fontFamily: '"Times New Roman", serif', fontSize: '1.1em' }}>by Clients</span>
               </h3>
               <p
-                className="text-[#E8E0D0]/60 leading-relaxed text-sm md:text-base tracking-wide"
-                style={{ fontFamily: 'Helvetica, Arial, sans-serif', fontWeight: 'regular' }}
+                className="text-[#E8E0D0]/70 leading-relaxed text-xs md:text-sm"
+                style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
               >
                 We do not measure success in footfall. We measure it in the groom who returns with his younger brother. Our work across Vizag speaks for itself — and our clients speak for us.
               </p>
@@ -217,22 +277,35 @@ export default function Home() {
         </div>
       </section>
 
-
-      <FadeIn>
-        <ProcessSteps />
-      </FadeIn>
+      <LuxuryDivider />
 
       <FadeIn>
         <Testimonials />
       </FadeIn>
 
+      <LuxuryDivider />
+
+      <FadeIn>
+        <ProcessSteps />
+      </FadeIn>
+
+      <LuxuryDivider />
+
       <FadeIn>
         <BlogPreview />
       </FadeIn>
 
+      <LuxuryDivider />
+
       <FadeIn>
         <FinalCTA />
       </FadeIn>
+
+      {/* FAQPage Schema — generates rich results in Google SERP for "MF Khan Vizag" queries */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
     </div>
   );
 }

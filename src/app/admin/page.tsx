@@ -8,10 +8,13 @@ export default function AdminDashboard() {
   
   const [isSaving, setIsSaving] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<'default' | 'name' | 'id' | 'images'>('default');
 
   // Drag and drop state
   const [isDragging, setIsDragging] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<{ done: number; total: number } | null>(null);
+  const [customImageUrl, setCustomImageUrl] = useState('');
   
   // Inquiries state
   const [inquiries, setInquiries] = useState<any[]>([]);
@@ -192,6 +195,55 @@ export default function AdminDashboard() {
     const [selected] = newImages.splice(index, 1);
     newImages.unshift(selected);
     setFormData(prev => ({ ...prev, images: newImages }));
+  };
+
+  // Move image left or right to reorder gallery angles
+  const moveImage = (index: number, direction: 'left' | 'right') => {
+    const targetIndex = direction === 'left' ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= formData.images.length) return;
+    const newImages = [...formData.images];
+    const temp = newImages[index];
+    newImages[index] = newImages[targetIndex];
+    newImages[targetIndex] = temp;
+    setFormData(prev => ({ ...prev, images: newImages }));
+  };
+
+  // Add custom image path or URL
+  const handleAddCustomImageUrl = () => {
+    if (!customImageUrl.trim()) return;
+    setFormData(prev => ({ ...prev, images: [...prev.images, customImageUrl.trim()] }));
+    setCustomImageUrl('');
+  };
+
+  // Quick remove angle directly from product list without full edit
+  const handleQuickRemoveAngle = async (product: any, imageIndexToRemove: number) => {
+    const currentImages = product.images && product.images.length > 0 ? product.images : (product.image ? [product.image] : []);
+    if (currentImages.length <= 1) {
+      alert("This piece only has 1 image. If you want to delete the whole piece, use the Delete button.");
+      return;
+    }
+    if (!confirm(`Remove angle image #${imageIndexToRemove + 1} from "${product.name}"?`)) return;
+    
+    const updatedImages = currentImages.filter((_: any, idx: number) => idx !== imageIndexToRemove);
+    try {
+      const res = await fetch(`/api/products/${product.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...product,
+          images: updatedImages,
+          image: updatedImages[0]
+        }),
+      });
+      if (res.ok) {
+        await fetchProducts();
+      } else {
+        alert("Failed to remove angle.");
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Error updating piece.");
+    }
   };
 
   // Drag and Drop Handlers
@@ -380,10 +432,36 @@ export default function AdminDashboard() {
     }
   };
 
-  const filteredProducts = products.filter(p => 
-    (p.id && p.id.toLowerCase().includes(searchTerm.toLowerCase())) ||
-    (p.name && p.name.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+  // Calculate count per category
+  const categoryCounts = categories.reduce((acc, cat) => {
+    acc[cat.id] = products.filter(p => p.categoryId === cat.id).length;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const filteredProducts = products
+    .filter(p => {
+      const matchesSearch = 
+        !searchTerm ||
+        (p.id && p.id.toLowerCase().includes(searchTerm.toLowerCase())) ||
+        (p.name && p.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+        (p.desc && p.desc.toLowerCase().includes(searchTerm.toLowerCase()));
+
+      const matchesCategory = 
+        selectedCategoryFilter === 'all' || 
+        p.categoryId === selectedCategoryFilter;
+
+      return matchesSearch && matchesCategory;
+    })
+    .sort((a, b) => {
+      if (sortBy === 'name') return (a.name || '').localeCompare(b.name || '');
+      if (sortBy === 'id') return (a.id || '').localeCompare(b.id || '', undefined, { numeric: true });
+      if (sortBy === 'images') {
+        const aCount = (a.images?.length || (a.image ? 1 : 0));
+        const bCount = (b.images?.length || (b.image ? 1 : 0));
+        return bCount - aCount;
+      }
+      return 0;
+    });
 
   return (
     <div className="pb-16">
@@ -395,7 +473,7 @@ export default function AdminDashboard() {
             activeTab === 'inventory' ? 'bg-accent text-black' : 'text-white/50 border border-white/20 hover:text-white hover:border-white/40'
           }`}
         >
-          Inventory
+          Inventory ({products.length})
         </button>
         <button
           onClick={() => setActiveTab('inquiries')}
@@ -426,234 +504,494 @@ export default function AdminDashboard() {
       {activeTab === 'inventory' && (
         <>
             {/* Product Form */}
-            <div className="bg-[#111] border border-white/10 p-8 mb-10">
-              <h2 className="text-2xl font-serif text-white mb-6">
-                {editingId ? 'Edit Piece' : 'Add New Piece'}
-              </h2>
+            <div className={`bg-[#111] border p-8 mb-10 transition-all ${editingId ? 'border-accent shadow-[0_0_25px_rgba(196,172,94,0.15)]' : 'border-white/10'}`}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/10 pb-4">
+                <div>
+                  <h2 className="text-2xl font-serif text-white flex items-center gap-3">
+                    {editingId ? (
+                      <>
+                        <span className="text-accent">Editing:</span>
+                        <span>{formData.name || 'Piece'}</span>
+                        <span className="text-xs font-mono uppercase bg-accent/20 text-accent px-2 py-0.5 rounded">ID: {formData.id}</span>
+                      </>
+                    ) : (
+                      'Add New Piece to Inventory'
+                    )}
+                  </h2>
+                  <p className="text-xs text-white/50 mt-1">
+                    {editingId 
+                      ? 'Update details, manage different angle photos, or reorder the cover image.' 
+                      : 'Upload new garment designs with multiple camera angles and custom style codes.'}
+                  </p>
+                </div>
+
+                {editingId && (
+                  <button 
+                    type="button" 
+                    onClick={() => { setEditingId(null); setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' }); }}
+                    className="text-xs uppercase tracking-widest text-white/70 hover:text-white px-4 py-2 border border-white/20 hover:border-white/40 self-start sm:self-auto"
+                  >
+                    Cancel Editing
+                  </button>
+                )}
+              </div>
+
               <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Unique Style Code</label>
-              <input 
-                type="text" 
-                value={formData.id} 
-                onChange={(e) => setFormData({...formData, id: e.target.value})}
-                placeholder="Leave blank to auto-generate consecutively"
-                className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent"
-              />
-              <p className="text-[10px] text-accent mt-1 tracking-wider uppercase">Blank = System generates next consecutive ID for category</p>
-            </div>
-            
-            <div>
-              <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Piece Name *</label>
-              <input 
-                type="text" 
-                required
-                value={formData.name} 
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent"
-              />
+                  <input 
+                    type="text" 
+                    value={formData.id} 
+                    onChange={(e) => setFormData({...formData, id: e.target.value})}
+                    placeholder="Leave blank to auto-generate consecutively"
+                    className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent"
+                  />
+                  <p className="text-[10px] text-accent mt-1 tracking-wider uppercase">Blank = System generates next consecutive ID for category</p>
+                </div>
+                
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Piece Name *</label>
+                  <input 
+                    type="text" 
+                    required
+                    value={formData.name} 
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent"
+                  />
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Category Page *</label>
+                  <select 
+                    required
+                    value={formData.categoryId} 
+                    onChange={(e) => setFormData({...formData, categoryId: e.target.value})}
+                    className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent"
+                  >
+                    {categories.map(c => <option key={`cat-${c.id}`} value={c.id}>{c.label}</option>)}
+                  </select>
+                </div>
+
+                {/* GALLERY & MULTIPLE ANGLES MANAGEMENT */}
+                <div className="md:col-span-2 bg-black/40 border border-white/10 p-6 rounded-sm space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                      <h3 className="text-sm font-semibold text-[#E8E0D0] uppercase tracking-wider flex items-center gap-2">
+                        <span>📸 Multi-Angle Gallery &amp; Images</span>
+                        <span className="bg-accent/20 text-accent text-xs px-2 py-0.5 rounded-full font-mono font-normal">
+                          {formData.images.length} Angle{formData.images.length === 1 ? '' : 's'}
+                        </span>
+                      </h3>
+                      <p className="text-[11px] text-white/50 mt-0.5">
+                        The first image is the <strong className="text-accent">Cover Thumbnail</strong>. Click "★ Set Cover" or use ⬅/➡ to reorder angles.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Thumbnail & Angles List */}
+                  {formData.images.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                      {formData.images.map((img, idx) => (
+                        <div
+                          key={idx}
+                          className={`relative group bg-[#111] border-2 rounded-sm overflow-hidden flex flex-col justify-between transition-all ${
+                            idx === 0
+                              ? 'border-accent shadow-[0_0_12px_rgba(180,145,60,0.35)]'
+                              : 'border-white/15 hover:border-white/40'
+                          }`}
+                        >
+                          {/* Image preview */}
+                          <div className="relative aspect-[3/4] w-full bg-black/50 overflow-hidden">
+                            {img.match(/\\.(mp4|mov|webm)$/i) || img.includes('/video/upload/') ? (
+                              <video
+                                src={img}
+                                className="w-full h-full object-cover block"
+                                muted
+                                loop
+                                playsInline
+                                onMouseEnter={(e) => e.currentTarget.play()}
+                                onMouseLeave={(e) => e.currentTarget.pause()}
+                              />
+                            ) : (
+                              <img
+                                src={img}
+                                alt={`Angle ${idx + 1}`}
+                                className="w-full h-full object-cover block"
+                              />
+                            )}
+
+                            {/* Badge */}
+                            <span className={`absolute top-2 left-2 text-[9px] uppercase font-bold px-1.5 py-0.5 rounded ${
+                              idx === 0 ? 'bg-accent text-black' : 'bg-black/80 text-white/80'
+                            }`}>
+                              {idx === 0 ? '★ Cover' : `Angle #${idx + 1}`}
+                            </span>
+
+                            {/* Quick delete button on top-right */}
+                            <button
+                              type="button"
+                              className="absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] shadow-lg transition-transform hover:scale-110"
+                              onClick={() => removeImage(idx)}
+                              title="Delete this angle"
+                            >
+                              ✕
+                            </button>
+                          </div>
+
+                          {/* Control Buttons under each thumbnail */}
+                          <div className="p-2 bg-[#181818] border-t border-white/10 flex items-center justify-between text-[10px] gap-1">
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={idx === 0}
+                                onClick={() => moveImage(idx, 'left')}
+                                className="px-1.5 py-1 bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-white rounded"
+                                title="Move angle left"
+                              >
+                                ⬅
+                              </button>
+                              <button
+                                type="button"
+                                disabled={idx === formData.images.length - 1}
+                                onClick={() => moveImage(idx, 'right')}
+                                className="px-1.5 py-1 bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-white rounded"
+                                title="Move angle right"
+                              >
+                                ➡
+                              </button>
+                            </div>
+
+                            {idx !== 0 && (
+                              <button
+                                type="button"
+                                onClick={() => setAsCover(idx)}
+                                className="text-[9px] uppercase tracking-wider text-accent hover:underline font-bold"
+                              >
+                                Set Cover
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="py-6 text-center text-white/40 text-xs border border-dashed border-white/15 rounded">
+                      No angle photos uploaded yet. Use the upload box below to add outfit photos.
+                    </div>
+                  )}
+
+                  {/* Add URL / Path directly */}
+                  <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/10">
+                    <input
+                      type="text"
+                      placeholder="Or enter direct image path / URL (e.g. /images/indo-western/photo.jpg)..."
+                      value={customImageUrl}
+                      onChange={(e) => setCustomImageUrl(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddCustomImageUrl(); } }}
+                      className="flex-1 bg-black border border-white/20 text-white text-xs p-2.5 outline-none focus:border-accent"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddCustomImageUrl}
+                      disabled={!customImageUrl.trim()}
+                      className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      + Add Angle
+                    </button>
+                  </div>
+
+                  {/* DRAG AND DROP MULTIPLE IMAGES UPLOAD */}
+                  <div 
+                    className={`w-full border-2 border-dashed p-8 text-center cursor-pointer transition-colors rounded-sm ${isDragging ? 'border-accent bg-accent/5' : 'border-white/20 hover:border-white/50 bg-black/60'}`}
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <input 
+                       type="file" 
+                       multiple
+                       ref={fileInputRef} 
+                       className="hidden" 
+                       accept="image/*, video/*" 
+                       onChange={handleFileInput}
+                    />
+                    {uploadProgress ? (
+                       <div className="space-y-3">
+                         <p className="text-accent animate-pulse text-sm">Compressing &amp; uploading...</p>
+                         <div className="w-full max-w-xs mx-auto bg-white/10 rounded-full h-1.5">
+                           <div
+                             className="bg-accent h-1.5 rounded-full transition-all duration-300"
+                             style={{ width: `${Math.round((uploadProgress.done / uploadProgress.total) * 100)}%` }}
+                           />
+                         </div>
+                         <p className="text-xs text-white/40 uppercase tracking-widest">
+                           {uploadProgress.done} / {uploadProgress.total} uploaded
+                         </p>
+                       </div>
+                    ) : (
+                      <div className="space-y-2">
+                        <div className="text-2xl text-white/40">📤</div>
+                        <p className="text-white/80 text-xs">Drag &amp; Drop additional photos or <span className="text-accent underline font-semibold">Browse Files</span></p>
+                        <p className="text-[10px] text-white/40 uppercase tracking-widest">Upload multiple angles simultaneously · Auto-compressed for high speed</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Short Description</label>
+                  <textarea 
+                    rows={3}
+                    value={formData.desc} 
+                    onChange={(e) => setFormData({...formData, desc: e.target.value})}
+                    className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent resize-none"
+                  />
+                </div>
+
+                <div className="md:col-span-2 flex justify-end gap-4 mt-2">
+                  {editingId && (
+                    <button 
+                      type="button" 
+                      onClick={() => { setEditingId(null); setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' }); }}
+                      className="px-6 py-3 border border-white/20 text-white hover:bg-white/5 transition flex-1 md:flex-none uppercase text-xs tracking-wider"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
+                  <button 
+                    type="submit" 
+                    disabled={isSaving || !!uploadProgress || formData.images.length === 0} 
+                    className="hero-btn-secondary flex-1 md:flex-none disabled:opacity-50 disabled:cursor-not-allowed text-xs tracking-wider"
+                  >
+                    {isSaving ? (editingId ? 'Updating...' : 'Uploading...') : (editingId ? 'Save & Update Piece' : 'Upload Piece to Collection')}
+                  </button>
+                </div>
+              </form>
             </div>
 
-            <div className="md:col-span-2">
-              <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Category Page *</label>
-              <select 
-                required
-                value={formData.categoryId} 
-                onChange={(e) => setFormData({...formData, categoryId: e.target.value})}
-                className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent"
-              >
-                {categories.map(c => <option key={`cat-${c.id}`} value={c.id}>{c.label}</option>)}
-              </select>
-            </div>
-
-            {/* DRAG AND DROP MULTIPLE IMAGES UPLOAD */}
-            <div className="md:col-span-2">
-              <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Gallery Media (Up to 4 recommended) *</label>
-              
-              <div 
-                className={`w-full border-2 border-dashed p-10 text-center cursor-pointer transition-colors ${isDragging ? 'border-accent bg-accent/5' : 'border-white/20 hover:border-white/50 bg-black'}`}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-              >
-                <input 
-                   type="file" 
-                   multiple
-                   ref={fileInputRef} 
-                   className="hidden" 
-                   accept="image/*, video/*" 
-                   onChange={handleFileInput}
-                />
-                                {uploadProgress ? (
-                   <div className="space-y-3">
-                     <p className="text-accent animate-pulse text-sm">Compressing & uploading...</p>
-                     <div className="w-full max-w-xs mx-auto bg-white/10 rounded-full h-1.5">
-                       <div
-                         className="bg-accent h-1.5 rounded-full transition-all duration-300"
-                         style={{ width: `${Math.round((uploadProgress.done / uploadProgress.total) * 100)}%` }}
-                       />
-                     </div>
-                     <p className="text-xs text-white/40 uppercase tracking-widest">
-                       {uploadProgress.done} / {uploadProgress.total} uploaded
-                     </p>
-                   </div>
-                 ) : (
-                   <div className="space-y-3">
-                     <div className="text-4xl text-white/20">📷</div>
-                     <p className="text-white/70">Drag & Drop multiple images or videos here or <span className="text-accent underline">Browse</span></p>
-                     <p className="text-xs text-white/40 uppercase tracking-widest">Supports JPG, PNG, WEBP, MP4, MOV · Auto-optimized before upload</p>
-                   </div>
-                 )}
-              </div>
-              
-              {/* Thumbnail Picker Grid */}
-              {formData.images.length > 0 && (
-                <div className="mt-5">
-                  <p className="text-[10px] uppercase tracking-widest text-white/40 mb-3">
-                    Click any image to set it as the <span className="text-accent">thumbnail cover</span>
-                  </p>
-                  <div className="flex flex-wrap gap-4">
-                    {formData.images.map((img, idx) => (
-                      <div
-                        key={idx}
-                        className={`relative group cursor-pointer border-2 transition-all duration-200 ${
-                          idx === 0
-                            ? 'border-accent shadow-[0_0_12px_rgba(180,145,60,0.4)]'
-                            : 'border-white/10 hover:border-white/40'
-                        }`}
-                        onClick={() => setAsCover(idx)}
-                        title={idx === 0 ? 'Current thumbnail' : 'Click to set as thumbnail'}
-                      >
-                        {img.match(/\\.(mp4|mov|webm)$/i) || img.includes('/video/upload/') ? (
-                          <video
-                            src={img}
-                            className="h-32 w-24 object-cover block bg-black/50"
-                            muted
-                            loop
-                            playsInline
-                            onMouseEnter={(e) => e.currentTarget.play()}
-                            onMouseLeave={(e) => e.currentTarget.pause()}
-                          />
-                        ) : (
-                          <img
-                            src={img}
-                            alt={`Image ${idx + 1}`}
-                            className="h-32 w-24 object-cover block"
-                          />
-                        )}
-                        {/* Remove button */}
-                        <button
-                          type="button"
-                          className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 z-10"
-                          onClick={(e) => { e.stopPropagation(); removeImage(idx); }}
-                          title="Remove"
+            {/* PRODUCT LIST & INVENTORY MANAGEMENT WITH CATEGORY FILTER */}
+            <div className="space-y-6">
+              {/* Header & Controls */}
+              <div className="bg-[#111] border border-white/10 p-6 space-y-5">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                  <div>
+                    <h2 className="text-2xl font-serif text-[#E8E0D0]">Manage Existing Inventory</h2>
+                    <p className="text-xs text-white/50 mt-1">
+                      Showing <strong className="text-accent">{filteredProducts.length}</strong> of {products.length} total pieces in catalog
+                    </p>
+                  </div>
+                  
+                  {/* Search Bar and Sort */}
+                  <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                    <div className="relative flex-1 sm:w-72">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                         <span className="text-white/30 text-xs">🔍</span>
+                      </div>
+                      <input 
+                        type="text" 
+                        placeholder="Search ID, name, desc..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="w-full bg-black border border-white/20 text-white text-xs py-2.5 pl-8 pr-4 outline-none focus:border-accent"
+                      />
+                      {searchTerm && (
+                        <button 
+                          onClick={() => setSearchTerm('')}
+                          className="absolute inset-y-0 right-0 pr-3 flex items-center text-white/40 hover:text-white text-xs"
                         >
                           ✕
                         </button>
-                        {/* Badge */}
-                        {idx === 0 ? (
-                          <span className="absolute bottom-0 left-0 right-0 bg-accent text-black text-[8px] uppercase font-bold text-center py-1 tracking-wider">
-                            ★ Cover
-                          </span>
-                        ) : (
-                          <span className="absolute bottom-0 left-0 right-0 bg-black/80 text-white/60 text-[8px] uppercase font-bold text-center py-1 tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
-                            Set as Cover
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Short Description</label>
-              <textarea 
-                rows={3}
-                value={formData.desc} 
-                onChange={(e) => setFormData({...formData, desc: e.target.value})}
-                className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent resize-none"
-              />
-            </div>
-
-            <div className="md:col-span-2 flex justify-end gap-4 mt-4">
-              {editingId && (
-                <button 
-                  type="button" 
-                  onClick={() => { setEditingId(null); setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' }); }}
-                  className="px-6 py-3 border border-white/20 text-white hover:bg-white/5 transition flex-1 md:flex-none"
-                >
-                  Cancel Edit
-                </button>
-              )}
-              <button 
-                type="submit" 
-                disabled={isSaving || !!uploadProgress || formData.images.length === 0} 
-                className="hero-btn-secondary flex-1 md:flex-none disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSaving ? (editingId ? 'Updating...' : 'Uploading...') : (editingId ? 'Update Piece' : 'Upload Piece')}
-              </button>
-            </div>
-          </form>
-        </div>
-
-        {/* Product List Header with Search Bar */}
-        <div className="space-y-6">
-          <div className="flex flex-col md:flex-row justify-between items-end border-b border-white/10 pb-4 gap-6">
-            <h2 className="text-2xl font-serif text-[#E8E0D0] whitespace-nowrap">Manage Existing Inventory</h2>
-            
-            <div className="relative w-full md:w-96">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                 <span className="text-white/30">🔍</span>
-              </div>
-              <input 
-                type="text" 
-                placeholder="Search by Unique ID or Piece Name..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-[#111] border border-white/20 text-white py-2 pl-10 pr-4 outline-none focus:border-accent"
-              />
-            </div>
-          </div>
-          
-          {loading ? (
-             <p className="text-accent italic">Loading database...</p>
-          ) : (
-            <div className="grid grid-cols-1 gap-4">
-              {filteredProducts.map((product, idx) => {
-                const previewImg = product.images && product.images.length > 0 ? product.images[0] : (product.image || '');
-                return (
-                <div key={product.id ? `prod-${product.id}-${idx}` : `prod-idx-${idx}`} className="bg-[#111] border border-white/5 p-4 flex flex-col md:flex-row items-center gap-6 justify-between hover:border-white/20 transition-colors">
-                  <div className="flex items-center gap-6 w-full md:w-auto">
-                    {previewImg.match(/\\.(mp4|mov|webm)$/i) || previewImg.includes('/video/upload/') ? (
-                      <video src={previewImg} className="w-16 h-20 object-cover bg-black" muted loop playsInline onMouseEnter={(e) => e.currentTarget.play()} onMouseLeave={(e) => e.currentTarget.pause()} />
-                    ) : (
-                      <img src={previewImg} className="w-16 h-20 object-cover bg-black" alt={product.name} />
-                    )}
-                    <div>
-                      <h3 className="text-white font-medium">{product.name}</h3>
-                      <p className="text-xs text-white/50">{categories.find(c => c.id === product.categoryId)?.label}</p>
-                      <p className="text-[10px] text-accent mt-1 tracking-widest uppercase">ID: {product.id} • {product.images?.length || 1} Image(s)</p>
+                      )}
                     </div>
-                  </div>
-                  
-                  <div className="flex gap-4 w-full md:w-auto mt-4 md:mt-0">
-                    <button onClick={() => handleEdit(product)} className="text-xs uppercase tracking-widest text-[#E8E0D0] hover:text-white px-4 py-2 bg-white/5 flex-1 md:flex-none">Edit</button>
-                    <button onClick={() => handleDelete(product.id)} className="text-xs uppercase tracking-widest text-red-400 hover:text-red-300 px-4 py-2 bg-white/5 flex-1 md:flex-none">Delete</button>
+
+                    <select
+                      value={sortBy}
+                      onChange={(e: any) => setSortBy(e.target.value)}
+                      className="bg-black border border-white/20 text-white text-xs py-2.5 px-3 outline-none focus:border-accent"
+                    >
+                      <option value="default">Default Order</option>
+                      <option value="name">Sort: Name (A-Z)</option>
+                      <option value="id">Sort: Style Code</option>
+                      <option value="images">Sort: Most Photos First</option>
+                    </select>
                   </div>
                 </div>
-              )})}
+
+                {/* CATEGORY FILTER BUTTONS & PILLS */}
+                <div className="space-y-2">
+                  <span className="text-[10px] uppercase tracking-widest text-white/40 block">Filter by Category:</span>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => setSelectedCategoryFilter('all')}
+                      className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider font-semibold transition-colors flex items-center gap-1.5 ${
+                        selectedCategoryFilter === 'all'
+                          ? 'bg-accent text-black font-bold shadow-[0_0_10px_rgba(196,172,94,0.3)]'
+                          : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
+                      }`}
+                    >
+                      <span>All Pieces</span>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${selectedCategoryFilter === 'all' ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
+                        {products.length}
+                      </span>
+                    </button>
+
+                    {categories.map((c) => {
+                      const count = categoryCounts[c.id] || 0;
+                      const isSelected = selectedCategoryFilter === c.id;
+                      return (
+                        <button
+                          key={`filter-${c.id}`}
+                          onClick={() => setSelectedCategoryFilter(c.id)}
+                          className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+                            isSelected
+                              ? 'bg-accent text-black font-bold shadow-[0_0_10px_rgba(196,172,94,0.3)]'
+                              : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
+                          }`}
+                        >
+                          <span>{c.label.replace(' > ', ' ')}</span>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
+                            {count}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
               
-              {filteredProducts.length === 0 && (
-                <p className="text-white/50 text-sm py-8 text-center bg-[#111] border border-white/5">
-                  {searchTerm ? 'No pieces found matching your search.' : 'No pieces found in the database.'}
-                </p>
+              {/* Product Cards List with All Angles Preview */}
+              {loading ? (
+                 <p className="text-accent italic py-8 text-center animate-pulse">Loading database...</p>
+              ) : (
+                <div className="grid grid-cols-1 gap-4">
+                  {filteredProducts.map((product, idx) => {
+                    const productImages = product.images && product.images.length > 0 
+                      ? product.images 
+                      : (product.image ? [product.image] : []);
+                    const coverImg = productImages[0] || '';
+
+                    return (
+                      <div 
+                        key={product.id ? `prod-${product.id}-${idx}` : `prod-idx-${idx}`} 
+                        className={`bg-[#111] border p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 transition-all rounded-sm ${
+                          editingId === product.id ? 'border-accent bg-accent/[0.03]' : 'border-white/10 hover:border-white/25'
+                        }`}
+                      >
+                        {/* Left Info & Images */}
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 w-full lg:w-auto">
+                          {/* Cover Photo */}
+                          <div className="relative shrink-0 w-20 h-28 bg-black rounded overflow-hidden border border-white/15 shadow">
+                            {coverImg.match(/\\.(mp4|mov|webm)$/i) || coverImg.includes('/video/upload/') ? (
+                              <video src={coverImg} className="w-full h-full object-cover" muted loop playsInline />
+                            ) : (
+                              <img src={coverImg} className="w-full h-full object-cover" alt={product.name} />
+                            )}
+                            <span className="absolute bottom-0 left-0 right-0 bg-accent text-black text-[8px] font-bold uppercase text-center py-0.5">
+                              ★ Cover
+                            </span>
+                          </div>
+
+                          {/* Piece Metadata */}
+                          <div className="space-y-1.5 max-w-md">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="text-white font-serif text-lg leading-tight">{product.name}</h3>
+                              <span className="text-[10px] font-mono bg-accent/15 text-accent px-2 py-0.5 rounded font-bold uppercase">
+                                ID: MFK-{product.id}
+                              </span>
+                            </div>
+                            <p className="text-xs text-accent/80 font-medium">
+                              {categories.find(c => c.id === product.categoryId)?.label || product.categoryId}
+                            </p>
+                            {product.desc && (
+                              <p className="text-xs text-white/50 line-clamp-2 leading-relaxed">
+                                {product.desc}
+                              </p>
+                            )}
+
+                            {/* MULTI-ANGLE THUMBNAILS STRIP */}
+                            <div className="pt-2">
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mr-1">
+                                  {productImages.length} Angle{productImages.length === 1 ? '' : 's'}:
+                                </span>
+                                {productImages.map((angleImg: string, aIdx: number) => (
+                                  <div 
+                                    key={aIdx} 
+                                    className={`relative group/angle w-9 h-12 rounded overflow-hidden border ${
+                                      aIdx === 0 ? 'border-accent' : 'border-white/20'
+                                    }`}
+                                    title={`Angle #${aIdx + 1}`}
+                                  >
+                                    <img src={angleImg} alt={`Angle ${aIdx + 1}`} className="w-full h-full object-cover" />
+                                    {/* Delete angle directly if > 1 angle */}
+                                    {productImages.length > 1 && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleQuickRemoveAngle(product, aIdx)}
+                                        className="absolute inset-0 bg-red-900/80 text-white text-[9px] flex items-center justify-center opacity-0 group-hover/angle:opacity-100 transition-opacity font-bold"
+                                        title="Click to remove this angle"
+                                      >
+                                        ✕
+                                      </button>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Action Buttons */}
+                        <div className="flex sm:flex-row lg:flex-col gap-2.5 w-full lg:w-36 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/10">
+                          <button 
+                            onClick={() => handleEdit(product)} 
+                            className={`text-xs uppercase tracking-widest px-4 py-2.5 transition flex-1 text-center font-bold ${
+                              editingId === product.id 
+                                ? 'bg-accent text-black shadow' 
+                                : 'bg-white/10 text-white hover:bg-accent hover:text-black'
+                            }`}
+                          >
+                            {editingId === product.id ? 'Editing Now' : 'Edit & Angles'}
+                          </button>
+
+                          <a
+                            href={`/collection/${product.id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[10px] uppercase tracking-widest text-white/60 hover:text-white px-3 py-2 border border-white/10 hover:border-white/30 text-center flex-1 transition"
+                          >
+                            View Live ↗
+                          </a>
+
+                          <button 
+                            onClick={() => handleDelete(product.id)} 
+                            className="text-[10px] uppercase tracking-widest text-red-400 hover:text-red-300 px-3 py-2 bg-red-950/30 hover:bg-red-950/60 border border-red-900/30 flex-1 transition text-center"
+                          >
+                            Delete Piece
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  
+                  {filteredProducts.length === 0 && (
+                    <div className="text-white/50 text-sm py-12 text-center bg-[#111] border border-white/10 rounded space-y-3">
+                      <p className="text-lg text-white/80">No pieces found matching the filter.</p>
+                      <p className="text-xs text-white/40">
+                        {searchTerm ? `No results for "${searchTerm}" in selected category.` : 'Category is currently empty.'}
+                      </p>
+                      <button
+                        onClick={() => { setSelectedCategoryFilter('all'); setSearchTerm(''); }}
+                        className="px-4 py-2 bg-accent text-black text-xs uppercase tracking-wider font-bold"
+                      >
+                        Reset All Filters
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </div>
         </>)}
 
         {activeTab === 'inquiries' && (

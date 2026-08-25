@@ -7,10 +7,10 @@ import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.mfkhaninternational.com'),
-  applicationName: 'MF.Khan International',
+  applicationName: 'MF.Khan Vizag',
   title: {
     default: 'MF.Khan International | Wedding Suits & Sherwanis, Vizag',
-    template: 'MF.Khan | %s'
+    template: '%s'
   },
   description: 'MF.Khan International — Vizag\'s most trusted destination for luxury wedding suits, designer sherwanis, and bespoke tailoring since 1940. Founded by Mohammed Faizulla Khan. Visit our 9,000 sq ft flagship at Rednam Gardens, Visakhapatnam.',
   keywords: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: 'MF.Khan International | Luxury Menswear & Wedding Tailoring Since 1940',
     description: 'MF.Khan International — Vizag\'s largest menswear destination since 1940. Bespoke wedding suits, designer sherwanis, and tuxedos at Rednam Gardens, Visakhapatnam.',
     url: 'https://www.mfkhaninternational.com',
-    siteName: 'MF.Khan International',
+    siteName: 'MF.Khan Vizag',
     images: [
       {
         url: '/og-image.jpg',
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     images: ['/og-image.jpg'],
   },
   appleWebApp: {
-    title: 'MF.Khan International',
+    title: 'MF.Khan Vizag',
     statusBarStyle: 'black-translucent',
   },
   verification: {
@@ -134,7 +134,7 @@ export default function RootLayout({
                 "hasMap": "https://maps.app.goo.gl/CvW6fPhqtD71xzRN8",
                 "openingHoursSpecification": {
                   "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                   "opens": "10:00",
                   "closes": "21:30"
                 },
@@ -166,6 +166,8 @@ export default function RootLayout({
                   "https://share.google/s9jqHFoARC3iieIYi",
                   "https://www.justdial.com/Visakhapatnam/M-F-Khan-Tailors-Near-Police-Mess-Rednam-Gardens/0891P891STD12502"
                 ],
+                "currenciesAccepted": "INR",
+                "paymentAccepted": "Cash, Credit Card, UPI, Net Banking",
                 "knowsAbout": [
                   "Wedding suits Visakhapatnam",
                   "Designer Sherwanis Vizag",
@@ -173,8 +175,22 @@ export default function RootLayout({
                   "Luxury menswear Visakhapatnam",
                   "Indo-Western wear Vizag",
                   "Tuxedo tailoring Vizag",
-                  "Custom wedding attire Andhra Pradesh"
-                ]
+                  "Custom wedding attire Andhra Pradesh",
+                  "Pattu Dhoti and Kurta Vizag",
+                  "Jodhpuri Royal Suits Visakhapatnam",
+                  "Raymond and Siyaram Luxury Fabrics Vizag"
+                ],
+                "hasOfferCatalog": {
+                  "@type": "OfferCatalog",
+                  "name": "Men's Luxury & Wedding Collection",
+                  "itemListElement": [
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bespoke Wedding Suits & Tuxedos" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hand-Embroidered Royal Sherwanis" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Indo-Western & Fusion Ceremonial Wear" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Tailored Business Suits & Blazers" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "South Indian Pattu-Dhoti Ceremonial Sets" } }
+                  ]
+                }
               },
               {
                 "@context": "https://schema.org",
