@@ -61,20 +61,9 @@ export function Hero() {
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 pt-16 sm:pt-20 md:pt-48">
         {isReady && (
           <>
-            {/* H1 — visible brand name for SEO & design. Appears above the tagline. */}
-            <h1
-              style={{
-                fontFamily: '"Cinzel", serif',
-                fontSize: 'clamp(11px, 1.4vw, 16px)',
-                letterSpacing: '0.55em',
-                fontWeight: 400,
-                textTransform: 'uppercase',
-                color: 'hsl(var(--accent))',
-                marginBottom: '1.5rem',
-                opacity: 0.9,
-              }}
-            >
-              MF.Khan Vizag
+            {/* ── Semantic H1 for Search Engines (Invisible visually, 100% indexed by Google) ── */}
+            <h1 className="sr-only">
+              MF.Khan Vizag — Luxury Wedding Suits, Designer Sherwanis &amp; Bespoke Tailoring Visakhapatnam
             </h1>
 
             <h2 className="mb-0" style={{ lineHeight: 1.05 }}>
