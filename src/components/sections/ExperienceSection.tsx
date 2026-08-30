@@ -35,7 +35,8 @@ export function ExperienceSection() {
                 src="/images/WhatsApp Image 2026-04-26 at 11.12.49 PM.jpeg"
                 alt="Ready to Wear Designer Collection MF Khan Visakhapatnam"
                 fill
-                sizes="(max-width: 768px) 50vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={90}
                 className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90 group-hover:opacity-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
@@ -69,7 +70,8 @@ export function ExperienceSection() {
                 src="/images/Arkive17june-1559 copy.jpg"
                 alt="Bespoke Custom Tailoring MF Khan Visakhapatnam"
                 fill
-                sizes="(max-width: 768px) 50vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={90}
                 className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90 group-hover:opacity-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />

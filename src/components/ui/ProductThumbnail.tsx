@@ -10,9 +10,17 @@ interface ProductThumbnailProps {
   };
   fill?: boolean;
   className?: string;
+  sizes?: string;
+  priority?: boolean;
 }
 
-export function ProductThumbnail({ item, fill = true, className = "" }: ProductThumbnailProps) {
+export function ProductThumbnail({ 
+  item, 
+  fill = true, 
+  className = "",
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
+  priority = false
+}: ProductThumbnailProps) {
   const previewImg = item.images && item.images.length > 0 ? item.images[0] : item.image;
   const isVideo = previewImg?.match(/\.(mp4|mov|webm)$/i) || previewImg?.includes('/video/upload/');
 
@@ -35,6 +43,9 @@ export function ProductThumbnail({ item, fill = true, className = "" }: ProductT
       src={previewImg || '/placeholder.png'}
       alt={item.name || 'Product Image'}
       fill={fill}
+      sizes={fill ? sizes : undefined}
+      priority={priority}
+      quality={90}
       className={`object-cover ${className}`}
     />
   );

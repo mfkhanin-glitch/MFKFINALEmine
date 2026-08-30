@@ -399,12 +399,12 @@
     {
       "id": "1301",
       "categoryId": "wedding/jodhpuri-suits",
-      "name": "Jodhpuri Suit No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
+      "name": "Sapphire Sovereign Velvet Jodhpuri",
+      "desc": "Royal sapphire blue velvet bandhgala Jodhpuri jacket adorned with sunburst crystal and zardozi embellishments across the shoulders and collar, finished with metallic buttons.",
+      "image": "/images/jodhpuri-suits-cover.jpg",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
+        "/images/jodhpuri-suits-cover.jpg"
       ]
     },
     {
@@ -2314,14 +2314,14 @@
     {
       "id": "1101",
       "categoryId": "wedding/indo-western",
-      "name": "Emerald Garden",
-      "desc": "Sage green luxury embroidered Indo-Western ensemble featuring a regal motif waistcoat, raw silk kurta, and tailored trousers. Perfect for morning ceremonies and Sangeet celebrations.",
-      "image": "/images/indo-western/mf-khan-sage-imperial-waistcoat-indo-western-vizag.jpg",
+      "name": "Emerald Garden Velvet Indo-Western",
+      "desc": "Emerald green luxury velvet Indo-Western jacket with metallic silver embroidery, mandarin collar, and tailored trousers. Perfect for Sangeet, cocktails, and wedding celebrations.",
+      "image": "/images/indo-western-cover.jpg",
       "images": [
-        "/images/indo-western/mf-khan-sage-imperial-waistcoat-indo-western-vizag.jpg"
+        "/images/indo-western-cover.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-31T00:00:00.000Z"
     },
     {
       "id": "1102",

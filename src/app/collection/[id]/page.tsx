@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { ProductDetailsMain } from '@/components/sections/ProductDetailsMain';
 import { extractIdFromSlug, generateProductSlug } from '@/lib/utils';
+import { getLocalProducts } from '@/lib/products-store';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -12,11 +13,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = extractIdFromSlug(slug);
 
   try {
-    // We fetch from the internal API during build/request
-    // Note: In production build, fetching from relative URL might fail,
-    // so it's safer to use the base URL if available.
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.mfkhaninternational.com'}/api/products`);
-    const products = await res.json();
+    let products: any[] = [];
+    try {
+      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      if (baseUrl) {
+        const res = await fetch(`${baseUrl}/api/products`, { next: { revalidate: 60 } });
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json)) products = json;
+        }
+      }
+    } catch {}
+
+    if (products.length === 0) {
+      products = getLocalProducts();
+    }
+
     const product = products.find((p: any) => String(p.id) === id);
 
     if (!product) return { title: 'Product Not Found | MF Khan International' };

@@ -1,36 +1,31 @@
 "use client";
 import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useCollectionProducts, useCategoryInfo } from '@/hooks/useCollectionProducts';
+import { ProductThumbnail } from '@/components/ui/ProductThumbnail';
 import { generateProductSlug } from '@/lib/utils';
 
 export default function FormalShirtsPage() {
-  const [items, setItems] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-     fetch(`/api/products?category=${encodeURIComponent('formals/shirts')}`)
-        .then(res => res.json())
-        .then(data => {
-           setItems(data);
-           setLoading(false);
-        });
-  }, []);
+  const { items, loading } = useCollectionProducts('formals/shirts');
+  const cat = useCategoryInfo('formals/shirts');
 
   return (
     <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09] relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <FadeIn className="text-center space-y-2 mb-8 md:mb-12 max-w-4xl mx-auto">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-widest">Formal Business Shirts</h1>
-          <p className="text-lg text-accent font-serif italic">Impeccable crispness for the boardroom.</p>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-widest">
+            {cat?.title || 'Bespoke Formal Shirts'}
+          </h1>
+          <p className="text-lg text-accent font-serif italic">
+            {cat?.subtitle || 'Pure Egyptian and Giza cotton tailored to precision.'}
+          </p>
         </FadeIn>
 
         <p className="sr-only">
           Two-fold cottons, precision collars, and single-needle stitching for lasting elegance.
         </p>
 
-        {loading ? (
+        {loading && items.length === 0 ? (
            <div className="flex justify-center items-center h-64">
               <p className="text-accent text-sm tracking-widest uppercase animate-pulse">Loading Collection...</p>
            </div>
@@ -43,7 +38,7 @@ export default function FormalShirtsPage() {
                   className="flex flex-col group cursor-pointer"
                 >
                   <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#111] mb-4">
-                    <Image src={item.image} alt={item.name} fill className="object-cover opacity-100 group-hover:scale-105 transition-all duration-700" />
+                    <ProductThumbnail item={item} priority={idx < 4} className="opacity-100 group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                       <span className="text-white border border-white/50 bg-black/40 backdrop-blur-sm px-6 py-2 text-xs uppercase tracking-[0.2em]">View Details</span>
                     </div>

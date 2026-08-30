@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 import { generateProductSlug } from '@/lib/utils';
+import { PrimaryBrandLogo } from '@/components/brand/PrimaryBrandLogo';
+import { safeSessionStorage } from '@/lib/safeStorage';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,32 +26,13 @@ export function Header() {
 
   const pathname = usePathname();
   const { items } = useWishlist();
-  const logoVideoRef = useRef<HTMLVideoElement>(null);
-  const [shouldPlayLogo, setShouldPlayLogo] = useState(pathname !== '/');
 
   // Automatically close mobile menu whenever route/pathname changes
   useEffect(() => {
     setMobileMenuOpen(false);
-    if (pathname === '/') {
-      setShouldPlayLogo(typeof window !== 'undefined' && window.scrollY > 400);
-    } else {
-      setShouldPlayLogo(true);
-    }
   }, [pathname]);
 
-  // Handle logo video play/pause
-  useEffect(() => {
-    if (logoVideoRef.current) {
-      if (shouldPlayLogo) {
-        logoVideoRef.current.play().catch(() => {});
-      } else {
-        logoVideoRef.current.pause();
-        logoVideoRef.current.currentTime = 0;
-      }
-    }
-  }, [shouldPlayLogo]);
-
-  // Directional scroll effect & logo play trigger
+  // Directional scroll effect
   useEffect(() => {
     const isHomePage = pathname === '/';
     const handleScroll = () => {
@@ -57,10 +40,7 @@ export function Header() {
       
       if (isHomePage) {
         setIsHeaderVisible(true);
-        // Play logo once scrolled through hero video into "Since 1940" section (scrollY > 400)
-        setShouldPlayLogo(currentScrollY > 400);
       } else {
-        setShouldPlayLogo(true);
         if (currentScrollY < 60) {
           setIsHeaderVisible(true);
         } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
@@ -104,14 +84,18 @@ export function Header() {
     window.addEventListener('loadingComplete', handleLoadingComplete);
 
     // Initial check if already loaded
-    if (sessionStorage.getItem("mfk_loaded_v4")) {
+    if (safeSessionStorage.getItem("mfk_loaded_v4")) {
       setIsVisible(true);
     }
 
     // Fetch products for ID searching
     fetch('/api/products')
       .then(res => res.json())
-      .then(data => setProducts(data))
+      .then(data => {
+        if (Array.isArray(data)) {
+          setProducts(data);
+        }
+      })
       .catch(() => { });
 
     return () => {
@@ -178,7 +162,7 @@ export function Header() {
         )}
       >
         <div
-          className="mx-auto w-full transition-all duration-500 pointer-events-auto flex items-center justify-between max-w-6xl bg-black/90 backdrop-blur-3xl border border-white/10 py-2 px-6 md:px-8 shadow-2xl rounded-full"
+          className="mx-auto w-full transition-all duration-500 pointer-events-auto flex items-center justify-between max-w-6xl bg-black/90 backdrop-blur-3xl border border-white/10 py-3 md:py-3.5 px-6 md:px-8 shadow-2xl rounded-full"
         >
           {/* Left Links */}
           <div className="flex-1 flex justify-start items-center">
@@ -219,19 +203,10 @@ export function Header() {
           {/* Center Logo Stack */}
           <Link 
             href="/" 
-            className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex flex-col items-center flex-shrink-0 group md:mx-8 transition-all duration-500"
+            className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center justify-center flex-shrink-0 px-2 sm:px-4 md:px-8 py-1 transition-opacity duration-300 hover:opacity-95"
+            aria-label="MF.Khan International Home"
           >
-            <div className="relative transition-all duration-500 group-hover:scale-105 rounded-full overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center bg-black h-[96px] w-[96px] md:h-[102px] md:w-[102px]">
-              <video
-                ref={logoVideoRef}
-                src="/images/logoloop.mp4#t=0.001"
-                loop
-                muted
-                playsInline
-                preload="auto"
-                className="w-full h-full object-cover scale-125 bg-black pointer-events-none"
-              />
-            </div>
+            <PrimaryBrandLogo />
           </Link>
 
           {/* Right Links */}

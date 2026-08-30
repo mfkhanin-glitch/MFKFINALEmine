@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { safeSessionStorage } from "@/lib/safeStorage";
 
 /**
  * @file LoadingScreen.tsx
@@ -16,7 +17,7 @@ export function LoadingScreen() {
 
   useEffect(() => {
     // Skip loader if already seen in this session
-    const hasLoaded = sessionStorage.getItem("mfk_loaded_v4");
+    const hasLoaded = safeSessionStorage.getItem("mfk_loaded_v4");
     if (hasLoaded) {
       setLoading(false);
       window.dispatchEvent(new Event('loadingComplete'));
@@ -36,7 +37,7 @@ export function LoadingScreen() {
       // Final Transition out
       await new Promise(resolve => setTimeout(resolve, 600));
       setLoading(false);
-      sessionStorage.setItem("mfk_loaded_v4", "true");
+      safeSessionStorage.setItem("mfk_loaded_v4", "true");
       window.dispatchEvent(new Event('loadingComplete'));
     };
 

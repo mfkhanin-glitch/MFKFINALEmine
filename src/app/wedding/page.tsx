@@ -3,6 +3,7 @@ import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from "@/lib/utils";
+import { getLocalCategories } from '@/lib/categories-store';
 
 export const metadata: Metadata = {
   title: 'MF.Khan | Wedding Collection, Vizag',
@@ -26,6 +27,15 @@ export const metadata: Metadata = {
 };
 
 export default function WeddingPage() {
+  const allCategories = getLocalCategories();
+  const weddingCategories = [
+    allCategories.find(c => c.id === 'wedding/designer-suits') || { title: 'Designer Suits', href: '/wedding/designer-suits', desc: 'Modern wedding suits', hubImage: '/images/Arkive17june-1377 copy.jpg', coverImage: '/images/Arkive17june-1377 copy.jpg' },
+    allCategories.find(c => c.id === 'wedding/indo-western') || { title: 'Indo-Western', href: '/wedding/indo-western', desc: 'Fusion garments', hubImage: '/images/indo-western-cover.jpg', coverImage: '/images/indo-western-cover.jpg' },
+    allCategories.find(c => c.id === 'wedding/sherwani') || { title: 'Sherwani', href: '/wedding/sherwani', desc: 'Traditional wedding wear', hubImage: '/images/sherwani-collections.jpg', coverImage: '/images/sherwani-collections.jpg' },
+    allCategories.find(c => c.id === 'wedding/pattu-dhoti') || { title: 'Pattu-Dhoti', href: '/wedding/pattu-dhoti', desc: 'Traditional South Indian wear', hubImage: '/images/pattu-dhoti-2.png', coverImage: '/images/pattu-dhoti-2.png' },
+    allCategories.find(c => c.id === 'wedding/jodhpuri-suits') || { title: 'Jodhpuri Suits', href: '/wedding/jodhpuri-suits', desc: 'Royal Bandhgala Attire', hubImage: '/images/jodhpuri-suits-cover.jpg', coverImage: '/images/jodhpuri-suits-cover.jpg' }
+  ];
+
   return (
     <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
@@ -42,24 +52,18 @@ export default function WeddingPage() {
         </div>
 
         <div className="grid grid-cols-2 lg:flex lg:flex-row w-full gap-2.5 md:gap-3.5 mb-24 md:mb-32 h-auto lg:h-[75vh]">
-          {[
-            { title: 'Designer Suits', href: '/wedding/designer-suits', desc: 'Modern wedding suits', image: '/images/Arkive17june-1377 copy.jpg' },
-            { title: 'Indo-Western', href: '/wedding/indo-western', desc: 'Fusion garments', image: '/images/207 01.jpg' },
-            { title: 'Sherwani', href: '/wedding/sherwani', desc: 'Traditional wedding wear', image: '/images/sherwani-collections.jpg' },
-            { title: 'Pattu-Dhoti', href: '/wedding/pattu-dhoti', desc: 'Traditional South Indian wear', image: '/images/pattu-dhoti-2.png' },
-            { title: 'Jodhpuri Suits', href: '/wedding/jodhpuri-suits', desc: 'Royal Bandhgala Attire', image: '/images/wedding-jodhpuri.jpg' }
-          ].map((c, i) => (
+          {weddingCategories.map((c, i) => (
             <Link key={c.title} href={c.href} className={cn(
               "group relative border border-accent/40 hover:border-accent shadow-[0_0_15px_rgba(196,172,94,0.1)] rounded-2xl p-4 md:p-8 flex flex-col justify-end transition-all duration-[1000ms] ease-in-out bg-black/40 overflow-hidden aspect-[3/4.5] lg:aspect-auto lg:flex-1 lg:hover:flex-[2.5]",
               i === 4 ? "col-span-2 lg:col-span-1 aspect-[2/1] lg:aspect-auto" : ""
             )}>
               <Image 
-                src={c.image} 
+                src={c.hubImage || c.coverImage || '/placeholder.png'} 
                 alt={`${c.title} - Luxury Wedding Menswear MF Khan International Visakhapatnam`} 
                 fill 
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 40vw"
-                quality={85}
-                className="object-cover opacity-100 transition-all duration-[1000ms] ease-in-out group-hover:scale-105" 
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
+                quality={90}
+                className="object-cover object-[center_25%] opacity-100 transition-all duration-[1000ms] ease-in-out group-hover:scale-105" 
                 priority={i < 4} 
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent z-0" />

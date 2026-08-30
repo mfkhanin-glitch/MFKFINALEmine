@@ -41,7 +41,11 @@ export async function GET(request: Request) {
         const filteredData = categoryParam 
           ? data.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
           : data;
-        return NextResponse.json(filteredData);
+        return NextResponse.json(filteredData, {
+          headers: {
+            'Cache-Control': 'public, max-age=60, stale-while-revalidate=600',
+          },
+        });
       }
     } catch (supaErr) {
       console.warn("Supabase GET products error:", supaErr);
@@ -53,7 +57,11 @@ export async function GET(request: Request) {
     ? products.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
     : products;
 
-  return NextResponse.json(filteredProducts);
+  return NextResponse.json(filteredProducts, {
+    headers: {
+      'Cache-Control': 'public, max-age=60, stale-while-revalidate=600',
+    },
+  });
 }
 
 export async function POST(request: Request) {

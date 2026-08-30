@@ -19,8 +19,27 @@ export default function AdminDashboard() {
   // Inquiries state
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'inquiries' | 'blogs' | 'measurements'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'inquiries' | 'blogs' | 'measurements'>('inventory');
   
+  // Category Covers state
+  const [categoryCovers, setCategoryCovers] = useState<any[]>([]);
+  const [loadingCategoryCovers, setLoadingCategoryCovers] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<any | null>(null);
+  const [categoryForm, setCategoryForm] = useState({
+    id: '',
+    title: '',
+    subtitle: '',
+    badge: '',
+    coverImage: '',
+    hubImage: '',
+    desc: ''
+  });
+  const [categorySectionFilter, setCategorySectionFilter] = useState<'all' | 'wedding' | 'formals' | 'custom'>('all');
+  const [isCategorySaving, setIsCategorySaving] = useState(false);
+  const [categoryUploadProgress, setCategoryUploadProgress] = useState(false);
+  const [categoryCustomUrl, setCategoryCustomUrl] = useState('');
+  const categoryFileInputRef = useRef<HTMLInputElement>(null);
+
   // Measurements state
   const [measurements, setMeasurements] = useState<any[]>([]);
   const [loadingMeasurements, setLoadingMeasurements] = useState(false);
@@ -112,6 +131,20 @@ export default function AdminDashboard() {
     setLoadingMeasurements(false);
   };
 
+  const fetchCategoryCovers = async () => {
+    setLoadingCategoryCovers(true);
+    try {
+      const res = await fetch(`/api/categories?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        setCategoryCovers(data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    setLoadingCategoryCovers(false);
+  };
+
   const handleDeleteMeasurement = async (id: string) => {
     if (confirm('Are you sure you want to delete this measurement profile?')) {
       await fetch(`/api/measurements/${id}`, { method: 'DELETE' });
@@ -121,6 +154,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     fetchProducts();
+    fetchCategoryCovers();
     fetchInquiries();
     fetchBlogs();
     fetchMeasurements();
@@ -474,6 +508,15 @@ export default function AdminDashboard() {
           }`}
         >
           Inventory ({products.length})
+        </button>
+        <button
+          onClick={() => setActiveTab('categories')}
+          className={`px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-2 ${
+            activeTab === 'categories' ? 'bg-accent text-black' : 'text-white/50 border border-white/20 hover:text-white hover:border-white/40'
+          }`}
+        >
+          <span>🖼️ Category Covers</span>
+          <span className="text-[10px] opacity-80">({categoryCovers.length})</span>
         </button>
         <button
           onClick={() => setActiveTab('inquiries')}
@@ -1257,6 +1300,397 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── CATEGORY COVERS MANAGEMENT TAB ── */}
+        {activeTab === 'categories' && (
+          <div className="space-y-8">
+            {/* Category Header & Filters */}
+            <div className="bg-[#111] border border-white/10 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <h2 className="text-2xl font-serif text-white flex items-center gap-3">
+                  <span>📸 Category Covers &amp; Showcase Thumbnails</span>
+                </h2>
+                <p className="text-xs text-white/50 mt-1 max-w-2xl">
+                  Easily update the high-resolution cover photos, hub preview cards, titles, and subheadings for every category across the website.
+                </p>
+              </div>
+
+              {/* Section Filter Pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  { id: 'all', label: 'All Categories' },
+                  { id: 'wedding', label: 'Wedding Wear' },
+                  { id: 'formals', label: 'Formal Wear' },
+                  { id: 'custom', label: 'Bespoke Atelier' }
+                ].map(filter => (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    onClick={() => setCategorySectionFilter(filter.id as any)}
+                    className={`px-3 py-1.5 text-[10px] uppercase tracking-widest font-semibold transition-colors rounded-sm ${
+                      categorySectionFilter === filter.id 
+                        ? 'bg-accent text-black font-bold' 
+                        : 'bg-black/40 text-white/60 border border-white/10 hover:border-white/30 hover:text-white'
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Category Grid */}
+            {loadingCategoryCovers ? (
+              <div className="text-center py-20">
+                <p className="text-accent tracking-widest uppercase text-xs animate-pulse">Loading Category Configurations...</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {categoryCovers
+                  .filter(cat => categorySectionFilter === 'all' || cat.section === categorySectionFilter)
+                  .map((cat) => (
+                    <div 
+                      key={cat.id} 
+                      className="bg-[#111] border border-white/10 rounded-xl overflow-hidden group hover:border-accent/60 transition-all duration-300 flex flex-col justify-between shadow-lg"
+                    >
+                      {/* Image Thumbnail & Overlay */}
+                      <div className="relative aspect-[3/4.2] w-full bg-black overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img 
+                          src={cat.coverImage || cat.hubImage || '/placeholder.png'} 
+                          alt={cat.title} 
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09] via-black/20 to-transparent" />
+                        
+                        {/* Section & Badge Pills */}
+                        <div className="absolute top-4 inset-x-4 flex justify-between items-center pointer-events-none">
+                          <span className="px-2.5 py-1 bg-black/70 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-widest text-accent font-semibold rounded">
+                            {cat.sectionLabel || cat.section}
+                          </span>
+                          {cat.badge && (
+                            <span className="px-2.5 py-1 bg-accent text-black text-[9px] uppercase tracking-widest font-bold rounded shadow-md">
+                              {cat.badge}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Text Overlay */}
+                        <div className="absolute bottom-4 inset-x-4 space-y-1 text-center">
+                          <h3 className="text-lg font-serif text-[#E8E0D0] font-light">
+                            {cat.title}
+                          </h3>
+                          <p className="text-[10px] text-accent/80 font-serif italic line-clamp-1">
+                            {cat.subtitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Card Details & Actions */}
+                      <div className="p-5 space-y-4 border-t border-white/5 bg-[#141414]">
+                        <div className="flex items-center justify-between text-xs text-white/50 font-mono">
+                          <span className="truncate max-w-[180px]">{cat.href}</span>
+                          <span className="px-2 py-0.5 bg-white/5 text-white/80 rounded text-[10px]">
+                            {cat.productCount !== undefined ? `${cat.productCount} Pieces` : 'Active'}
+                          </span>
+                        </div>
+
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingCategory(cat);
+                              setCategoryForm({
+                                id: cat.id,
+                                title: cat.title || '',
+                                subtitle: cat.subtitle || '',
+                                badge: cat.badge || '',
+                                coverImage: cat.coverImage || '',
+                                hubImage: cat.hubImage || cat.coverImage || '',
+                                desc: cat.desc || ''
+                              });
+                              setCategoryCustomUrl('');
+                            }}
+                            className="flex-1 py-2.5 bg-accent text-black text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors text-center cursor-pointer rounded-sm shadow"
+                          >
+                            Edit Category Cover
+                          </button>
+                          <a
+                            href={cat.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-2.5 bg-black/60 border border-white/20 text-white/70 hover:text-white hover:border-white/40 text-xs flex items-center justify-center rounded-sm transition-colors"
+                            title="Preview Live Page"
+                          >
+                            ↗
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {/* ── EDIT CATEGORY MODAL / DRAWER ── */}
+            {editingCategory && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+                <div className="bg-[#111] border border-accent/40 rounded-2xl w-full max-w-4xl p-6 md:p-8 space-y-6 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative max-h-[90vh] overflow-y-auto">
+                  
+                  {/* Modal Header */}
+                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-bold block">
+                        Edit Category Showcase
+                      </span>
+                      <h3 className="text-2xl font-serif text-white mt-0.5">
+                        {editingCategory.title}
+                      </h3>
+                      <p className="text-xs text-white/40 font-mono mt-0.5">
+                        Route: {editingCategory.href} (ID: {editingCategory.id})
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setEditingCategory(null)}
+                      className="text-white/40 hover:text-white p-2 text-lg font-mono transition-colors"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Modal Content Grid */}
+                  <form onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (!categoryForm.id) return;
+                    setIsCategorySaving(true);
+                    try {
+                      const res = await fetch('/api/categories', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(categoryForm)
+                      });
+                      if (res.ok) {
+                        await fetchCategoryCovers();
+                        setEditingCategory(null);
+                        alert("Category cover updated successfully!");
+                      } else {
+                        alert("Failed to save category cover.");
+                      }
+                    } catch (err) {
+                      console.error("Save error:", err);
+                      alert("Error saving category cover.");
+                    }
+                    setIsCategorySaving(false);
+                  }} className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    
+                    {/* Left Column: Live Card Preview */}
+                    <div className="md:col-span-5 space-y-3">
+                      <label className="text-[10px] uppercase tracking-widest text-accent font-semibold block">
+                        Live Preview (How it appears to visitors)
+                      </label>
+                      <div className="relative aspect-[3/4.4] w-full rounded-2xl overflow-hidden border border-accent/40 shadow-2xl bg-black">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img 
+                          src={categoryForm.coverImage || '/placeholder.png'} 
+                          alt="Category Preview" 
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                        
+                        {categoryForm.badge && (
+                          <span className="absolute top-4 right-4 px-2.5 py-1 bg-accent text-black text-[9px] uppercase tracking-widest font-bold rounded shadow-md">
+                            {categoryForm.badge}
+                          </span>
+                        )}
+
+                        <div className="absolute bottom-5 inset-x-4 text-center space-y-1">
+                          <h4 className="text-xl font-serif text-[#E8E0D0] leading-snug">
+                            {categoryForm.title || 'Category Title'}
+                          </h4>
+                          <p className="text-[11px] text-accent font-serif italic line-clamp-2">
+                            {categoryForm.subtitle || 'Category tagline...'}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column: Edit Inputs */}
+                    <div className="md:col-span-7 space-y-5">
+                      
+                      {/* Image Upload Zone */}
+                      <div className="space-y-2">
+                        <label className="text-xs uppercase tracking-widest text-white/70 font-semibold block">
+                          Upload New Cover Photo *
+                        </label>
+                        <div 
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={async (e) => {
+                            e.preventDefault();
+                            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                              const file = e.dataTransfer.files[0];
+                              setCategoryUploadProgress(true);
+                              try {
+                                const compressed = await compressImageIfNeeded(file, 2048, 0.92);
+                                const upFormData = new FormData();
+                                upFormData.append('file', compressed);
+                                upFormData.append('folder', 'mfk-category-covers');
+                                const res = await fetch('/api/upload', { method: 'POST', body: upFormData });
+                                if (res.ok) {
+                                  const data = await res.json();
+                                  if (data.url) {
+                                    setCategoryForm(prev => ({ ...prev, coverImage: data.url, hubImage: data.url }));
+                                  }
+                                }
+                              } catch (err) {
+                                console.error(err);
+                              }
+                              setCategoryUploadProgress(false);
+                            }
+                          }}
+                          onClick={() => categoryFileInputRef.current?.click()}
+                          className="border-2 border-dashed border-accent/40 hover:border-accent p-6 text-center rounded-xl bg-black/40 cursor-pointer transition-colors space-y-2 group"
+                        >
+                          <input 
+                            type="file" 
+                            ref={categoryFileInputRef} 
+                            accept="image/*" 
+                            className="hidden" 
+                            onChange={async (e) => {
+                              if (e.target.files && e.target.files.length > 0) {
+                                const file = e.target.files[0];
+                                setCategoryUploadProgress(true);
+                                try {
+                                  const compressed = await compressImageIfNeeded(file, 2048, 0.92);
+                                  const upFormData = new FormData();
+                                  upFormData.append('file', compressed);
+                                  upFormData.append('folder', 'mfk-category-covers');
+                                  const res = await fetch('/api/upload', { method: 'POST', body: upFormData });
+                                  if (res.ok) {
+                                    const data = await res.json();
+                                    if (data.url) {
+                                      setCategoryForm(prev => ({ ...prev, coverImage: data.url, hubImage: data.url }));
+                                    }
+                                  }
+                                } catch (err) {
+                                  console.error(err);
+                                }
+                                setCategoryUploadProgress(false);
+                              }
+                            }}
+                          />
+                          <p className="text-xs text-white font-medium group-hover:text-accent transition-colors">
+                            {categoryUploadProgress ? '⏳ Uploading & Optimizing Image...' : '📁 Click to Browse or Drag & Drop Cover Photo Here'}
+                          </p>
+                          <p className="text-[10px] text-white/40">
+                            Supports high-res JPEG, PNG, WebP (auto-optimized to 95% quality)
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Custom Image Path / URL Option */}
+                      <div className="space-y-1.5">
+                        <label className="text-[10px] uppercase tracking-widest text-white/50 block">
+                          Or Enter Asset Path / Image URL
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value={categoryCustomUrl}
+                            onChange={(e) => setCategoryCustomUrl(e.target.value)}
+                            placeholder="e.g. /images/indo-western-cover.jpg"
+                            className="flex-1 bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent font-mono"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!categoryCustomUrl.trim()) return;
+                              setCategoryForm(prev => ({
+                                ...prev,
+                                coverImage: categoryCustomUrl.trim(),
+                                hubImage: categoryCustomUrl.trim()
+                              }));
+                              setCategoryCustomUrl('');
+                            }}
+                            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs uppercase tracking-wider transition-colors"
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Title & Badge */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div className="sm:col-span-2 space-y-1">
+                          <label className="text-xs uppercase tracking-widest text-white/60 block">Category Title *</label>
+                          <input 
+                            type="text" 
+                            required
+                            value={categoryForm.title} 
+                            onChange={(e) => setCategoryForm({...categoryForm, title: e.target.value})}
+                            className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent font-medium"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-xs uppercase tracking-widest text-white/60 block">Badge Label</label>
+                          <input 
+                            type="text" 
+                            value={categoryForm.badge} 
+                            onChange={(e) => setCategoryForm({...categoryForm, badge: e.target.value})}
+                            placeholder="e.g. Premium, Fusion"
+                            className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent font-medium"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Tagline / Subtitle */}
+                      <div className="space-y-1">
+                        <label className="text-xs uppercase tracking-widest text-white/60 block">Subtitle / Tagline</label>
+                        <input 
+                          type="text" 
+                          value={categoryForm.subtitle} 
+                          onChange={(e) => setCategoryForm({...categoryForm, subtitle: e.target.value})}
+                          placeholder="e.g. Impeccable modern tailoring for the contemporary groom."
+                          className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent italic font-serif"
+                        />
+                      </div>
+
+                      {/* Short Description */}
+                      <div className="space-y-1">
+                        <label className="text-xs uppercase tracking-widest text-white/60 block">Story / Description</label>
+                        <textarea 
+                          rows={3}
+                          value={categoryForm.desc} 
+                          onChange={(e) => setCategoryForm({...categoryForm, desc: e.target.value})}
+                          placeholder="Description displayed on category pages..."
+                          className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent leading-relaxed"
+                        />
+                      </div>
+
+                      {/* Modal Action Buttons */}
+                      <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => setEditingCategory(null)}
+                          className="px-5 py-2.5 border border-white/20 text-white/70 hover:text-white hover:border-white/40 text-xs uppercase tracking-widest transition-colors"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={isCategorySaving || categoryUploadProgress}
+                          className="px-8 py-2.5 bg-accent text-black text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                          {isCategorySaving ? 'Saving Changes...' : 'Save Category Changes'}
+                        </button>
+                      </div>
+
+                    </div>
+                  </form>
+                </div>
               </div>
             )}
           </div>

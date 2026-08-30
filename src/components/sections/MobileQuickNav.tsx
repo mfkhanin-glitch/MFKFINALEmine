@@ -25,6 +25,8 @@ export function MobileQuickNav() {
                     src={item.icon} 
                     alt={item.name} 
                     fill 
+                    sizes="96px"
+                    quality={90}
                     className="object-cover grayscale hover:grayscale-0 transition-all opacity-80 group-hover:opacity-100"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;

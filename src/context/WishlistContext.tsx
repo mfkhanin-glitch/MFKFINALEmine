@@ -1,5 +1,6 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { safeLocalStorage } from '@/lib/safeStorage';
 
 export interface WishlistItem {
   id: string;
@@ -22,7 +23,7 @@ export const WishlistProvider = ({ children }: { children: React.ReactNode }) =>
 
   useEffect(() => {
     setMounted(true);
-    const stored = localStorage.getItem('mfk_wishlist');
+    const stored = safeLocalStorage.getItem('mfk_wishlist');
     if (stored) {
       try {
         setItems(JSON.parse(stored));
@@ -39,7 +40,7 @@ export const WishlistProvider = ({ children }: { children: React.ReactNode }) =>
       } else {
         newItems = [...prev, item];
       }
-      localStorage.setItem('mfk_wishlist', JSON.stringify(newItems));
+      safeLocalStorage.setItem('mfk_wishlist', JSON.stringify(newItems));
       return newItems;
     });
   };

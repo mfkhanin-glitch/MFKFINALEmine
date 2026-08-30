@@ -28,8 +28,15 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
     if (!slugOrId) return;
     
     fetch('/api/products')
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+        return res.json();
+      })
       .then(data => {
+        if (!Array.isArray(data)) {
+          setLoading(false);
+          return;
+        }
         const found = data.find((p: any) => String(p.id) === id);
         if (found) {
           setProduct(found);
@@ -48,7 +55,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [slugOrId]);
+  }, [slugOrId, id]);
 
   if (loading) {
     return (

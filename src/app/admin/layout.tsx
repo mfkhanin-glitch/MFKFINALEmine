@@ -5,6 +5,9 @@ import { auth } from "@/lib/firebase/config";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { LogOut, Loader2 } from "lucide-react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
+import { PrimaryBrandLogo } from "@/components/brand/PrimaryBrandLogo";
+import { safeLocalStorage } from "@/lib/safeStorage";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
@@ -16,7 +19,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const isLocalAuth = localStorage.getItem("mfkhan_admin_authenticated");
+    const isLocalAuth = safeLocalStorage.getItem("mfkhan_admin_authenticated");
     if (isLocalAuth === "true") {
       setUser({ email: "admin@mfkhaninternational.com", displayName: "Master Atelier Admin" });
       setLoading(false);
@@ -47,7 +50,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         (trimmedInput === "bismillah786" || trimmedInput === "bismillah786@mfkhan.com" || trimmedInput.includes("bismillah")) &&
         password === "Aksh@786"
       ) {
-        localStorage.setItem("mfkhan_admin_authenticated", "true");
+        safeLocalStorage.setItem("mfkhan_admin_authenticated", "true");
         setUser({ email: "bismillah786", displayName: "Master Atelier Admin" });
         setLoading(false);
         return;
@@ -62,9 +65,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   const handleLogOut = async () => {
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("mfkhan_admin_authenticated");
-    }
+    safeLocalStorage.removeItem("mfkhan_admin_authenticated");
     setUser(null);
     if (auth && typeof signOut === "function") {
       try { await signOut(auth); } catch (e) {}
@@ -87,23 +88,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         className="min-h-screen bg-black flex flex-col items-center justify-center gap-10 p-6"
         style={{ fontFamily: '"Times New Roman", serif' }}
       >
-        {/* Spinning logo */}
-        <div className="w-24 h-24 rounded-full overflow-hidden border border-white/10 shadow-2xl bg-black">
-          <video
-            src="/images/logoloop.mp4"
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover scale-125"
-            onTimeUpdate={(e) => {
-              const v = e.currentTarget;
-              if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
-                v.currentTime = 0;
-                v.play();
-              }
-            }}
-          />
+        {/* Brand Logo */}
+        <div className="py-2 flex items-center justify-center">
+          <PrimaryBrandLogo />
         </div>
 
         <div className="max-w-sm w-full bg-white/5 border border-white/10 p-8">
@@ -162,23 +149,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Left spacer so logo stays centred */}
         <div className="w-24" />
 
-        {/* Spinning Logo */}
-        <div className="w-16 h-16 rounded-full overflow-hidden border border-white/15 shadow-xl bg-black flex-shrink-0">
-          <video
-            src="/images/logoloop.mp4"
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover scale-125"
-            onTimeUpdate={(e) => {
-              const v = e.currentTarget;
-              if (v.duration > 0 && v.currentTime >= v.duration - 0.1) {
-                v.currentTime = 0;
-                v.play();
-              }
-            }}
-          />
+        {/* Brand Logo */}
+        <div className="flex items-center justify-center">
+          <PrimaryBrandLogo />
         </div>
 
         {/* Sign out */}

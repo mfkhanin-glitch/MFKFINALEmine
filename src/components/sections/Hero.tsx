@@ -1,18 +1,62 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { FadeIn } from '@/components/animations/FadeIn';
+import { safeSessionStorage } from '@/lib/safeStorage';
 
 export function Hero() {
   const [isReady, setIsReady] = useState(false);
   const [showJust, setShowJust] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bg');
+
+  // Robust mobile autoplay handler (handles iOS Low Power Mode & WebKit policies)
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const attemptPlay = () => {
+      if (video && video.paused) {
+        const promise = video.play();
+        if (promise !== undefined) {
+          promise.catch(() => {
+            // Autoplay blocked by browser policy / battery saver
+          });
+        }
+      }
+    };
+
+    attemptPlay();
+
+    // In case iOS Low Power Mode blocked silent autoplay before user gesture,
+    // start playing smoothly on first user interaction without any button prompt.
+    const handleInteraction = () => {
+      attemptPlay();
+      window.removeEventListener('touchstart', handleInteraction);
+      window.removeEventListener('scroll', handleInteraction);
+      window.removeEventListener('click', handleInteraction);
+    };
+
+    window.addEventListener('touchstart', handleInteraction, { passive: true });
+    window.addEventListener('scroll', handleInteraction, { passive: true });
+    window.addEventListener('click', handleInteraction, { passive: true });
+
+    return () => {
+      window.removeEventListener('touchstart', handleInteraction);
+      window.removeEventListener('scroll', handleInteraction);
+      window.removeEventListener('click', handleInteraction);
+    };
+  }, []);
 
   useEffect(() => {
     // Check if loading screen is already done
-    const hasLoaded = sessionStorage.getItem("mfk_loaded_v4");
+    const hasLoaded = safeSessionStorage.getItem("mfk_loaded_v4");
     if (hasLoaded) {
       // Small delay to ensure smooth transition even if skipping preloader
       const timer = setTimeout(() => setIsReady(true), 100);
@@ -41,20 +85,25 @@ export function Hero() {
   return (
     <section className="relative h-[100vh] w-full overflow-hidden bg-[#0a0a09]">
 
-      {/* ── Background Video ── */}
-      <div className="absolute inset-0 z-0">
+      {/* ── Background Video Layer ── */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#0a0a09]">
+        {/* Silent ambient fabric video (single source of truth - no overlapping second fabric) */}
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          className="object-cover w-full h-full opacity-75 scale-110 bg-[#0a0a09]"
+          poster="/images/hero-poster.jpg"
+          preload="auto"
+          className="object-cover w-full h-full opacity-85 scale-105 bg-[#0a0a09] pointer-events-none"
         >
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>
-        {/* Cinematic gradient — heavy on left to ensure text legibility, light on right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a09] via-[#0a0a09]/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09]/80 via-transparent to-[#0a0a09]/30" />
+
+        {/* Cinematic gradients — pointer-events-none so touches pass through cleanly */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a09] via-[#0a0a09]/70 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09]/80 via-transparent to-[#0a0a09]/30 pointer-events-none" />
       </div>
 
       {/* ── Main Layout ── */}

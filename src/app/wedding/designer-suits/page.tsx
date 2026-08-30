@@ -2,36 +2,30 @@
 import { FadeIn } from '@/components/animations/FadeIn';
 import { ProductThumbnail } from '@/components/ui/ProductThumbnail';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useCollectionProducts, useCategoryInfo } from '@/hooks/useCollectionProducts';
 import { generateProductSlug } from '@/lib/utils';
 
 export default function WeddingDesignerSuitsPage() {
-  const [items, setItems] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-     fetch(`/api/products?category=${encodeURIComponent('wedding/designer-suits')}`)
-        .then(res => res.json())
-        .then(data => {
-           setItems(data);
-           setLoading(false);
-        });
-  }, []);
+  const { items, loading } = useCollectionProducts('wedding/designer-suits');
+  const cat = useCategoryInfo('wedding/designer-suits');
 
   return (
     <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09] relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="text-center space-y-2 md:space-y-3 mb-8 md:mb-12 max-w-3xl mx-auto">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-[0.15em]">Wedding Designer Suits</h1>
-          <p className="text-xs sm:text-sm md:text-base text-accent font-serif italic">Impeccable modern tailoring for the contemporary groom.</p>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-[0.15em]">
+            {cat?.title || 'Wedding Designer Suits'}
+          </h1>
+          <p className="text-xs sm:text-sm md:text-base text-accent font-serif italic">
+            {cat?.subtitle || 'Impeccable modern tailoring for the contemporary groom.'}
+          </p>
         </div>
 
         <p className="sr-only">
           MF.Khan International has been crafting wedding designer suits in Visakhapatnam since 1940, dressing three generations of grooms across Vizag&apos;s finest families. Our 9,000 sq ft flagship showroom on Jail Road houses an exclusive collection of designs and finer wool suiting, tailored to contemporary silhouettes with traditional craftsmanship.
         </p>
 
-        {loading ? (
+        {loading && items.length === 0 ? (
            <div className="flex justify-center items-center h-64">
               <p className="text-accent text-sm tracking-widest uppercase animate-pulse">Loading Collection...</p>
            </div>
@@ -44,7 +38,7 @@ export default function WeddingDesignerSuitsPage() {
                   className="flex flex-col group cursor-pointer"
                 >
                   <div className="relative w-full aspect-[2/3] overflow-hidden rounded-xl border border-accent/40 shadow-[0_0_15px_rgba(196,172,94,0.1)] group-hover:border-accent transition-all duration-500 bg-[#111] mb-3">
-                    <ProductThumbnail item={item} className="opacity-100 group-hover:scale-105 transition-all duration-700" />
+                    <ProductThumbnail item={item} priority={idx < 4} className="opacity-100 group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                       <span className="text-white border border-accent bg-black/70 backdrop-blur-sm px-4 py-1.5 text-[9px] sm:text-xs uppercase tracking-[0.2em] gold-text">View Details</span>
                     </div>

@@ -146,6 +146,8 @@ export function CollectionPageTemplate({ data }: { data: CollectionPageData }) {
                 src={use.image} 
                 alt={use.label} 
                 fill 
+                sizes="(max-width: 768px) 80vw, 400px"
+                quality={90}
                 className="object-cover transition-transform duration-1000 group-hover:scale-110 opacity-100" 
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09]/80 to-transparent" />
@@ -190,6 +192,8 @@ export function CollectionPageTemplate({ data }: { data: CollectionPageData }) {
                 src={img} 
                 alt="Gallery detail" 
                 fill 
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={90}
                 className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-100" 
               />
               <WishlistButton item={{ id: img, image: img, title: `Gallery Piece ${idx + 1}`, category: data.seoHero.title }} />

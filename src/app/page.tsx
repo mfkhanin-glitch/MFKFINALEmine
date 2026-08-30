@@ -161,7 +161,8 @@ export default function Home() {
                   loop
                   muted
                   playsInline
-                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 transform group-hover:scale-105 ease-out"
+                  preload="metadata"
+                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 transform group-hover:scale-105 ease-out pointer-events-none"
                 >
                   <source src={`/videos/reel-${num}.mp4`} type="video/mp4" />
                 </video>
