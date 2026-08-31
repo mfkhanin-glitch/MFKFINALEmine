@@ -3,7 +3,10 @@ import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from "@/lib/utils";
-import { getLocalCategories } from '@/lib/categories-store';
+import { getCategories } from '@/lib/categories-store';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'MF.Khan | Formals & Business Suits, Vizag',
@@ -14,12 +17,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FormalsPage() {
-  const allCategories = getLocalCategories();
+export default async function FormalsPage() {
+  const allCategories = await getCategories();
   const formalsCategories = [
-    allCategories.find(c => c.id === 'formals/business-suits') || { title: 'Business Suits', href: '/formals/business-suits', desc: 'The authoritative uniform', hubImage: '/images/suits-main.png', coverImage: '/images/suits-main.png' },
-    allCategories.find(c => c.id === 'formals/blazers') || { title: 'Blazers', href: '/formals/blazers', desc: 'Versatile structured elegance', hubImage: '/images/tuxedos-main.png', coverImage: '/images/tuxedos-main.png' },
-    allCategories.find(c => c.id === 'formals/shirts') || { title: 'Shirts', href: '/formals/shirts', desc: 'The foundational standard', hubImage: '/images/formals-icon.jpg', coverImage: '/images/formals-icon.jpg' }
+    allCategories.find(c => c.id === 'formals/business-suits') || { title: 'Business Suits', href: '/formals/business-suits', desc: 'The authoritative uniform', hubImage: '/images/formals-suit.jpg', coverImage: '/images/formals-suit.jpg' },
+    allCategories.find(c => c.id === 'formals/blazers') || { title: 'Blazers', href: '/formals/blazers', desc: 'Versatile structured elegance', hubImage: '/images/formals-blazer.jpg', coverImage: '/images/formals-blazer.jpg' },
+    allCategories.find(c => c.id === 'formals/shirts') || { title: 'Shirts', href: '/formals/shirts', desc: 'The foundational standard', hubImage: '/images/formals-shirt.jpg', coverImage: '/images/formals-shirt.jpg' }
   ];
 
   return (
@@ -47,14 +50,13 @@ export default function FormalsPage() {
                  />
                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent z-0" />
                  <div className="relative z-10 w-full overflow-hidden flex flex-col justify-end h-full">
-                   <div className="mt-auto">
-                     <h3 className="text-xl md:text-3xl font-serif text-[#E8E0D0] group-hover:-translate-y-2 transition-transform duration-[3000ms] ease-in-out whitespace-nowrap min-w-max uppercase tracking-wide">{c.title}</h3>
-                     <p className="text-[8px] md:text-xs uppercase tracking-[0.2em] text-accent mt-2 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-[1500ms] delay-300 mb-2 lg:mb-4">{c.desc}</p>
-                     <span className="hidden lg:inline-block text-[10px] uppercase tracking-[0.3em] text-black bg-accent px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-[1500ms] delay-500 hover:bg-white">
-                       View Collection
-                     </span>
-                   </div>
-                 </div>
+                    <div className="mt-auto">
+                      <h3 className="text-xl md:text-3xl font-serif text-[#E8E0D0] group-hover:-translate-y-2 transition-transform duration-[1000ms] ease-in-out whitespace-nowrap min-w-max uppercase tracking-wide mb-2">{c.title}</h3>
+                      <span className="hidden lg:inline-block text-[10px] uppercase tracking-[0.3em] text-black bg-accent px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-[1000ms] delay-200 hover:bg-white">
+                        View Collection
+                      </span>
+                    </div>
+                  </div>
               </Link>
           ))}
         </FadeIn>

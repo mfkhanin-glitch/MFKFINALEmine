@@ -88,10 +88,21 @@ export function Footer() {
             <div className="space-y-6">
               <div className="group cursor-default">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-3 font-mono">Location</p>
-                <address className="not-italic text-[10px] uppercase tracking-widest text-white/70 leading-relaxed font-light font-mono mb-3">
-                  10-12-1, Jail Road, Rednam Gardens,<br />
-                  Visakhapatnam, Andhra Pradesh, 530002
+                <address className="not-italic text-[10px] uppercase tracking-widest text-white/70 leading-relaxed font-light font-mono mb-2">
+                  10-12-1, Jail Rd, opp. SBI Main Branch,<br />
+                  near Pages Book Shop, Rednam Alcazar,<br />
+                  Rednam Gardens, Ram Nagar,<br />
+                  Visakhapatnam, AP 530002
                 </address>
+                <a 
+                  href="https://www.google.com/maps/dir//MF.Khan+International+Rednam+Gardens+Visakhapatnam/@17.7199676,83.3040824,17z" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-accent hover:text-white font-mono transition-colors mb-3 group"
+                >
+                  <MapPin size={10} className="text-accent group-hover:text-white transition-colors" />
+                  <span className="underline underline-offset-4 decoration-accent/40 group-hover:decoration-white">Get Directions on Google Maps →</span>
+                </a>
                 <div className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-mono mt-1 mb-1">Timings</div>
                 <p className="text-[10px] uppercase tracking-widest text-white/70 font-mono">
                   10AM - 9:30PM

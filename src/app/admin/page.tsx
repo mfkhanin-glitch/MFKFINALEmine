@@ -8,6 +8,7 @@ export default function AdminDashboard() {
   
   const [isSaving, setIsSaving] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [inventorySectionFilter, setInventorySectionFilter] = useState<'all' | 'custom' | 'wedding' | 'formals'>('all');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'default' | 'name' | 'id' | 'images'>('default');
 
@@ -60,7 +61,7 @@ export default function AdminDashboard() {
   
   const [formData, setFormData] = useState({
     name: '',
-    categoryId: 'wedding/designer-suits',
+    categoryId: 'custom-tailoring/tuxedo',
     desc: '',
     images: [] as string[],
     id: ''
@@ -69,15 +70,38 @@ export default function AdminDashboard() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const categories = [
-    { id: 'wedding/designer-suits', label: 'Wedding > Designer Suits' },
-    { id: 'wedding/indo-western', label: 'Wedding > Indo-Western' },
-    { id: 'wedding/sherwani', label: 'Wedding > Sherwani' },
-    { id: 'wedding/pattu-dhoti', label: 'Wedding > Pattu-Dhoti' },
-    { id: 'wedding/jodhpuri-suits', label: 'Wedding > Jodhpuri Suits' },
-    { id: 'formals/business-suits', label: 'Formals > Business Suits' },
-    { id: 'formals/blazers', label: 'Formals > Blazers' },
-    { id: 'formals/shirts', label: 'Formals > Shirts' },
-    { id: 'custom-tailoring/international-fabrics', label: 'Custom > International Fabrics' },
+    // Custom Tailoring — Suits & Tuxedos
+    { id: 'custom-tailoring/tuxedo', label: 'Custom Tailoring > Suits & Tuxedos > Tuxedo', section: 'custom' },
+    { id: 'custom-tailoring/suit', label: 'Custom Tailoring > Suits & Tuxedos > Two-Piece Suit', section: 'custom' },
+    { id: 'custom-tailoring/three-piece', label: 'Custom Tailoring > Suits & Tuxedos > Three-Piece Suit', section: 'custom' },
+    { id: 'custom-tailoring/double-breasted', label: 'Custom Tailoring > Suits & Tuxedos > Double Breasted', section: 'custom' },
+
+    // Custom Tailoring — Custom Sherwani
+    { id: 'custom-tailoring/sherwani', label: 'Custom Tailoring > Custom Sherwani', section: 'custom' },
+
+    // Custom Tailoring — Indo-Western
+    { id: 'custom-tailoring/indo-western-3pc', label: 'Custom Tailoring > Indo-Western > 3-Piece Open Coat', section: 'custom' },
+    { id: 'custom-tailoring/indo-western-classic', label: 'Custom Tailoring > Indo-Western > Classic Indo-Western', section: 'custom' },
+
+    // Custom Tailoring — Bandhgala
+    { id: 'custom-tailoring/bandhgala', label: 'Custom Tailoring > Bandhgala / Jodhpuri', section: 'custom' },
+
+    // Custom Tailoring — Wardrobe Garments
+    { id: 'custom-tailoring/custom-blazers', label: 'Custom Tailoring > Wardrobe > Blazers', section: 'custom' },
+    { id: 'custom-tailoring/custom-shirts', label: 'Custom Tailoring > Wardrobe > Shirts', section: 'custom' },
+    { id: 'custom-tailoring/custom-trousers', label: 'Custom Tailoring > Wardrobe > Trousers', section: 'custom' },
+
+    // Wedding Wear
+    { id: 'wedding/designer-suits', label: 'Wedding Wear > Designer Suits', section: 'wedding' },
+    { id: 'wedding/indo-western', label: 'Wedding Wear > Indo-Western', section: 'wedding' },
+    { id: 'wedding/sherwani', label: 'Wedding Wear > Sherwani', section: 'wedding' },
+    { id: 'wedding/pattu-dhoti', label: 'Wedding Wear > Pattu-Dhoti', section: 'wedding' },
+    { id: 'wedding/jodhpuri-suits', label: 'Wedding Wear > Jodhpuri Suits', section: 'wedding' },
+
+    // Formal Wear
+    { id: 'formals/business-suits', label: 'Formal Wear > Business Suits', section: 'formals' },
+    { id: 'formals/blazers', label: 'Formal Wear > Blazers', section: 'formals' },
+    { id: 'formals/shirts', label: 'Formal Wear > Shirts', section: 'formals' },
   ];
 
   const fetchProducts = async () => {
@@ -209,10 +233,33 @@ export default function AdminDashboard() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to delete this piece?')) {
-      await fetch(`/api/products/${id}`, { method: 'DELETE' });
-      fetchProducts();
+  const handleDelete = async (id: string, name?: string) => {
+    const pieceName = name ? `"${name}"` : 'this piece';
+    if (!window.confirm(`Are you sure you want to delete ${pieceName} from inventory?`)) {
+      return;
+    }
+
+    // Optimistic instant UI removal
+    setProducts(prev => prev.filter(p => String(p.id) !== String(id) && String(p.fid) !== String(id)));
+    if (editingId === id) {
+      setEditingId(null);
+      setFormData({ name: '', categoryId: 'custom-tailoring/tuxedo', desc: '', images: [], id: '' });
+    }
+
+    try {
+      const res = await fetch(`/api/products/${encodeURIComponent(id)}`, { 
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || 'Failed to delete from server');
+      }
+      await fetchProducts();
+    } catch (err: any) {
+      console.error('Delete error:', err);
+      alert(err.message || 'Could not delete piece. Please try again.');
+      await fetchProducts();
     }
   };
 
@@ -466,9 +513,25 @@ export default function AdminDashboard() {
     }
   };
 
+  // Section counts
+  const customTailoringCount = products.filter(p => p.categoryId && (p.categoryId.startsWith('custom-tailoring') || p.categoryId === 'double-breasted' || p.categoryId === 'tuxedo' || p.categoryId === 'three-piece' || p.categoryId === 'suit' || p.categoryId === 'sherwani' || p.categoryId === 'bandhgala')).length;
+  const weddingCount = products.filter(p => p.categoryId && p.categoryId.startsWith('wedding')).length;
+  const formalsCount = products.filter(p => p.categoryId && p.categoryId.startsWith('formals')).length;
+
   // Calculate count per category
   const categoryCounts = categories.reduce((acc, cat) => {
-    acc[cat.id] = products.filter(p => p.categoryId === cat.id).length;
+    acc[cat.id] = products.filter(p => {
+      if (p.categoryId === cat.id) return true;
+      if (cat.id === 'custom-tailoring/double-breasted' && (p.categoryId === 'custom-tailoring/double-breasted-suits' || p.categoryId === 'double-breasted')) return true;
+      if (cat.id === 'custom-tailoring/tuxedo' && (p.categoryId === 'custom-tailoring/tuxedos' || p.categoryId === 'tuxedo')) return true;
+      if (cat.id === 'custom-tailoring/three-piece' && (p.categoryId === 'custom-tailoring/three-piece-suits' || p.categoryId === 'three-piece')) return true;
+      if (cat.id === 'custom-tailoring/suit' && (p.categoryId === 'custom-tailoring/two-piece-suit' || p.categoryId === 'suit')) return true;
+      if (cat.id === 'custom-tailoring/sherwani' && (p.categoryId === 'custom-tailoring/sherwanis' || p.categoryId === 'sherwani')) return true;
+      if (cat.id === 'custom-tailoring/bandhgala' && (p.categoryId === 'custom-tailoring/bandhgalas' || p.categoryId === 'bandhgala' || p.categoryId === 'bandhgala-jodhpuri')) return true;
+      if (cat.id === 'custom-tailoring/indo-western-3pc' && (p.categoryId === 'custom-tailoring/indo-western-3pc' || p.categoryId === 'custom-tailoring/indo-western')) return true;
+      if (cat.id === 'custom-tailoring/indo-western-classic' && (p.categoryId === 'custom-tailoring/indo-western-classic' || p.categoryId === 'custom-tailoring/indo-western')) return true;
+      return false;
+    }).length;
     return acc;
   }, {} as Record<string, number>);
 
@@ -480,9 +543,28 @@ export default function AdminDashboard() {
         (p.name && p.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
         (p.desc && p.desc.toLowerCase().includes(searchTerm.toLowerCase()));
 
-      const matchesCategory = 
-        selectedCategoryFilter === 'all' || 
-        p.categoryId === selectedCategoryFilter;
+      let matchesCategory = true;
+      if (selectedCategoryFilter === 'all') {
+        if (inventorySectionFilter === 'custom') {
+          matchesCategory = !!(p.categoryId && (p.categoryId.startsWith('custom-tailoring') || p.categoryId === 'double-breasted' || p.categoryId === 'tuxedo' || p.categoryId === 'three-piece' || p.categoryId === 'suit' || p.categoryId === 'sherwani' || p.categoryId === 'bandhgala'));
+        } else if (inventorySectionFilter === 'wedding') {
+          matchesCategory = !!(p.categoryId && p.categoryId.startsWith('wedding'));
+        } else if (inventorySectionFilter === 'formals') {
+          matchesCategory = !!(p.categoryId && p.categoryId.startsWith('formals'));
+        } else {
+          matchesCategory = true;
+        }
+      } else {
+        matchesCategory = p.categoryId === selectedCategoryFilter ||
+          (selectedCategoryFilter === 'custom-tailoring/double-breasted' && (p.categoryId === 'custom-tailoring/double-breasted-suits' || p.categoryId === 'double-breasted')) ||
+          (selectedCategoryFilter === 'custom-tailoring/tuxedo' && (p.categoryId === 'custom-tailoring/tuxedos' || p.categoryId === 'tuxedo')) ||
+          (selectedCategoryFilter === 'custom-tailoring/three-piece' && (p.categoryId === 'custom-tailoring/three-piece-suits' || p.categoryId === 'three-piece')) ||
+          (selectedCategoryFilter === 'custom-tailoring/suit' && (p.categoryId === 'custom-tailoring/two-piece-suit' || p.categoryId === 'suit')) ||
+          (selectedCategoryFilter === 'custom-tailoring/sherwani' && (p.categoryId === 'custom-tailoring/sherwanis' || p.categoryId === 'sherwani')) ||
+          (selectedCategoryFilter === 'custom-tailoring/bandhgala' && (p.categoryId === 'custom-tailoring/bandhgalas' || p.categoryId === 'bandhgala' || p.categoryId === 'bandhgala-jodhpuri')) ||
+          (selectedCategoryFilter === 'custom-tailoring/indo-western-3pc' && (p.categoryId === 'custom-tailoring/indo-western-3pc' || p.categoryId === 'custom-tailoring/indo-western')) ||
+          (selectedCategoryFilter === 'custom-tailoring/indo-western-classic' && (p.categoryId === 'custom-tailoring/indo-western-classic' || p.categoryId === 'custom-tailoring/indo-western'));
+      }
 
       return matchesSearch && matchesCategory;
     })
@@ -611,7 +693,39 @@ export default function AdminDashboard() {
                     onChange={(e) => setFormData({...formData, categoryId: e.target.value})}
                     className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent"
                   >
-                    {categories.map(c => <option key={`cat-${c.id}`} value={c.id}>{c.label}</option>)}
+                    <optgroup label="Custom Tailoring — Suits &amp; Tuxedos">
+                      <option value="custom-tailoring/tuxedo">Custom Tailoring &gt; Suits &amp; Tuxedos &gt; Tuxedo</option>
+                      <option value="custom-tailoring/suit">Custom Tailoring &gt; Suits &amp; Tuxedos &gt; Two-Piece Suit</option>
+                      <option value="custom-tailoring/three-piece">Custom Tailoring &gt; Suits &amp; Tuxedos &gt; Three-Piece Suit</option>
+                      <option value="custom-tailoring/double-breasted">Custom Tailoring &gt; Suits &amp; Tuxedos &gt; Double Breasted</option>
+                    </optgroup>
+                    <optgroup label="Custom Tailoring — Custom Sherwani">
+                      <option value="custom-tailoring/sherwani">Custom Tailoring &gt; Custom Sherwani</option>
+                    </optgroup>
+                    <optgroup label="Custom Tailoring — Indo-Western">
+                      <option value="custom-tailoring/indo-western-3pc">Custom Tailoring &gt; Indo-Western &gt; 3-Piece Open Coat</option>
+                      <option value="custom-tailoring/indo-western-classic">Custom Tailoring &gt; Indo-Western &gt; Classic Indo-Western</option>
+                    </optgroup>
+                    <optgroup label="Custom Tailoring — Bandhgala">
+                      <option value="custom-tailoring/bandhgala">Custom Tailoring &gt; Bandhgala / Jodhpuri</option>
+                    </optgroup>
+                    <optgroup label="Custom Tailoring — Wardrobe">
+                      <option value="custom-tailoring/custom-blazers">Custom Tailoring &gt; Wardrobe &gt; Blazers</option>
+                      <option value="custom-tailoring/custom-shirts">Custom Tailoring &gt; Wardrobe &gt; Shirts</option>
+                      <option value="custom-tailoring/custom-trousers">Custom Tailoring &gt; Wardrobe &gt; Trousers</option>
+                    </optgroup>
+                    <optgroup label="Wedding Wear Collections">
+                      <option value="wedding/designer-suits">Wedding Wear &gt; Designer Suits</option>
+                      <option value="wedding/indo-western">Wedding Wear &gt; Indo-Western</option>
+                      <option value="wedding/sherwani">Wedding Wear &gt; Sherwani</option>
+                      <option value="wedding/pattu-dhoti">Wedding Wear &gt; Pattu-Dhoti</option>
+                      <option value="wedding/jodhpuri-suits">Wedding Wear &gt; Jodhpuri Suits</option>
+                    </optgroup>
+                    <optgroup label="Formal Wear Collections">
+                      <option value="formals/business-suits">Formal Wear &gt; Business Suits</option>
+                      <option value="formals/blazers">Formal Wear &gt; Blazers</option>
+                      <option value="formals/shirts">Formal Wear &gt; Shirts</option>
+                    </optgroup>
                   </select>
                 </div>
 
@@ -861,44 +975,116 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* CATEGORY FILTER BUTTONS & PILLS */}
-                <div className="space-y-2">
-                  <span className="text-[10px] uppercase tracking-widest text-white/40 block">Filter by Category:</span>
-                  <div className="flex flex-wrap gap-2">
+                {/* 1. SECTION SWITCHER TABS (All / Custom Tailoring / Wedding / Formals) */}
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3">
+                    <span className="text-[10px] uppercase tracking-widest text-white/40 font-bold mr-1">Collection Section:</span>
                     <button
-                      onClick={() => setSelectedCategoryFilter('all')}
-                      className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider font-semibold transition-colors flex items-center gap-1.5 ${
-                        selectedCategoryFilter === 'all'
-                          ? 'bg-accent text-black font-bold shadow-[0_0_10px_rgba(196,172,94,0.3)]'
+                      type="button"
+                      onClick={() => { setInventorySectionFilter('all'); setSelectedCategoryFilter('all'); }}
+                      className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider font-semibold transition-all flex items-center gap-1.5 ${
+                        inventorySectionFilter === 'all' && selectedCategoryFilter === 'all'
+                          ? 'bg-accent text-black font-bold shadow-[0_0_12px_rgba(196,172,94,0.35)]'
                           : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
                       }`}
                     >
-                      <span>All Pieces</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${selectedCategoryFilter === 'all' ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
+                      <span>All Catalog</span>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${inventorySectionFilter === 'all' && selectedCategoryFilter === 'all' ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
                         {products.length}
                       </span>
                     </button>
 
-                    {categories.map((c) => {
-                      const count = categoryCounts[c.id] || 0;
-                      const isSelected = selectedCategoryFilter === c.id;
-                      return (
-                        <button
-                          key={`filter-${c.id}`}
-                          onClick={() => setSelectedCategoryFilter(c.id)}
-                          className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
-                            isSelected
-                              ? 'bg-accent text-black font-bold shadow-[0_0_10px_rgba(196,172,94,0.3)]'
-                              : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
-                          }`}
-                        >
-                          <span>{c.label.replace(' > ', ' ')}</span>
-                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
-                            {count}
-                          </span>
-                        </button>
-                      );
-                    })}
+                    <button
+                      type="button"
+                      onClick={() => { setInventorySectionFilter('custom'); setSelectedCategoryFilter('all'); }}
+                      className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider font-semibold transition-all flex items-center gap-1.5 ${
+                        inventorySectionFilter === 'custom'
+                          ? 'bg-accent text-black font-bold shadow-[0_0_12px_rgba(196,172,94,0.35)]'
+                          : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
+                      }`}
+                    >
+                      <span>✂️ Custom Tailoring</span>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${inventorySectionFilter === 'custom' ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
+                        {customTailoringCount}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => { setInventorySectionFilter('wedding'); setSelectedCategoryFilter('all'); }}
+                      className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider font-semibold transition-all flex items-center gap-1.5 ${
+                        inventorySectionFilter === 'wedding'
+                          ? 'bg-accent text-black font-bold shadow-[0_0_12px_rgba(196,172,94,0.35)]'
+                          : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
+                      }`}
+                    >
+                      <span>👑 Wedding Wear</span>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${inventorySectionFilter === 'wedding' ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
+                        {weddingCount}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => { setInventorySectionFilter('formals'); setSelectedCategoryFilter('all'); }}
+                      className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider font-semibold transition-all flex items-center gap-1.5 ${
+                        inventorySectionFilter === 'formals'
+                          ? 'bg-accent text-black font-bold shadow-[0_0_12px_rgba(196,172,94,0.35)]'
+                          : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
+                      }`}
+                    >
+                      <span>👔 Formal Wear</span>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${inventorySectionFilter === 'formals' ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
+                        {formalsCount}
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* 2. SPECIFIC SUBCATEGORY PILLS */}
+                  <div className="space-y-2">
+                    <span className="text-[10px] uppercase tracking-widest text-white/40 block font-medium">
+                      Filter by Specific Sub-Category ({inventorySectionFilter === 'all' ? 'All Sections' : inventorySectionFilter === 'custom' ? 'Custom Tailoring' : inventorySectionFilter === 'wedding' ? 'Wedding Wear' : 'Formal Wear'}):
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCategoryFilter('all')}
+                        className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+                          selectedCategoryFilter === 'all'
+                            ? 'bg-white text-black font-bold shadow-[0_0_8px_rgba(255,255,255,0.4)]'
+                            : 'bg-black/40 text-white/60 border border-white/10 hover:border-white/30 hover:text-white'
+                        }`}
+                      >
+                        <span>{inventorySectionFilter === 'custom' ? 'All Custom Tailoring' : inventorySectionFilter === 'wedding' ? 'All Wedding' : inventorySectionFilter === 'formals' ? 'All Formals' : 'All Pieces'}</span>
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${selectedCategoryFilter === 'all' ? 'bg-black text-white' : 'bg-white/10 text-white/60'}`}>
+                          {inventorySectionFilter === 'custom' ? customTailoringCount : inventorySectionFilter === 'wedding' ? weddingCount : inventorySectionFilter === 'formals' ? formalsCount : products.length}
+                        </span>
+                      </button>
+
+                      {categories
+                        .filter(c => inventorySectionFilter === 'all' || c.section === inventorySectionFilter)
+                        .map((c) => {
+                          const count = categoryCounts[c.id] || 0;
+                          const isSelected = selectedCategoryFilter === c.id;
+                          return (
+                            <button
+                              key={`filter-${c.id}`}
+                              type="button"
+                              onClick={() => setSelectedCategoryFilter(c.id)}
+                              className={`px-3 py-1.5 text-xs rounded-sm uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+                                isSelected
+                                  ? 'bg-accent text-black font-bold shadow-[0_0_10px_rgba(196,172,94,0.3)]'
+                                  : 'bg-black/60 text-white/70 border border-white/15 hover:border-white/40 hover:text-white'
+                              }`}
+                            >
+                              <span>{c.label.replace(/Custom Tailoring > |Wedding Wear > |Formal Wear > /g, '')}</span>
+                              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? 'bg-black text-accent' : 'bg-white/10 text-white/60'}`}>
+                                {count}
+                              </span>
+                            </button>
+                          );
+                        })}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1008,8 +1194,9 @@ export default function AdminDashboard() {
                           </a>
 
                           <button 
-                            onClick={() => handleDelete(product.id)} 
-                            className="text-[10px] uppercase tracking-widest text-red-400 hover:text-red-300 px-3 py-2 bg-red-950/30 hover:bg-red-950/60 border border-red-900/30 flex-1 transition text-center"
+                            type="button"
+                            onClick={() => handleDelete(product.id, product.name)} 
+                            className="text-[10px] uppercase tracking-widest text-red-400 hover:text-red-200 px-3 py-2 bg-red-950/40 hover:bg-red-900/60 border border-red-900/40 flex-1 transition text-center font-semibold rounded-sm active:scale-95"
                           >
                             Delete Piece
                           </button>
@@ -1384,9 +1571,6 @@ export default function AdminDashboard() {
                           <h3 className="text-lg font-serif text-[#E8E0D0] font-light">
                             {cat.title}
                           </h3>
-                          <p className="text-[10px] text-accent/80 font-serif italic line-clamp-1">
-                            {cat.subtitle}
-                          </p>
                         </div>
                       </div>
 
@@ -1468,21 +1652,30 @@ export default function AdminDashboard() {
                     if (!categoryForm.id) return;
                     setIsCategorySaving(true);
                     try {
+                      const finalCover = categoryCustomUrl.trim() || categoryForm.coverImage;
+                      const payload = {
+                        ...categoryForm,
+                        coverImage: finalCover,
+                        hubImage: categoryCustomUrl.trim() || categoryForm.hubImage || finalCover
+                      };
+
                       const res = await fetch('/api/categories', {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(categoryForm)
+                        body: JSON.stringify(payload)
                       });
                       if (res.ok) {
                         await fetchCategoryCovers();
                         setEditingCategory(null);
-                        alert("Category cover updated successfully!");
+                        setCategoryCustomUrl('');
+                        alert("Category cover updated and saved successfully!");
                       } else {
-                        alert("Failed to save category cover.");
+                        const err = await res.json().catch(() => ({}));
+                        alert(err.error || "Failed to save category cover.");
                       }
                     } catch (err) {
                       console.error("Save error:", err);
-                      alert("Error saving category cover.");
+                      alert("Error saving category cover. Please check your network connection.");
                     }
                     setIsCategorySaving(false);
                   }} className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -1511,9 +1704,6 @@ export default function AdminDashboard() {
                           <h4 className="text-xl font-serif text-[#E8E0D0] leading-snug">
                             {categoryForm.title || 'Category Title'}
                           </h4>
-                          <p className="text-[11px] text-accent font-serif italic line-clamp-2">
-                            {categoryForm.subtitle || 'Category tagline...'}
-                          </p>
                         </div>
                       </div>
                     </div>

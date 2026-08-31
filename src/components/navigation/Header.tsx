@@ -109,7 +109,13 @@ export function Header() {
     resetAutoClose();
   }, [isSearchOpen, searchQuery]);
 
-  const leftLinks = [
+  interface NavLinkItem {
+    name: string;
+    href: string;
+    dropdown?: { name: string; href: string }[];
+  }
+
+  const leftLinks: NavLinkItem[] = [
     { name: 'Home', href: '/' },
     { name: 'Heritage', href: '/heritage' },
     {
@@ -134,19 +140,12 @@ export function Header() {
     },
   ];
 
-  const rightLinks = [
-    {
-      name: 'Custom Tailoring',
-      href: '/custom-tailoring',
-      dropdown: [
-        { name: 'Fabric Collections', href: '/custom-tailoring/fabric-collections' },
-        { name: 'Guide / Process', href: '/custom-tailoring#process' },
-      ]
-    },
+  const rightLinks: NavLinkItem[] = [
+    { name: 'Custom Tailoring', href: '/custom-tailoring' },
     { name: 'Contact', href: '/contact' },
   ];
 
-  const allLinks = [...leftLinks, ...rightLinks];
+  const allLinks: NavLinkItem[] = [...leftLinks, ...rightLinks];
 
   // Hide header entirely on admin pages
   if (pathname && pathname.startsWith('/admin')) return null;

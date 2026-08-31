@@ -1,19 +1,41 @@
+"use client";
+
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getLocalCategories } from '@/lib/categories-store';
+import defaultCategoriesData from '../../../data/categories.json';
+
+const defaultCategories = defaultCategoriesData.categories || [];
 
 export function CollectionsPreview() {
-  const allCategories = getLocalCategories();
-  const featuredSlugs = ['wedding/designer-suits', 'wedding/sherwani', 'wedding/indo-western', 'custom-tailoring/international-fabrics'];
+  const [categories, setCategories] = useState<any[]>(defaultCategories);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch(`/api/categories?t=${Date.now()}`)
+      .then(res => res.json())
+      .then(data => {
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          setCategories(data);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const featuredSlugs = ['wedding/designer-suits', 'wedding/sherwani', 'wedding/indo-western', 'custom-tailoring'];
   
   const cards = featuredSlugs.map(slug => {
-    const found = allCategories.find(c => c.id === slug);
+    const found = categories.find(c => c.id === slug);
     if (found) return found;
     if (slug === 'wedding/designer-suits') return { id: slug, href: '/wedding/designer-suits', title: 'Designer Suits', badge: 'Premium', coverImage: '/images/designer-suit-collections.jpg', hubImage: '/images/designer-suit-collections.jpg' };
     if (slug === 'wedding/sherwani') return { id: slug, href: '/wedding/sherwani', title: 'Sherwani', badge: 'Traditional', coverImage: '/images/sherwani-collections.jpg', hubImage: '/images/sherwani-collections.jpg' };
-    if (slug === 'wedding/indo-western') return { id: slug, href: '/wedding/indo-western', title: 'Indo Western', badge: 'Fusion', coverImage: '/images/indo-western-cover.jpg', hubImage: '/images/indo-western-cover.jpg' };
-    return { id: slug, href: '/custom-tailoring', title: 'Custom Tailoring', badge: 'Bespoke', coverImage: '/images/Arkive17june-2371 copy.jpg', hubImage: '/images/Arkive17june-2371 copy.jpg' };
+    if (slug === 'wedding/indo-western') return { id: slug, href: '/wedding/indo-western', title: 'Indo Western', badge: 'Fusion', coverImage: '/uploads/1788159265578-447178530.jpg', hubImage: '/uploads/1788159265578-447178530.jpg' };
+    return { id: slug, href: '/custom-tailoring', title: 'Custom Tailoring', badge: 'Bespoke Atelier', coverImage: '/images/custom-tailoring/tailoring_photo_5.jpg', hubImage: '/images/custom-tailoring/tailoring_photo_5.jpg' };
   });
 
   return (

@@ -4,8 +4,8 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 export interface InquiryData {
   name: string;
   phone: string;
-  email: string;
-  message: string;
+  email?: string;
+  message?: string;
   interest?: string;
   category?: string;
 }
@@ -14,6 +14,8 @@ export async function submitInquiry(data: InquiryData) {
   try {
     const docRef = await addDoc(collection(db, 'inquiries'), {
       ...data,
+      email: data.email || 'N/A',
+      message: data.message || '',
       timestamp: serverTimestamp(),
       status: 'new'
     });

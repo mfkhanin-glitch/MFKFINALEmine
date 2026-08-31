@@ -1454,798 +1454,6 @@
       ]
     },
     {
-      "id": "3001",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3002",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3003",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3004",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3005",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3006",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3007",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3008",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3009",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3010",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3011",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3012",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3013",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3014",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3015",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3016",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3017",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3018",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3019",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3020",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3021",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3022",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3023",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3024",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3101",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3102",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3103",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3104",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3105",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3106",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3107",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3108",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3109",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3110",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3111",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3112",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3113",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3114",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3115",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3116",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3117",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3118",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3119",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3120",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3121",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3122",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3123",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3124",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3201",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3202",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3203",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3204",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3205",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3206",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3207",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3208",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3209",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3210",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3211",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3212",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3213",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3214",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3215",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3216",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3217",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3218",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3219",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3220",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3221",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3222",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3223",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3224",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
       "name": "Mohammed ka sherwani",
       "categoryId": "formals/shirts",
       "desc": "Mohammed beta ko yeh sherwani boht pasand hai",
@@ -2659,6 +1867,461 @@
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
       "updatedAt": "2026-08-26T00:00:00.000Z"
+    },
+    {
+      "id": "3301",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Beige Essence",
+      "desc": "Classic British chalk stripe with an authoritative structured shoulder and natural drape.",
+      "image": "/uploads/1788183357862-75008582.jpg",
+      "images": [
+        "/uploads/1788183357862-75008582.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:36:36.719Z"
+    },
+    {
+      "id": "3302",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Italian Houndstooth Flannel",
+      "desc": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.",
+      "image": "/images/executive-charcoal.png",
+      "images": [
+        "/images/executive-charcoal.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3303",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3304",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Royal Blue Twill Super 120s",
+      "desc": "Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.",
+      "image": "/images/blue-blazer.jpeg",
+      "images": [
+        "/images/blue-blazer.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3305",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Oxford Shadow Windowpane",
+      "desc": "Understated dark charcoal windowpane pattern engineered for boardroom leadership and distinguished occasions.",
+      "image": "/images/Arkive17june-1377 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1377 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3306",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Midnight Barathea Evening Wool",
+      "desc": "Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.",
+      "image": "/images/fitting-slim.jpg",
+      "images": [
+        "/images/fitting-slim.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3101",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Midnight Black Tuxedo",
+      "desc": "Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.",
+      "image": "/uploads/1788183648069-325775485.jpg",
+      "images": [
+        "/uploads/1788183648069-325775485.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:41:06.074Z"
+    },
+    {
+      "id": "3102",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Obsidian Jet-Black Barathea",
+      "desc": "Ultra-matte jet-black high-twist wool engineered to contrast brilliantly against silk satin lapels.",
+      "image": "/uploads/1788183801964-445697097.jpg",
+      "images": [
+        "/uploads/1788183801964-445697097.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:43:24.778Z"
+    },
+    {
+      "id": "3103",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Royal Emerald Velvet",
+      "desc": "Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party smoking jackets.",
+      "image": "/uploads/1788183822452-959486230.jpg",
+      "images": [
+        "/uploads/1788183822452-959486230.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:43:45.582Z"
+    },
+    {
+      "id": "3105",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Loro Piana Super 150s Silk-Wool",
+      "desc": "Silky handfeel with natural stretch and subtle sheen, engineered for tropical black-tie galas and luxury receptions.",
+      "image": "/uploads/1788183936522-35379164.jpg",
+      "images": [
+        "/uploads/1788183936522-35379164.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:45:39.301Z"
+    },
+    {
+      "id": "3001",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3002",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Royal Blue Twill Super 120s",
+      "desc": "Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.",
+      "image": "/images/blue-blazer.jpeg",
+      "images": [
+        "/images/blue-blazer.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3003",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Charcoal Sharkskin Super 130s",
+      "desc": "Two-tone pick-and-pick weave offering a subtle luster and unmatched boardroom drape.",
+      "image": "/images/fitting-tailored.jpg",
+      "images": [
+        "/images/fitting-tailored.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3004",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Charcoal Chalkstripe Flannel",
+      "desc": "Classic British chalk stripe with an authoritative structured shoulder and natural drape.",
+      "image": "/images/formals-suit.jpg",
+      "images": [
+        "/images/formals-suit.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3005",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Oxford Shadow Windowpane",
+      "desc": "Understated dark charcoal windowpane pattern engineered for boardroom leadership and distinguished occasions.",
+      "image": "/images/Arkive17june-1377 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1377 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3006",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Italian Houndstooth Flannel",
+      "desc": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.",
+      "image": "/images/executive-charcoal.png",
+      "images": [
+        "/images/executive-charcoal.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3201",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3202",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Charcoal Chalkstripe Flannel",
+      "desc": "Classic British chalk stripe with an authoritative structured shoulder and natural drape.",
+      "image": "/images/formals-suit.jpg",
+      "images": [
+        "/images/formals-suit.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3203",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Oxford Shadow Windowpane",
+      "desc": "Understated dark charcoal windowpane pattern engineered for boardroom leadership and distinguished occasions.",
+      "image": "/images/Arkive17june-1377 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1377 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3204",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Charcoal Sharkskin Super 130s",
+      "desc": "Two-tone pick-and-pick weave offering a subtle luster and unmatched boardroom drape.",
+      "image": "/images/fitting-tailored.jpg",
+      "images": [
+        "/images/fitting-tailored.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3205",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Midnight Barathea Evening Wool",
+      "desc": "Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.",
+      "image": "/images/fitting-slim.jpg",
+      "images": [
+        "/images/fitting-slim.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3206",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Royal Blue Twill Super 120s",
+      "desc": "Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.",
+      "image": "/images/blue-blazer.jpeg",
+      "images": [
+        "/images/blue-blazer.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3501",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Raw Silk Brocade",
+      "desc": "Handwoven raw tussar silk with raised gold zari jaal patterns, creating majestic presence for grand weddings.",
+      "image": "/images/sherwani-collections.jpg",
+      "images": [
+        "/images/sherwani-collections.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3502",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Antique Champagne Tissue Brocade",
+      "desc": "Subtle metallic champagne sheen that photographs magnificently in mandap and stage lighting.",
+      "image": "/images/festive-sherwani.jpeg",
+      "images": [
+        "/images/festive-sherwani.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3503",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Ivory Zardozi Velvet",
+      "desc": "Micro-velvet base adorned with hand-beaded metallic zardozi and dabka embroidery on cuffs and collar.",
+      "image": "/images/custom-tailoring/ethnic-fabrics-cover.jpg",
+      "images": [
+        "/images/custom-tailoring/ethnic-fabrics-cover.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3504",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Banarasi Gold Weave",
+      "desc": "Heritage pure mulberry silk with real gold and silver border weft, ideal for ceremonial South Indian & North Indian weddings.",
+      "image": "/images/pattu-dhoti-2.png",
+      "images": [
+        "/images/pattu-dhoti-2.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3505",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Matte Charcoal Silk Linen",
+      "desc": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.",
+      "image": "/images/Arkive17june-1559 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1559 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3601",
+      "categoryId": "custom-tailoring/indo-western-3pc",
+      "name": "Royal Jamdani Jacquard",
+      "desc": "Textured matte jacquard weave with self-embossed floral geometry, designed for Indo-Western and Bandhgala silhouettes.",
+      "image": "/images/207 01.jpg",
+      "images": [
+        "/images/207 01.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3602",
+      "categoryId": "custom-tailoring/indo-western-3pc",
+      "name": "Deep Wine Embossed Jacquard",
+      "desc": "Signature deep wine tone with intricate micro-damask relief, tailored for cocktail evenings and reception wear.",
+      "image": "/images/wedding-embroidery.jpg",
+      "images": [
+        "/images/wedding-embroidery.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3603",
+      "categoryId": "custom-tailoring/indo-western-3pc",
+      "name": "Matte Charcoal Silk Linen",
+      "desc": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.",
+      "image": "/images/Arkive17june-1559 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1559 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3604",
+      "categoryId": "custom-tailoring/indo-western-classic",
+      "name": "Raw Silk Brocade",
+      "desc": "Handwoven raw tussar silk with raised gold zari jaal patterns, creating majestic presence for grand weddings.",
+      "image": "/images/sherwani-collections.jpg",
+      "images": [
+        "/images/sherwani-collections.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3605",
+      "categoryId": "custom-tailoring/indo-western-classic",
+      "name": "Ivory Zardozi Velvet",
+      "desc": "Micro-velvet base adorned with hand-beaded metallic zardozi and dabka embroidery on cuffs and collar.",
+      "image": "/images/custom-tailoring/ethnic-fabrics-cover.jpg",
+      "images": [
+        "/images/custom-tailoring/ethnic-fabrics-cover.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3701",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3702",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Italian Houndstooth Flannel",
+      "desc": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.",
+      "image": "/images/executive-charcoal.png",
+      "images": [
+        "/images/executive-charcoal.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3703",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Royal Jamdani Jacquard",
+      "desc": "Textured matte jacquard weave with self-embossed floral geometry, designed for Indo-Western and Bandhgala silhouettes.",
+      "image": "/images/207 01.jpg",
+      "images": [
+        "/images/207 01.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "id": "3704",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Royal Emerald Velvet",
+      "desc": "Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party smoking jackets.",
+      "image": "/images/fabric-velvet.jpg",
+      "images": [
+        "/images/fabric-velvet.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z"
+    },
+    {
+      "name": "Sequence",
+      "categoryId": "custom-tailoring/tuxedo",
+      "desc": "",
+      "images": [
+        "/uploads/1788183888331-592020301.jpg"
+      ],
+      "id": "1012",
+      "image": "/uploads/1788183888331-592020301.jpg",
+      "createdAt": "2026-08-31T13:44:51.119Z"
+    },
+    {
+      "id": "3705",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Matte Charcoal Silk Linen",
+      "desc": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.",
+      "image": "/images/Arkive17june-1559 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1559 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T13:48:17.093Z",
+      "updatedAt": "2026-08-31T13:48:17.104Z"
     }
   ]
 }

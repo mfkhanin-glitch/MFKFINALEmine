@@ -162,7 +162,7 @@ export function HeritageMain() {
                   </FadeIn>
                   <FadeIn delay={200}>
                     <p className="pl-5 border-l border-accent/30 italic text-white/90">
-                      Even today, grooms across Vizag rely on <span className="text-accent font-bold">MFK International</span> for their wedding attire, from tailored <Link href="/wedding/designer-suits" className="text-white hover:text-accent transition-colors">suits</Link> to traditional <Link href="/wedding/sherwani" className="text-white hover:text-accent transition-colors">sherwanis</Link>.
+                      Even today, grooms across Vizag rely on <span className="text-accent font-bold">MF.Khan</span> for their wedding attire, from tailored <Link href="/wedding/designer-suits" className="text-white hover:text-accent transition-colors">suits</Link> to traditional <Link href="/wedding/sherwani" className="text-white hover:text-accent transition-colors">sherwanis</Link>.
                     </p>
                   </FadeIn>
                   <FadeIn delay={300}>

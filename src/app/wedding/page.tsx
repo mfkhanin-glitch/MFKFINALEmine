@@ -3,7 +3,10 @@ import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from "@/lib/utils";
-import { getLocalCategories } from '@/lib/categories-store';
+import { getCategories } from '@/lib/categories-store';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'MF.Khan | Wedding Collection, Vizag',
@@ -26,8 +29,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WeddingPage() {
-  const allCategories = getLocalCategories();
+export default async function WeddingPage() {
+  const allCategories = await getCategories();
   const weddingCategories = [
     allCategories.find(c => c.id === 'wedding/designer-suits') || { title: 'Designer Suits', href: '/wedding/designer-suits', desc: 'Modern wedding suits', hubImage: '/images/Arkive17june-1377 copy.jpg', coverImage: '/images/Arkive17june-1377 copy.jpg' },
     allCategories.find(c => c.id === 'wedding/indo-western') || { title: 'Indo-Western', href: '/wedding/indo-western', desc: 'Fusion garments', hubImage: '/images/indo-western-cover.jpg', coverImage: '/images/indo-western-cover.jpg' },
@@ -69,9 +72,8 @@ export default function WeddingPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent z-0" />
               <div className="relative z-10 w-full overflow-hidden flex flex-col justify-end h-full">
                 <div className="mt-auto">
-                  <h3 className="text-lg sm:text-xl md:text-3xl font-serif text-[#E8E0D0] leading-tight">{c.title}</h3>
-                  <p className="text-[8px] md:text-xs uppercase tracking-[0.2em] text-accent mt-1 md:mt-2 transition-opacity duration-[1500ms] mb-1.5 lg:mb-6">{c.desc}</p>
-                  <span className="hidden lg:inline-block text-[10px] uppercase tracking-[0.3em] text-black bg-accent px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-[1500ms] delay-200 hover:bg-white">
+                  <h3 className="text-lg sm:text-xl md:text-3xl font-serif text-[#E8E0D0] leading-tight mb-2">{c.title}</h3>
+                  <span className="hidden lg:inline-block text-[10px] uppercase tracking-[0.3em] text-black bg-accent px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-[1000ms] delay-200 hover:bg-white">
                     View Collection
                   </span>
                 </div>

@@ -5,8 +5,12 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { COLLECTIONS_LIST, FABRICS_LIBRARY } from '@/lib/tailoring-data';
 import { FadeIn } from '@/components/animations/FadeIn';
-import { ArrowRight, ShieldCheck, Clock, Scissors, Sparkles, CheckCircle2 } from 'lucide-react';
 import { CustomTailoringStudio } from '@/components/sections/CustomTailoringStudio';
+import { getCategories } from '@/lib/categories-store';
+import { CheckCircle2 } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface GarmentSeoPageProps {
   params: Promise<{ slug: string }>;
@@ -45,7 +49,7 @@ const SEO_GARMENTS_MAP: Record<string, {
     features: ['Adjustable Back Waistcoat', 'Double Side Vents', 'Flat Front Side-Adjuster Trousers', 'Super 150s Australian Wool'],
   },
   'sherwanis': {
-    title: 'Royal Sherwani Tailoring & Hand Embroidery',
+    title: 'Custom Sherwani Tailoring & Hand Embroidery',
     subtitle: 'Benarasi Raw Silk & Handcrafted Zardozi Artistry',
     metaDesc: 'Custom wedding sherwanis in Visakhapatnam. Royal Benarasi silk, zardozi embroidery, and bespoke groom fittings at MFKhan International.',
     collectionSlug: 'sherwanis',
@@ -122,6 +126,12 @@ export default async function GarmentSeoPage({ params }: GarmentSeoPageProps) {
     notFound();
   }
 
+  const allCategories = await getCategories();
+  const catConfig = allCategories.find(c => c.id === `custom-tailoring/${slug}` || c.slug === slug);
+  const heroImage = catConfig?.coverImage || catConfig?.hubImage || config.heroImage;
+  const pageTitle = catConfig?.title || config.title;
+  const pageSubtitle = catConfig?.subtitle || config.subtitle;
+
   const collection = COLLECTIONS_LIST.find(c => c.slug === config.collectionSlug) || COLLECTIONS_LIST[0];
 
   return (
@@ -134,10 +144,10 @@ export default async function GarmentSeoPage({ params }: GarmentSeoPageProps) {
             Bespoke Garment Specification
           </span>
           <h1 className="text-4xl md:text-6xl font-serif text-[#E8E0D0] font-light max-w-4xl mx-auto">
-            {config.title}
+            {pageTitle}
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto font-light leading-relaxed">
-            {config.subtitle}
+            {pageSubtitle}
           </p>
 
           <div className="pt-4 flex justify-center gap-4">
@@ -154,8 +164,8 @@ export default async function GarmentSeoPage({ params }: GarmentSeoPageProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
           <div className="relative h-[450px] w-full border border-white/10">
             <Image
-              src={config.heroImage}
-              alt={config.title}
+              src={heroImage}
+              alt={pageTitle}
               fill
               className="object-cover"
             />

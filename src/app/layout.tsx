@@ -120,7 +120,7 @@ export default function RootLayout({
                 "telephone": "+919182167662",
                 "address": {
                   "@type": "PostalAddress",
-                  "streetAddress": "10-12-1, Jail Road, Rednam Gardens",
+                  "streetAddress": "10-12-1, Jail Rd, opposite SBI Main Branch, near Pages Book Shop, Rednam Alcazar, Rednam Gardens, Ram Nagar",
                   "addressLocality": "Visakhapatnam",
                   "addressRegion": "Andhra Pradesh",
                   "postalCode": "530002",
@@ -128,8 +128,8 @@ export default function RootLayout({
                 },
                 "geo": {
                   "@type": "GeoCoordinates",
-                  "latitude": 17.7208,
-                  "longitude": 83.3039
+                  "latitude": 17.7199676,
+                  "longitude": 83.3066573
                 },
                 "hasMap": "https://maps.app.goo.gl/CvW6fPhqtD71xzRN8",
                 "openingHoursSpecification": {

@@ -1,13 +1,27 @@
 import { NextResponse } from 'next/server';
-import { getLocalCategories, saveLocalCategories, CategoryItem } from '@/lib/categories-store';
+import { getCategories, persistCategoryUpdate, CategoryItem } from '@/lib/categories-store';
 import { getLocalProducts } from '@/lib/products-store';
+import { supabase } from '@/lib/supabase/client';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const categories = getLocalCategories();
-    const products = getLocalProducts();
+    const categories = await getCategories();
+    
+    // Attempt to load products from Supabase for live accurate product count
+    let products: any[] = [];
+    if (supabase) {
+      try {
+        const { data, error } = await supabase.from('products').select('id, categoryId, category');
+        if (!error && data && data.length > 0) {
+          products = data;
+        }
+      } catch (err) {}
+    }
+    if (products.length === 0) {
+      products = getLocalProducts();
+    }
 
     // Augment with actual product counts
     const augmentedCategories = categories.map(cat => {
@@ -43,26 +57,19 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: "Category ID is required" }, { status: 400 });
     }
 
-    const categories = getLocalCategories();
-    const index = categories.findIndex(c => c.id === updatedCategory.id);
+    const result = await persistCategoryUpdate(updatedCategory);
 
-    if (index === -1) {
-      return NextResponse.json({ error: "Category not found" }, { status: 404 });
+    if (!result.success) {
+      return NextResponse.json({ error: result.error || "Failed to update category" }, { status: 400 });
     }
-
-    // Merge changes
-    categories[index] = {
-      ...categories[index],
-      ...updatedCategory,
-      // If hubImage was not provided, sync with coverImage
-      hubImage: updatedCategory.hubImage || updatedCategory.coverImage || categories[index].hubImage || categories[index].coverImage
-    };
-
-    saveLocalCategories(categories);
 
     return NextResponse.json({
       success: true,
-      category: categories[index]
+      category: result.category
+    }, {
+      headers: {
+        'Cache-Control': 'no-store, max-age=0'
+      }
     });
   } catch (error) {
     console.error("Error updating category:", error);

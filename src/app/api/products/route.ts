@@ -14,7 +14,25 @@ const categoryPrefixes: Record<string, string> = {
   'formals/business-suits': '20',
   'formals/blazers': '21',
   'formals/shirts': '22',
-  'custom-tailoring/international-fabrics': '30'
+  'custom-tailoring/suit': '30',
+  'custom-tailoring/tuxedo': '31',
+  'custom-tailoring/tuxedos': '31',
+  'custom-tailoring/three-piece': '32',
+  'custom-tailoring/three-piece-suits': '32',
+  'custom-tailoring/double-breasted': '33',
+  'custom-tailoring/double-breasted-suits': '33',
+  'custom-tailoring/custom-blazers': '34',
+  'custom-tailoring/sherwani': '35',
+  'custom-tailoring/sherwanis': '35',
+  'custom-tailoring/indo-western': '36',
+  'custom-tailoring/indo-western-3pc': '36',
+  'custom-tailoring/indo-western-classic': '36',
+  'custom-tailoring/bandhgala': '37',
+  'custom-tailoring/bandhgalas': '37',
+  'custom-tailoring/bandhgala-jodhpuri': '37',
+  'custom-tailoring/custom-shirts': '38',
+  'custom-tailoring/custom-trousers': '39',
+  'custom-tailoring/fabrics': '40'
 };
 
 const isCategoryMatch = (pCat: string | undefined, queryCat: string) => {
@@ -22,6 +40,37 @@ const isCategoryMatch = (pCat: string | undefined, queryCat: string) => {
   if (pCat === queryCat) return true;
   if (queryCat === 'wedding/jodhpuri-suits' && pCat === 'wedding/designer-shirts') return true;
   if (queryCat === 'wedding/designer-shirts' && pCat === 'wedding/jodhpuri-suits') return true;
+  
+  // Custom tailoring sub-model category aliases
+  const aliases: Record<string, string[]> = {
+    'double-breasted': ['double-breasted', 'custom-tailoring/double-breasted', 'custom-tailoring/double-breasted-suits'],
+    'custom-tailoring/double-breasted': ['double-breasted', 'custom-tailoring/double-breasted', 'custom-tailoring/double-breasted-suits'],
+    'custom-tailoring/double-breasted-suits': ['double-breasted', 'custom-tailoring/double-breasted', 'custom-tailoring/double-breasted-suits'],
+    'tuxedo': ['tuxedo', 'custom-tailoring/tuxedo', 'custom-tailoring/tuxedos'],
+    'custom-tailoring/tuxedo': ['tuxedo', 'custom-tailoring/tuxedo', 'custom-tailoring/tuxedos'],
+    'custom-tailoring/tuxedos': ['tuxedo', 'custom-tailoring/tuxedo', 'custom-tailoring/tuxedos'],
+    'suit': ['suit', 'custom-tailoring/suit', 'custom-tailoring/two-piece-suit'],
+    'custom-tailoring/suit': ['suit', 'custom-tailoring/suit', 'custom-tailoring/two-piece-suit'],
+    'three-piece': ['three-piece', 'custom-tailoring/three-piece', 'custom-tailoring/three-piece-suits'],
+    'custom-tailoring/three-piece': ['three-piece', 'custom-tailoring/three-piece', 'custom-tailoring/three-piece-suits'],
+    'custom-tailoring/three-piece-suits': ['three-piece', 'custom-tailoring/three-piece', 'custom-tailoring/three-piece-suits'],
+    'sherwani': ['sherwani', 'custom-tailoring/sherwani', 'custom-tailoring/sherwanis'],
+    'custom-tailoring/sherwani': ['sherwani', 'custom-tailoring/sherwani', 'custom-tailoring/sherwanis'],
+    'custom-tailoring/sherwanis': ['sherwani', 'custom-tailoring/sherwani', 'custom-tailoring/sherwanis'],
+    'indo-western': ['indo-western', 'custom-tailoring/indo-western', 'indo-western-3pc', 'indo-western-classic', 'custom-tailoring/indo-western-3pc', 'custom-tailoring/indo-western-classic'],
+    'custom-tailoring/indo-western': ['indo-western', 'custom-tailoring/indo-western', 'indo-western-3pc', 'indo-western-classic', 'custom-tailoring/indo-western-3pc', 'custom-tailoring/indo-western-classic'],
+    'indo-western-3pc': ['indo-western', 'custom-tailoring/indo-western', 'indo-western-3pc', 'custom-tailoring/indo-western-3pc'],
+    'indo-western-classic': ['indo-western', 'custom-tailoring/indo-western', 'indo-western-classic', 'custom-tailoring/indo-western-classic'],
+    'bandhgala': ['bandhgala', 'bandhgalas', 'custom-tailoring/bandhgala', 'custom-tailoring/bandhgalas', 'bandhgala-jodhpuri'],
+    'custom-tailoring/bandhgala': ['bandhgala', 'bandhgalas', 'custom-tailoring/bandhgala', 'custom-tailoring/bandhgalas', 'bandhgala-jodhpuri'],
+    'custom-tailoring/bandhgalas': ['bandhgala', 'bandhgalas', 'custom-tailoring/bandhgala', 'custom-tailoring/bandhgalas', 'bandhgala-jodhpuri'],
+    'bandhgala-jodhpuri': ['bandhgala', 'bandhgalas', 'custom-tailoring/bandhgala', 'custom-tailoring/bandhgalas', 'bandhgala-jodhpuri'],
+  };
+
+  if (aliases[queryCat] && aliases[queryCat].includes(pCat)) {
+    return true;
+  }
+
   return false;
 };
 

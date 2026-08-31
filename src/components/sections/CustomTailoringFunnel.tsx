@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { 
   ArrowRight, ArrowLeft, Check, Sparkles, CheckCircle2, 
   RotateCcw, Send, MessageSquare, Compass, Phone,
-  Scissors, Ruler, Award, MapPin, X, ExternalLink, Calendar,
+  Ruler, Award, MapPin, X, ExternalLink, Calendar,
   Building2, Smartphone, ShieldCheck
 } from 'lucide-react';
 import { 
@@ -14,7 +14,72 @@ import {
   FunnelFabric, FunnelSilhouette, PrimaryGarmentCategoryItem
 } from '@/lib/custom-tailoring-funnel-data';
 
-export function CustomTailoringFunnel() {
+interface CustomTailoringFunnelProps {
+  initialCategories?: any[];
+}
+
+export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunnelProps = {}) {
+  const [categories, setCategories] = useState<any[]>(initialCategories || []);
+
+  useEffect(() => {
+    fetch('/api/categories')
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setCategories(data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const getCategoryCover = (choiceId: string, fallback: string) => {
+    const found = categories.find(c => 
+      c.id === `custom-tailoring/${choiceId}` || 
+      c.slug === choiceId ||
+      c.id === choiceId
+    );
+    return found?.coverImage || found?.hubImage || fallback;
+  };
+
+  const getCategoryTitle = (choiceId: string, fallback: string) => {
+    const found = categories.find(c => 
+      c.id === `custom-tailoring/${choiceId}` || 
+      c.slug === choiceId ||
+      c.id === choiceId
+    );
+    return found?.title || fallback;
+  };
+
+  const getSubCategoryCover = (silId: string, fallback: string) => {
+    const found = categories.find(c => 
+      c.id === `custom-tailoring/${silId}` || 
+      c.slug === silId || 
+      c.id === silId ||
+      (silId === 'suit' && (c.id === 'custom-tailoring/two-piece-suit' || c.id === 'custom-tailoring/suit')) ||
+      (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
+      (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
+      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
+      (silId === 'indo-western-3pc' && (c.id === 'custom-tailoring/indo-western-3pc')) ||
+      (silId === 'indo-western-classic' && (c.id === 'custom-tailoring/indo-western-classic'))
+    );
+    return found?.coverImage || found?.hubImage || fallback;
+  };
+
+  const getSubCategoryTitle = (silId: string, fallback: string) => {
+    const found = categories.find(c => 
+      c.id === `custom-tailoring/${silId}` || 
+      c.slug === silId || 
+      c.id === silId ||
+      (silId === 'suit' && (c.id === 'custom-tailoring/two-piece-suit' || c.id === 'custom-tailoring/suit')) ||
+      (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
+      (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
+      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
+      (silId === 'indo-western-3pc' && (c.id === 'custom-tailoring/indo-western-3pc')) ||
+      (silId === 'indo-western-classic' && (c.id === 'custom-tailoring/indo-western-classic'))
+    );
+    return found?.title || fallback;
+  };
+
   // Step 1: "What are you looking for?" (Primary Cards)
   // Step 1b: Sub-Category (Suits -> Tuxedo/2pc/3pc/DB | Indo-Western -> 3pc Open/Classic)
   // Step 2: Fabric Swatches
@@ -22,7 +87,6 @@ export function CustomTailoringFunnel() {
   // Step 4: Measurements (Online vs Offline)
   // Step 5: Reserved Confirmation
   const [currentStep, setCurrentStep] = useState<number>(1);
-  const [showProtocolModal, setShowProtocolModal] = useState<boolean>(false);
   const [showLocationModal, setShowLocationModal] = useState<boolean>(false);
 
   // Primary Selection
@@ -277,50 +341,41 @@ export function CustomTailoringFunnel() {
         <div className="space-y-10 sm:space-y-14">
           
           {/* Header */}
-          <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <h1 className="text-2xl sm:text-3xl md:text-5xl font-serif text-[#E8E0D0] leading-snug">
-              What are you <span className="text-accent">looking for</span>?
+          <div className="text-center space-y-2 max-w-2xl mx-auto px-2">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#E8E0D0] tracking-tight">
+              What are you looking for?
             </h1>
-            <p className="text-sm sm:text-base md:text-lg font-serif italic text-accent/90 tracking-wide max-w-2xl mx-auto font-light">
-              Choose your garment category to begin your bespoke tailoring journey.
-            </p>
-            <p className="text-xs sm:text-sm text-white/70 max-w-xl mx-auto leading-relaxed">
-              From international luxury suits and tuxedos to royal wedding sherwanis and Indo-Western cuts — tailored to your exact measurements.
+            <p className="text-xs sm:text-sm text-white/60 font-light">
+              Select a garment category to begin your bespoke tailoring journey.
             </p>
           </div>
 
-          {/* 4 Primary Choice Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-5xl mx-auto">
+          {/* 4 Primary Choice Cards Grid in 2x2 Ratio & Grid */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 max-w-5xl mx-auto">
             {PRIMARY_GARMENT_CHOICES.map((choice) => (
               <div
                 key={choice.id}
                 onClick={() => handleSelectPrimary(choice)}
-                className="group relative h-[280px] xs:h-[320px] sm:h-[380px] md:h-[420px] rounded-2xl overflow-hidden border border-accent/40 hover:border-accent shadow-[0_0_15px_rgba(196,172,94,0.1)] transition-all duration-500 cursor-pointer flex flex-col justify-end p-5 sm:p-8 bg-black/40"
+                className="group relative aspect-square rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-3.5 sm:p-6 bg-black/40"
               >
                 <Image
-                  src={choice.image}
-                  alt={`Bespoke ${choice.title} - MF Khan Visakhapatnam`}
+                  src={getCategoryCover(choice.id, choice.image)}
+                  alt={`Bespoke ${getCategoryTitle(choice.id, choice.title)} - MF Khan Visakhapatnam`}
                   fill
                   unoptimized
                   priority
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, 50vw"
+                  className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent z-0" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent z-0" />
 
                 <div className="relative z-10 w-full flex flex-col justify-end h-full">
                   <div className="mt-auto space-y-1.5">
-                    <span className="text-[9px] uppercase tracking-[0.25em] text-accent font-semibold block">
-                      {choice.hasSubCategories ? 'Multiple Models Available' : 'Direct Fabric Selection'}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-serif text-[#E8E0D0] leading-tight">
-                      {choice.title}
+                    <h3 className="text-sm sm:text-xl md:text-2xl font-serif text-accent leading-tight">
+                      {getCategoryTitle(choice.id, choice.title)}
                     </h3>
-                    <p className="text-xs sm:text-sm text-white/75 line-clamp-2 leading-relaxed">
-                      {choice.subtitle}
-                    </p>
-                    <div className="pt-2">
-                      <span className="inline-block text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-black bg-accent px-4 py-2 font-semibold hover:bg-white transition-colors rounded-sm shadow-md">
+                    <div>
+                      <span className="inline-block text-[9px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
                         {choice.hasSubCategories ? 'Select Model →' : 'Explore Fabrics →'}
                       </span>
                     </div>
@@ -330,31 +385,12 @@ export function CustomTailoringFunnel() {
             ))}
           </div>
 
-          {/* Sub-link Buttons: Atelier Protocol & Showroom Location */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto pt-6 border-t border-white/5">
-            <button
-              type="button"
-              onClick={() => setShowProtocolModal(true)}
-              className="group p-4 sm:p-5 rounded-sm border border-white/10 hover:border-accent/80 bg-white/[0.02] hover:bg-white/[0.04] transition-all text-left flex items-center justify-between shadow-lg"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="w-9 h-9 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center shrink-0">
-                  <Scissors className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm uppercase tracking-wider text-white font-medium group-hover:text-accent transition-colors">
-                    Atelier Protocol
-                  </h4>
-                  <p className="text-[11px] text-white/50">7-stage bespoke fitting journey</p>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-white/40 group-hover:text-accent group-hover:translate-x-1 transition-all" />
-            </button>
-
+          {/* Showroom Location Banner */}
+          <div className="max-w-md mx-auto pt-6 border-t border-white/5">
             <button
               type="button"
               onClick={() => setShowLocationModal(true)}
-              className="group p-4 sm:p-5 rounded-sm border border-white/10 hover:border-accent/80 bg-white/[0.02] hover:bg-white/[0.04] transition-all text-left flex items-center justify-between shadow-lg"
+              className="w-full group p-4 sm:p-5 rounded-xl border border-white/10 hover:border-accent/80 bg-white/[0.02] hover:bg-white/[0.04] transition-all text-left flex items-center justify-between shadow-lg"
             >
               <div className="flex items-center gap-3.5">
                 <div className="w-9 h-9 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center shrink-0">
@@ -396,15 +432,10 @@ export function CustomTailoringFunnel() {
             </span>
           </div>
 
-          <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <h2 className="text-xl sm:text-3xl md:text-4xl font-serif text-[#E8E0D0] leading-tight">
-              Select Your <span className="text-accent">{selectedPrimaryChoice.title}</span> Model
+          <div className="text-center space-y-2 max-w-xl mx-auto px-2">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-serif text-white leading-tight">
+              Select Your {selectedPrimaryChoice.title} Model
             </h2>
-            <p className="text-xs sm:text-sm text-white/70">
-              {selectedPrimaryChoice.id === 'suits' 
-                ? 'Choose between Tuxedo, Two-Piece, Three-Piece, or Double-Breasted Cut.' 
-                : 'Choose between 3-Piece Open Coat model or Classic Indo-Western.'}
-            </p>
           </div>
 
           {/* Sub-Category Cards Grid */}
@@ -415,31 +446,25 @@ export function CustomTailoringFunnel() {
                 <div
                   key={sil.id}
                   onClick={() => handleSelectSubSilhouette(sil)}
-                  className="group relative h-[300px] xs:h-[340px] sm:h-[400px] rounded-2xl overflow-hidden border border-accent/40 hover:border-accent shadow-[0_0_15px_rgba(196,172,94,0.1)] transition-all duration-500 cursor-pointer flex flex-col justify-end p-4 sm:p-5 bg-black/40"
+                  className="group relative aspect-[3/4] rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-3.5 sm:p-5 bg-black/40"
                 >
                   <Image
-                    src={sil.image}
-                    alt={`${sil.name} - MF Khan Visakhapatnam`}
+                    src={getSubCategoryCover(sil.id, sil.image)}
+                    alt={`${getSubCategoryTitle(sil.id, sil.name)} - MF Khan Visakhapatnam`}
                     fill
                     unoptimized
                     sizes="(max-width: 640px) 50vw, 25vw"
-                    className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent z-0" />
 
                   <div className="relative z-10 w-full flex flex-col justify-end h-full">
                     <div className="mt-auto space-y-1">
-                      <h3 className="text-sm sm:text-base md:text-lg font-serif text-[#E8E0D0] leading-tight">
-                        {sil.name}
+                      <h3 className="text-sm sm:text-base md:text-lg font-serif text-accent leading-tight">
+                        {getSubCategoryTitle(sil.id, sil.name)}
                       </h3>
-                      <p className="text-[10px] sm:text-xs text-white/70 line-clamp-2 leading-relaxed">
-                        {sil.shortDesc}
-                      </p>
-                      <div className="pt-2 flex items-center justify-between">
-                        <span className="text-[9px] text-white/50 tracking-wider">
-                          ⏳ {sil.timeline}
-                        </span>
-                        <span className="inline-block text-[9px] uppercase tracking-wider text-black bg-accent px-2.5 py-1 font-semibold hover:bg-white transition-colors rounded-sm">
+                      <div>
+                        <span className="inline-block text-[9px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
                           Select →
                         </span>
                       </div>
@@ -1255,56 +1280,7 @@ export function CustomTailoringFunnel() {
         </div>
       )}
 
-      {/* ─────────────────────────────────────────────────────────────
-          ATELIER PROTOCOL MODAL
-      ─────────────────────────────────────────────────────────────── */}
-      {showProtocolModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="relative w-full max-w-2xl bg-[#0e0e0c] border border-white/20 rounded-xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setShowProtocolModal(false)}
-              className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
 
-            <div className="space-y-1">
-              <span className="text-[10px] uppercase font-mono tracking-widest text-accent">MF Khan Bespoke Mastercraft</span>
-              <h3 className="text-xl sm:text-2xl font-serif text-white">The 7-Stage Atelier Protocol</h3>
-              <p className="text-xs text-white/60">How every bespoke suit and ceremonial sherwani is crafted in Visakhapatnam since 1940.</p>
-            </div>
-
-            <div className="space-y-4 text-xs text-white/80 border-t border-white/10 pt-4">
-              {[
-                { step: '01', title: 'Sartorial Consultation & Fabric Drape', desc: 'Personal evaluation of occasion, posture, cloth weight, and lining accents.' },
-                { step: '02', title: '32 Anatomical Measurements', desc: 'Precise recording of posture inclination, shoulder slope, chest arch, and balance point.' },
-                { step: '03', title: 'Individual Paper Pattern Draft', desc: 'Every client receives a unique master pattern drafted from raw cardstock.' },
-                { step: '04', title: 'Floating Horsehair Canvas Construction', desc: 'Unstructured natural canvas that molds to your chest contours over time.' },
-                { step: '05', title: 'Baste Fitting (Toile Trial)', desc: 'First physical trial stitched with white baste thread before final closure.' },
-                { step: '06', title: 'Hand-Stitched Milanese Buttonholes & Pick Stitching', desc: 'Hand-sewn armholes, collars, horn buttons, and lapel edges.' },
-                { step: '07', title: 'Final Hand Pressing & Archival Delivery', desc: 'Steam-sculpted over tailor hams and delivered in breathable garment luggage.' },
-              ].map((st) => (
-                <div key={st.step} className="flex items-start gap-3 p-3 rounded bg-white/[0.02] border border-white/5">
-                  <span className="font-mono text-accent font-bold text-sm shrink-0">{st.step}</span>
-                  <div>
-                    <h5 className="font-medium text-white text-xs">{st.title}</h5>
-                    <p className="text-[11px] text-white/50 mt-0.5">{st.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowProtocolModal(false)}
-              className="w-full py-3 bg-white text-black font-semibold text-xs uppercase tracking-wider rounded hover:bg-accent transition-colors"
-            >
-              Close Protocol
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* ─────────────────────────────────────────────────────────────
           SHOWROOM LOCATION MODAL
@@ -1327,19 +1303,34 @@ export function CustomTailoringFunnel() {
             </div>
 
             <div className="space-y-3 text-xs text-white/80 border-t border-white/10 pt-4">
+              {/* Embedded Google Map */}
+              <div className="w-full h-44 sm:h-48 rounded-lg overflow-hidden border border-white/15 relative bg-black">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3800.523256604631!2d83.30408237594467!3d17.719967593137586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3943aed9b1eaef%3A0x51b161c6a4d0adb6!2sMF.Khan%20International!5e0!3m2!1sen!2sin!4v1788175851393!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen={false}
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  title="MF.Khan International Google Map"
+                  className="w-full h-full"
+                />
+              </div>
+
               <div className="p-3 bg-white/[0.02] border border-white/5 rounded space-y-1">
                 <span className="text-accent font-medium block">📍 Atelier Address</span>
-                <p className="text-white/70">MF Khan International, Rednam Gardens, Jail Road, Visakhapatnam, Andhra Pradesh - 530002</p>
+                <p className="text-white/70">MF Khan International, 10-12-1, Jail Rd, opposite SBI Main Branch, near Pages Book Shop, Rednam Alcazar, Rednam Gardens, Ram Nagar, Visakhapatnam, Andhra Pradesh 530002</p>
               </div>
 
               <div className="p-3 bg-white/[0.02] border border-white/5 rounded space-y-1">
                 <span className="text-accent font-medium block">⏰ Showroom Hours</span>
-                <p className="text-white/70">Monday – Sunday: 10:30 AM – 9:00 PM (All 7 Days Open)</p>
+                <p className="text-white/70">Monday – Sunday: 10:00 AM – 9:30 PM (All 7 Days Open)</p>
               </div>
 
               <div className="p-3 bg-white/[0.02] border border-white/5 rounded space-y-1">
                 <span className="text-accent font-medium block">📞 Direct Atelier Concierge</span>
-                <p className="text-white/70">+91 891 256 4782 / +91 98481 92000</p>
+                <p className="text-white/70">+91 91821 67662</p>
               </div>
             </div>
 

@@ -68,3 +68,42 @@ ON public.measurements FOR ALL
 TO public
 USING (true)
 WITH CHECK (true);
+
+-- ------------------------------------------------------------
+-- 5. TABLE & POLICIES FOR 'categories' (Category Covers & Showcases)
+-- ------------------------------------------------------------
+-- Create categories table if not already created
+CREATE TABLE IF NOT EXISTS public.categories (
+  id TEXT PRIMARY KEY,
+  slug TEXT,
+  section TEXT,
+  "sectionLabel" TEXT,
+  title TEXT,
+  subtitle TEXT,
+  badge TEXT,
+  href TEXT,
+  "coverImage" TEXT,
+  "hubImage" TEXT,
+  "desc" TEXT,
+  "displayOrder" INTEGER,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow public read access on categories" ON public.categories;
+DROP POLICY IF EXISTS "Allow full access on categories" ON public.categories;
+
+-- Public can view/read category configurations
+CREATE POLICY "Allow public read access on categories"
+ON public.categories FOR SELECT
+TO public
+USING (true);
+
+-- Allow admin full access to update category covers, titles, taglines
+CREATE POLICY "Allow full access on categories"
+ON public.categories FOR ALL
+TO public
+USING (true)
+WITH CHECK (true);
+

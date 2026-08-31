@@ -89,7 +89,7 @@ export function AdvisorTool() {
               <select name="garment" defaultValue="suit" className="w-full bg-background border border-border p-2 rounded-none outline-none focus:ring-1 focus:ring-accent">
                 <option value="suit">Three-Piece Suit</option>
                 <option value="tuxedo">Black Tie Tuxedo</option>
-                <option value="sherwani">Royal Sherwani</option>
+                <option value="sherwani">Custom Sherwani</option>
                 <option value="blazer">Double-Breasted Blazer</option>
               </select>
             </div>

@@ -6,6 +6,7 @@ export interface FunnelFabric {
   refCode: string;
   name: string;
   collection: TailoringCollectionCategory;
+  subCategory: string;
   suitingOccasion?: 'formal' | 'party' | 'both';
   image: string;
   macroImage?: string;
@@ -16,6 +17,7 @@ export interface FunnelFabric {
   pattern: string;
   availability: 'In Stock' | 'Limited Edition' | 'Reserve';
   compatibleSilhouettes: string[];
+  silhouetteSuitabilityNotes?: Record<string, string>;
 }
 
 export interface FunnelSilhouette {
@@ -40,115 +42,267 @@ export interface FunnelSilhouette {
 }
 
 /* ─────────────────────────────────────────────────────────────
-    1. FABRICS DATABASE
+    1. FABRICS DATABASE (Strictly Curated per Silhouette)
 ─────────────────────────────────────────────────────────────── */
 export const FUNNEL_FABRICS: FunnelFabric[] = [
-  // ── Suiting: Formal Wear Fabrics ──
-  {
-    id: 'fab-suit-01',
-    refCode: 'ST-101',
-    name: 'NAVY TEXTURE',
-    collection: 'suiting',
-    suitingOccasion: 'formal',
-    image: '/images/fabric-wool.jpg',
-    macroImage: '/images/handwork-lapel2.jpg',
-    description: 'A refined micro-textured super 130s merino wool with high crease recovery and modern drape.',
-    composition: '100% Super 130s Merino Wool',
-    origin: 'Biella, Italy',
-    weight: '275 GSM (All Season)',
-    pattern: 'Micro Texture',
-    availability: 'In Stock',
-    compatibleSilhouettes: ['suit', 'three-piece', 'double-breasted', 'tuxedo', 'bandhgala-jodhpuri']
-  },
+  // ── Suiting: Chalkstripes & Flannels ──
   {
     id: 'fab-suit-02',
     refCode: 'ST-102',
-    name: 'CHARCOAL PINSTRIPE',
+    name: 'CHARCOAL CHALKSTRIPE FLANNEL',
     collection: 'suiting',
+    subCategory: 'Chalkstripes & Flannels',
     suitingOccasion: 'formal',
     image: '/images/formals-suit.jpg',
     macroImage: '/images/handwork-notch.jpg',
-    description: 'Classic British chalk stripe with an authoritative structured shoulder and natural stretch.',
-    composition: '98% Wool, 2% Natural Stretch Elastane',
+    description: 'Classic British chalk stripe with an authoritative structured shoulder and natural drape.',
+    composition: '98% Virgin Wool, 2% Natural Stretch',
     origin: 'Huddersfield, England',
     weight: '310 GSM (Autumn/Winter)',
-    pattern: 'Pinstripe',
+    pattern: 'Chalkstripe',
     availability: 'In Stock',
-    compatibleSilhouettes: ['suit', 'three-piece', 'double-breasted', 'bandhgala-jodhpuri']
-  },
-  {
-    id: 'fab-suit-03',
-    refCode: 'ST-103',
-    name: 'ROYAL BLUE TWILL',
-    collection: 'suiting',
-    suitingOccasion: 'formal',
-    image: '/images/blue-blazer.jpeg',
-    macroImage: '/images/handwork-notch.jpg',
-    description: 'Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.',
-    composition: '100% Super 120s Fine Wool',
-    origin: 'Biella, Italy',
-    weight: '265 GSM (All Climate)',
-    pattern: 'Diagonal Twill',
-    availability: 'In Stock',
-    compatibleSilhouettes: ['suit', 'three-piece', 'double-breasted', 'bandhgala-jodhpuri']
-  },
-
-  // ── Suiting: Party Wear Fabrics ──
-  {
-    id: 'fab-suit-04',
-    refCode: 'ST-104',
-    name: 'MIDNIGHT BARATHEA TUXEDO',
-    collection: 'suiting',
-    suitingOccasion: 'party',
-    image: '/images/fitting-slim.jpg',
-    macroImage: '/images/fabric-wool.jpg',
-    description: 'Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.',
-    composition: '100% Fine Worsted Wool with Silk Trim',
-    origin: 'Yorkshire, England',
-    weight: '340 GSM (Formal Evening)',
-    pattern: 'Matte Barathea',
-    availability: 'Limited Edition',
-    compatibleSilhouettes: ['tuxedo', 'double-breasted', 'three-piece', 'suit', 'bandhgala-jodhpuri']
-  },
-  {
-    id: 'fab-suit-05',
-    refCode: 'ST-105',
-    name: 'ROYAL EMERALD VELVET',
-    collection: 'suiting',
-    suitingOccasion: 'party',
-    image: '/images/fabric-velvet.jpg',
-    macroImage: '/images/handwork-lapel1.jpg',
-    description: 'Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party blazers.',
-    composition: '100% Fine Cotton Velvet',
-    origin: 'Como, Italy',
-    weight: '360 GSM',
-    pattern: 'Plush Velvet',
-    availability: 'Reserve',
-    compatibleSilhouettes: ['tuxedo', 'double-breasted', 'bandhgala-jodhpuri']
+    compatibleSilhouettes: ['double-breasted', 'three-piece', 'suit'],
+    silhouetteSuitabilityNotes: {
+      'double-breasted': 'The 310 GSM structured body provides the ideal heft for the 6×2 overlap, preventing corner curl.',
+      'three-piece': 'Authoritative British chalkstripe that pairs majestically with a matching 5-button waistcoat.',
+      'suit': 'Executive boardroom presence with razor-sharp crease retention.'
+    }
   },
   {
     id: 'fab-suit-06',
     refCode: 'ST-106',
     name: 'ITALIAN HOUNDSTOOTH FLANNEL',
     collection: 'suiting',
+    subCategory: 'Chalkstripes & Flannels',
     suitingOccasion: 'both',
     image: '/images/executive-charcoal.png',
     macroImage: '/images/fabric-wool.jpg',
-    description: 'Micro houndstooth flannel with rich depth of color, tailored for winter soirees, receptions, and executive blazers.',
+    description: 'Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.',
     composition: '100% Pure Wool Flannel',
     origin: 'Biella, Italy',
     weight: '320 GSM',
     pattern: 'Micro Houndstooth',
     availability: 'In Stock',
-    compatibleSilhouettes: ['suit', 'double-breasted', 'three-piece', 'bandhgala-jodhpuri']
+    compatibleSilhouettes: ['double-breasted', 'suit', 'three-piece', 'bandhgala-jodhpuri'],
+    silhouetteSuitabilityNotes: {
+      'double-breasted': 'Dense micro-pattern creates rich British-Italian heritage depth across wide peak lapels.',
+      'bandhgala-jodhpuri': 'Classic Anglo-Indian heritage aesthetic for winter wedding receptions and VIP gatherings.',
+      'three-piece': 'Textured flannel with tactile warmth across jacket and vest.',
+      'suit': 'Distinguished bespoke cut setting you apart from ordinary solids.'
+    }
   },
 
-  // ── Ethnic Fabrics ──
+  // ── Suiting: Italian Structured Wools ──
+  {
+    id: 'fab-suit-01',
+    refCode: 'ST-101',
+    name: 'NAVY TEXTURE SUPER 130s',
+    collection: 'suiting',
+    subCategory: 'Italian Structured Wools',
+    suitingOccasion: 'formal',
+    image: '/images/fabric-wool.jpg',
+    macroImage: '/images/handwork-lapel2.jpg',
+    description: 'A refined micro-textured super 130s merino wool with high crease recovery and modern drape.',
+    composition: '100% Super 130s Merino Wool',
+    origin: 'Biella, Italy',
+    weight: '285 GSM (All Season)',
+    pattern: 'Micro Texture',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['double-breasted', 'suit', 'three-piece', 'bandhgala-jodhpuri'],
+    silhouetteSuitabilityNotes: {
+      'double-breasted': 'High crease-recovery micro-texture that maintains sharp lines across the buttoned stance.',
+      'suit': 'Our most versatile flagship suiting cloth with all-season breathability.',
+      'three-piece': 'Crisp finish ensuring the waistcoat sits flush beneath the jacket.',
+      'bandhgala-jodhpuri': 'Firm high-twist wool maintains the sharp, erect stance of the closed Mandarin collar.'
+    }
+  },
+  {
+    id: 'fab-suit-03',
+    refCode: 'ST-103',
+    name: 'ROYAL BLUE TWILL SUPER 120s',
+    collection: 'suiting',
+    subCategory: 'Italian Structured Wools',
+    suitingOccasion: 'formal',
+    image: '/images/blue-blazer.jpeg',
+    macroImage: '/images/handwork-notch.jpg',
+    description: 'Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.',
+    composition: '100% Super 120s Fine Wool',
+    origin: 'Biella, Italy',
+    weight: '275 GSM (All Climate)',
+    pattern: 'Diagonal Twill',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['double-breasted', 'suit', 'three-piece'],
+    silhouetteSuitabilityNotes: {
+      'double-breasted': 'Diagonal twill drape accentuates an athletic V-taper when double-breasted buttons are fastened.',
+      'suit': 'Luminous rich blue hue that radiates elegance in daylight and evening ceremonies.',
+      'three-piece': 'Modern corporate power suit with exceptional flexibility.'
+    }
+  },
+  {
+    id: 'fab-suit-11',
+    refCode: 'ST-111',
+    name: 'CHARCOAL SHARKSKIN SUPER 130s',
+    collection: 'suiting',
+    subCategory: 'Italian Structured Wools',
+    suitingOccasion: 'formal',
+    image: '/images/fitting-tailored.jpg',
+    macroImage: '/images/handwork-canvas.jpg',
+    description: 'Two-tone pick-and-pick weave offering a subtle luster and unmatched boardroom drape.',
+    composition: '100% Super 130s Pure Wool',
+    origin: 'Biella, Italy',
+    weight: '280 GSM',
+    pattern: 'Sharkskin Weave',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['suit', 'three-piece'],
+    silhouetteSuitabilityNotes: {
+      'suit': 'The quintessential executive 2-piece cloth with subtle light reflection.',
+      'three-piece': 'Impeccable tailored drape that pairs seamlessly with white and light blue shirting.'
+    }
+  },
+
+  // ── Suiting: Executive Patterns ──
+  {
+    id: 'fab-suit-07',
+    refCode: 'ST-107',
+    name: 'OXFORD SHADOW WINDOWPANE',
+    collection: 'suiting',
+    subCategory: 'Executive Patterns',
+    suitingOccasion: 'formal',
+    image: '/images/Arkive17june-1377 copy.jpg',
+    macroImage: '/images/handwork-notch.jpg',
+    description: 'Understated dark charcoal windowpane pattern engineered for boardroom leadership and distinguished occasions.',
+    composition: 'Super 140s Virgin Wool',
+    origin: 'Huddersfield, England',
+    weight: '300 GSM',
+    pattern: 'Shadow Windowpane',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['double-breasted', 'three-piece', 'suit'],
+    silhouetteSuitabilityNotes: {
+      'double-breasted': 'Sophisticated windowpane geometry engineered specifically for broad crossover panels.',
+      'three-piece': 'Subtle grid pattern gives the 3-piece silhouette distinctive architectural depth.',
+      'suit': 'Distinguished alternative to solid charcoal with contemporary flair.'
+    }
+  },
+
+  // ── Suiting: Barathea Evening Weaves (Tuxedo & Dinner Jackets) ──
+  {
+    id: 'fab-suit-04',
+    refCode: 'ST-104',
+    name: 'MIDNIGHT BARATHEA TUXEDO',
+    collection: 'suiting',
+    subCategory: 'Barathea Evening Weaves',
+    suitingOccasion: 'party',
+    image: '/images/fitting-slim.jpg',
+    macroImage: '/images/fabric-wool.jpg',
+    description: 'Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.',
+    composition: '100% Fine Worsted Wool with Silk Trim Compatibility',
+    origin: 'Yorkshire, England',
+    weight: '340 GSM (Formal Evening)',
+    pattern: 'Matte Barathea',
+    availability: 'Limited Edition',
+    compatibleSilhouettes: ['tuxedo', 'double-breasted', 'three-piece'],
+    silhouetteSuitabilityNotes: {
+      'tuxedo': 'Traditional deep midnight-blue barathea that appears darker than black under banquet lighting.',
+      'double-breasted': 'Ultra-matte black-tie drape designed for double-breasted dinner jackets with silk peak lapels.',
+      'three-piece': 'Formal black-tie 3-piece with matching low-cut horseshoe vest.'
+    }
+  },
+  {
+    id: 'fab-suit-08',
+    refCode: 'ST-108',
+    name: 'OBSIDIAN JET-BLACK BARATHEA',
+    collection: 'suiting',
+    subCategory: 'Barathea Evening Weaves',
+    suitingOccasion: 'party',
+    image: '/images/custom-tailoring/suiting-fabrics-cover.jpg',
+    macroImage: '/images/fabric-wool.jpg',
+    description: 'Ultra-matte jet-black high-twist wool engineered to contrast brilliantly against silk satin lapels.',
+    composition: '100% Pure Worsted Wool',
+    origin: 'Huddersfield, England',
+    weight: '330 GSM',
+    pattern: 'Fine Barathea',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['tuxedo'],
+    silhouetteSuitabilityNotes: {
+      'tuxedo': 'The quintessential black-tie standard. Zero light glare, pairing perfectly with silk satin shawl or peak lapels.'
+    }
+  },
+
+  // ── Suiting: Plush Evening Velvets ──
+  {
+    id: 'fab-suit-05',
+    refCode: 'ST-105',
+    name: 'ROYAL EMERALD VELVET',
+    collection: 'suiting',
+    subCategory: 'Plush Evening Velvets',
+    suitingOccasion: 'party',
+    image: '/images/fabric-velvet.jpg',
+    macroImage: '/images/handwork-lapel1.jpg',
+    description: 'Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party smoking jackets.',
+    composition: '100% Fine Cotton Velvet',
+    origin: 'Como, Italy',
+    weight: '360 GSM',
+    pattern: 'Plush Velvet',
+    availability: 'Reserve',
+    compatibleSilhouettes: ['tuxedo', 'bandhgala-jodhpuri'],
+    silhouetteSuitabilityNotes: {
+      'tuxedo': 'Opulent Italian velvet with rich light play for statement gala cocktail jackets.',
+      'bandhgala-jodhpuri': 'Sumptuous velvet drape for prestigious state banquets and formal royal receptions.'
+    }
+  },
+  {
+    id: 'fab-suit-09',
+    refCode: 'ST-109',
+    name: 'MIDNIGHT NOIR VELVET',
+    collection: 'suiting',
+    subCategory: 'Plush Evening Velvets',
+    suitingOccasion: 'party',
+    image: '/images/fabric-velvet.jpg',
+    macroImage: '/images/handwork-lapel2.jpg',
+    description: 'Deep lustrous black velvet tailored for red-carpet tuxedos and regal formal jackets.',
+    composition: '100% Fine Italian Cotton Velvet',
+    origin: 'Como, Italy',
+    weight: '365 GSM',
+    pattern: 'Lustrous Black Velvet',
+    availability: 'Limited Edition',
+    compatibleSilhouettes: ['tuxedo', 'bandhgala-jodhpuri'],
+    silhouetteSuitabilityNotes: {
+      'tuxedo': 'Deep midnight-black velvet engineered for red-carpet tuxedos with satin silk trim.',
+      'bandhgala-jodhpuri': 'Imperial closed-neck velvet silhouette with antique brass crest buttons.'
+    }
+  },
+
+  // ── Suiting: Super 150s Luxury Worsted ──
+  {
+    id: 'fab-suit-10',
+    refCode: 'ST-110',
+    name: 'LORO PIANA SUPER 150s SILK-WOOL',
+    collection: 'suiting',
+    subCategory: 'Super 150s Luxury Worsted',
+    suitingOccasion: 'party',
+    image: '/images/fitting-classic.jpg',
+    macroImage: '/images/handwork-canvas.jpg',
+    description: 'Silky handfeel with natural stretch and subtle sheen, engineered for tropical black-tie galas and luxury receptions.',
+    composition: '85% Super 150s Wool, 15% Mulberry Silk',
+    origin: 'Biella, Italy',
+    weight: '270 GSM',
+    pattern: 'Micro Sheen Weave',
+    availability: 'Limited Edition',
+    compatibleSilhouettes: ['tuxedo', 'suit', 'three-piece'],
+    silhouetteSuitabilityNotes: {
+      'tuxedo': 'Subtle natural silk luster and lightweight breathability for tropical climate formal receptions.',
+      'suit': 'Ultra-luxurious evening suit drape with featherlight comfort.',
+      'three-piece': 'Exclusive high-society 3-piece suiting with fluid movement.'
+    }
+  },
+
+  // ── Ethnic: Varanasi Silk Brocades (Wedding & Ceremonial) ──
   {
     id: 'fab-eth-01',
     refCode: 'ETH-201',
     name: 'RAW SILK BROCADE',
     collection: 'ethnic',
+    subCategory: 'Varanasi Silk Brocades',
     image: '/images/sherwani-collections.jpg',
     macroImage: '/images/wedding-embroidery.jpg',
     description: 'Handwoven raw tussar silk with raised gold zari jaal patterns, creating majestic presence for grand weddings.',
@@ -157,14 +311,41 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '380 GSM (Ceremonial Heavy)',
     pattern: 'Gold Zari Brocade',
     availability: 'In Stock',
-    compatibleSilhouettes: ['sherwani', 'indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri']
+    compatibleSilhouettes: ['sherwani', 'indo-western-3pc', 'indo-western-classic'],
+    silhouetteSuitabilityNotes: {
+      'sherwani': 'Traditional handloom gold zari jaal for regal groom wedding ceremonies.',
+      'indo-western-3pc': 'Rich brocade long coat paired with solid inner silk kurta.',
+      'indo-western-classic': 'Imperial royal look for reception and sangeet night.'
+    }
   },
+  {
+    id: 'fab-eth-06',
+    refCode: 'ETH-206',
+    name: 'ANTIQUE CHAMPAGNE TISSUE BROCADE',
+    collection: 'ethnic',
+    subCategory: 'Varanasi Silk Brocades',
+    image: '/images/festive-sherwani.jpeg',
+    macroImage: '/images/wedding-embroidery.jpg',
+    description: 'Subtle metallic champagne sheen that photographs magnificently in mandap and stage lighting.',
+    composition: 'Pure Mulberry Silk with Metallic Weft',
+    origin: 'Varanasi Looms',
+    weight: '350 GSM',
+    pattern: 'Champagne Tissue Weave',
+    availability: 'Limited Edition',
+    compatibleSilhouettes: ['sherwani'],
+    silhouetteSuitabilityNotes: {
+      'sherwani': 'Subtle champagne gold tone tailored to photograph with radiant warmth under wedding illumination.'
+    }
+  },
+
+  // ── Ethnic: Embroidered Micro-Velvets ──
   {
     id: 'fab-eth-02',
     refCode: 'ETH-202',
     name: 'IVORY ZARDOZI VELVET',
     collection: 'ethnic',
-    image: '/images/festive-sherwani.jpeg',
+    subCategory: 'Embroidered Micro-Velvets',
+    image: '/images/custom-tailoring/ethnic-fabrics-cover.jpg',
     macroImage: '/images/handwork-lapel1.jpg',
     description: 'Micro-velvet base adorned with hand-beaded metallic zardozi and dabka embroidery on cuffs and collar.',
     composition: 'Silk Velvet with Metallic Dabka Work',
@@ -172,13 +353,21 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '420 GSM (Royal Wedding)',
     pattern: 'Embroidered Velvet',
     availability: 'Limited Edition',
-    compatibleSilhouettes: ['sherwani', 'indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri']
+    compatibleSilhouettes: ['sherwani', 'indo-western-3pc', 'indo-western-classic'],
+    silhouetteSuitabilityNotes: {
+      'sherwani': 'Silk velvet base with hand-beaded metallic dabka embroidery for royal groom attire.',
+      'indo-western-3pc': 'Velvet open jacket providing rich contrast over fine silk layers.',
+      'indo-western-classic': 'Opulent ceremonial weight providing structured fall.'
+    }
   },
+
+  // ── Ethnic: Embossed Jacquards ──
   {
     id: 'fab-eth-03',
     refCode: 'ETH-203',
     name: 'ROYAL JAMDANI JACQUARD',
     collection: 'ethnic',
+    subCategory: 'Embossed Jacquards',
     image: '/images/207 01.jpg',
     macroImage: '/images/wedding-embroidery.jpg',
     description: 'Textured matte jacquard weave with self-embossed floral geometry, designed for Indo-Western and Bandhgala silhouettes.',
@@ -187,13 +376,42 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '290 GSM',
     pattern: 'Embossed Jacquard',
     availability: 'In Stock',
-    compatibleSilhouettes: ['indo-western-3pc', 'indo-western-classic', 'sherwani', 'bandhgala-jodhpuri']
+    compatibleSilhouettes: ['indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri'],
+    silhouetteSuitabilityNotes: {
+      'indo-western-3pc': 'Matte floral geometry designed specifically for open-coat layered silhouettes.',
+      'indo-western-classic': 'Breathable, structured fusion drape for groom and wedding attendees.',
+      'bandhgala-jodhpuri': 'Tone-on-tone matte embossing creates subtle regal elegance under chandelier lighting.'
+    }
   },
+  {
+    id: 'fab-eth-07',
+    refCode: 'ETH-207',
+    name: 'DEEP WINE EMBOSSED JACQUARD',
+    collection: 'ethnic',
+    subCategory: 'Embossed Jacquards',
+    image: '/images/wedding-embroidery.jpg',
+    macroImage: '/images/handwork-lapel1.jpg',
+    description: 'Signature deep wine tone with intricate micro-damask relief, tailored for cocktail evenings and reception wear.',
+    composition: 'Pure Silk & Fine Viscose Jacquard',
+    origin: 'Artisanal Looms',
+    weight: '310 GSM',
+    pattern: 'Micro Damask Relief',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri'],
+    silhouetteSuitabilityNotes: {
+      'indo-western-3pc': 'Signature deep wine tone tailored to complement contrast inner kurtas and trousers.',
+      'indo-western-classic': 'Striking evening color for reception entrances.',
+      'bandhgala-jodhpuri': 'Bespoke closed-neck silhouette in deep celebratory wine.'
+    }
+  },
+
+  // ── Ethnic: Heritage Zari Weaves ──
   {
     id: 'fab-eth-04',
     refCode: 'ETH-204',
     name: 'BANARASI GOLD WEAVE',
     collection: 'ethnic',
+    subCategory: 'Heritage Zari Weaves',
     image: '/images/pattu-dhoti-2.png',
     macroImage: '/images/wedding-embroidery.jpg',
     description: 'Heritage pure mulberry silk with real gold and silver border weft, ideal for ceremonial South Indian & North Indian weddings.',
@@ -202,13 +420,19 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '340 GSM',
     pattern: 'Traditional Zari Weave',
     availability: 'In Stock',
-    compatibleSilhouettes: ['sherwani', 'bandhgala-jodhpuri']
+    compatibleSilhouettes: ['sherwani'],
+    silhouetteSuitabilityNotes: {
+      'sherwani': 'Pure mulberry silk with real gold border weft for timeless wedding grandeur.'
+    }
   },
+
+  // ── Ethnic: Organic Silk-Linen Hybrids ──
   {
     id: 'fab-eth-05',
     refCode: 'ETH-205',
     name: 'MATTE CHARCOAL SILK LINEN',
     collection: 'ethnic',
+    subCategory: 'Organic Silk-Linen Hybrids',
     image: '/images/Arkive17june-1559 copy.jpg',
     macroImage: '/images/fabric-silk.jpg',
     description: 'Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.',
@@ -217,7 +441,13 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '260 GSM',
     pattern: 'Slub Texture',
     availability: 'In Stock',
-    compatibleSilhouettes: ['sherwani', 'indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri']
+    compatibleSilhouettes: ['indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri', 'sherwani'],
+    silhouetteSuitabilityNotes: {
+      'indo-western-3pc': 'Lightweight slub drape ideal for effortless movement during sangeet and reception dances.',
+      'indo-western-classic': 'Contemporary minimalist fusion aesthetic.',
+      'bandhgala-jodhpuri': 'Understated textured elegance for daytime celebrations.',
+      'sherwani': 'Organic slub texture for contemporary, understated groom or family ceremonies.'
+    }
   },
 ];
 
@@ -245,7 +475,7 @@ export const PRIMARY_GARMENT_CHOICES: PrimaryGarmentCategoryItem[] = [
   },
   {
     id: 'sherwani',
-    title: 'Royal Sherwani',
+    title: 'Custom Sherwani',
     subtitle: 'Ceremonial Wedding & Groom Attire',
     image: '/images/sherwani-collections.jpg',
     hasSubCategories: false,
@@ -399,7 +629,7 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
   // ── Sherwani (Direct) ──
   {
     id: 'sherwani',
-    name: 'ROYAL SHERWANI',
+    name: 'CUSTOM SHERWANI',
     category: 'ethnic',
     image: '/images/sherwani-collections.jpg',
     shortDesc: 'Traditional, structured and majestic ceremonial wedding groom attire.',

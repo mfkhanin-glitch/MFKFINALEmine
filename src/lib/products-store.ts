@@ -5,17 +5,26 @@ const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
 
 const globalForProducts = globalThis as unknown as {
   productsCache: any[] | null;
+  lastMtime: number;
 };
 
 export function getLocalProducts(): any[] {
-  if (globalForProducts.productsCache && Array.isArray(globalForProducts.productsCache)) {
-    return globalForProducts.productsCache;
-  }
   try {
     if (fs.existsSync(dataFilePath)) {
+      const stats = fs.statSync(dataFilePath);
+      if (
+        globalForProducts.productsCache && 
+        Array.isArray(globalForProducts.productsCache) && 
+        globalForProducts.lastMtime && 
+        stats.mtimeMs <= globalForProducts.lastMtime
+      ) {
+        return globalForProducts.productsCache;
+      }
+
       const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
       const data = JSON.parse(fileContent);
       globalForProducts.productsCache = data.products || [];
+      globalForProducts.lastMtime = stats.mtimeMs;
       return globalForProducts.productsCache || [];
     }
     globalForProducts.productsCache = [];
@@ -28,6 +37,7 @@ export function getLocalProducts(): any[] {
 
 export function saveLocalProducts(products: any[]): boolean {
   globalForProducts.productsCache = products;
+  globalForProducts.lastMtime = Date.now();
   try {
     const dir = path.dirname(dataFilePath);
     if (!fs.existsSync(dir)) {

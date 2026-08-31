@@ -19,22 +19,26 @@ export async function POST(req: Request) {
   try {
     const data = await req.json();
     
-    // Server-side validation (supports both contact forms with firstName/lastName and tailoring forms with fullName)
-    if (!data.email || (!data.firstName && !data.fullName)) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    // Server-side validation (supports name/fullName/firstName, phone, and optional email)
+    if (!data.name && !data.firstName && !data.fullName) {
+      return NextResponse.json({ error: 'Name is required' }, { status: 400 });
     }
 
     ensureDb();
     
     const currentData = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
     
-    const firstName = data.firstName || (data.fullName ? data.fullName.split(' ')[0] : 'Client');
-    const lastName = data.lastName || (data.fullName ? data.fullName.split(' ').slice(1).join(' ') : '');
+    const fullName = data.name || data.fullName || `${data.firstName || ''} ${data.lastName || ''}`.trim() || 'Client';
+    const firstName = data.firstName || fullName.split(' ')[0] || 'Client';
+    const lastName = data.lastName || fullName.split(' ').slice(1).join(' ');
 
     const newInquiry = {
       id: Date.now().toString(),
+      name: fullName,
       firstName,
       lastName,
+      email: data.email || 'N/A',
+      phone: data.phone || 'N/A',
       ...data,
       timestamp: new Date().toISOString(),
     };
