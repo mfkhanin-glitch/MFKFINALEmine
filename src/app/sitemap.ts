@@ -102,7 +102,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/measurements',
       '/measurements/sherwani',
       '/measurements/suit',
-      '/advisor',
       '/blog',
       '/contact',
       '/privacy',

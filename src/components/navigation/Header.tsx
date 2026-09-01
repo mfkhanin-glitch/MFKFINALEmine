@@ -148,7 +148,6 @@ export function Header() {
       dropdown: [
         { name: 'Bespoke Atelier', href: '/custom-tailoring' },
         { name: 'Measurement Portal', href: '/measurements' },
-        { name: 'AI Style Advisor', href: '/advisor' },
       ]
     },
     { name: 'Journal', href: '/blog' },
