@@ -62,32 +62,34 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
   try {
     const rawId = (await params).id;
     const id = decodeURIComponent(rawId);
+    const cleanId = String(id).trim();
+    const cleanRawId = String(rawId).trim();
 
     const products = getLocalProducts();
-    const index = products.findIndex((p: any) => 
-      String(p.id) === String(id) || 
-      String(p.fid) === String(id) ||
-      String(p.id) === String(rawId) ||
-      String(p.fid) === String(rawId)
-    );
+    const index = products.findIndex((p: any) => {
+      const pid = String(p.id ?? '').trim();
+      const pfid = String(p.fid ?? '').trim();
+      return pid === cleanId || pfid === cleanId || pid === cleanRawId || pfid === cleanRawId;
+    });
     
-    if (index === -1) {
-       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    if (index !== -1) {
+      products.splice(index, 1);
+      saveLocalProducts(products);
     }
-    
-    products.splice(index, 1);
-    saveLocalProducts(products);
 
-    // Sync to Supabase Database if configured
+    // Sync to Supabase Database if configured (handles both text & numeric id columns)
     if (supabase) {
       try {
-        await supabase.from('products').delete().eq('id', id);
+        await supabase.from('products').delete().eq('id', cleanId);
+        if (!isNaN(Number(cleanId))) {
+          await supabase.from('products').delete().eq('id', Number(cleanId));
+        }
       } catch (supaErr) {
         console.warn("Supabase DELETE sync notice:", supaErr);
       }
     }
     
-    return NextResponse.json({ success: true }, {
+    return NextResponse.json({ success: true, deletedId: cleanId }, {
       headers: {
         'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
       }

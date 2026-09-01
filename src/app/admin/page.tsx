@@ -66,6 +66,7 @@ export default function AdminDashboard() {
     images: [] as string[],
     id: ''
   });
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -248,11 +249,13 @@ export default function AdminDashboard() {
       return;
     }
 
+    setDeletingId(id);
+
     // Optimistic instant UI removal
     setProducts(prev => prev.filter(p => String(p.id) !== String(id) && String(p.fid) !== String(id)));
     if (editingId === id) {
       setEditingId(null);
-      setFormData({ name: '', categoryId: 'custom-tailoring/tuxedo', desc: '', images: [], id: '' });
+      setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' });
     }
 
     try {
@@ -268,10 +271,13 @@ export default function AdminDashboard() {
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('products-updated'));
       }
+      alert(`Piece ${pieceName} was successfully deleted from inventory.`);
     } catch (err: any) {
       console.error('Delete error:', err);
       alert(err.message || 'Could not delete piece. Please try again.');
       await fetchProducts();
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -674,13 +680,23 @@ export default function AdminDashboard() {
                 </div>
 
                 {editingId && (
-                  <button 
-                    type="button" 
-                    onClick={() => { setEditingId(null); setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' }); }}
-                    className="text-xs uppercase tracking-widest text-white/70 hover:text-white px-4 py-2 border border-white/20 hover:border-white/40 self-start sm:self-auto"
-                  >
-                    Cancel Editing
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+                    <button 
+                      type="button" 
+                      disabled={deletingId === editingId}
+                      onClick={() => handleDelete(editingId, formData.name)}
+                      className="text-xs uppercase tracking-widest text-red-300 hover:text-white bg-red-950/60 hover:bg-red-800 px-4 py-2 border border-red-800/60 transition-colors font-bold disabled:opacity-50"
+                    >
+                      {deletingId === editingId ? 'Deleting...' : '🗑️ Delete Piece'}
+                    </button>
+                    <button 
+                      type="button" 
+                      onClick={() => { setEditingId(null); setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' }); }}
+                      className="text-xs uppercase tracking-widest text-white/70 hover:text-white px-4 py-2 border border-white/20 hover:border-white/40"
+                    >
+                      Cancel Editing
+                    </button>
+                  </div>
                 )}
               </div>
 
@@ -1218,10 +1234,11 @@ export default function AdminDashboard() {
 
                           <button 
                             type="button"
+                            disabled={deletingId === product.id}
                             onClick={() => handleDelete(product.id, product.name)} 
-                            className="text-[10px] uppercase tracking-widest text-red-400 hover:text-red-200 px-3 py-2 bg-red-950/40 hover:bg-red-900/60 border border-red-900/40 flex-1 transition text-center font-semibold rounded-sm active:scale-95"
+                            className="text-[10px] uppercase tracking-widest text-red-400 hover:text-red-200 px-3 py-2 bg-red-950/40 hover:bg-red-900/60 border border-red-900/40 flex-1 transition text-center font-semibold rounded-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
                           >
-                            Delete Piece
+                            {deletingId === product.id ? 'Deleting...' : 'Delete Piece'}
                           </button>
                         </div>
                       </div>
