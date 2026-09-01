@@ -48,7 +48,7 @@ I have configured a bespoke tailoring commission on your website.
 Please confirm my commission booking and trial dates.`;
 
     const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/919182167662?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/919988393389?text=${encoded}`, '_blank');
   };
 
   return (

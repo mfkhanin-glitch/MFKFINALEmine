@@ -10,6 +10,7 @@ import { FadeIn } from '@/components/animations/FadeIn';
 export function ContactMain() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [submittedLead, setSubmittedLead] = useState<{ name: string; phone: string; message: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,16 +36,26 @@ export function ContactMain() {
       const { submitInquiry } = await import('@/lib/inquiries');
       await submitInquiry(data);
 
+      setSubmittedLead(data);
+
       toast({
         title: "Inquiry Received",
-        description: "Thank you. Our master tailoring consultant will connect with you shortly.",
+        description: "Your consultation request has been saved. Opening WhatsApp concierge...",
       });
       
       form.reset();
+
+      // 3. Connect to WhatsApp directly on 9988393389
+      const waText = encodeURIComponent(
+        `Hello MF.Khan International Atelier,\n\nI just submitted an inquiry on your website.\n• *Name:* ${data.name}\n• *Phone:* ${data.phone}${data.message ? `\n• *Requirements:* ${data.message}` : ''}\n\nPlease let me know consultation and trial availability.`
+      );
+      if (typeof window !== 'undefined') {
+        window.open(`https://wa.me/919988393389?text=${waText}`, '_blank');
+      }
     } catch (error) {
       toast({
         title: "Submission Error",
-        description: "There was a problem processing your inquiry. Please try again or call us directly.",
+        description: "There was a problem processing your inquiry. Please try again or message us on WhatsApp.",
         variant: "destructive",
       });
     } finally {
@@ -70,47 +81,81 @@ export function ContactMain() {
             </a>
 
             <div className="h-px bg-white/10 w-24 mx-auto mb-8" />
-            <p className="text-[#E8E0D0]/40 text-[10px] uppercase tracking-[0.2em] mb-6">Or leave a quick message below</p>
+            <p className="text-[#E8E0D0]/40 text-[10px] uppercase tracking-[0.2em] mb-6">Or leave a consultation request below</p>
           </FadeIn>
 
           <FadeIn delay={200}>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Single Full Name Input */}
-              <Input 
-                id="name" 
-                name="name" 
-                required 
-                placeholder="YOUR NAME" 
-                className="bg-transparent border-white/15 text-white h-12 rounded-none focus:border-accent text-xs tracking-widest px-4" 
-              />
+            {submittedLead ? (
+              <div className="bg-[#111] border border-accent/40 p-8 rounded-sm text-center space-y-6 shadow-2xl">
+                <div className="w-12 h-12 rounded-full bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] flex items-center justify-center mx-auto text-xl font-bold">
+                  ✓
+                </div>
+                <div className="space-y-2">
+                  <span className="text-[10px] uppercase tracking-widest text-accent font-mono">Inquiry Confirmed</span>
+                  <h3 className="text-2xl font-serif text-white">Thank you, {submittedLead.name}</h3>
+                  <p className="text-xs text-white/60 leading-relaxed">
+                    Your request has been logged in our atelier registry. To chat immediately with our master tailoring specialist, connect via WhatsApp below:
+                  </p>
+                </div>
 
-              {/* Phone Number Input */}
-              <Input 
-                id="phone" 
-                type="tel" 
-                name="phone" 
-                required 
-                placeholder="PHONE NUMBER" 
-                className="bg-transparent border-white/15 text-white h-12 rounded-none focus:border-accent text-xs tracking-widest px-4" 
-              />
+                <a
+                  href={`https://wa.me/919988393389?text=${encodeURIComponent(
+                    `Hello MF.Khan International Atelier,\n\nI just submitted an inquiry on your website.\n• *Name:* ${submittedLead.name}\n• *Phone:* ${submittedLead.phone}${submittedLead.message ? `\n• *Requirements:* ${submittedLead.message}` : ''}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold text-xs uppercase tracking-widest rounded flex items-center justify-center gap-2 transition-all shadow-lg"
+                >
+                  <span>Chat on WhatsApp (+91 9988393389)</span>
+                </a>
 
-              {/* Simple Message */}
-              <Textarea 
-                id="message" 
-                name="message" 
-                rows={3} 
-                placeholder="MESSAGE / REQUIREMENTS (OPTIONAL)" 
-                className="bg-transparent border-white/15 text-white rounded-none focus:border-accent text-xs tracking-widest p-4 resize-none" 
-              />
-              
-              <Button 
-                type="submit" 
-                disabled={loading} 
-                className="w-full border border-accent/40 bg-accent/15 hover:bg-accent hover:text-black h-12 text-xs uppercase tracking-[0.3em] font-bold rounded-none text-white transition-all mt-2"
-              >
-                {loading ? "SENDING..." : "SUBMIT INQUIRY"}
-              </Button>
-            </form>
+                <button
+                  type="button"
+                  onClick={() => setSubmittedLead(null)}
+                  className="text-[10px] uppercase tracking-widest text-white/40 hover:text-white underline pt-2 block mx-auto"
+                >
+                  Submit Another Inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Single Full Name Input */}
+                <Input 
+                  id="name" 
+                  name="name" 
+                  required 
+                  placeholder="YOUR NAME" 
+                  className="bg-transparent border-white/15 text-white h-12 rounded-none focus:border-accent text-xs tracking-widest px-4" 
+                />
+
+                {/* Phone Number Input */}
+                <Input 
+                  id="phone" 
+                  type="tel" 
+                  name="phone" 
+                  required 
+                  placeholder="PHONE NUMBER" 
+                  className="bg-transparent border-white/15 text-white h-12 rounded-none focus:border-accent text-xs tracking-widest px-4" 
+                />
+
+                {/* Simple Message */}
+                <Textarea 
+                  id="message" 
+                  name="message" 
+                  rows={3} 
+                  placeholder="MESSAGE / REQUIREMENTS (OPTIONAL)" 
+                  className="bg-transparent border-white/15 text-white rounded-none focus:border-accent text-xs tracking-widest p-4 resize-none" 
+                />
+                
+                <Button 
+                  type="submit" 
+                  disabled={loading} 
+                  className="w-full border border-accent/40 bg-accent/15 hover:bg-accent hover:text-black h-12 text-xs uppercase tracking-[0.3em] font-bold rounded-none text-white transition-all mt-2"
+                >
+                  {loading ? "SENDING..." : "SUBMIT INQUIRY"}
+                </Button>
+              </form>
+            )}
           </FadeIn>
 
           {/* ── Flagship Atelier Google Map Location & Directions ── */}

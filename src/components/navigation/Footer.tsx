@@ -118,7 +118,7 @@ export function Footer() {
                     <Phone size={12} className="text-accent opacity-50 group-hover:opacity-100" />
                     <span>+91 91821 67662</span>
                   </a>
-                  <a href="https://wa.me/919182167662" target="_blank" className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-white/70 hover:text-accent transition-colors transition-all duration-300 group font-mono">
+                  <a href="https://wa.me/919988393389" target="_blank" className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-white/70 hover:text-accent transition-colors transition-all duration-300 group font-mono">
                     <span>CONTACT US</span>
                   </a>
                 </div>

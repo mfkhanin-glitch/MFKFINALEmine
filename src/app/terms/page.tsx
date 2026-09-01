@@ -141,7 +141,7 @@ export default function TermsOfServicePage() {
                   <Phone className="text-accent shrink-0" size={16} />
                   <span>+91 91821 67662</span>
                 </a>
-                <a href="https://wa.me/919182167662" target="_blank" className="flex items-center gap-3 hover:text-accent transition-colors">
+                <a href="https://wa.me/919988393389" target="_blank" className="flex items-center gap-3 hover:text-accent transition-colors">
                   <Scissors className="text-accent shrink-0" size={16} />
                   <span>Book Fitting / Consultation</span>
                 </a>

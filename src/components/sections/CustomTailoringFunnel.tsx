@@ -1253,7 +1253,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
           {/* Direct WhatsApp CTA Button */}
           <div className="space-y-3 pt-2">
             <a
-              href={`https://wa.me/919848192000?text=${whatsappMessage}`}
+              href={`https://wa.me/919988393389?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-4 bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold text-xs sm:text-sm uppercase tracking-widest rounded flex items-center justify-center gap-2 transition-all shadow-lg"
