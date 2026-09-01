@@ -13,7 +13,7 @@ export default function FormalsBlazersPage() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="text-center space-y-2 md:space-y-3 mb-8 md:mb-12 max-w-3xl mx-auto">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-[0.15em]">
-            {cat?.title || 'Tailored Blazers'}
+            {cat?.title || 'Blazers'}
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-accent font-serif italic">
             {cat?.subtitle || 'Versatile sophistication for smart formal & cocktail wear.'}

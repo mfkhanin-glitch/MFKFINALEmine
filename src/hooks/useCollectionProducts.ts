@@ -92,17 +92,44 @@ export function useCollectionProducts(category: string) {
   return { items, loading };
 }
 
+// Built-in initial category metadata for instant synchronous first-render without text flicker
+const DEFAULT_CATEGORIES: Record<string, { title: string; subtitle: string; badge?: string }> = {
+  "wedding/designer-suits": { title: "Designer Suits", subtitle: "Impeccable modern tailoring for the contemporary groom.", badge: "Wedding" },
+  "wedding/indo-western": { title: "Indo-Western", subtitle: "Seamless blend of eastern tradition and western structure.", badge: "Wedding" },
+  "wedding/sherwani": { title: "Sherwani", subtitle: "The pinnacle of traditional elegance.", badge: "Wedding" },
+  "wedding/pattu-dhoti": { title: "Pattu-Dhoti", subtitle: "Traditional South Indian ceremonial silk attire.", badge: "Wedding" },
+  "wedding/jodhpuri-suits": { title: "Jodhpuri Suits", subtitle: "Regal bandhgala tailoring commanding royalty.", badge: "Wedding" },
+  "formals/business-suits": { title: "Business Suits", subtitle: "Engineered for executive presence and sharp silhouette.", badge: "Formal" },
+  "formals/blazers": { title: "Blazers", subtitle: "Versatile sophistication for smart formal & cocktail wear.", badge: "Formal" },
+  "formals/shirts": { title: "Shirts", subtitle: "Pure Egyptian and Giza cotton tailored to precision.", badge: "Formal" },
+  "custom-tailoring": { title: "Custom Tailoring", subtitle: "Choose what inspires you. We tailor the rest since 1940.", badge: "Flagship Hub" },
+  "custom-tailoring/suits": { title: "Suits & Tuxedos", subtitle: "Tuxedo, Two-Piece, Three-Piece & Double Breasted cuts.", badge: "Primary Choice" },
+  "custom-tailoring/sherwani": { title: "Royal Sherwani", subtitle: "Ceremonial Wedding & Groom Attire in pure silk and velvet.", badge: "Primary Choice" },
+  "custom-tailoring/indo-western": { title: "Indo-Western", subtitle: "Three-Piece Open Coat or Classic Fusion draping.", badge: "Primary Choice" },
+  "custom-tailoring/bandhgala": { title: "Bandhgala / Jodhpuri Suit", subtitle: "Royal Heritage Closed-Neck Attire in Biella barathea.", badge: "Primary Choice" },
+  "custom-tailoring/tuxedo": { title: "Tuxedo", subtitle: "Midnight Silk Barathea & Satin Peaked Dinner Jackets.", badge: "Suits Model" },
+  "custom-tailoring/suit": { title: "Two Piece Suit", subtitle: "Clean, versatile and timeless single-breasted 2-piece tailored suit.", badge: "Suits Model" },
+  "custom-tailoring/three-piece": { title: "Three Piece Suit", subtitle: "Complete formal silhouette with tailored waistcoat and trousers.", badge: "Suits Model" },
+  "custom-tailoring/double-breasted": { title: "Double Breasted Suit", subtitle: "Structured, masculine and distinctive crossover jacket.", badge: "Suits Model" },
+  "custom-tailoring/indo-western-3pc": { title: "3-Piece Open Coat", subtitle: "Layered open-front achkan jacket over tailored kurta and churidar.", badge: "Indo-Western Model" },
+  "custom-tailoring/indo-western-classic": { title: "Classic Indo-Western", subtitle: "Asymmetrical button stance, mandarin collar, and contemporary cutaway.", badge: "Indo-Western Model" },
+  "custom-tailoring/custom-shirts": { title: "Shirts", subtitle: "200s Egyptian Giza Cotton & Single-Needle Precision.", badge: "Tailoring Wardrobe" },
+  "custom-tailoring/custom-trousers": { title: "Trousers", subtitle: "Side Adjusters, Pleats & Hand-Cut Extended Waistbands.", badge: "Tailoring Wardrobe" },
+  "custom-tailoring/custom-blazers": { title: "Blazers", subtitle: "Unstructured Smart Tailoring & Lightweight Worsted Tweeds.", badge: "Tailoring Wardrobe" }
+};
+
 // Global cache for category metadata (titles, taglines, covers)
-const categoriesInfoCache = new Map<string, any>();
+const categoriesInfoCache = new Map<string, any>(Object.entries(DEFAULT_CATEGORIES));
 let categoriesFetchPromise: Promise<any[]> | null = null;
 
 export function invalidateCategoriesCache() {
   categoriesInfoCache.clear();
+  Object.entries(DEFAULT_CATEGORIES).forEach(([k, v]) => categoriesInfoCache.set(k, v));
   categoriesFetchPromise = null;
 }
 
 export function useCategoryInfo(categoryId: string) {
-  const [categoryInfo, setCategoryInfo] = useState<any>(categoriesInfoCache.get(categoryId) || null);
+  const [categoryInfo, setCategoryInfo] = useState<any>(() => categoriesInfoCache.get(categoryId) || DEFAULT_CATEGORIES[categoryId] || null);
   const [catRefreshTrigger, setCatRefreshTrigger] = useState(0);
 
   useEffect(() => {

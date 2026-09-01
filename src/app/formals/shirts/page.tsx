@@ -13,8 +13,8 @@ export default function FormalShirtsPage() {
     <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09] relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <FadeIn className="text-center space-y-2 mb-8 md:mb-12 max-w-4xl mx-auto">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-widest">
-            {cat?.title || 'Bespoke Formal Shirts'}
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#E8E0D0] uppercase tracking-[0.15em]">
+            {cat?.title || 'Shirts'}
           </h1>
           <p className="text-lg text-accent font-serif italic">
             {cat?.subtitle || 'Pure Egyptian and Giza cotton tailored to precision.'}
