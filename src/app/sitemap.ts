@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
-import { db } from '@/lib/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import { getProducts } from '@/lib/products-store';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.mfkhaninternational.com';
@@ -122,16 +121,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let productRoutes: any[] = [];
   try {
-    const productsSnapshot = await getDocs(collection(db, 'products'));
-    productsSnapshot.forEach((doc) => {
-      const product = doc.data();
-      productRoutes.push({
-        url: `${baseUrl}/collection/${product.id}`,
-        lastModified: product.updatedAt ? new Date(product.updatedAt).toISOString() : new Date(product.createdAt || new Date()).toISOString(),
-        changeFrequency: 'monthly' as const,
-        priority: 0.6,
-      });
-    });
+    const products = await getProducts();
+    productRoutes = products.map((product) => ({
+      url: `${baseUrl}/collection/${product.id}`,
+      lastModified: product.updatedAt ? new Date(product.updatedAt).toISOString() : new Date(product.createdAt || new Date()).toISOString(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }));
   } catch (err) {
     console.error("Sitemap Generation Error:", err);
   }
