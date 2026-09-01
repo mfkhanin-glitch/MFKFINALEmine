@@ -180,6 +180,7 @@ export function Footer() {
         <p>© {year || 2024} MF.Khan International.</p>
         <div className="flex flex-wrap gap-6 md:gap-10">
           <Link href="/groom" className="hover:text-accent transition-colors">Groom Experience</Link>
+          <Link href="/measurements" className="hover:text-accent transition-colors">Measurement Guide</Link>
           <Link href="/advisor" className="hover:text-accent transition-colors">AI Style Advisor</Link>
           <Link href="/blog" className="hover:text-accent transition-colors">Journal</Link>
           <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
