@@ -83,7 +83,7 @@ export function Hero() {
   }, [isReady]);
 
   return (
-    <section className="relative h-[100vh] w-full overflow-hidden bg-[#0a0a09]">
+    <section className="relative h-[100vh] min-h-[100dvh] w-full overflow-hidden bg-[#0a0a09]">
 
       {/* ── Background Video Layer ── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#0a0a09]">
@@ -107,7 +107,7 @@ export function Hero() {
       </div>
 
       {/* ── Main Layout ── */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 pt-16 sm:pt-20 md:pt-48">
+      <div className="relative z-10 h-full min-h-[100dvh] flex flex-col items-center justify-center text-center px-6 pt-20 sm:pt-24 md:pt-48 pb-16 sm:pb-12 md:pb-0">
         {isReady && (
           <>
             {/* ── Semantic H1 for Search Engines (Invisible visually, 100% indexed by Google) ── */}
@@ -195,15 +195,15 @@ export function Hero() {
               </span>
             </h2>
 
-            <div className="mt-4 flex flex-col items-center">
+            <div className="mt-3 sm:mt-4 flex flex-col items-center">
               <div
-                className="bg-accent/30 mb-6 md:mb-8"
+                className="bg-accent/30 mb-4 sm:mb-6 md:mb-8"
                 style={{ width: '40px', height: '1px' }}
               />
               <span
                 style={{
                   fontFamily: '"Cinzel", serif',
-                  fontSize: 'clamp(16px, 2.5vw, 24px)',
+                  fontSize: 'clamp(15px, 2.5vw, 24px)',
                   letterSpacing: '0.1em',
                   fontWeight: 400,
                   textTransform: 'uppercase',
@@ -213,14 +213,14 @@ export function Hero() {
                 Quality Conscious Since 1940
               </span>
               <span
-                className="mt-2 text-[#E8E0D0]/50 tracking-[0.1em] text-[9px] md:text-xs uppercase font-light"
+                className="mt-1.5 sm:mt-2 text-[#E8E0D0]/50 tracking-[0.1em] text-[9px] md:text-xs uppercase font-light"
                 style={{ fontFamily: '"Spectral", serif' }}
               >
                 Experience finished garments in-store or have them tailored to you.
               </span>
             </div>
 
-            <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
+            <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6">
               <a 
                 href="https://wa.me/919988393389" 
                 target="_blank" 

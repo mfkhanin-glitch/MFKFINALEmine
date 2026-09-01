@@ -214,9 +214,10 @@
   @screen md {
     padding: 18px 48px;
   }
-  border: 0.5px solid hsl(var(--accent));
+  border: 1px solid hsl(var(--accent));
+  box-sizing: border-box;
   overflow: hidden;
-  transition: color 0.5s ease;
+  transition: color 0.5s ease, border-color 0.3s ease;
   cursor: pointer;
 }
 
@@ -259,7 +260,7 @@
     .prose h1, article h1 { font-size: clamp(32px, 8vw, 42px) !important; }
     .prose h2, article h2 { font-size: clamp(28px, 6vw, 36px) !important; }
     .prose h3, article h3 { font-size: clamp(22px, 5vw, 28px) !important; }
-    .hero-btn-secondary { padding: 12px 24px !important; font-size: 10px !important; }
+    .hero-btn-secondary { padding: 12px 24px !important; font-size: 10px !important; border: 1px solid hsl(var(--accent)) !important; box-sizing: border-box !important; }
     .hero-btn-primary { font-size: 11px !important; }
   }
 
