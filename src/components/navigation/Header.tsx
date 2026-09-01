@@ -122,6 +122,7 @@ export function Header() {
       name: 'Wedding',
       href: '/wedding',
       dropdown: [
+        { name: 'Groom Experience', href: '/groom' },
         { name: 'Designer Suits', href: '/wedding/designer-suits' },
         { name: 'Indo-Western', href: '/wedding/indo-western' },
         { name: 'Sherwani', href: '/wedding/sherwani' },
@@ -141,7 +142,15 @@ export function Header() {
   ];
 
   const rightLinks: NavLinkItem[] = [
-    { name: 'Custom Tailoring', href: '/custom-tailoring' },
+    {
+      name: 'Custom Tailoring',
+      href: '/custom-tailoring',
+      dropdown: [
+        { name: 'Bespoke Atelier', href: '/custom-tailoring' },
+        { name: 'AI Style Advisor', href: '/advisor' },
+      ]
+    },
+    { name: 'Journal', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];
 

@@ -178,7 +178,10 @@ export function Footer() {
 
       <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8 text-[8px] text-white/50 uppercase tracking-[0.5em] font-mono" style={{ fontWeight: 400 }}>
         <p>© {year || 2024} MF.Khan International.</p>
-        <div className="flex gap-12">
+        <div className="flex flex-wrap gap-6 md:gap-10">
+          <Link href="/groom" className="hover:text-accent transition-colors">Groom Experience</Link>
+          <Link href="/advisor" className="hover:text-accent transition-colors">AI Style Advisor</Link>
+          <Link href="/blog" className="hover:text-accent transition-colors">Journal</Link>
           <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-accent transition-colors">Terms of Service</Link>
         </div>
