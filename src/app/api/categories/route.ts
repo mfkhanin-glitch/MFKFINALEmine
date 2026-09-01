@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getCategories, persistCategoryUpdate, CategoryItem } from '@/lib/categories-store';
-import { getLocalProducts } from '@/lib/products-store';
+import { getProducts } from '@/lib/products-store';
 import { supabase } from '@/lib/supabase/client';
 
 export const dynamic = 'force-dynamic';
@@ -9,19 +9,7 @@ export async function GET() {
   try {
     const categories = await getCategories();
     
-    // Attempt to load products from Supabase for live accurate product count
-    let products: any[] = [];
-    if (supabase) {
-      try {
-        const { data, error } = await supabase.from('products').select('id, categoryId, category');
-        if (!error && data && data.length > 0) {
-          products = data;
-        }
-      } catch (err) {}
-    }
-    if (products.length === 0) {
-      products = getLocalProducts();
-    }
+    const products = await getProducts();
 
     // Augment with actual product counts
     const augmentedCategories = categories.map(cat => {

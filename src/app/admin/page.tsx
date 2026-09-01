@@ -238,8 +238,14 @@ export default function AdminDashboard() {
 
   const handleEdit = (product: any) => {
     const defaultImages = product.images && product.images.length > 0 ? product.images : (product.image ? [product.image] : []);
-    setFormData({ ...product, images: defaultImages });
-    setEditingId(product.id);
+    setFormData({
+      id: String(product.id || ''),
+      name: product.name || '',
+      categoryId: product.categoryId || product.category || 'wedding/designer-suits',
+      desc: product.desc || '',
+      images: defaultImages
+    });
+    setEditingId(String(product.id));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -340,11 +346,12 @@ export default function AdminDashboard() {
           window.dispatchEvent(new CustomEvent('products-updated'));
         }
       } else {
-        alert("Failed to remove angle.");
+        const errorData = await res.json().catch(() => ({}));
+        alert(errorData.error || "Failed to remove angle.");
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      alert("Error updating piece.");
+      alert(e.message || "Error updating piece.");
     }
   };
 

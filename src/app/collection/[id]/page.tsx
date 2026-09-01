@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { ProductDetailsMain } from '@/components/sections/ProductDetailsMain';
 import { extractIdFromSlug, generateProductSlug } from '@/lib/utils';
-import { getLocalProducts } from '@/lib/products-store';
+import { getProducts } from '@/lib/products-store';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     } catch {}
 
     if (products.length === 0) {
-      products = getLocalProducts();
+      products = await getProducts();
     }
 
     const product = products.find((p: any) => String(p.id) === id);
