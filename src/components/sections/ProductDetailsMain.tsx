@@ -27,7 +27,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
   useEffect(() => {
     if (!slugOrId) return;
     
-    fetch('/api/products')
+    fetch(`/api/products?t=${Date.now()}`, { cache: 'no-store' })
       .then(res => {
         if (!res.ok) throw new Error(`HTTP error ${res.status}`);
         return res.json();

@@ -16,11 +16,12 @@ export default function BlogPostPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/blogs')
+    fetch(`/api/blogs?t=${Date.now()}`, { cache: 'no-store' })
       .then(res => res.json())
       .then(data => {
-        setAllBlogs(data);
-        const found = data.find((b: any) => b.slug === slug);
+        const list = Array.isArray(data) ? data : [];
+        setAllBlogs(list);
+        const found = list.find((b: any) => b.slug === slug);
         setPost(found || null);
         setLoading(false);
       })

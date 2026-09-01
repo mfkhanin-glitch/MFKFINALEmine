@@ -194,18 +194,24 @@ export default function AdminDashboard() {
 
     setIsSaving(true);
     try {
+      const finalPayload = {
+        ...formData,
+        images: formData.images,
+        image: formData.images[0] || ''
+      };
+
       let res;
       if (editingId) {
-        res = await fetch(`/api/products/${editingId}`, {
+        res = await fetch(`/api/products/${encodeURIComponent(editingId)}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
+          body: JSON.stringify(finalPayload),
         });
       } else {
         res = await fetch('/api/products', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
+          body: JSON.stringify(finalPayload),
         });
       }
       
@@ -219,6 +225,9 @@ export default function AdminDashboard() {
       setFormData({ name: '', categoryId: 'wedding/designer-suits', desc: '', images: [], id: '' });
       setEditingId(null);
       await fetchProducts();
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('products-updated'));
+      }
     } catch (err: any) {
       alert(err?.message || "An error occurred while saving.");
     } finally {
@@ -256,6 +265,9 @@ export default function AdminDashboard() {
         throw new Error(data.error || 'Failed to delete from server');
       }
       await fetchProducts();
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('products-updated'));
+      }
     } catch (err: any) {
       console.error('Delete error:', err);
       alert(err.message || 'Could not delete piece. Please try again.');
@@ -307,7 +319,7 @@ export default function AdminDashboard() {
     
     const updatedImages = currentImages.filter((_: any, idx: number) => idx !== imageIndexToRemove);
     try {
-      const res = await fetch(`/api/products/${product.id}`, {
+      const res = await fetch(`/api/products/${encodeURIComponent(product.id)}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -318,6 +330,9 @@ export default function AdminDashboard() {
       });
       if (res.ok) {
         await fetchProducts();
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('products-updated'));
+        }
       } else {
         alert("Failed to remove angle.");
       }
@@ -448,23 +463,25 @@ export default function AdminDashboard() {
       return;
     }
 
-    const payload = {
+    const finalBlogPayload = {
        ...blogFormData,
-       slug: blogFormData.slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+       slug: blogFormData.slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+       images: blogFormData.images,
+       image: blogFormData.images[0] || ''
     };
 
     let res;
     if (editingBlogId) {
-      res = await fetch(`/api/blogs/${editingBlogId}`, {
+      res = await fetch(`/api/blogs/${encodeURIComponent(editingBlogId)}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(finalBlogPayload),
       });
     } else {
       res = await fetch('/api/blogs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(finalBlogPayload),
       });
     }
 
@@ -477,6 +494,9 @@ export default function AdminDashboard() {
     setBlogFormData({ title: '', slug: '', excerpt: '', content: '', category: 'Journal', date: new Date().toISOString().split('T')[0], images: [] });
     setEditingBlogId(null);
     await fetchBlogs();
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('blogs-updated'));
+    }
   };
 
   const handleBlogMultipleImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -508,8 +528,11 @@ export default function AdminDashboard() {
 
   const handleBlogDelete = async (id: string) => {
     if (confirm('Delete this blog post?')) {
-      await fetch(`/api/blogs/${id}`, { method: 'DELETE' });
-      fetchBlogs();
+      await fetch(`/api/blogs/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      await fetchBlogs();
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('blogs-updated'));
+      }
     }
   };
 
@@ -1668,6 +1691,9 @@ export default function AdminDashboard() {
                         await fetchCategoryCovers();
                         setEditingCategory(null);
                         setCategoryCustomUrl('');
+                        if (typeof window !== 'undefined') {
+                          window.dispatchEvent(new CustomEvent('categories-updated'));
+                        }
                         alert("Category cover updated and saved successfully!");
                       } else {
                         const err = await res.json().catch(() => ({}));

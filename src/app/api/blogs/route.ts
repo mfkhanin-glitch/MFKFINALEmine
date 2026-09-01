@@ -10,7 +10,11 @@ export async function GET() {
     try {
       const { data, error } = await supabase.from('blogs').select('*').order('created_at', { ascending: false });
       if (!error && data && data.length > 0) {
-        return NextResponse.json(data);
+        return NextResponse.json(data, {
+          headers: {
+            'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+          }
+        });
       }
     } catch (supaErr) {
       console.warn("Supabase GET blogs error:", supaErr);
@@ -18,7 +22,11 @@ export async function GET() {
   }
 
   const blogs = getLocalBlogs();
-  return NextResponse.json(blogs);
+  return NextResponse.json(blogs, {
+    headers: {
+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+    }
+  });
 }
 
 export async function POST(request: Request) {
@@ -43,22 +51,25 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString()
     };
     
-    // 1. Try Supabase Database if configured
+    // Always persist to local disk
+    blogs.unshift(newBlog);
+    saveLocalBlogs(blogs);
+
+    // Sync to Supabase Database if configured
     if (supabase) {
       try {
-        const { data, error } = await supabase.from('blogs').insert(newBlog).select().single();
-        if (!error && data) {
-          return NextResponse.json(data, { status: 201 });
-        }
+        await supabase.from('blogs').insert(newBlog);
       } catch (supaErr) {
-        console.warn("Supabase POST blog error:", supaErr);
+        console.warn("Supabase POST blog sync notice:", supaErr);
       }
     }
-
-    blogs.push(newBlog);
-    saveLocalBlogs(blogs);
     
-    return NextResponse.json(newBlog, { status: 201 });
+    return NextResponse.json(newBlog, { 
+      status: 201,
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+      }
+    });
   } catch (error: any) {
     console.error("POST Blogs Error: ", error);
     return NextResponse.json({ error: 'Failed to add blog' }, { status: 500 });

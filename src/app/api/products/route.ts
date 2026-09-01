@@ -92,7 +92,7 @@ export async function GET(request: Request) {
           : data;
         return NextResponse.json(filteredData, {
           headers: {
-            'Cache-Control': 'public, max-age=60, stale-while-revalidate=600',
+            'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
           },
         });
       }
@@ -108,7 +108,7 @@ export async function GET(request: Request) {
 
   return NextResponse.json(filteredProducts, {
     headers: {
-      'Cache-Control': 'public, max-age=60, stale-while-revalidate=600',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
     },
   });
 }
@@ -152,22 +152,25 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString()
     };
     
-    // 1. Try Supabase Database if configured
-    if (supabase) {
-      try {
-        const { data, error } = await supabase.from('products').insert(newProduct).select().single();
-        if (!error && data) {
-          return NextResponse.json({ ...data, fid: data.id }, { status: 201 });
-        }
-      } catch (supaErr) {
-        console.warn("Supabase POST error:", supaErr);
-      }
-    }
-
+    // Always persist to local disk first
     products.push(newProduct);
     saveLocalProducts(products);
+
+    // Sync to Supabase Database if configured
+    if (supabase) {
+      try {
+        await supabase.from('products').insert(newProduct);
+      } catch (supaErr) {
+        console.warn("Supabase POST sync notice:", supaErr);
+      }
+    }
     
-    return NextResponse.json({ ...newProduct, fid: newProduct.id }, { status: 201 });
+    return NextResponse.json({ ...newProduct, fid: newProduct.id }, { 
+      status: 201,
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+      }
+    });
   } catch (error: any) {
     console.error("POST Products Error: ", error);
     return NextResponse.json({ error: 'Failed to add product' }, { status: 500 });

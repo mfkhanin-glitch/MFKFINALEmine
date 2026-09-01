@@ -6,17 +6,39 @@ import { useState, useEffect } from 'react';
 const categoryProductsCache = new Map<string, any[]>();
 const pendingFetches = new Map<string, Promise<any[]>>();
 
+export function invalidateProductsCache(category?: string) {
+  if (category) {
+    categoryProductsCache.delete(category);
+    pendingFetches.delete(category);
+  } else {
+    categoryProductsCache.clear();
+    pendingFetches.clear();
+  }
+}
+
 export function useCollectionProducts(category: string) {
   // Synchronously initialize with cached data to prevent back-navigation layout flash
   const cachedData = categoryProductsCache.get(category);
   const [items, setItems] = useState<any[]>(cachedData || []);
   const [loading, setLoading] = useState<boolean>(!cachedData);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+
+  useEffect(() => {
+    const handleProductsUpdated = () => {
+      invalidateProductsCache(category);
+      setRefreshTrigger(prev => prev + 1);
+    };
+
+    window.addEventListener('products-updated', handleProductsUpdated);
+    return () => {
+      window.removeEventListener('products-updated', handleProductsUpdated);
+    };
+  }, [category]);
 
   useEffect(() => {
     let isMounted = true;
 
     async function fetchProducts() {
-      // Only show loading spinner if we have no cached data at all
       if (!categoryProductsCache.has(category)) {
         setLoading(true);
       }
@@ -24,7 +46,13 @@ export function useCollectionProducts(category: string) {
       try {
         let fetchPromise = pendingFetches.get(category);
         if (!fetchPromise) {
-          fetchPromise = fetch(`/api/products?category=${encodeURIComponent(category)}`)
+          fetchPromise = fetch(`/api/products?category=${encodeURIComponent(category)}&t=${Date.now()}`, {
+            cache: 'no-store',
+            headers: {
+              'Pragma': 'no-cache',
+              'Cache-Control': 'no-cache'
+            }
+          })
             .then(async (res) => {
               if (!res.ok) throw new Error(`HTTP error ${res.status}`);
               return res.json();
@@ -59,7 +87,7 @@ export function useCollectionProducts(category: string) {
     return () => {
       isMounted = false;
     };
-  }, [category]);
+  }, [category, refreshTrigger]);
 
   return { items, loading };
 }
@@ -68,18 +96,36 @@ export function useCollectionProducts(category: string) {
 const categoriesInfoCache = new Map<string, any>();
 let categoriesFetchPromise: Promise<any[]> | null = null;
 
+export function invalidateCategoriesCache() {
+  categoriesInfoCache.clear();
+  categoriesFetchPromise = null;
+}
+
 export function useCategoryInfo(categoryId: string) {
   const [categoryInfo, setCategoryInfo] = useState<any>(categoriesInfoCache.get(categoryId) || null);
+  const [catRefreshTrigger, setCatRefreshTrigger] = useState(0);
+
+  useEffect(() => {
+    const handleCategoriesUpdated = () => {
+      invalidateCategoriesCache();
+      setCatRefreshTrigger(prev => prev + 1);
+    };
+
+    window.addEventListener('categories-updated', handleCategoriesUpdated);
+    return () => {
+      window.removeEventListener('categories-updated', handleCategoriesUpdated);
+    };
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
     async function load() {
-      if (categoriesInfoCache.has(categoryId)) {
+      if (categoriesInfoCache.has(categoryId) && catRefreshTrigger === 0) {
         setCategoryInfo(categoriesInfoCache.get(categoryId));
         return;
       }
       if (!categoriesFetchPromise) {
-        categoriesFetchPromise = fetch(`/api/categories?t=${Date.now()}`)
+        categoriesFetchPromise = fetch(`/api/categories?t=${Date.now()}`, { cache: 'no-store' })
           .then(res => res.json())
           .then(list => {
             if (Array.isArray(list)) {
@@ -100,7 +146,7 @@ export function useCategoryInfo(categoryId: string) {
     }
     load();
     return () => { isMounted = false; };
-  }, [categoryId]);
+  }, [categoryId, catRefreshTrigger]);
 
   return categoryInfo;
 }

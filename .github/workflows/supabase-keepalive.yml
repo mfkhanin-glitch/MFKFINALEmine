@@ -1,0 +1,35 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs at 06:00 UTC every 3 days (well within Supabase's 7-day inactivity threshold)
+    - cron: '0 6 */3 * *'
+  workflow_dispatch: # Allows manual one-click trigger from GitHub Actions tab
+
+jobs:
+  keep-alive:
+    name: Keep Supabase Active
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping PostgreSQL via PostgREST
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://chacotebtlxydtaivexb.supabase.co' }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          echo "Sending query to Supabase project to register database activity..."
+          HTTP_STATUS=$(curl -s -o response.json -w "%{http_code}" \
+            -X GET "${SUPABASE_URL}/rest/v1/products?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+
+          echo "Response HTTP Status: ${HTTP_STATUS}"
+          cat response.json || true
+          echo ""
+
+          if [ "$HTTP_STATUS" -eq 200 ] || [ "$HTTP_STATUS" -eq 206 ] || [ "$HTTP_STATUS" -eq 204 ]; then
+            echo "Successfully executed query on Supabase PostgreSQL! Database activity registered."
+          elif [ "$HTTP_STATUS" -eq 401 ]; then
+            echo "::warning:: Received 401 Unauthorized. Please ensure SUPABASE_ANON_KEY secret is added in GitHub Repo Settings -> Secrets and variables -> Actions."
+          else
+            echo "Notice: Ping completed with status ${HTTP_STATUS}."
+          fi

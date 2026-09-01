@@ -10,11 +10,11 @@ export function BlogPreview() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/blogs')
+    fetch(`/api/blogs?t=${Date.now()}`, { cache: 'no-store' })
       .then(res => res.json())
       .then(data => {
-        // Just take the latest 3
-        setFeaturedPosts(data.slice(0, 3));
+        const list = Array.isArray(data) ? data : [];
+        setFeaturedPosts(list.slice(0, 3));
         setLoading(false);
       })
       .catch(() => setLoading(false));

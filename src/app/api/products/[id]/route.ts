@@ -6,27 +6,17 @@ export const dynamic = 'force-dynamic';
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const id = (await params).id;
+    const rawId = (await params).id;
+    const id = decodeURIComponent(rawId);
     const body = await request.json();
     
-    // 1. Try Supabase Database if configured
-    if (supabase) {
-      try {
-        const { data, error } = await supabase
-          .from('products')
-          .upsert({ id, ...body, updated_at: new Date().toISOString() })
-          .select()
-          .single();
-        if (!error && data) {
-          return NextResponse.json({ ...data, fid: data.id });
-        }
-      } catch (supaErr) {
-        console.warn("Supabase PUT error, using fallback:", supaErr);
-      }
-    }
-
     const products = getLocalProducts();
-    const index = products.findIndex((p: any) => String(p.id) === String(id) || String(p.fid) === String(id));
+    const index = products.findIndex((p: any) => 
+      String(p.id) === String(id) || 
+      String(p.fid) === String(id) ||
+      String(p.id) === String(rawId) ||
+      String(p.fid) === String(rawId)
+    );
     
     if (index === -1) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
@@ -42,10 +32,26 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       updatedAt: new Date().toISOString()
     };
     
+    // Always persist to local disk
     products[index] = updatedProduct;
     saveLocalProducts(products);
+
+    // Sync to Supabase Database if configured
+    if (supabase) {
+      try {
+        await supabase
+          .from('products')
+          .upsert({ id: updatedProduct.id, ...updatedProduct, updated_at: updatedProduct.updatedAt });
+      } catch (supaErr) {
+        console.warn("Supabase PUT sync notice:", supaErr);
+      }
+    }
     
-    return NextResponse.json({ ...updatedProduct, fid: updatedProduct.id });
+    return NextResponse.json({ ...updatedProduct, fid: updatedProduct.id }, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+      }
+    });
   } catch (error: any) {
     console.error("PUT Products Error: ", error);
     return NextResponse.json({ error: 'Failed to update product' }, { status: 500 });
@@ -54,19 +60,16 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const id = (await params).id;
-
-    // 1. Try Supabase Database if configured
-    if (supabase) {
-      try {
-        await supabase.from('products').delete().eq('id', id);
-      } catch (supaErr) {
-        console.warn("Supabase DELETE error:", supaErr);
-      }
-    }
+    const rawId = (await params).id;
+    const id = decodeURIComponent(rawId);
 
     const products = getLocalProducts();
-    const index = products.findIndex((p: any) => String(p.id) === String(id) || String(p.fid) === String(id));
+    const index = products.findIndex((p: any) => 
+      String(p.id) === String(id) || 
+      String(p.fid) === String(id) ||
+      String(p.id) === String(rawId) ||
+      String(p.fid) === String(rawId)
+    );
     
     if (index === -1) {
        return NextResponse.json({ error: 'Product not found' }, { status: 404 });
@@ -74,8 +77,21 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
     
     products.splice(index, 1);
     saveLocalProducts(products);
+
+    // Sync to Supabase Database if configured
+    if (supabase) {
+      try {
+        await supabase.from('products').delete().eq('id', id);
+      } catch (supaErr) {
+        console.warn("Supabase DELETE sync notice:", supaErr);
+      }
+    }
     
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true }, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+      }
+    });
   } catch (error: any) {
     console.error("DELETE Products Error: ", error);
     return NextResponse.json({ error: 'Failed to delete product' }, { status: 500 });
