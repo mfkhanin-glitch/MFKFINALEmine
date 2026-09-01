@@ -38,13 +38,18 @@ export function ProductThumbnail({
     );
   }
 
+  const isUpload = previewImg?.startsWith('/uploads/') || previewImg?.startsWith('data:');
+  const cacheBust = item.updatedAt ? `?v=${new Date(item.updatedAt).getTime()}` : '';
+  const finalSrc = previewImg ? (previewImg.includes('?') ? previewImg : `${previewImg}${cacheBust}`) : '/placeholder.png';
+
   return (
     <Image
-      src={previewImg || '/placeholder.png'}
+      src={finalSrc}
       alt={item.name || 'Product Image'}
       fill={fill}
       sizes={fill ? sizes : undefined}
       priority={priority}
+      unoptimized={isUpload}
       quality={90}
       className={`object-cover ${className}`}
     />

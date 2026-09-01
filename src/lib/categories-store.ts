@@ -25,6 +25,7 @@ const STORAGE_CONFIG_FILE = 'categories-config.json';
 const globalForCategories = globalThis as unknown as {
   categoriesCache: CategoryItem[] | null;
   lastFetchedAt?: number;
+  lastMtime?: number;
 };
 
 export function normalizeCategory(c: any): CategoryItem {
@@ -46,14 +47,22 @@ export function normalizeCategory(c: any): CategoryItem {
 }
 
 export function getLocalCategories(): CategoryItem[] {
-  if (globalForCategories.categoriesCache && Array.isArray(globalForCategories.categoriesCache)) {
-    return globalForCategories.categoriesCache;
-  }
   try {
     if (fs.existsSync(dataFilePath)) {
+      const stats = fs.statSync(dataFilePath);
+      if (
+        globalForCategories.categoriesCache && 
+        Array.isArray(globalForCategories.categoriesCache) &&
+        globalForCategories.lastMtime &&
+        stats.mtimeMs === globalForCategories.lastMtime
+      ) {
+        return globalForCategories.categoriesCache;
+      }
+
       const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
       const data = JSON.parse(fileContent);
       globalForCategories.categoriesCache = (data.categories || []).map(normalizeCategory);
+      globalForCategories.lastMtime = stats.mtimeMs;
       return globalForCategories.categoriesCache || [];
     }
     globalForCategories.categoriesCache = [];
@@ -72,9 +81,16 @@ export function saveLocalCategories(categories: CategoryItem[]): boolean {
       fs.mkdirSync(dir, { recursive: true });
     }
     fs.writeFileSync(dataFilePath, JSON.stringify({ categories: globalForCategories.categoriesCache }, null, 2), 'utf-8');
+    try {
+      const stats = fs.statSync(dataFilePath);
+      globalForCategories.lastMtime = stats.mtimeMs;
+    } catch {
+      globalForCategories.lastMtime = Date.now();
+    }
     return true;
   } catch (error) {
     console.warn("Serverless read-only filesystem check: saved to memory cache:", error);
+    globalForCategories.lastMtime = Date.now();
     return false;
   }
 }
