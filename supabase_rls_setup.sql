@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS public.products (
   fid TEXT,
   name TEXT,
   "categoryId" TEXT,
-  desc TEXT,
+  "desc" TEXT,
   image TEXT,
   images JSONB DEFAULT '[]'::jsonb,
   "createdAt" TEXT,
