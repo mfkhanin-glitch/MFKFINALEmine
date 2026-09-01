@@ -25,10 +25,10 @@ export default function SuitMeasurementsPage() {
           <div className="space-y-12">
             <FadeIn delay={100} className="relative aspect-[3/4] w-full bg-[#111] border border-white/5 rounded-sm overflow-hidden">
               <Image 
-                src="/images/measurements/suit-guide.png" 
+                src="/images/suit-measurement-guide.png" 
                 alt="Suit Measurement Guide" 
                 fill 
-                className="object-contain p-8"
+                className="object-contain p-4"
               />
             </FadeIn>
 
