@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
 import { HeritageArchiveGallery } from '@/components/sections/HeritageArchiveGallery';
+import { PrimaryBrandLogo } from '@/components/brand/PrimaryBrandLogo';
 
 export function HeritageMain() {
   return (
@@ -178,7 +179,7 @@ export function HeritageMain() {
             <div className="pt-24 pb-8 text-center max-w-2xl mx-auto">
               <FadeIn>
                 <div className="mb-10 flex justify-center">
-                  <Image src="/images/finallogo2use.png" alt="MF Khan Logo" width={280} height={100} className="object-contain" />
+                  <PrimaryBrandLogo className="scale-125 my-2" />
                 </div>
                 <h3 className="text-2xl md:text-3xl text-white font-light mb-6" style={{ fontFamily: '"Cormorant Garamond", serif' }}>The Name That Became a Standard</h3>
               </FadeIn>
@@ -364,7 +365,7 @@ export function HeritageMain() {
           <div className="max-w-3xl mx-auto text-center space-y-12">
             <FadeIn>
               <div className="mb-10 flex justify-center">
-                <Image src="/images/finallogo2use.png" alt="MF Khan Logo" width={220} height={80} className="object-contain opacity-90" />
+                <PrimaryBrandLogo className="scale-110 my-2" />
               </div>
               <h2 className="text-3xl md:text-5xl text-white font-light mb-8" style={{ fontFamily: '"Cormorant Garamond", serif' }}>1940 to Present</h2>
             </FadeIn>

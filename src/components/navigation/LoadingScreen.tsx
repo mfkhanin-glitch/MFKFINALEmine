@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { safeSessionStorage } from "@/lib/safeStorage";
+import { PrimaryBrandLogo } from "@/components/brand/PrimaryBrandLogo";
 
 /**
  * @file LoadingScreen.tsx
@@ -54,17 +54,10 @@ export function LoadingScreen() {
       )}
     >
       <div className={cn(
-        "relative transition-opacity duration-1000 ease-in-out",
+        "relative transition-opacity duration-1000 ease-in-out flex flex-col items-center justify-center p-6",
         showLogo ? "opacity-100" : "opacity-0"
       )}>
-        <Image 
-          src="/loading-logo.png" 
-          alt="MF.Khan International" 
-          width={220} 
-          height={220} 
-          className="object-contain"
-          priority 
-        />
+        <PrimaryBrandLogo className="scale-125 sm:scale-150" />
       </div>
     </div>
   );

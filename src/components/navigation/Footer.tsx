@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
-import { BrandLogo } from '../brand/BrandLogo';
+import { PrimaryBrandLogo } from '../brand/PrimaryBrandLogo';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
@@ -23,7 +23,7 @@ export function Footer() {
         {/* Brand Column */}
         <div className="space-y-10">
           <Link href="/" className="flex flex-col items-start gap-4">
-            <img src="/footer-logo.png" alt="MF.Khan International" className="w-[120px] h-auto object-contain opacity-90 hover:opacity-100 transition-opacity" />
+            <PrimaryBrandLogo className="origin-left scale-[0.85] sm:scale-95" />
           </Link>
           <p className="text-white/60 text-[10px] uppercase tracking-[0.2em] max-w-xs leading-relaxed font-serif">
             Quality conscious since <span className="text-accent">1940</span>

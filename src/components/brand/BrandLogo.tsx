@@ -1,26 +1,17 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import Image from "next/image";
+import { PrimaryBrandLogo } from "./PrimaryBrandLogo";
 
 interface BrandLogoProps {
   className?: string;
   size?: number;
 }
 
-export function BrandLogo({ className, size = 100 }: BrandLogoProps) {
+export function BrandLogo({ className }: BrandLogoProps) {
   return (
-    <div 
-      className={cn("relative flex items-center justify-center", className)}
-      style={{ width: size, height: size }}
-    >
-      <Image
-        src="/logo.png"
-        alt="MFK Logo"
-        fill
-        className="object-contain"
-        priority
-      />
+    <div className={cn("inline-flex items-center justify-center", className)}>
+      <PrimaryBrandLogo />
     </div>
   );
 }
