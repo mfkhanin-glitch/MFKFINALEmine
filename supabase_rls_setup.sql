@@ -1,78 +1,99 @@
 -- ============================================================
--- SUPABASE ROW LEVEL SECURITY (RLS) FIX
--- Execute this script in your Supabase Dashboard SQL Editor:
+-- COMPLETE SUPABASE SCHEMA & PERMISSIONS SETUP
+-- Execute this entire script in your Supabase SQL Editor:
 -- https://supabase.com/dashboard/project/_/sql/new
 -- ============================================================
 
--- 1. Enable RLS on all 3 tables
-ALTER TABLE public.blogs ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.measurements ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
+-- 1. PRODUCTS TABLE
+CREATE TABLE IF NOT EXISTS public.products (
+  id TEXT PRIMARY KEY,
+  fid TEXT,
+  name TEXT,
+  "categoryId" TEXT,
+  desc TEXT,
+  image TEXT,
+  images JSONB DEFAULT '[]'::jsonb,
+  "createdAt" TEXT,
+  "updatedAt" TEXT,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())
+);
 
--- ------------------------------------------------------------
--- 2. POLICIES FOR 'products'
--- ------------------------------------------------------------
--- Drop existing policies if any
+ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow public read access on products" ON public.products;
 DROP POLICY IF EXISTS "Allow full access on products" ON public.products;
 
--- Public can view/read all products
 CREATE POLICY "Allow public read access on products"
 ON public.products FOR SELECT
 TO public
 USING (true);
 
--- Allow insert/update/delete for app functionality
 CREATE POLICY "Allow full access on products"
 ON public.products FOR ALL
 TO public
 USING (true)
 WITH CHECK (true);
 
--- ------------------------------------------------------------
--- 3. POLICIES FOR 'blogs'
--- ------------------------------------------------------------
--- Drop existing policies if any
+
+-- 2. BLOGS TABLE
+CREATE TABLE IF NOT EXISTS public.blogs (
+  id TEXT PRIMARY KEY,
+  title TEXT,
+  slug TEXT,
+  excerpt TEXT,
+  content TEXT,
+  category TEXT,
+  date TEXT,
+  image TEXT,
+  images JSONB DEFAULT '[]'::jsonb,
+  "createdAt" TEXT,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE public.blogs ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow public read access on blogs" ON public.blogs;
 DROP POLICY IF EXISTS "Allow full access on blogs" ON public.blogs;
 
--- Public can view/read all blogs
 CREATE POLICY "Allow public read access on blogs"
 ON public.blogs FOR SELECT
 TO public
 USING (true);
 
--- Allow insert/update/delete for admin journal management
 CREATE POLICY "Allow full access on blogs"
 ON public.blogs FOR ALL
 TO public
 USING (true)
 WITH CHECK (true);
 
--- ------------------------------------------------------------
--- 4. POLICIES FOR 'measurements'
--- ------------------------------------------------------------
--- Drop existing policies if any
+
+-- 3. MEASUREMENTS TABLE
+CREATE TABLE IF NOT EXISTS public.measurements (
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+  name TEXT,
+  phone TEXT,
+  email TEXT,
+  category TEXT,
+  notes TEXT,
+  data JSONB,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE public.measurements ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow public insert on measurements" ON public.measurements;
 DROP POLICY IF EXISTS "Allow full access on measurements" ON public.measurements;
 
--- Anyone (customers) can submit custom measurement forms
 CREATE POLICY "Allow public insert on measurements"
 ON public.measurements FOR INSERT
 TO public
 WITH CHECK (true);
 
--- Allow reading and managing submitted measurements
 CREATE POLICY "Allow full access on measurements"
 ON public.measurements FOR ALL
 TO public
 USING (true)
 WITH CHECK (true);
 
--- ------------------------------------------------------------
--- 5. TABLE & POLICIES FOR 'categories' (Category Covers & Showcases)
--- ------------------------------------------------------------
--- Create categories table if not already created
+
+-- 4. CATEGORIES TABLE (Category Covers & Showcases)
 CREATE TABLE IF NOT EXISTS public.categories (
   id TEXT PRIMARY KEY,
   slug TEXT,
@@ -90,20 +111,49 @@ CREATE TABLE IF NOT EXISTS public.categories (
 );
 
 ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
-
 DROP POLICY IF EXISTS "Allow public read access on categories" ON public.categories;
 DROP POLICY IF EXISTS "Allow full access on categories" ON public.categories;
 
--- Public can view/read category configurations
 CREATE POLICY "Allow public read access on categories"
 ON public.categories FOR SELECT
 TO public
 USING (true);
 
--- Allow admin full access to update category covers, titles, taglines
 CREATE POLICY "Allow full access on categories"
 ON public.categories FOR ALL
 TO public
 USING (true)
 WITH CHECK (true);
 
+
+-- 5. STORAGE BUCKET FOR UPLOADED PHOTOS
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('uploads', 'uploads', true)
+ON CONFLICT (id) DO UPDATE SET public = true;
+
+-- Storage bucket access policies
+DROP POLICY IF EXISTS "Allow public view uploads" ON storage.objects;
+DROP POLICY IF EXISTS "Allow public upload files" ON storage.objects;
+DROP POLICY IF EXISTS "Allow public update files" ON storage.objects;
+DROP POLICY IF EXISTS "Allow public delete files" ON storage.objects;
+
+CREATE POLICY "Allow public view uploads"
+ON storage.objects FOR SELECT
+TO public
+USING (bucket_id = 'uploads');
+
+CREATE POLICY "Allow public upload files"
+ON storage.objects FOR INSERT
+TO public
+WITH CHECK (bucket_id = 'uploads');
+
+CREATE POLICY "Allow public update files"
+ON storage.objects FOR UPDATE
+TO public
+USING (bucket_id = 'uploads')
+WITH CHECK (bucket_id = 'uploads');
+
+CREATE POLICY "Allow public delete files"
+ON storage.objects FOR DELETE
+TO public
+USING (bucket_id = 'uploads');
