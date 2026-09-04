@@ -51,7 +51,7 @@ export function HeritageArchiveGallery() {
       categoryLabel: 'Hands-on Leadership',
       era: '1970s - 1980s',
       title: 'Chairman Ahmed Ali Khan at the Fabric Counter',
-      description: 'Chairman Mohammed Ahmed Ali Khan personally conducting counter sales, consulting clients on fabric drape and bespoke cut with genuine warmth and expertise.',
+      description: 'Chairman Mohammed Ahmed Ali Khan personally conducting counter sales, consulting clients on fabric drape and custom tailored cut with genuine warmth and expertise.',
       significance: 'A master merchant who believed true leadership begins on the shop floor. His hands-on discipline, encyclopedic textile knowledge, and personal integrity defined the trust of MF.Khan.'
     },
 
@@ -92,7 +92,7 @@ export function HeritageArchiveGallery() {
       era: '1990s',
       title: 'A Classy Encounter: Mohammad Azharuddin',
       description: 'Chairman Mohammed Ahmed Ali Khan hosting former Indian Cricket Captain Mohammad Azharuddin at MF.Khan.',
-      significance: 'Celebrating decades of dressing sporting icons and national figures in bespoke tailored suits.'
+      significance: 'Celebrating decades of dressing sporting icons and national figures in custom tailored suits.'
     },
     {
       id: 'azharuddin-with-young-blood',
@@ -110,7 +110,7 @@ export function HeritageArchiveGallery() {
       era: '1990s',
       title: 'World Cup Legend: Sir Clive Lloyd & Chairman Ahmed Ali Khan',
       description: 'Chairman Mohammed Ahmed Ali Khan hosting West Indies cricket icon Sir Clive Lloyd — who captained the West Indies to victory in the 1975 and 1979 ICC Cricket World Cups.',
-      significance: 'A historic encounter with one of world cricket’s greatest leaders, celebrating MF.Khan’s international sporting ties and bespoke tailoring legacy.'
+      significance: 'A historic encounter with one of world cricket’s greatest leaders, celebrating MF.Khan’s international sporting ties and fine tailoring legacy.'
     },
     {
       id: 'jackie-shroff-frame',
@@ -119,7 +119,7 @@ export function HeritageArchiveGallery() {
       era: '1990s',
       title: 'A Classic Frame: Jackie Shroff',
       description: 'Bollywood icon Jackie Shroff sharing a candid moment with Chairman Ahmed Ali Khan.',
-      significance: 'Showcasing the cinematic style and distinguished bespoke tailoring commissioned by Indian cinema legends.'
+      significance: 'Showcasing the cinematic style and distinguished fine tailoring commissioned by Indian cinema legends.'
     },
     {
       id: 'sunil-dutt-cancer-march',
@@ -182,7 +182,7 @@ export function HeritageArchiveGallery() {
       era: '1990s',
       title: 'Audience with Former CM Kotla Vijaya Bhaskara Reddy',
       description: 'Chairman Ahmed Ali Khan in personal consultation with the former Chief Minister of Andhra Pradesh.',
-      significance: 'Decades of crafting ceremonial bandhgalas and bespoke suits for prominent political leadership.'
+      significance: 'Decades of crafting ceremonial bandhgalas and custom tailored suits for prominent political leadership.'
     },
     {
       id: 'distinguished-formal-reception',
@@ -190,7 +190,7 @@ export function HeritageArchiveGallery() {
       categoryLabel: 'Distinguished Dignitaries',
       era: '1990s',
       title: 'Formal Reception with Distinguished Dignitaries',
-      description: 'A formal commemorative gathering with senior civic leaders, government dignitaries, and esteemed patrons in bespoke ceremonial attire.',
+      description: 'A formal commemorative gathering with senior civic leaders, government dignitaries, and esteemed patrons in fine ceremonial attire.',
       significance: 'Celebrating the enduring relationships and respect garnered by the house across prominent leadership circles.'
     },
     {
@@ -207,9 +207,9 @@ export function HeritageArchiveGallery() {
       src: '/images/archive/foreign-patrons-shopping-mf-khan.jpg',
       categoryLabel: 'Global Clientele',
       era: '1990s',
-      title: 'International Patrons Selecting Bespoke Attire',
+      title: 'International Patrons Selecting Custom Attire',
       description: 'Foreign patrons and international visitors shopping for custom tailoring and handcrafted fabrics at MF.Khan Visakhapatnam.',
-      significance: 'Decades of bespoke service catering to global clientele seeking authentic Indian craftsmanship and world-class suiting.'
+      significance: 'Decades of dedicated service catering to global clientele seeking authentic Indian craftsmanship and world-class suiting.'
     },
 
     // ═══════════════════════════════════════════════════════════════════
@@ -302,7 +302,7 @@ export function HeritageArchiveGallery() {
       categoryLabel: 'Fabric Showroom',
       era: '1980s',
       title: 'Fabric Showroom & Sales Consultants at the Ready',
-      description: 'Long wooden fabric display counters stocked with thousands of premium suiting bolts, with attentive sales staff ready to assist bespoke clients.',
+      description: 'Long wooden fabric display counters stocked with thousands of premium suiting bolts, with attentive sales staff ready to assist custom tailoring clients.',
       significance: 'Showcasing the expansive textile inventory and attentive personal service that defined the MF.Khan showroom experience.'
     },
     {
@@ -311,7 +311,7 @@ export function HeritageArchiveGallery() {
       categoryLabel: 'Historic Showroom',
       era: '1990s',
       title: 'Inside the Exclusive Digjam Showroom',
-      description: 'A vintage view inside the historic Digjam exclusive showroom established by MF.Khan in Visakhapatnam, featuring bespoke suiting racks and custom tailoring displays.',
+      description: 'A vintage view inside the historic Digjam exclusive showroom established by MF.Khan in Visakhapatnam, featuring fine suiting racks and custom tailoring displays.',
       significance: 'A landmark showroom that brought high-grade worsted woolens and ready-to-stitch luxury suitings directly to coastal Andhra.'
     },
     {
@@ -320,7 +320,7 @@ export function HeritageArchiveGallery() {
       categoryLabel: 'Showroom Interior',
       era: '1990s',
       title: 'Modern Interior of the Exclusive Digjam Showroom',
-      description: 'Interior view of the exclusive Digjam showroom established by MF.Khan in Visakhapatnam, featuring bespoke suiting stacks and modern consultation counters.',
+      description: 'Interior view of the exclusive Digjam showroom established by MF.Khan in Visakhapatnam, featuring premium suiting stacks and modern consultation counters.',
       significance: 'Setting new interior design standards for luxury textile retail and fabric selection in coastal Andhra Pradesh.'
     },
     {
@@ -388,7 +388,7 @@ export function HeritageArchiveGallery() {
       era: '1990s',
       title: 'From the Chairman’s Diary: M.A.A.K. in London',
       description: 'Chairman Mohammed Ahmed Ali Khan (M.A.A.K.) in London, United Kingdom during an international European textile sourcing and study expedition.',
-      significance: 'Visiting the traditional home of British bespoke tailoring to study classic British cut, canvasing, and textile drape, bringing Savile Row-inspired standards to Visakhapatnam.'
+      significance: 'Visiting the traditional home of British fine tailoring to study classic British cut, canvasing, and textile drape, bringing Savile Row-inspired standards to Visakhapatnam.'
     },
     {
       id: 'maak-singapore-hotel-taipan',
@@ -432,7 +432,7 @@ export function HeritageArchiveGallery() {
       categoryLabel: 'Runway Showcase',
       era: '2000s',
       title: 'Reid & Taylor International Fashion Showcase',
-      description: 'Bespoke luxury suiting silhouettes presented on the runway at the prestigious Reid & Taylor International Fashion Show.',
+      description: 'Fine luxury suiting silhouettes presented on the runway at the prestigious Reid & Taylor International Fashion Show.',
       significance: 'Showcasing global tailoring standards and high-twist worsted wool styling curated by MF.Khan.'
     },
     {
@@ -459,7 +459,7 @@ export function HeritageArchiveGallery() {
       categoryLabel: 'Hands-on Mastery',
       era: '2000s',
       title: 'Chairman M.A.A.K.’s Personal Salesmanship & Client Advisory',
-      description: 'Chairman Mohammed Ahmed Ali Khan (M.A.A.K.) personally demonstrating suiting cuts, fabric drape, and bespoke tailoring at the counter.',
+      description: 'Chairman Mohammed Ahmed Ali Khan (M.A.A.K.) personally demonstrating suiting cuts, fabric drape, and fine tailoring at the counter.',
       significance: 'The hallmark of MF.Khan: hands-on leadership where the Chairman himself guided patrons with unmatched expertise and warmth.'
     },
     {
@@ -469,7 +469,7 @@ export function HeritageArchiveGallery() {
       era: '1980s - 1990s',
       title: 'Chairman Overlooking the Master Tailoring Workshop',
       description: 'Chairman Mohammed Ahmed Ali Khan behind the scenes at the tailoring workshop on AVN College Down Road (Ph. 63125), personally inspecting machine stitching and garment assembly.',
-      significance: 'Behind every refined suit was rigorous quality inspection — ensuring every seam, lining, and lapel met the highest bespoke standard.'
+      significance: 'Behind every refined suit was rigorous quality inspection — ensuring every seam, lining, and lapel met the highest tailoring standard.'
     },
     {
       id: 'chairman-cricket-passion',

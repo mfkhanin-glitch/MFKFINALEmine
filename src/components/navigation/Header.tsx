@@ -146,7 +146,7 @@ export function Header() {
       name: 'Custom Tailoring',
       href: '/custom-tailoring',
       dropdown: [
-        { name: 'Bespoke Atelier', href: '/custom-tailoring' },
+        { name: 'Fine Tailoring Atelier', href: '/custom-tailoring' },
         { name: 'Measurement Portal', href: '/measurements' },
       ]
     },

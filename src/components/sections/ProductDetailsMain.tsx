@@ -213,7 +213,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                   { id: '42 (XL)', label: '42', sub: 'XL' },
                   { id: '44 (XXL)', label: '44', sub: '2XL' },
                   { id: '46 (3XL)', label: '46', sub: '3XL' },
-                  { id: 'Custom Made', label: 'Custom', sub: 'Bespoke' },
+                  { id: 'Custom Made', label: 'Custom', sub: 'Custom Cut' },
                 ].map((s) => {
                   const isSelected = selectedSize === s.id;
                   return (
@@ -234,7 +234,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                 })}
               </div>
 
-              {/* Bespoke Fit Note */}
+              {/* Custom Fit Note */}
               <p className="text-[11px] text-white/50 font-light flex items-center gap-1.5 pt-1">
                 <Scissors className="w-3 h-3 text-accent shrink-0" />
                 <span>Custom tailored fitting & in-store trial adjustments available on all orders.</span>
@@ -308,7 +308,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
               </div>
 
               <div className="p-3.5 bg-white/[0.02] border border-white/10 rounded-sm text-xs text-white/60 space-y-1">
-                <p className="text-white font-medium">Bespoke Fitting Guarantee</p>
+                <p className="text-white font-medium">Fine Tailoring Fitting Guarantee</p>
                 <p>Visit our 9,000 sq. ft. flagship atelier on Jail Road, Vizag for master tailor measurements and structured baste fittings.</p>
               </div>
 

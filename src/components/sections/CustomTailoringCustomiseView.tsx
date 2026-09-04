@@ -3,10 +3,11 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { FUNNEL_SILHOUETTES, FUNNEL_FABRICS } from '@/lib/custom-tailoring-funnel-data';
 import { useTailoringFunnel } from '@/context/TailoringFunnelContext';
 import { CustomTailoringStepHeader } from './CustomTailoringStepHeader';
+import { TailoringOptionCard } from '@/components/tailoring/TailoringOptionCard';
 
 export function CustomTailoringCustomiseView() {
   const router = useRouter();
@@ -24,7 +25,7 @@ export function CustomTailoringCustomiseView() {
   useEffect(() => {
     if (isLoaded) {
       if (!selectedSilhouette) {
-        setSelectedSilhouette(FUNNEL_SILHOUETTES[0]);
+        setSelectedSilhouette(FUNNEL_SILHOUETTES[1]); // Two piece suit as standard
       }
       if (!selectedFabric) {
         setSelectedFabric(FUNNEL_FABRICS[0]);
@@ -32,254 +33,523 @@ export function CustomTailoringCustomiseView() {
     }
   }, [isLoaded, selectedSilhouette, selectedFabric, setSelectedSilhouette, setSelectedFabric]);
 
-  const activeSil = selectedSilhouette || FUNNEL_SILHOUETTES[0];
+  const activeSil = selectedSilhouette || FUNNEL_SILHOUETTES[1];
   const activeFab = selectedFabric || FUNNEL_FABRICS[0];
+
+  // Set default initial tailoring configurations if not chosen yet or if selection is invalid for current silhouette
+  useEffect(() => {
+    if (activeSil?.availableOptions) {
+      setCustomDetails(prev => {
+        const next = { ...prev };
+
+        // Lapels
+        if (activeSil.availableOptions.lapels && activeSil.availableOptions.lapels.length > 0) {
+          const isValid = activeSil.availableOptions.lapels.some(l => l.name === next.lapel || l.id === next.lapel);
+          if (!isValid) {
+            next.lapel = activeSil.availableOptions.lapels[0].name;
+          }
+        }
+
+        // Button Config
+        if (activeSil.availableOptions.buttonConfigs && activeSil.availableOptions.buttonConfigs.length > 0) {
+          const isValid = activeSil.availableOptions.buttonConfigs.some(b => b.name === next.buttonConfig || b.id === next.buttonConfig);
+          if (!isValid) {
+            next.buttonConfig = activeSil.availableOptions.buttonConfigs[0].name;
+          }
+        }
+
+        // Waistcoats (for Three Piece Suit)
+        if (activeSil.availableOptions.waistcoats && activeSil.availableOptions.waistcoats.length > 0) {
+          const isValid = activeSil.availableOptions.waistcoats.some(w => w.name === next.waistcoat || w.id === next.waistcoat);
+          if (!isValid) {
+            next.waistcoat = activeSil.availableOptions.waistcoats[0].name;
+          }
+        }
+
+        // Pockets
+        if (activeSil.availableOptions.pockets && activeSil.availableOptions.pockets.length > 0) {
+          const isValid = activeSil.availableOptions.pockets.some(p => p.name === next.pocket || p.id === next.pocket);
+          if (!isValid) {
+            next.pocket = activeSil.availableOptions.pockets[0].name;
+          }
+        }
+
+        // Vents
+        if (activeSil.availableOptions.vents && activeSil.availableOptions.vents.length > 0) {
+          const isValid = activeSil.availableOptions.vents.some(v => v.name === next.vent || v.id === next.vent);
+          if (!isValid) {
+            next.vent = activeSil.availableOptions.vents[0].name;
+          }
+        }
+
+        // Trousers
+        if (activeSil.availableOptions.trousers && activeSil.availableOptions.trousers.length > 0) {
+          const isValid = activeSil.availableOptions.trousers.some(t => t.name === next.trouser || t.id === next.trouser);
+          if (!isValid) {
+            next.trouser = activeSil.availableOptions.trousers[0].name;
+          }
+        }
+
+        // Collars
+        if (activeSil.availableOptions.collars && activeSil.availableOptions.collars.length > 0) {
+          const isValid = activeSil.availableOptions.collars.some(c => c.name === next.collar || c.id === next.collar);
+          if (!isValid) {
+            next.collar = activeSil.availableOptions.collars[0].name;
+          }
+        }
+
+        // Front Closures
+        if (activeSil.availableOptions.frontClosures && activeSil.availableOptions.frontClosures.length > 0) {
+          const isValid = activeSil.availableOptions.frontClosures.some(fc => fc.name === next.frontClosure || fc.id === next.frontClosure);
+          if (!isValid) {
+            next.frontClosure = activeSil.availableOptions.frontClosures[0].name;
+          }
+        }
+
+        // Lengths (Sherwani & Indo-Western)
+        if (activeSil.availableOptions.lengths && activeSil.availableOptions.lengths.length > 0) {
+          const isValid = activeSil.availableOptions.lengths.some(l => l.name === next.length || l.id === next.length);
+          if (!isValid) {
+            next.length = activeSil.availableOptions.lengths[0].name;
+          }
+        }
+
+        // Slits (Sherwani & Indo-Western)
+        if (activeSil.availableOptions.slits && activeSil.availableOptions.slits.length > 0) {
+          const isValid = activeSil.availableOptions.slits.some(s => s.name === next.slit || s.id === next.slit);
+          if (!isValid) {
+            next.slit = activeSil.availableOptions.slits[0].name;
+          }
+        }
+
+        // Embellishments (Sherwani & Indo-Western)
+        if (activeSil.availableOptions.embellishments && activeSil.availableOptions.embellishments.length > 0) {
+          const isValid = activeSil.availableOptions.embellishments.some(e => e.name === next.embellishment || e.id === next.embellishment);
+          if (!isValid) {
+            next.embellishment = activeSil.availableOptions.embellishments[0].name;
+          }
+        }
+
+        return next;
+      });
+    }
+  }, [activeSil, setCustomDetails]);
 
   const handleProceed = () => {
     router.push('/custom-tailoring/measurements');
   };
 
   return (
-    <div className="w-full text-[#E8E0D0] transition-all space-y-8 sm:space-y-12 max-w-4xl mx-auto">
+    <div className="w-full text-[#E8E0D0] transition-all space-y-8 sm:space-y-12 max-w-6xl mx-auto pb-16 px-3 sm:px-6">
       {/* Funnel Navigation Bar */}
       <CustomTailoringStepHeader />
 
       {/* Top Nav Bar */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <div className="flex items-center justify-between border-b border-[#D4AF37]/20 pb-4">
         <Link
           href="/custom-tailoring/fabrics"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-white/70 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-white/70 hover:text-accent transition-colors font-serif"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Fabrics</span>
         </Link>
 
-        <div className="flex items-center gap-2 text-xs">
-          <span className="text-white/50">Selected:</span>
-          <span className="font-serif text-accent">{activeSil.name}</span>
+        <div className="flex items-center gap-2 text-xs font-serif">
+          <span className="text-white/50">Garment:</span>
+          <span className="text-[#D4AF37] font-semibold">{activeSil.name}</span>
           <span className="text-white/30">•</span>
           <span className="text-white/80">{activeFab.name}</span>
         </div>
       </div>
 
-      {/* Title */}
-      <div className="text-center space-y-2">
-        <h1 className="text-xl sm:text-3xl md:text-4xl font-serif text-[#E8E0D0] leading-tight">
-          Customise <span className="text-accent">Sartorial Details</span>
+      {/* Page Title & Subtitle */}
+      <div className="text-center space-y-2 max-w-2xl mx-auto px-2">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[10px] uppercase font-serif tracking-[0.2em] text-[#D4AF37] mb-1">
+          <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+          <span>Technical Fashion Specification</span>
+        </div>
+        <h1 className="text-2xl sm:text-4xl font-serif text-[#E8E0D0] tracking-wide leading-tight">
+          Customise <span className="text-[#D4AF37]">Sartorial Details</span>
         </h1>
-        <p className="text-xs sm:text-sm text-white/70">
-          Fine-tune the lapels, buttons, pockets, and personal monogram for your {activeSil.name}.
+        <p className="text-xs sm:text-sm text-white/70 font-serif leading-relaxed">
+          Select each tailoring construction detail for your {activeSil.name}. Handcrafted to your exact specifications.
         </p>
       </div>
 
-      {/* Customisation Sections */}
-      <div className="space-y-6 bg-white/[0.02] border border-white/10 p-5 sm:p-8 rounded-xl">
-        
-        {/* Lapels (Suiting) */}
-        {activeSil.availableOptions.lapels && (
-          <div className="space-y-2.5">
-            <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-              Lapel Style
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {activeSil.availableOptions.lapels.map((opt) => (
-                <button
+      {/* Master 2D Black and Gold Visual Grid Matching the Technical Reference */}
+      <div className="space-y-8 sm:space-y-10">
+
+        {/* ── ROW 1: UPPER ARCHITECTURE (LAPEL OR COLLAR) & BUTTON STANCE ── */}
+        {activeSil.availableOptions.lapels ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            {/* LAPEL STYLE */}
+            <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+              {/* Embedded Header */}
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                  Lapel Style
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+                {activeSil.availableOptions.lapels.map((opt) => (
+                  <TailoringOptionCard
+                    key={opt.id}
+                    id={opt.id}
+                    name={opt.name}
+                    desc={opt.desc}
+                    category="lapel"
+                    isSelected={customDetails.lapel === opt.name}
+                    onSelect={() => setCustomDetails(prev => ({ ...prev, lapel: opt.name }))}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* BUTTON STANCE & CLOSURE */}
+            {activeSil.availableOptions.buttonConfigs && (
+              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Button Stance &amp; Closure
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                  {activeSil.availableOptions.buttonConfigs.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="button"
+                      isSelected={customDetails.buttonConfig === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, buttonConfig: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : activeSil.availableOptions.collars && activeSil.availableOptions.buttonConfigs ? (
+          /* BANDHGALA / JODHPURI SUIT: Collar Architecture (7 cols) + Button Stance (5 cols) */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            {/* COLLAR ARCHITECTURE */}
+            <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                  Collar Architecture
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+                {activeSil.availableOptions.collars.map((opt) => (
+                  <TailoringOptionCard
+                    key={opt.id}
+                    id={opt.id}
+                    name={opt.name}
+                    desc={opt.desc}
+                    category="collar"
+                    isSelected={customDetails.collar === opt.name}
+                    onSelect={() => setCustomDetails(prev => ({ ...prev, collar: opt.name }))}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* BUTTON STANCE & CLOSURE */}
+            <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                  Button Stance &amp; Closure
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                {activeSil.availableOptions.buttonConfigs.map((opt) => (
+                  <TailoringOptionCard
+                    key={opt.id}
+                    id={opt.id}
+                    name={opt.name}
+                    desc={opt.desc}
+                    category="button"
+                    isSelected={customDetails.buttonConfig === opt.name}
+                    onSelect={() => setCustomDetails(prev => ({ ...prev, buttonConfig: opt.name }))}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        {/* ── THREE-PIECE EXCLUSIVE: WAISTCOAT ARCHITECTURE & STYLING ── */}
+        {activeSil.availableOptions.waistcoats && (
+          <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+              <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                Waistcoat Architecture &amp; Model
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 mt-2">
+              {activeSil.availableOptions.waistcoats.map((opt) => (
+                <TailoringOptionCard
                   key={opt.id}
-                  type="button"
-                  onClick={() => setCustomDetails(prev => ({ ...prev, lapel: opt.name }))}
-                  className={`p-3 rounded border text-left transition-all ${
-                    customDetails.lapel === opt.name
-                      ? 'border-accent bg-accent/10 text-white'
-                      : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-white">{opt.name}</div>
-                  <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                </button>
+                  id={opt.id}
+                  name={opt.name}
+                  desc={opt.desc}
+                  category="waistcoat"
+                  isSelected={customDetails.waistcoat === opt.name}
+                  onSelect={() => setCustomDetails(prev => ({ ...prev, waistcoat: opt.name }))}
+                />
               ))}
             </div>
           </div>
         )}
 
-        {/* Collars (Ethnic / Bandhgala) */}
-        {activeSil.availableOptions.collars && (
-          <div className="space-y-2.5">
-            <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-              Collar Architecture
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {activeSil.availableOptions.collars.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setCustomDetails(prev => ({ ...prev, collar: opt.name }))}
-                  className={`p-3 rounded border text-left transition-all ${
-                    customDetails.collar === opt.name
-                      ? 'border-accent bg-accent/10 text-white'
-                      : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-white">{opt.name}</div>
-                  <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                </button>
-              ))}
-            </div>
+        {/* ── ETHNIC SPECIFICATIONS: COLLAR & FRONT PLACKET (if Sherwani / Indo-Western without standard button stance) ── */}
+        {!activeSil.availableOptions.buttonConfigs && (activeSil.availableOptions.collars || activeSil.availableOptions.frontClosures) && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            {activeSil.availableOptions.collars && (
+              <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Collar Architecture
+                  </h3>
+                </div>
+                <div className={`grid grid-cols-1 ${activeSil.availableOptions.collars.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-4 mt-2`}>
+                  {activeSil.availableOptions.collars.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="collar"
+                      isSelected={customDetails.collar === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, collar: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeSil.availableOptions.frontClosures && (
+              <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Front Placket &amp; Fastening
+                  </h3>
+                </div>
+                <div className={`grid grid-cols-1 ${activeSil.availableOptions.frontClosures.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-4 mt-2`}>
+                  {activeSil.availableOptions.frontClosures.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="closure"
+                      isSelected={customDetails.frontClosure === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, frontClosure: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
-        {/* Button Configuration / Front Closure */}
-        {activeSil.availableOptions.buttonConfigs && (
-          <div className="space-y-2.5">
-            <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-              Button Stance & Closure
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {activeSil.availableOptions.buttonConfigs.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setCustomDetails(prev => ({ ...prev, buttonConfig: opt.name }))}
-                  className={`p-3 rounded border text-left transition-all ${
-                    customDetails.buttonConfig === opt.name
-                      ? 'border-accent bg-accent/10 text-white'
-                      : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-white">{opt.name}</div>
-                  <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                </button>
-              ))}
-            </div>
+        {/* ── ETHNIC LENGTH & SLIT ARCHITECTURE (for Sherwani & Indo-Western) ── */}
+        {(activeSil.availableOptions.lengths || activeSil.availableOptions.slits) && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            {/* LENGTH & HEMLINE */}
+            {activeSil.availableOptions.lengths && (
+              <div className={`${activeSil.availableOptions.slits ? 'lg:col-span-7' : 'lg:col-span-12'} relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl`}>
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Length &amp; Hemline Architecture
+                  </h3>
+                </div>
+                <div className={`grid grid-cols-1 ${activeSil.availableOptions.lengths.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-4 mt-2`}>
+                  {activeSil.availableOptions.lengths.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="length"
+                      isSelected={customDetails.length === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, length: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* CEREMONIAL SLIT ARCHITECTURE */}
+            {activeSil.availableOptions.slits && (
+              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Ceremonial Slit Drape
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                  {activeSil.availableOptions.slits.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="slit"
+                      isSelected={customDetails.slit === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, slit: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
-        {/* Front Closure (Indo-Western / Sherwani) */}
-        {activeSil.availableOptions.frontClosures && (
-          <div className="space-y-2.5">
-            <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-              Front Placket & Fastening
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {activeSil.availableOptions.frontClosures.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setCustomDetails(prev => ({ ...prev, frontClosure: opt.name }))}
-                  className={`p-3 rounded border text-left transition-all ${
-                    customDetails.frontClosure === opt.name
-                      ? 'border-accent bg-accent/10 text-white'
-                      : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-white">{opt.name}</div>
-                  <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                </button>
-              ))}
-            </div>
+        {/* ── ROW 2: POCKET STYLING (3 cols) & VENT DRAPE (2 cols) (Western & Bandhgala Suits) ── */}
+        {(activeSil.availableOptions.pockets || activeSil.availableOptions.vents) && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            
+            {/* POCKET STYLING */}
+            {activeSil.availableOptions.pockets && (
+              <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Pocket Styling
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+                  {activeSil.availableOptions.pockets.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="pocket"
+                      isSelected={customDetails.pocket === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, pocket: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* VENT DRAPE */}
+            {activeSil.availableOptions.vents && (
+              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Vent Drape
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                  {activeSil.availableOptions.vents.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="vent"
+                      isSelected={customDetails.vent === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, vent: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
           </div>
         )}
 
-        {/* Pockets */}
-        {activeSil.availableOptions.pockets && (
-          <div className="space-y-2.5">
-            <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-              Pocket Styling
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {activeSil.availableOptions.pockets.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setCustomDetails(prev => ({ ...prev, pocket: opt.name }))}
-                  className={`p-3 rounded border text-left transition-all ${
-                    customDetails.pocket === opt.name
-                      ? 'border-accent bg-accent/10 text-white'
-                      : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-white">{opt.name}</div>
-                  <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Vents */}
-        {activeSil.availableOptions.vents && (
-          <div className="space-y-2.5">
-            <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-              Vent Drape
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {activeSil.availableOptions.vents.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setCustomDetails(prev => ({ ...prev, vent: opt.name }))}
-                  className={`p-3 rounded border text-left transition-all ${
-                    customDetails.vent === opt.name
-                      ? 'border-accent bg-accent/10 text-white'
-                      : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-white">{opt.name}</div>
-                  <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Trousers */}
+        {/* ── ROW 3: TROUSER CUT & STYLE / LOWER SILHOUETTE ── */}
         {activeSil.availableOptions.trousers && (
-          <div className="space-y-2.5">
-            <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-              Trouser Cut & Style
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+              <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                {activeSil.category === 'ethnic' ? 'Lower Silhouette & Bottoms' : 'Trouser Cut & Style'}
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 mt-2">
               {activeSil.availableOptions.trousers.map((opt) => (
-                <button
+                <TailoringOptionCard
                   key={opt.id}
-                  type="button"
-                  onClick={() => setCustomDetails(prev => ({ ...prev, trouser: opt.name }))}
-                  className={`p-3 rounded border text-left transition-all ${
-                    customDetails.trouser === opt.name
-                      ? 'border-accent bg-accent/10 text-white'
-                      : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-white">{opt.name}</div>
-                  <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                </button>
+                  id={opt.id}
+                  name={opt.name}
+                  desc={opt.desc}
+                  category="trouser"
+                  isSelected={customDetails.trouser === opt.name}
+                  onSelect={() => setCustomDetails(prev => ({ ...prev, trouser: opt.name }))}
+                />
               ))}
             </div>
           </div>
         )}
 
-        {/* Bespoke Monogram Initial */}
-        <div className="space-y-2 pt-2 border-t border-white/10">
-          <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-            Bespoke Monogram / Initials (Optional)
-          </label>
-          <input
-            type="text"
-            maxLength={6}
-            value={customDetails.monogram || ''}
-            onChange={(e) => setCustomDetails(prev => ({ ...prev, monogram: e.target.value.toUpperCase() }))}
-            placeholder="e.g. M.F.K. (Embroidered inside lining)"
-            className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white placeholder:text-white/30 focus:outline-none"
-          />
+        {/* ── ETHNIC EMBELLISHMENT & ZARI ARTISTRY (for Sherwani & Indo-Western) ── */}
+        {activeSil.availableOptions.embellishments && (
+          <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+              <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                Zari Artistry &amp; Embellishment
+              </h3>
+            </div>
+
+            <div className={`grid grid-cols-1 ${activeSil.availableOptions.embellishments.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-5 mt-2`}>
+              {activeSil.availableOptions.embellishments.map((opt) => (
+                <TailoringOptionCard
+                  key={opt.id}
+                  id={opt.id}
+                  name={opt.name}
+                  desc={opt.desc}
+                  category="embellishment"
+                  isSelected={customDetails.embellishment === opt.name}
+                  onSelect={() => setCustomDetails(prev => ({ ...prev, embellishment: opt.name }))}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── MONOGRAM / INITIALS ── */}
+        <div className="relative border border-[#D4AF37]/25 rounded-2xl p-5 sm:p-7 bg-black/40 backdrop-blur-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h4 className="text-xs uppercase tracking-widest text-[#D4AF37] font-serif font-semibold">
+                Custom Monogram / Initials (Optional)
+              </h4>
+              <p className="text-[11px] text-white/50 font-serif">
+                Hand-embroidered in gold metallic silk inside the jacket breast pocket lining.
+              </p>
+            </div>
+            <div className="w-full sm:w-64">
+              <input
+                type="text"
+                maxLength={6}
+                value={customDetails.monogram || ''}
+                onChange={(e) => setCustomDetails(prev => ({ ...prev, monogram: e.target.value.toUpperCase() }))}
+                placeholder="e.g. M.F.K."
+                className="w-full bg-[#050505] border border-[#D4AF37]/30 focus:border-[#D4AF37] p-3 rounded-xl text-xs text-white placeholder:text-white/30 focus:outline-none font-mono tracking-widest text-center uppercase"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Action Button */}
-        <div className="pt-4">
+        <div className="pt-2">
           <button
             type="button"
             onClick={handleProceed}
-            className="w-full py-4 bg-accent hover:bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-widest rounded transition-all shadow-lg flex items-center justify-center gap-2"
+            className="w-full py-4 bg-[#D4AF37] hover:bg-white text-black font-serif font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] rounded-xl transition-all shadow-[0_0_20px_rgba(212,175,55,0.35)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Proceed to Measurements Input</span>
+            <span>Proceed to Measurements &amp; Fitting</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

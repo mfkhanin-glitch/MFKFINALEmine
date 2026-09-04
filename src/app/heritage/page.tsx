@@ -93,7 +93,8 @@ export default function HeritagePage() {
                 "knowsAbout": [
                   "MF Khan Heritage",
                   "Mohammed Faizulla Khan",
-                  "Bespoke tailoring Visakhapatnam",
+                  "Fine tailoring Visakhapatnam",
+                  "Custom tailoring Vizag",
                   "Wedding suits and sherwanis Vizag",
                   "Kurupam Market 1940 history"
                 ]
@@ -116,7 +117,7 @@ export default function HeritagePage() {
                   "name": "What is the difference between MF.Khan International and other stores?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "MF.Khan International at Rednam Gardens, Visakhapatnam is the flagship luxury menswear house representing 85 years of unbroken lineage since 1940. Operating from a 9,000 sq ft destination, it offers bespoke wedding suits, designer sherwanis, tuxedos, and international luxury fabrics."
+                    "text": "MF.Khan International at Rednam Gardens, Visakhapatnam is the flagship luxury menswear house representing 85 years of unbroken lineage since 1940. Operating from a 9,000 sq ft destination, it offers custom tailored wedding suits, designer sherwanis, tuxedos, and international luxury fabrics."
                   }
                 },
                 {

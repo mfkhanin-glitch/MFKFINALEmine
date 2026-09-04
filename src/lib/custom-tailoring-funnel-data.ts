@@ -30,6 +30,7 @@ export interface FunnelSilhouette {
   availableOptions: {
     lapels?: { id: string; name: string; desc: string }[];
     buttonConfigs?: { id: string; name: string; desc: string }[];
+    waistcoats?: { id: string; name: string; desc: string }[];
     pockets?: { id: string; name: string; desc: string }[];
     vents?: { id: string; name: string; desc: string }[];
     trousers?: { id: string; name: string; desc: string }[];
@@ -38,6 +39,7 @@ export interface FunnelSilhouette {
     lengths?: { id: string; name: string; desc: string }[];
     embellishments?: { id: string; name: string; desc: string }[];
     buttons?: { id: string; name: string; desc: string }[];
+    slits?: { id: string; name: string; desc: string }[];
   };
 }
 
@@ -88,7 +90,7 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
       'double-breasted': 'Dense micro-pattern creates rich British-Italian heritage depth across wide peak lapels.',
       'bandhgala-jodhpuri': 'Classic Anglo-Indian heritage aesthetic for winter wedding receptions and VIP gatherings.',
       'three-piece': 'Textured flannel with tactile warmth across jacket and vest.',
-      'suit': 'Distinguished bespoke cut setting you apart from ordinary solids.'
+      'suit': 'Distinguished custom tailored cut setting you apart from ordinary solids.'
     }
   },
 
@@ -401,7 +403,7 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     silhouetteSuitabilityNotes: {
       'indo-western-3pc': 'Signature deep wine tone tailored to complement contrast inner kurtas and trousers.',
       'indo-western-classic': 'Striking evening color for reception entrances.',
-      'bandhgala-jodhpuri': 'Bespoke closed-neck silhouette in deep celebratory wine.'
+      'bandhgala-jodhpuri': 'Custom closed-neck silhouette in deep celebratory wine.'
     }
   },
 
@@ -514,22 +516,26 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     availableOptions: {
       lapels: [
         { id: 'shawl-satin', name: 'Satin Shawl Lapel', desc: 'Smooth, unbroken curve of pure silk satin.' },
-        { id: 'peak-satin', name: 'Satin Peak Lapel', desc: 'Sharp, dramatic upward points.' },
+        { id: 'peak-satin', name: 'Satin Peak Lapel', desc: 'Sharp, dramatic upward points with silk facing.' },
+        { id: 'wide-peak-satin', name: 'Wide Satin Peak', desc: 'Dramatic vintage Hollywood black-tie proportions.' },
       ],
       buttonConfigs: [
-        { id: '1-button-satin', name: '1 Button Satin', desc: 'Classic black-tie standard.' },
-        { id: 'double-breasted-satin', name: '4 × 1 DB Satin', desc: 'Formal evening grandeur.' },
+        { id: '1-button-satin', name: '1 Button Satin', desc: 'Classic black-tie standard with satin covered button.' },
+        { id: 'double-breasted-satin', name: '4 × 1 DB Satin', desc: 'Formal evening grandeur with satin crossover.' },
       ],
       pockets: [
-        { id: 'satin-jetted', name: 'Satin Jetted Pockets', desc: 'No flaps, pure silk jettings.' },
+        { id: 'satin-jetted', name: 'Satin Jetted Pockets', desc: 'Clean, minimalist formal lines with silk jettings.' },
+        { id: 'satin-flap', name: 'Satin Flap Pockets', desc: 'Structured silk-trimmed convertible flaps.' },
+        { id: 'patch', name: 'Satin Patch Pockets', desc: 'Relaxed sartorial smoking jacket character.' },
       ],
       vents: [
-        { id: 'no-vent', name: 'No Vent', desc: 'Unbroken rear drape.' },
-        { id: 'double', name: 'Double Vent', desc: 'Ease of movement.' },
+        { id: 'no-vent', name: 'No Vent', desc: 'Unbroken rear drape for purist black-tie.' },
+        { id: 'double', name: 'Double Vent', desc: 'Ease of movement with formal drape.' },
       ],
       trousers: [
-        { id: 'satin-braid', name: 'Side Satin Braid (Galon)', desc: 'Silk stripe along outer seam.' },
-        { id: 'clean-edge', name: 'Clean Edge', desc: 'Understated matte finish.' },
+        { id: 'satin-braid', name: 'Side Satin Braid (Galon)', desc: 'Silk satin stripe along outer side seam.' },
+        { id: 'single-pleat', name: 'Single Pleat Tuxedo', desc: 'Tailored drape with tapered hem.' },
+        { id: 'clean-edge', name: 'Clean Edge Flat Front', desc: 'Understated matte finish without braid.' },
       ]
     }
   },
@@ -577,21 +583,30 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
       lapels: [
         { id: 'peak', name: 'Peak Lapel', desc: 'Commanding formal power.' },
         { id: 'notch', name: 'Notch Lapel', desc: 'Subtle, timeless balance.' },
+        { id: 'wide-peak', name: 'Wide Peak', desc: 'Dramatic vintage British proportions.' },
       ],
       buttonConfigs: [
-        { id: '2-button-vest', name: '2 Button Jacket + 5 Button Vest', desc: 'Balanced waistcoat exposure.' },
-        { id: '1-button-db-vest', name: '1 Button Jacket + DB Vest', desc: 'Royal ceremonial depth.' },
+        { id: '2-button', name: '2 Button Jacket', desc: 'The gold standard single-breasted jacket stance.' },
+        { id: '1-button', name: '1 Button Jacket', desc: 'Deep stance providing expansive waistcoat reveal.' },
+      ],
+      waistcoats: [
+        { id: 'waistcoat-vneck', name: '5-Button V-Neck Waistcoat', desc: 'Timeless sharp V-cut with horn buttons and twin front notches.' },
+        { id: 'waistcoat-db', name: '6 × 3 Double Breasted Waistcoat', desc: 'Authoritative crossover front with peak lapels and straight hem.' },
+        { id: 'waistcoat-horseshoe', name: 'Horseshoe Scoop Waistcoat', desc: 'Deep rounded British formal scoop highlighting tie and shirt.' },
       ],
       pockets: [
-        { id: 'flap', name: 'Flap Pockets', desc: 'Structured.' },
-        { id: 'jetted', name: 'Jetted Pockets', desc: 'Clean formal.' },
+        { id: 'flap', name: 'Flap Pockets', desc: 'Traditional structured British flap pockets.' },
+        { id: 'jetted', name: 'Jetted Pockets', desc: 'Clean formal minimalist lines.' },
+        { id: 'patch', name: 'Patch Pockets', desc: 'Tactile heritage country aesthetic.' },
       ],
       vents: [
-        { id: 'double', name: 'Double Vent', desc: 'Side vents.' },
+        { id: 'double', name: 'Double Vent', desc: 'British elegance with superior mobility.' },
+        { id: 'single', name: 'Single Vent', desc: 'Clean center back drape.' },
       ],
       trousers: [
-        { id: 'flat-front', name: 'Flat Front', desc: 'Modern line.' },
-        { id: 'single-pleat', name: 'Single Pleat', desc: 'Tailored drape.' },
+        { id: 'flat-front', name: 'Flat Front', desc: 'Slim clean modern silhouette.' },
+        { id: 'single-pleat', name: 'Single Pleat', desc: 'Tailored drape with tapered hem.' },
+        { id: 'double-pleat', name: 'Double Pleat', desc: 'High-waisted sartorial statement.' },
       ]
     }
   },
@@ -605,23 +620,26 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     availableOptions: {
       lapels: [
         { id: 'wide-peak', name: 'Wide Peak Lapel', desc: 'Broad, majestic sweeping lapel.' },
-        { id: 'standard-peak', name: 'Standard Peak', desc: 'Proportional modern peak.' },
+        { id: 'standard-peak', name: 'Standard Peak Lapel', desc: 'Proportional modern peak.' },
+        { id: 'shawl', name: 'Shawl Collar', desc: 'Distinctive evening crossover character.' },
       ],
       buttonConfigs: [
         { id: '6x2', name: '6 × 2 Button', desc: 'Classic authoritative double-breasted stance.' },
-        { id: '6x1', name: '6 × 1 Button', desc: 'Low-fastening elongated silhouette.' },
-        { id: '4x2', name: '4 × 2 Button', desc: 'Compact formal proportions.' },
+        { id: '4x2', name: '4 × 2 Button', desc: 'Compact modern formal proportions.' },
       ],
       pockets: [
-        { id: 'flap', name: 'Flap Pockets', desc: 'Traditional structure.' },
+        { id: 'flap', name: 'Flap Pockets', desc: 'Traditional structured pocketing.' },
         { id: 'jetted', name: 'Jetted Pockets', desc: 'Ultra-clean formal finish.' },
+        { id: 'patch', name: 'Patch Pockets', desc: 'Neapolitan casual sprezzatura.' },
       ],
       vents: [
         { id: 'double', name: 'Double Vent', desc: 'Essential for double-breasted drape.' },
+        { id: 'no-vent', name: 'No Vent', desc: 'Clean unbroken rear drape.' },
       ],
       trousers: [
         { id: 'double-pleat', name: 'Double Pleat', desc: 'Classic high-rise drape.' },
-        { id: 'flat-front', name: 'Flat Front', desc: 'Modern tapered look.' },
+        { id: 'single-pleat', name: 'Single Pleat', desc: 'Balanced sartorial drape.' },
+        { id: 'flat-front', name: 'Flat Front', desc: 'Modern tapered silhouette.' },
       ]
     }
   },
@@ -636,26 +654,33 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     timeline: '16 - 21 Days',
     availableOptions: {
       collars: [
-        { id: 'mandarin', name: 'Mandarin Collar', desc: 'Traditional structured stand.' },
-        { id: 'royal-high', name: 'Royal High Stand Collar', desc: 'Imperial height.' },
+        { id: 'mandarin', name: 'Mandarin Stand Collar', desc: 'Traditional 1.25" structured upright collar for regal posture.' },
+        { id: 'curved-mandarin', name: 'Curved Royal Collar', desc: 'Soft rounded front collar edges with refined zari border contour.' },
+        { id: 'royal-high', name: 'Imperial High Stand Collar', desc: '1.75" majestic bandhgala neck commanding imperial presence.' },
       ],
       frontClosures: [
-        { id: 'buttoned', name: 'Exposed Button Placket', desc: 'Traditional brass/metallic buttons.' },
-        { id: 'concealed', name: 'Concealed Placket', desc: 'Smooth front with jeweled hook.' },
-        { id: 'asymmetric', name: 'Asymmetric Diagonal Wrap', desc: 'Cross-chest closure.' },
+        { id: 'placket-buttoned', name: 'Exposed Button Placket', desc: 'Traditional center front featuring 7 antique royal crest buttons.' },
+        { id: 'placket-concealed', name: 'Concealed Fly Placket', desc: 'Ultra-clean seamless front with single jeweled neck broach.' },
+        { id: 'placket-asymmetric', name: 'Angrakha Crossover Placket', desc: 'Mughal diagonal overlapping chest wrap with ceremonial side fastening.' },
       ],
       lengths: [
-        { id: 'knee', name: 'Knee Length', desc: 'Balanced traditional proportions.' },
-        { id: 'long', name: 'Below Knee (Long)', desc: 'Dramatic regal length.' },
+        { id: 'length-below-knee', name: 'Classic Below-Knee Cut', desc: 'Traditional royal proportion falling 2" below knee for elongated stature.' },
+        { id: 'length-knee', name: 'Knee-Length Achkan Cut', desc: 'Modern contemporary length tailored for crisp ceremonial movement.' },
+        { id: 'length-flared', name: 'Anarkali Flared Gher Hem', desc: 'Regal Mughal flare from waist down for grand wedding groom presence.' },
+      ],
+      slits: [
+        { id: 'slit-front-side', name: 'Front & Side Slits', desc: 'Traditional 3-slit architecture for fluid ceremonial strides.' },
+        { id: 'slit-side-only', name: 'Side Slits Only', desc: 'Clean unbroken front drape with side vents for a sleek modern achkan line.' },
+      ],
+      trousers: [
+        { id: 'churidar', name: 'Royal Silk Churidars', desc: 'Traditional gathered silk churidar with graceful stacked ankle pleats.' },
+        { id: 'tailored-slim', name: 'Tailored Slim Trousers', desc: 'Modern straight-fit trousers with clean break for crossover elegance.' },
+        { id: 'dhoti', name: 'Pleated Cowl Dhoti Pants', desc: 'Pre-stitched traditional dhoti drape offering majestic royal volume.' },
       ],
       embellishments: [
-        { id: 'minimal-zari', name: 'Minimal Zari Collar & Cuffs', desc: 'Subtle elegance.' },
-        { id: 'statement-jaal', name: 'All-Over Zardozi Jaal', desc: 'Intricate royal embroidery.' },
-        { id: 'none', name: 'Pure Fabric Drape', desc: 'Focus on textile richness.' },
-      ],
-      buttons: [
-        { id: 'brass-gold', name: 'Antique Brass & Gold', desc: 'Engraved crest buttons.' },
-        { id: 'fabric-covered', name: 'Fabric Covered', desc: 'Tone-on-tone buttons.' },
+        { id: 'statement-jaal', name: 'All-Over Zardozi Jaal', desc: 'Rich hand-embroidered bullion and dabka work across the entire coat.' },
+        { id: 'border-zari', name: 'Neckline, Cuff & Hem Borders', desc: 'Targeted royal border embroidery accentuating posture and frame.' },
+        { id: 'pure-brocade', name: 'Pure Woven Silk Brocade', desc: 'Unembroidered luxury celebrating rich Banarasi / Raw Silk weave.' },
       ]
     }
   },
@@ -724,22 +749,27 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     timeline: '14 - 18 Days',
     availableOptions: {
       collars: [
-        { id: 'classic-bandhgala', name: 'Classic Closed Mandarin Collar', desc: 'Seamless neck fitting.' },
+        { id: 'classic-mandarin', name: 'Classic Mandarin Collar', desc: 'Standard 1.25" upright stand collar for seamless royal poise.' },
+        { id: 'curved-mandarin', name: 'Curved Italian Stand Collar', desc: 'Soft rounded front collar edges offering relaxed neck comfort.' },
+        { id: 'high-regal-collar', name: 'Imperial High Collar', desc: '1.5" structured aristocratic stand collar commanding authority.' },
       ],
       buttonConfigs: [
-        { id: '5-button', name: '5 Button Front', desc: 'Traditional aristocratic stance.' },
+        { id: '5-button-bandhgala', name: '5 Button Front Closure', desc: 'Traditional aristocratic Jodhpuri standard with crest buttons.' },
+        { id: '6-button-high', name: '6 Button High Fastening', desc: 'Military-inspired closed stance for elongated upright posture.' },
       ],
       pockets: [
-        { id: 'chest-flaps', name: 'Chest Pocket with Inset Flaps', desc: 'Symmetrical military precision.' },
-        { id: 'jetted', name: 'Jetted Double Pockets', desc: 'Clean formal line.' },
+        { id: 'chest-flaps', name: 'Flap Pockets + Welt Chest', desc: 'Traditional structured Jodhpuri pocketing with clean welt chest pocket.' },
+        { id: 'jetted-double', name: 'Double Jetted Pockets', desc: 'Ultra-clean formal minimalist lines with zero pocket flap bulk.' },
+        { id: 'patch', name: 'Sartorial Patch Pockets', desc: 'Tactile heritage Royal Club aesthetic.' },
       ],
       vents: [
-        { id: 'double', name: 'Double Vent', desc: 'Clean drape over trousers.' },
-        { id: 'single', name: 'Single Vent', desc: 'Center drape.' },
+        { id: 'double', name: 'Double Side Vents', desc: 'British-Indian bespoke standard providing fluid mobility.' },
+        { id: 'single', name: 'Single Center Vent', desc: 'Clean uninterrupted back drape.' },
       ],
       trousers: [
-        { id: 'tailored-slim', name: 'Tailored Slim Trouser', desc: 'Clean tapered fit.' },
-        { id: 'jodhpuri-breech', name: 'Classic Jodhpuri Breeches', desc: 'Flared thigh with snug calf.' },
+        { id: 'tailored-slim', name: 'Tailored Slim Trousers', desc: 'Contemporary straight cut with crisp crease and clean break.' },
+        { id: 'jodhpuri-breech', name: 'Classic Jodhpuri Breeches', desc: 'Authentic flared upper thigh with snug calf buttoned closure.' },
+        { id: 'single-pleat-formal', name: 'Pleated Heritage Trousers', desc: 'Comfortable high-rise drape tailored for ceremonial poise.' },
       ]
     }
   },

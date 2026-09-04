@@ -18,7 +18,7 @@ export function TailoringSuccessModal({ isOpen, onClose, submission }: Tailoring
     `Hello MF.Khan International Atelier,\n\nI have just submitted a custom tailoring enquiry on your portal.\n` +
     `Client: ${submission?.fullName || 'Valued Client'}\n` +
     `Occasion: ${submission?.occasion || 'Custom Tailoring'}\n` +
-    `Garment: ${submission?.selectedCollection?.name || 'Bespoke Garment'}\n` +
+    `Garment: ${submission?.selectedCollection?.name || 'Custom Tailored Garment'}\n` +
     `Fabric: ${submission?.selectedFabric?.name || 'Selected Fabric'}\n\n` +
     `I would like to schedule a consultation with your master cutters.`
   );
@@ -63,7 +63,7 @@ export function TailoringSuccessModal({ isOpen, onClose, submission }: Tailoring
             </div>
             <div>
               <span className="text-accent block text-[9px] uppercase">Garment</span>
-              <span className="text-white font-serif text-sm">{submission.selectedCollection?.name || 'Bespoke Cut'}</span>
+              <span className="text-white font-serif text-sm">{submission.selectedCollection?.name || 'Custom Cut'}</span>
             </div>
             <div>
               <span className="text-accent block text-[9px] uppercase">Fabric</span>

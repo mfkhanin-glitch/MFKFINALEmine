@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     'embroidery suits vizag', 'hand embroidery suits vizag',
     'designer suits vizag', 'designer suits visakhapatnam',
     'wedding suits vizag', 'best wedding suits in visakhapatnam',
-    'bespoke tailoring vizag', 'wedding sherwani visakhapatnam',
+    'custom tailoring vizag', 'fine tailoring vizag', 'wedding sherwani visakhapatnam',
     'suit shop in vizag', 'custom made suits visakhapatnam',
     'manyavar vizag', 'manyavar alternative vizag', 'manyavar near me visakhapatnam',
     'ethnic wear vizag', 'ethnic wear visakhapatnam', 'ethnic menswear vizag'
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "MF.Khan International | Wedding Suits, Sherwanis & Tuxedos in Vizag",
-    description: "MF.Khan International — Vizag's most trusted destination for luxury wedding suits, designer sherwanis, and bespoke tailoring since 1940.",
+    description: "MF.Khan International — Vizag's most trusted destination for luxury wedding suits, designer sherwanis, and fine tailoring since 1940.",
     url: 'https://www.mfkhaninternational.com',
     siteName: 'MF.Khan International',
     images: ['/og-home.jpg'],
@@ -59,7 +59,7 @@ const faqSchema = {
       "name": "Who is MF Khan Visakhapatnam?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MF Khan refers to MF.Khan International, founded by Mohammed Faizulla Khan in 1940 in Visakhapatnam. With over 85 years of heritage, MF.Khan International is Vizag's most trusted destination for bespoke wedding suits, designer sherwanis, Indo-Western wear, and custom tailoring."
+        "text": "MF Khan refers to MF.Khan International, founded by Mohammed Faizulla Khan in 1940 in Visakhapatnam. With over 85 years of heritage, MF.Khan International is Vizag's most trusted destination for custom tailored wedding suits, designer sherwanis, Indo-Western wear, and fine tailoring."
       }
     },
     {
@@ -75,7 +75,7 @@ const faqSchema = {
       "name": "Does MF Khan International do custom tailoring in Vizag?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. MF.Khan International offers full custom tailoring services in Visakhapatnam — from fabric selection across 200+ international mill fabrics to precision bespoke fitting. Wedding suits, sherwanis, business suits, and tuxedos can all be custom-made."
+        "text": "Yes. MF.Khan International offers full custom tailoring services in Visakhapatnam — from fabric selection across 200+ international mill fabrics to precision custom tailored fitting. Wedding suits, sherwanis, business suits, and tuxedos can all be custom-made."
       }
     },
     {
@@ -83,7 +83,7 @@ const faqSchema = {
       "name": "Is MF Khan International a Manyavar alternative in Vizag?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MF.Khan International is the premium local alternative to Manyavar in Visakhapatnam. Unlike Manyavar, MF.Khan International offers bespoke custom tailoring, exclusive hand-embroidered pieces, and an in-house fabric library — all within a 9,000 sq ft showroom at Rednam Gardens, Vizag."
+        "text": "MF.Khan International is the premium local alternative to Manyavar in Visakhapatnam. Unlike Manyavar, MF.Khan International offers custom tailoring, exclusive hand-embroidered pieces, and an in-house fabric library — all within a 9,000 sq ft showroom at Rednam Gardens, Vizag."
       }
     }
   ]

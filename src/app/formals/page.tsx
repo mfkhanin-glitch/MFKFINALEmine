@@ -10,7 +10,7 @@ export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'MF.Khan | Formals & Business Suits, Vizag',
-  description: 'The definitive destination for premium formal wear and business suits in Vizag. MF Khan International offers bespoke tailoring and luxury fabrics for the modern professional.',
+  description: 'The definitive destination for premium formal wear and business suits in Vizag. MF Khan International offers fine tailoring and luxury fabrics for the modern professional.',
   keywords: ['business suits vizag', 'formal wear visakhapatnam', 'mens blazers vizag', 'executive tailoring visakhapatnam'],
   alternates: {
     canonical: 'https://www.mfkhaninternational.com/formals',

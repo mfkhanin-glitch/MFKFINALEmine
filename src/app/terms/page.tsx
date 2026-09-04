@@ -4,13 +4,13 @@ import { FileText, Award, Scale, CheckCircle2, ArrowLeft, Phone, MapPin, Scissor
 
 export const metadata: Metadata = {
   title: 'Terms of Service | MF.Khan International',
-  description: 'Terms of Service and bespoke tailoring guidelines for MF.Khan International, Vizag’s premier destination for custom menswear since 1940.',
+  description: 'Terms of Service and custom tailoring guidelines for MF.Khan International, Vizag’s premier destination for custom menswear since 1940.',
   alternates: {
     canonical: 'https://www.mfkhaninternational.com/terms',
   },
   openGraph: {
     title: 'Terms of Service | MF.Khan International',
-    description: 'Bespoke tailoring and store terms for MF.Khan International.',
+    description: 'Fine tailoring and store terms for MF.Khan International.',
     url: 'https://www.mfkhaninternational.com/terms',
   },
 };
@@ -40,7 +40,7 @@ export default function TermsOfServicePage() {
             Terms of Service
           </h1>
           <p className="text-white/60 text-sm md:text-base font-light leading-relaxed max-w-2xl">
-            Welcome to MF.Khan International. These terms govern your use of our digital platforms, showroom services, bespoke tailoring consultations, and garment commissions.
+            Welcome to MF.Khan International. These terms govern your use of our digital platforms, showroom services, custom tailoring consultations, and garment commissions.
           </p>
           <p className="text-xs font-mono text-white/40 mt-4">
             Effective Date: August 2026
@@ -56,21 +56,21 @@ export default function TermsOfServicePage() {
               <span className="text-xs font-mono text-accent">01.</span> Brand Legacy & Service Overview
             </h2>
             <p className="text-white/70">
-              MF.Khan International (established in 1940) provides high-end men&apos;s formalwear, wedding attire, bespoke tailoring, designer sherwanis, tuxedos, and curated luxury fabric cuts. By browsing our website, booking appointments, or commissioning garments, you agree to comply with these terms.
+              MF.Khan International (established in 1940) provides high-end men&apos;s formalwear, wedding attire, fine tailoring, designer sherwanis, tuxedos, and curated luxury fabric cuts. By browsing our website, booking appointments, or commissioning garments, you agree to comply with these terms.
             </p>
           </section>
 
           {/* Section 2 */}
           <section className="bg-white/[0.02] border border-white/5 rounded-sm p-6 md:p-8 space-y-4">
             <h2 className="text-xl font-serif text-white gold-text flex items-center gap-3">
-              <span className="text-xs font-mono text-accent">02.</span> Bespoke Tailoring & Fitting Process
+              <span className="text-xs font-mono text-accent">02.</span> Custom Tailoring & Fitting Process
             </h2>
             <p className="text-white/70">
               Every custom suit, sherwani, or ceremonial garment at MF.Khan International is handcrafted to the client&apos;s unique measurements:
             </p>
             <ul className="list-disc list-inside space-y-2 text-white/70 pl-2">
               <li><strong className="text-white">Measurements & Fittings:</strong> Accurate measurements are recorded during showroom trials. We recommend attending scheduled fitting sessions to ensure optimal silhouette and drape.</li>
-              <li><strong className="text-white">Adjustments & Alterations:</strong> Minor fitting refinements are included with bespoke commissions to guarantee a flawless finish prior to final delivery.</li>
+              <li><strong className="text-white">Adjustments & Alterations:</strong> Minor fitting refinements are included with custom tailoring orders to guarantee a flawless finish prior to final delivery.</li>
               <li><strong className="text-white">Lead Times:</strong> Production timelines vary based on fabric complexity, hand-embroidery, and seasonal demand. Expected trial and completion dates will be communicated during order booking.</li>
             </ul>
           </section>
@@ -105,7 +105,7 @@ export default function TermsOfServicePage() {
               <span className="text-xs font-mono text-accent">05.</span> Intellectual Property & Heritage
             </h2>
             <p className="text-white/70">
-              All branding elements, trade names (&ldquo;MF.Khan International&rdquo;), logos, imagery, digital assets, and bespoke garment designs showcased on this website or in our store remain the exclusive intellectual property of MF.Khan International. Unauthorized copying, reproduction, or commercial distribution is strictly prohibited.
+              All branding elements, trade names (&ldquo;MF.Khan International&rdquo;), logos, imagery, digital assets, and custom garment designs showcased on this website or in our store remain the exclusive intellectual property of MF.Khan International. Unauthorized copying, reproduction, or commercial distribution is strictly prohibited.
             </p>
           </section>
 

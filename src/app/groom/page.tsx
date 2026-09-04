@@ -31,7 +31,7 @@ export default function GroomPage() {
               <Link href="/contact" className="hero-btn-secondary">Book a Wedding Consultation</Link>
             </FadeIn>
             <p className="sr-only">
-              MF Khan International (MF.Khan Vizag) is Visakhapatnam&apos;s premier luxury groom destination and the leading Manyavar alternative in Vizag for wedding suits, sherwanis, and ethnic wear. Visit our 9,000 sq ft showroom on Jail Road, Visakhapatnam for bespoke groom trials and handcrafted ceremonial menswear since 1940.
+              MF Khan International (MF.Khan Vizag) is Visakhapatnam&apos;s premier luxury groom destination and the leading Manyavar alternative in Vizag for wedding suits, sherwanis, and ethnic wear. Visit our 9,000 sq ft showroom on Jail Road, Visakhapatnam for custom groom trials and handcrafted ceremonial menswear since 1940.
             </p>
           </div>
         </section>

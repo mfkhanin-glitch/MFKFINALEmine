@@ -9,25 +9,60 @@ import {
 export interface CustomDetails {
   lapel?: string;
   buttonConfig?: string;
+  waistcoat?: string;
   pocket?: string;
   vent?: string;
   trouser?: string;
   collar?: string;
   frontClosure?: string;
   length?: string;
+  slit?: string;
   embellishment?: string;
+  buttonDetail?: string;
   monogram?: string;
 }
 
 export interface OnlineMeasurements {
+  garmentCategory?: 'suit' | 'sherwani';
+  unit?: 'cm' | 'in';
   standardSize: string;
-  height: string;
-  chest: string;
-  waist: string;
-  shoulder: string;
-  sleeve: string;
-  trouserLength: string;
+  height?: string;
+  chest?: string;
+  waist?: string;
+  shoulder?: string;
+  sleeve?: string;
+  trouserLength?: string;
   sampleGarmentCourier: boolean;
+
+  // Suit Jacket (CM / Inches)
+  jacketLength?: string;
+  jacketShoulder?: string;
+  jacketChest?: string;
+  jacketSleeves?: string;
+  jacketStomach?: string;
+  jacketHip?: string;
+  jacketWaist?: string;
+
+  // Suit Pants (CM / Inches)
+  pantsWaist?: string;
+  pantsHips?: string;
+  pantsKnee?: string;
+  pantsThigh?: string;
+  pantsBottom?: string;
+  pantsRise?: string;
+  pantsLength?: string;
+
+  // Sherwani / Indo-Western (Inches / CM)
+  neck?: string;
+  wrist?: string;
+  stomach?: string;
+  hips?: string;
+  sherwaniLength?: string;
+  trouserInseam?: string;
+  fittingNotes?: string;
+
+  // Additional point values
+  detailedMeasurements?: Record<string, string>;
 }
 
 export interface ConsultationForm {
@@ -71,6 +106,8 @@ interface TailoringFunnelContextType {
 const STORAGE_KEY = 'mfk_tailoring_funnel_session';
 
 const defaultOnlineMeasurements: OnlineMeasurements = {
+  garmentCategory: 'suit',
+  unit: 'cm',
   standardSize: '40 (L)',
   height: '',
   chest: '',
@@ -79,6 +116,28 @@ const defaultOnlineMeasurements: OnlineMeasurements = {
   sleeve: '',
   trouserLength: '',
   sampleGarmentCourier: false,
+  jacketLength: '',
+  jacketShoulder: '',
+  jacketChest: '',
+  jacketSleeves: '',
+  jacketStomach: '',
+  jacketHip: '',
+  jacketWaist: '',
+  pantsWaist: '',
+  pantsHips: '',
+  pantsKnee: '',
+  pantsThigh: '',
+  pantsBottom: '',
+  pantsRise: '',
+  pantsLength: '',
+  neck: '',
+  wrist: '',
+  stomach: '',
+  hips: '',
+  sherwaniLength: '',
+  trouserInseam: '',
+  fittingNotes: '',
+  detailedMeasurements: {},
 };
 
 const defaultConsultationForm: ConsultationForm = {
@@ -100,7 +159,7 @@ export function TailoringFunnelProvider({ children }: { children: ReactNode }) {
   const [selectedFabric, setSelectedFabric] = useState<FunnelFabric | null>(null);
   const [suitingOccasionFilter, setSuitingOccasionFilter] = useState<'all' | 'formal' | 'party'>('all');
   const [customDetails, setCustomDetails] = useState<CustomDetails>({});
-  const [measurementMode, setMeasurementMode] = useState<'offline' | 'online'>('offline');
+  const [measurementMode, setMeasurementMode] = useState<'offline' | 'online'>('online');
   const [onlineMeasurements, setOnlineMeasurements] = useState<OnlineMeasurements>(defaultOnlineMeasurements);
   const [consultationForm, setConsultationForm] = useState<ConsultationForm>(defaultConsultationForm);
   const [designRefCode, setDesignRefCode] = useState<string>('');
@@ -126,7 +185,9 @@ export function TailoringFunnelProvider({ children }: { children: ReactNode }) {
         if (parsed.suitingOccasionFilter) setSuitingOccasionFilter(parsed.suitingOccasionFilter);
         if (parsed.customDetails) setCustomDetails(parsed.customDetails);
         if (parsed.measurementMode) setMeasurementMode(parsed.measurementMode);
-        if (parsed.onlineMeasurements) setOnlineMeasurements(parsed.onlineMeasurements);
+        if (parsed.onlineMeasurements) {
+          setOnlineMeasurements(prev => ({ ...defaultOnlineMeasurements, ...parsed.onlineMeasurements }));
+        }
         if (parsed.consultationForm) setConsultationForm(parsed.consultationForm);
         if (parsed.designRefCode) setDesignRefCode(parsed.designRefCode);
       }

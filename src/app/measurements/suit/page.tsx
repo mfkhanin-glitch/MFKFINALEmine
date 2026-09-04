@@ -16,7 +16,7 @@ export default function SuitMeasurementsPage() {
           <span className="text-accent text-[10px] uppercase tracking-[0.4em] font-bold">Architectural Precision</span>
           <h1 className="text-4xl md:text-6xl font-serif font-light text-[#E8E0D0]">Mens Suit Measurements</h1>
           <p className="text-white/60 font-light max-w-2xl mx-auto">
-            Engineering the perfect silhouette requires precise data. Use this guide for your bespoke suit.
+            Engineering the perfect silhouette requires precise data. Use this guide for your custom tailored suit.
           </p>
         </FadeIn>
 

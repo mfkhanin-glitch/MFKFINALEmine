@@ -3,533 +3,157 @@
     {
       "id": "1001",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Midnight Botanical Velvet Tuxedo",
+      "desc": "Deep midnight blue micro-velvet dinner jacket adorned with subtle floral motif embroidery and satin shawl collar for timeless evening luxury.",
+      "image": "/images/designer-suits/mf-khan-midnight-botanical-velvet-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-midnight-botanical-velvet-tuxedo-vizag.jpg",
+        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788290665144-455547854.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-09-01T19:24:31.453Z",
+      "fid": "1001",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1002",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Onyx Paisley Sovereign Bandhgala",
+      "desc": "Midnight black silk-wool bandhgala suit embellished with all-over tone-on-tone paisley embroidery and concealed button placket for an imposing, stately royal appearance.",
+      "image": "/images/designer-suits/mf-khan-onyx-paisley-sovereign-bandhgala-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-onyx-paisley-sovereign-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1002",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1003",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Navy Silver Regalia Bandhgala",
+      "desc": "Royal navy blue bandhgala tailored in rich textured jacquard with intricate metallic silver zardozi threadwork along the mandarin collar and cuffs.",
+      "image": "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-1-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-1-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1003",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1004",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Azure Silver Leaf Dinner Jacket",
+      "desc": "Midnight azure dinner jacket featuring handcrafted silver botanical leaf embroidery across the lapels and shoulders, structured soft shoulders, and tailored black dress trousers.",
+      "image": "/images/designer-suits/mf-khan-azure-silver-leaf-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-azure-silver-leaf-tuxedo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1004",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1005",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Sapphire Fountain Sovereign Bandhgala",
+      "desc": "Regal navy and silver metallic jacquard ceremonial bandhgala jacket cut with structured soft shoulders and signature jewel buttons.",
+      "image": "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-2-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-2-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1005",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1006",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 6",
-      "desc": "TRIAL STORE SUIT 1",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Obsidian Pinstripe Velvet Tuxedo",
+      "desc": "Architectural black velvet tuxedo styled with contrast silk lapel piping and tailored half-canvas construction for modern red-carpet celebrations.",
+      "image": "/images/designer-suits/mf-khan-obsidian-pinstripe-velvet-tuxedo-vizag.jpg",
       "images": [
-        "/uploads/1775749561992-491436015.jpeg",
-        "/uploads/1775749562549-509115892.jpeg",
-        "/uploads/1775749563057-450829947.jpeg"
+        "/images/designer-suits/mf-khan-obsidian-pinstripe-velvet-tuxedo-vizag.jpg"
       ],
-      "updatedAt": "2026-04-09T15:46:19.512Z"
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1006",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1007",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Imperial Gilded Black Bandhgala",
+      "desc": "Classic royal black bandhgala suit highlighted with antique gold threadwork collar detailing, tailored waist suppression, and structured chest drape.",
+      "image": "/images/designer-suits/mf-khan-imperial-gilded-bandhgala-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-imperial-gilded-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1007",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1008",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Classic Midnight Velvet Three-Piece",
+      "desc": "Three-piece formal evening suit featuring a tailored velvet jacket, deep U-cut matching waistcoat, and crisp silk bowtie ensemble.",
+      "image": "/images/designer-suits/mf-khan-classic-midnight-velvet-three-piece-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-classic-midnight-velvet-three-piece-tuxedo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1008",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1009",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Burgundy & Emerald Ceremonial Velvet Duo",
+      "desc": "Dual statement luxury velvet tuxedos in rich wine burgundy and deep royal emerald with satin-faced lapels.",
+      "image": "/images/designer-suits/mf-khan-burgundy-emerald-velvet-ceremonial-duo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-burgundy-emerald-velvet-ceremonial-duo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1009",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1010",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Burgundy Velvet Grandeur Tuxedo",
+      "desc": "Lustrous wine burgundy Italian velvet evening tuxedo featuring sculpted silk-satin peak lapels and hand-finished satin covered buttons.",
+      "image": "/images/designer-suits/mf-khan-burgundy-velvet-grandeur-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/designer-suits/mf-khan-burgundy-velvet-grandeur-tuxedo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1010",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1011",
       "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
+      "name": "Aurelia Gilded Crest Evening Tuxedo",
+      "desc": "Grand evening dinner suit with regal gold crest embroidery on the right chest and lapel, tailored from superfine midnight black wool.",
+      "image": "/images/designer-suits/mf-khan-aurelia-gilded-crest-tuxedo-vizag.jpg",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1012",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1013",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1014",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1015",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1016",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1017",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1018",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1019",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1020",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1021",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1022",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1023",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1024",
-      "categoryId": "wedding/designer-suits",
-      "name": "Wedding Designer Suit No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T07:47:53.020Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "id": "1101",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1102",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1103",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1104",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1105",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1106",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1107",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1108",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1109",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1110",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1111",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1112",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1113",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1114",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1115",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1116",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1117",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1118",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1119",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1120",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1121",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1122",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1123",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
-    },
-    {
-      "id": "1124",
-      "categoryId": "wedding/indo-western",
-      "name": "Indo-Western Wear No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-sherwani.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/wedding-sherwani.jpg"
-      ]
+        "/images/designer-suits/mf-khan-aurelia-gilded-crest-tuxedo-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1011",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1201",
@@ -540,7 +164,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1201",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1202",
@@ -551,7 +178,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1202",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1203",
@@ -562,7 +192,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1203",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1204",
@@ -573,7 +206,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1204",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1205",
@@ -584,7 +220,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1205",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1206",
@@ -595,7 +234,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1206",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1207",
@@ -606,7 +248,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1207",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1208",
@@ -617,7 +262,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1208",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1209",
@@ -628,7 +276,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1209",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1210",
@@ -639,7 +290,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1210",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1211",
@@ -650,7 +304,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1211",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1212",
@@ -661,7 +318,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1212",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1213",
@@ -672,7 +332,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1213",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1214",
@@ -683,7 +346,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1214",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1215",
@@ -694,7 +360,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1215",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1216",
@@ -705,7 +374,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1216",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1217",
@@ -716,7 +388,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1217",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1218",
@@ -727,7 +402,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1218",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1219",
@@ -738,7 +416,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1219",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1220",
@@ -749,7 +430,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1220",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1221",
@@ -760,7 +444,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1221",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1222",
@@ -771,7 +458,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1222",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1223",
@@ -782,7 +472,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1223",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1224",
@@ -793,18 +486,24 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1224",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1301",
       "categoryId": "wedding/jodhpuri-suits",
-      "name": "Jodhpuri Suit No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/wedding-jodhpuri.jpg",
+      "name": "Sapphire Sovereign Velvet Jodhpuri",
+      "desc": "Royal sapphire blue velvet bandhgala Jodhpuri jacket adorned with sunburst crystal and zardozi embellishments across the shoulders and collar, finished with metallic buttons.",
+      "image": "/images/jodhpuri-suits-cover.jpg",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
+        "/images/jodhpuri-suits-cover.jpg"
+      ],
+      "fid": "1301",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1302",
@@ -815,7 +514,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1302",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1303",
@@ -826,7 +528,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1303",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1304",
@@ -837,7 +542,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1304",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1305",
@@ -848,7 +556,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1305",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1306",
@@ -859,7 +570,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1306",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1307",
@@ -870,7 +584,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1307",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1308",
@@ -881,7 +598,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1308",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1309",
@@ -892,7 +612,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1309",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1310",
@@ -903,7 +626,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1310",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1311",
@@ -914,7 +640,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1311",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1312",
@@ -925,7 +654,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1312",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1313",
@@ -936,7 +668,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1313",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1314",
@@ -947,7 +682,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1314",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1315",
@@ -958,7 +696,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1315",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1316",
@@ -969,7 +710,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1316",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1317",
@@ -980,7 +724,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1317",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1318",
@@ -991,7 +738,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1318",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1319",
@@ -1002,7 +752,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1319",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1320",
@@ -1013,7 +766,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1320",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1321",
@@ -1024,7 +780,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1321",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1322",
@@ -1035,7 +794,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1322",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1323",
@@ -1046,7 +808,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1323",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1324",
@@ -1057,18 +822,24 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1324",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2001",
       "categoryId": "formals/business-suits",
       "name": "Business Suit No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
+      "desc": "Tested Persistence Business Suit",
+      "image": "/uploads/1788184615108-743009711.jpg",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
-        "/images/formals-suit.jpg"
-      ]
+        "/uploads/1788184615108-743009711.jpg"
+      ],
+      "updatedAt": "2026-09-01T13:05:20.547Z",
+      "fid": "2001",
+      "category": "formals/business-suits"
     },
     {
       "id": "2002",
@@ -1079,7 +850,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2002",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2003",
@@ -1090,7 +864,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2003",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2004",
@@ -1101,7 +878,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2004",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2005",
@@ -1112,7 +892,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2005",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2006",
@@ -1123,7 +906,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2006",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2007",
@@ -1134,7 +920,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2007",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2008",
@@ -1145,7 +934,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2008",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2009",
@@ -1156,7 +948,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2009",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2010",
@@ -1167,7 +962,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2010",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2011",
@@ -1178,7 +976,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2011",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2012",
@@ -1189,7 +990,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2012",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2013",
@@ -1200,7 +1004,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2013",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2014",
@@ -1211,7 +1018,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2014",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2015",
@@ -1222,7 +1032,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2015",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2016",
@@ -1233,7 +1046,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2016",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2017",
@@ -1244,7 +1060,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2017",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2018",
@@ -1255,7 +1074,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2018",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2019",
@@ -1266,7 +1088,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2019",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2020",
@@ -1277,7 +1102,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2020",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2021",
@@ -1288,7 +1116,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2021",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2022",
@@ -1299,7 +1130,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2022",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2023",
@@ -1310,7 +1144,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2023",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2024",
@@ -1321,7 +1158,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2024",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2101",
@@ -1332,7 +1172,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2101",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2102",
@@ -1344,7 +1187,9 @@
       "images": [
         "/images/formals-blazer.jpg"
       ],
-      "updatedAt": "2026-04-08T13:22:12.823Z"
+      "updatedAt": "2026-04-08T13:22:12.823Z",
+      "fid": "2102",
+      "category": "formals/blazers"
     },
     {
       "id": "2103",
@@ -1355,7 +1200,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2103",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2104",
@@ -1366,7 +1214,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2104",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2105",
@@ -1377,7 +1228,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2105",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2106",
@@ -1388,7 +1242,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2106",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2107",
@@ -1399,7 +1256,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2107",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2108",
@@ -1410,7 +1270,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2108",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2109",
@@ -1421,7 +1284,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2109",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2110",
@@ -1432,7 +1298,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2110",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2111",
@@ -1443,7 +1312,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2111",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2112",
@@ -1454,7 +1326,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2112",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2113",
@@ -1465,7 +1340,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2113",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2114",
@@ -1476,7 +1354,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2114",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2115",
@@ -1487,7 +1368,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2115",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2116",
@@ -1498,7 +1382,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2116",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2117",
@@ -1509,7 +1396,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2117",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2118",
@@ -1520,7 +1410,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2118",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2119",
@@ -1531,7 +1424,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2119",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2120",
@@ -1542,7 +1438,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2120",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2121",
@@ -1553,7 +1452,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2121",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2122",
@@ -1564,7 +1466,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2122",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2123",
@@ -1575,7 +1480,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2123",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2124",
@@ -1586,18 +1494,25 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2124",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2201",
       "categoryId": "formals/shirts",
       "name": "Signature Formal Shirt No. 1",
       "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
+      "image": "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422295303-906002843.jpg",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
-        "/images/formals-shirt.jpg"
-      ]
+        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422295303-906002843.jpg",
+        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422302116-114233643.jpg"
+      ],
+      "fid": "2201",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-03T07:58:24.386Z"
     },
     {
       "id": "2202",
@@ -1608,7 +1523,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2202",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2203",
@@ -1619,7 +1537,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2203",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2204",
@@ -1630,7 +1551,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2204",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2205",
@@ -1641,7 +1565,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2205",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2206",
@@ -1652,7 +1579,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2206",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2207",
@@ -1663,7 +1593,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2207",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2208",
@@ -1674,7 +1607,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2208",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2209",
@@ -1685,7 +1621,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2209",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2210",
@@ -1696,7 +1635,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2210",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2211",
@@ -1707,7 +1649,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2211",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2212",
@@ -1718,7 +1663,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2212",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2213",
@@ -1729,7 +1677,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2213",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2214",
@@ -1740,7 +1691,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2214",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2215",
@@ -1751,7 +1705,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2215",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2216",
@@ -1762,7 +1719,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2216",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2217",
@@ -1773,7 +1733,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2217",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2218",
@@ -1784,7 +1747,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2218",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2219",
@@ -1795,7 +1761,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2219",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2220",
@@ -1806,7 +1775,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2220",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2221",
@@ -1817,7 +1789,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2221",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2222",
@@ -1828,7 +1803,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2222",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2223",
@@ -1839,7 +1817,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2223",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2224",
@@ -1850,854 +1831,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
-    },
-    {
-      "id": "3001",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3002",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3003",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3004",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3005",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3006",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3007",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3008",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3009",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3010",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3011",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3012",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3013",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3014",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3015",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3016",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3017",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3018",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3019",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3020",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3021",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3022",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3023",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3024",
-      "categoryId": "custom-tailoring/international-fabrics",
-      "name": "International Fabric No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fabric-wool.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fabric-wool.jpg"
-      ]
-    },
-    {
-      "id": "3101",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3102",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3103",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3104",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3105",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3106",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3107",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3108",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3109",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3110",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3111",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3112",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3113",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3114",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3115",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3116",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3117",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3118",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3119",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3120",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3121",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3122",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3123",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3124",
-      "categoryId": "custom-tailoring/fittings",
-      "name": "The Fitting Proces No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/fitting-classic.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/fitting-classic.jpg"
-      ]
-    },
-    {
-      "id": "3201",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3202",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3203",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3204",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3205",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3206",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3207",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3208",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3209",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3210",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3211",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3212",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3213",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3214",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3215",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3216",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3217",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3218",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3219",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3220",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3221",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3222",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3223",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "id": "3224",
-      "categoryId": "custom-tailoring/hand-work",
-      "name": "Master Hand Work No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/handwork-lapel1.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/handwork-lapel1.jpg"
-      ]
-    },
-    {
-      "name": "Mohammed ka sherwani",
-      "categoryId": "formals/shirts",
-      "desc": "Mohammed beta ko yeh sherwani boht pasand hai",
-      "image": "/images/formals-shirt.jpg",
-      "id": "1775634772243",
-      "createdAt": "2026-04-08T07:52:52.243Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ]
-    },
-    {
-      "name": "Mohammed ka shirt",
-      "categoryId": "formals/shirts",
-      "desc": "Mohammed ko pasand hai",
-      "image": "/images/formals-shirt.jpg",
-      "id": "1775635017770",
-      "createdAt": "2026-04-08T07:56:57.770Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ]
-    },
-    {
-      "name": "MFK SPECIAL",
-      "categoryId": "wedding/designer-suits",
-      "desc": "First of it's kind",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "id": "1775635290792",
-      "createdAt": "2026-04-08T08:01:30.792Z",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ]
-    },
-    {
-      "name": "MFK SPECIAL 2",
-      "categoryId": "wedding/designer-suits",
-      "desc": "MFK SPECIAL 2",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
       ],
-      "id": "1025",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T08:07:48.250Z"
-    },
-    {
-      "name": "TRIAL NO 1",
-      "categoryId": "wedding/designer-suits",
-      "desc": "THIS IS FIRST TRIAL",
-      "images": [
-        "/images/wedding-jodhpuri.jpg"
-      ],
-      "id": "1026",
-      "image": "/images/wedding-jodhpuri.jpg",
-      "createdAt": "2026-04-08T13:21:08.367Z"
+      "fid": "2224",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "name": "BS EXP",
@@ -2708,7 +1845,10 @@
       ],
       "id": "2025",
       "image": "/uploads/1775749663770-821882982.jpeg",
-      "createdAt": "2026-04-09T15:47:49.202Z"
+      "createdAt": "2026-04-09T15:47:49.202Z",
+      "fid": "2025",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1401",
@@ -2719,7 +1859,10 @@
       "createdAt": "2026-04-10T17:53:00.000Z",
       "images": [
         "/images/pattu-dhoti-1.png"
-      ]
+      ],
+      "fid": "1401",
+      "category": "wedding/pattu-dhoti",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1402",
@@ -2730,7 +1873,10 @@
       "createdAt": "2026-04-10T17:53:00.000Z",
       "images": [
         "/images/pattu-dhoti-2.png"
-      ]
+      ],
+      "fid": "1402",
+      "category": "wedding/pattu-dhoti",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "name": "VK EXP 1",
@@ -2741,7 +1887,915 @@
       ],
       "id": "1403",
       "image": "/uploads/1775915058704-764009379.jpeg",
-      "createdAt": "2026-04-11T13:44:25.747Z"
+      "createdAt": "2026-04-11T13:44:25.747Z",
+      "fid": "1403",
+      "category": "wedding/pattu-dhoti",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
+    },
+    {
+      "id": "1102",
+      "categoryId": "wedding/indo-western",
+      "name": "Ivory Seraph",
+      "desc": "Minimalist off-white open-front bandhgala sherwani with delicate tonal geometric collar embroidery and coordinated churidar.",
+      "image": "/images/indo-western/mf-khan-ivory-minimalist-open-bandhgala-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-ivory-minimalist-open-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1102",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1103",
+      "categoryId": "wedding/indo-western",
+      "name": "Pearl Constellation",
+      "desc": "Opulent ivory open sherwani jacket embellished with intricate mirror work, sequin reflections, and handcrafted bullion embroidery across multiple silhouettes.",
+      "image": "/images/indo-western/mf-khan-regal-mirror-ivory-sherwani-front-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-regal-mirror-ivory-sherwani-front-angle-1.jpg",
+        "/images/indo-western/mf-khan-regal-mirror-ivory-sherwani-side-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-25T19:55:18.155Z",
+      "fid": "1103",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1104",
+      "categoryId": "wedding/indo-western",
+      "name": "Gilded Petal",
+      "desc": "Ivory sherwani adorned with shimmering golden floral vines, sequin highlights, and master-tailored structure for grand ceremonies.",
+      "image": "/images/indo-western/mf-khan-gilded-petal-ivory-sherwani-visakhapatnam.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-gilded-petal-ivory-sherwani-visakhapatnam.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1104",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1105",
+      "categoryId": "wedding/indo-western",
+      "name": "Blush Aurora",
+      "desc": "Luxe blush pink and rose-gold Indo-Western sherwani with delicate botanical embroidery, crystal embellishments, and tonal stole for the contemporary groom.",
+      "image": "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-front-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-front-1.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-closeup-3.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-portrait-4.jpg",
+        "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-full-5.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1105",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1106",
+      "categoryId": "wedding/indo-western",
+      "name": "Alabaster Crest",
+      "desc": "Classic off-white bandhgala with refined shoulder silhouette, pearl-finish buttons, and subtle bespoke edge stitch detailing.",
+      "image": "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1106",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1107",
+      "categoryId": "wedding/indo-western",
+      "name": "Ivory Cascade",
+      "desc": "Modern cowl-neck draped ivory kurta with an asymmetric fluid fall, paired with an embroidered silk stole and tailored cigarette pants.",
+      "image": "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-1.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-2.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-3.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-4.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-5.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-6.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-7.jpg",
+        "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-8.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1107",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1108",
+      "categoryId": "wedding/indo-western",
+      "name": "Teal Horizon",
+      "desc": "Contemporary layered Indo-Western in teal slate tones with an open overlay jacket and embroidered collar accent.",
+      "image": "/images/indo-western/mf-khan-teal-slate-layered-indo-western-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-teal-slate-layered-indo-western-angle-1.jpg",
+        "/images/indo-western/mf-khan-teal-slate-layered-indo-western-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1108",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1109",
+      "categoryId": "wedding/indo-western",
+      "name": "Maharaja Safa",
+      "desc": "Traditional wedding sherwani ensemble styled with a handcrafted crimson pagri (safa), antique gold stole, and royal accessories.",
+      "image": "/images/indo-western/mf-khan-regal-pagri-ivory-sherwani-stole-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-regal-pagri-ivory-sherwani-stole-angle-1.jpg",
+        "/images/indo-western/mf-khan-regal-pagri-ivory-sherwani-stole-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1109",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1110",
+      "categoryId": "wedding/indo-western",
+      "name": "Charcoal Woodcraft",
+      "desc": "Deep olive-charcoal textured woven bandhgala suit with rich tactile yarn construction and modern minimalist lines.",
+      "image": "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-2.jpg",
+        "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1110",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1111",
+      "categoryId": "wedding/indo-western",
+      "name": "Obsidian Rose",
+      "desc": "Black velvet and silk sherwani featuring vibrant red and pink floral threadwork embroidery across the chest and cuffs.",
+      "image": "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-1.jpg",
+        "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1111",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1112",
+      "categoryId": "wedding/indo-western",
+      "name": "Velvet Midnight Crest",
+      "desc": "Royal midnight black velvet bandhgala jacket with high-density gold zari collar and shoulder embroidery.",
+      "image": "/images/indo-western/mf-khan-velvet-midnight-embroidered-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-velvet-midnight-embroidered-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-velvet-midnight-embroidered-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1112",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1113",
+      "categoryId": "wedding/indo-western",
+      "name": "Shadow Stripe",
+      "desc": "Sophisticated dark pinstripe kurta pyjama ensemble tailored from lightweight suiting blend with structured placket.",
+      "image": "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-1.jpg",
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-2.jpg",
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-3.jpg",
+        "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-4.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1113",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1114",
+      "categoryId": "wedding/indo-western",
+      "name": "Onyx Blossom",
+      "desc": "Charcoal-black luxury bandhgala featuring placement floral embroidery in metallic bronze and silver hues.",
+      "image": "/images/indo-western/mf-khan-onyx-blossom-designer-bandhgala-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-onyx-blossom-designer-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1114",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1115",
+      "categoryId": "wedding/indo-western",
+      "name": "Ivory Bloom",
+      "desc": "Off-white bespoke bandhgala jacket enriched with all-over botanical jaal embroidery and delicate pearl threadwork.",
+      "image": "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-1.jpg",
+        "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1115",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1116",
+      "categoryId": "wedding/indo-western",
+      "name": "Amethyst Imperial",
+      "desc": "Rich deep purple-amethyst Italian velvet bandhgala jacket with metallic buttons and satin-trimmed besom pockets.",
+      "image": "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-2.jpg",
+        "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1116",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1117",
+      "categoryId": "wedding/indo-western",
+      "name": "Peacock Silk",
+      "desc": "Lustrous dark teal-green silk sherwani with an artistic asymmetric chest drape and high mandarin collar.",
+      "image": "/images/indo-western/mf-khan-peacock-silk-draped-sherwani-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-peacock-silk-draped-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1117",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1118",
+      "categoryId": "wedding/indo-western",
+      "name": "Azure Drape",
+      "desc": "Vibrant blue Indo-Western bandhgala with an integrated asymmetric pleated cowl panel for fashion-forward evening receptions.",
+      "image": "/images/indo-western/mf-khan-teal-asymmetric-draped-bandhgala-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-teal-asymmetric-draped-bandhgala-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1118",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1119",
+      "categoryId": "wedding/indo-western",
+      "name": "Silver Mist",
+      "desc": "Champagne-silver self-textured jacquard bandhgala featuring metallic thread weave and handcrafted gemstone buttons.",
+      "image": "/images/indo-western/mf-khan-silver-mist-textured-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-silver-mist-textured-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-silver-mist-textured-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1119",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1120",
+      "categoryId": "wedding/indo-western",
+      "name": "Coral Dawn",
+      "desc": "Vibrant coral-red textured Nehru waistcoat layered over an ivory kurta and trousers for celebratory Sangeet & Haldi occasions.",
+      "image": "/images/indo-western/mf-khan-coral-dawn-nehru-jacket-set-vizag.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-coral-dawn-nehru-jacket-set-vizag.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1120",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1121",
+      "categoryId": "wedding/indo-western",
+      "name": "Pastel Mandala",
+      "desc": "Soft pastel pink bandhgala jacket with an exclusive embroidered medallion crest on the chest and contrasting dark trousers.",
+      "image": "/images/indo-western/mf-khan-pastel-mandala-emblem-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-pastel-mandala-emblem-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-pastel-mandala-emblem-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1121",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1122",
+      "categoryId": "wedding/indo-western",
+      "name": "Obsidian Stardust",
+      "desc": "Jet black evening sherwani with micro-shimmer sparkle weave, crystal button accents, and sharp architectural shoulders.",
+      "image": "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-1.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-2.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-3.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-4.jpg",
+        "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-5.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1122",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1123",
+      "categoryId": "wedding/indo-western",
+      "name": "Charcoal Sovereign",
+      "desc": "Subtle textured dark jacquard bandhgala suit with structured tailoring, velvet collar piping, and double vents.",
+      "image": "/images/indo-western/mf-khan-charcoal-jacquard-textured-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-charcoal-jacquard-textured-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-charcoal-jacquard-textured-bandhgala-angle-2.jpg",
+        "/images/indo-western/mf-khan-charcoal-navy-jacquard-duo-sherwani-angle-3.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1123",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1125",
+      "categoryId": "wedding/indo-western",
+      "name": "Emerald Heritage",
+      "desc": "Regal deep emerald green velvet bandhgala jacket tailored with gold button closures and hand-finished pick stitching.",
+      "image": "/images/indo-western/mf-khan-emerald-heritage-velvet-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-emerald-heritage-velvet-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-emerald-heritage-velvet-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1125",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "1126",
+      "categoryId": "wedding/indo-western",
+      "name": "Gilded Dynasty",
+      "desc": "Brown-bronze bandhgala jacket embellished with antique gold threadwork vines and hand-placed sequin highlights.",
+      "image": "/images/indo-western/mf-khan-gilded-dynasty-embroidered-bandhgala-angle-1.jpg",
+      "images": [
+        "/images/indo-western/mf-khan-gilded-dynasty-embroidered-bandhgala-angle-1.jpg",
+        "/images/indo-western/mf-khan-gilded-dynasty-embroidered-bandhgala-angle-2.jpg"
+      ],
+      "createdAt": "2026-08-26T00:00:00.000Z",
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1126",
+      "category": "wedding/indo-western"
+    },
+    {
+      "id": "3301",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Beige Essence",
+      "desc": "Classic British chalk stripe with an authoritative structured shoulder and natural drape.",
+      "image": "/uploads/1788183357862-75008582.jpg",
+      "images": [
+        "/uploads/1788183357862-75008582.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:36:36.719Z",
+      "fid": "3301",
+      "category": "custom-tailoring/double-breasted"
+    },
+    {
+      "id": "3302",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Italian Houndstooth Flannel",
+      "desc": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.",
+      "image": "/images/executive-charcoal.png",
+      "images": [
+        "/images/executive-charcoal.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3302",
+      "category": "custom-tailoring/double-breasted"
+    },
+    {
+      "id": "3303",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3303",
+      "category": "custom-tailoring/double-breasted"
+    },
+    {
+      "id": "3304",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Royal Blue Twill Super 120s",
+      "desc": "Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.",
+      "image": "/images/blue-blazer.jpeg",
+      "images": [
+        "/images/blue-blazer.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3304",
+      "category": "custom-tailoring/double-breasted"
+    },
+    {
+      "id": "3305",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Oxford Shadow Windowpane",
+      "desc": "Understated dark charcoal windowpane pattern engineered for boardroom leadership and distinguished occasions.",
+      "image": "/images/Arkive17june-1377 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1377 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3305",
+      "category": "custom-tailoring/double-breasted"
+    },
+    {
+      "id": "3306",
+      "categoryId": "custom-tailoring/double-breasted",
+      "name": "Midnight Barathea Evening Wool",
+      "desc": "Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.",
+      "image": "/images/fitting-slim.jpg",
+      "images": [
+        "/images/fitting-slim.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3306",
+      "category": "custom-tailoring/double-breasted"
+    },
+    {
+      "id": "3101",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Midnight Black Tuxedo",
+      "desc": "Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.",
+      "image": "/uploads/1788183648069-325775485.jpg",
+      "images": [
+        "/uploads/1788183648069-325775485.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:41:06.074Z",
+      "fid": "3101",
+      "category": "custom-tailoring/tuxedo"
+    },
+    {
+      "id": "3102",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Obsidian Jet-Black Barathea",
+      "desc": "Ultra-matte jet-black high-twist wool engineered to contrast brilliantly against silk satin lapels.",
+      "image": "/uploads/1788183801964-445697097.jpg",
+      "images": [
+        "/uploads/1788183801964-445697097.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:43:24.778Z",
+      "fid": "3102",
+      "category": "custom-tailoring/tuxedo"
+    },
+    {
+      "id": "3103",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Royal Emerald Velvet",
+      "desc": "Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party smoking jackets.",
+      "image": "/uploads/1788183822452-959486230.jpg",
+      "images": [
+        "/uploads/1788183822452-959486230.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:43:45.582Z",
+      "fid": "3103",
+      "category": "custom-tailoring/tuxedo"
+    },
+    {
+      "id": "3105",
+      "categoryId": "custom-tailoring/tuxedo",
+      "name": "Loro Piana Super 150s Silk-Wool",
+      "desc": "Silky handfeel with natural stretch and subtle sheen, engineered for tropical black-tie galas and luxury receptions.",
+      "image": "/uploads/1788183936522-35379164.jpg",
+      "images": [
+        "/uploads/1788183936522-35379164.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T13:45:39.301Z",
+      "fid": "3105",
+      "category": "custom-tailoring/tuxedo"
+    },
+    {
+      "id": "3001",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3001",
+      "category": "custom-tailoring/suit"
+    },
+    {
+      "id": "3002",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Royal Blue Twill Super 120s",
+      "desc": "Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.",
+      "image": "/images/blue-blazer.jpeg",
+      "images": [
+        "/images/blue-blazer.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3002",
+      "category": "custom-tailoring/suit"
+    },
+    {
+      "id": "3003",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Charcoal Sharkskin Super 130s",
+      "desc": "Two-tone pick-and-pick weave offering a subtle luster and unmatched boardroom drape.",
+      "image": "/images/fitting-tailored.jpg",
+      "images": [
+        "/images/fitting-tailored.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3003",
+      "category": "custom-tailoring/suit"
+    },
+    {
+      "id": "3004",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Charcoal Chalkstripe Flannel",
+      "desc": "Classic British chalk stripe with an authoritative structured shoulder and natural drape.",
+      "image": "/images/formals-suit.jpg",
+      "images": [
+        "/images/formals-suit.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3004",
+      "category": "custom-tailoring/suit"
+    },
+    {
+      "id": "3005",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Oxford Shadow Windowpane",
+      "desc": "Understated dark charcoal windowpane pattern engineered for boardroom leadership and distinguished occasions.",
+      "image": "/images/Arkive17june-1377 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1377 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3005",
+      "category": "custom-tailoring/suit"
+    },
+    {
+      "id": "3006",
+      "categoryId": "custom-tailoring/suit",
+      "name": "Italian Houndstooth Flannel",
+      "desc": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.",
+      "image": "/images/executive-charcoal.png",
+      "images": [
+        "/images/executive-charcoal.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3006",
+      "category": "custom-tailoring/suit"
+    },
+    {
+      "id": "3201",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3201",
+      "category": "custom-tailoring/three-piece"
+    },
+    {
+      "id": "3202",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Charcoal Chalkstripe Flannel",
+      "desc": "Classic British chalk stripe with an authoritative structured shoulder and natural drape.",
+      "image": "/images/formals-suit.jpg",
+      "images": [
+        "/images/formals-suit.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3202",
+      "category": "custom-tailoring/three-piece"
+    },
+    {
+      "id": "3203",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Oxford Shadow Windowpane",
+      "desc": "Understated dark charcoal windowpane pattern engineered for boardroom leadership and distinguished occasions.",
+      "image": "/images/Arkive17june-1377 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1377 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3203",
+      "category": "custom-tailoring/three-piece"
+    },
+    {
+      "id": "3204",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Charcoal Sharkskin Super 130s",
+      "desc": "Two-tone pick-and-pick weave offering a subtle luster and unmatched boardroom drape.",
+      "image": "/images/fitting-tailored.jpg",
+      "images": [
+        "/images/fitting-tailored.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3204",
+      "category": "custom-tailoring/three-piece"
+    },
+    {
+      "id": "3205",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Midnight Barathea Evening Wool",
+      "desc": "Dense, ultra-matte formal barathea weave designed specifically for black-tie galas and evening tuxedos.",
+      "image": "/images/fitting-slim.jpg",
+      "images": [
+        "/images/fitting-slim.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3205",
+      "category": "custom-tailoring/three-piece"
+    },
+    {
+      "id": "3206",
+      "categoryId": "custom-tailoring/three-piece",
+      "name": "Royal Blue Twill Super 120s",
+      "desc": "Crisp diagonal twill weave offering natural elasticity and sharp lapel roll.",
+      "image": "/images/blue-blazer.jpeg",
+      "images": [
+        "/images/blue-blazer.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3206",
+      "category": "custom-tailoring/three-piece"
+    },
+    {
+      "id": "3501",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Raw Silk Brocade",
+      "desc": "Handwoven raw tussar silk with raised gold zari jaal patterns, creating majestic presence for grand weddings.",
+      "image": "/images/sherwani-collections.jpg",
+      "images": [
+        "/images/sherwani-collections.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3501",
+      "category": "custom-tailoring/sherwani"
+    },
+    {
+      "id": "3502",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Antique Champagne Tissue Brocade",
+      "desc": "Subtle metallic champagne sheen that photographs magnificently in mandap and stage lighting.",
+      "image": "/images/festive-sherwani.jpeg",
+      "images": [
+        "/images/festive-sherwani.jpeg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3502",
+      "category": "custom-tailoring/sherwani"
+    },
+    {
+      "id": "3503",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Ivory Zardozi Velvet",
+      "desc": "Micro-velvet base adorned with hand-beaded metallic zardozi and dabka embroidery on cuffs and collar.",
+      "image": "/images/custom-tailoring/ethnic-fabrics-cover.jpg",
+      "images": [
+        "/images/custom-tailoring/ethnic-fabrics-cover.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3503",
+      "category": "custom-tailoring/sherwani"
+    },
+    {
+      "id": "3504",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Banarasi Gold Weave",
+      "desc": "Heritage pure mulberry silk with real gold and silver border weft, ideal for ceremonial South Indian & North Indian weddings.",
+      "image": "/images/pattu-dhoti-2.png",
+      "images": [
+        "/images/pattu-dhoti-2.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3504",
+      "category": "custom-tailoring/sherwani"
+    },
+    {
+      "id": "3505",
+      "categoryId": "custom-tailoring/sherwani",
+      "name": "Matte Charcoal Silk Linen",
+      "desc": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.",
+      "image": "/images/Arkive17june-1559 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1559 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3505",
+      "category": "custom-tailoring/sherwani"
+    },
+    {
+      "id": "3601",
+      "categoryId": "custom-tailoring/indo-western-3pc",
+      "name": "Royal Jamdani Jacquard",
+      "desc": "Textured matte jacquard weave with self-embossed floral geometry, designed for Indo-Western and Bandhgala silhouettes.",
+      "image": "/images/207 01.jpg",
+      "images": [
+        "/images/207 01.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3601",
+      "category": "custom-tailoring/indo-western-3pc"
+    },
+    {
+      "id": "3602",
+      "categoryId": "custom-tailoring/indo-western-3pc",
+      "name": "Deep Wine Embossed Jacquard",
+      "desc": "Signature deep wine tone with intricate micro-damask relief, tailored for cocktail evenings and reception wear.",
+      "image": "/images/wedding-embroidery.jpg",
+      "images": [
+        "/images/wedding-embroidery.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3602",
+      "category": "custom-tailoring/indo-western-3pc"
+    },
+    {
+      "id": "3603",
+      "categoryId": "custom-tailoring/indo-western-3pc",
+      "name": "Matte Charcoal Silk Linen",
+      "desc": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.",
+      "image": "/images/Arkive17june-1559 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1559 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3603",
+      "category": "custom-tailoring/indo-western-3pc"
+    },
+    {
+      "id": "3604",
+      "categoryId": "custom-tailoring/indo-western-classic",
+      "name": "Raw Silk Brocade",
+      "desc": "Handwoven raw tussar silk with raised gold zari jaal patterns, creating majestic presence for grand weddings.",
+      "image": "/images/sherwani-collections.jpg",
+      "images": [
+        "/images/sherwani-collections.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3604",
+      "category": "custom-tailoring/indo-western-classic"
+    },
+    {
+      "id": "3605",
+      "categoryId": "custom-tailoring/indo-western-classic",
+      "name": "Ivory Zardozi Velvet",
+      "desc": "Micro-velvet base adorned with hand-beaded metallic zardozi and dabka embroidery on cuffs and collar.",
+      "image": "/images/custom-tailoring/ethnic-fabrics-cover.jpg",
+      "images": [
+        "/images/custom-tailoring/ethnic-fabrics-cover.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3605",
+      "category": "custom-tailoring/indo-western-classic"
+    },
+    {
+      "id": "3701",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Navy Texture Super 130s",
+      "desc": "A refined micro-textured super 130s merino wool with high crease recovery and modern drape.",
+      "image": "/images/fabric-wool.jpg",
+      "images": [
+        "/images/fabric-wool.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3701",
+      "category": "custom-tailoring/bandhgala"
+    },
+    {
+      "id": "3702",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Italian Houndstooth Flannel",
+      "desc": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.",
+      "image": "/images/executive-charcoal.png",
+      "images": [
+        "/images/executive-charcoal.png"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3702",
+      "category": "custom-tailoring/bandhgala"
+    },
+    {
+      "id": "3703",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Royal Jamdani Jacquard",
+      "desc": "Textured matte jacquard weave with self-embossed floral geometry, designed for Indo-Western and Bandhgala silhouettes.",
+      "image": "/images/207 01.jpg",
+      "images": [
+        "/images/207 01.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3703",
+      "category": "custom-tailoring/bandhgala"
+    },
+    {
+      "id": "3704",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Royal Emerald Velvet",
+      "desc": "Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party smoking jackets.",
+      "image": "/images/fabric-velvet.jpg",
+      "images": [
+        "/images/fabric-velvet.jpg"
+      ],
+      "createdAt": "2026-08-31T12:36:06.921Z",
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3704",
+      "category": "custom-tailoring/bandhgala"
+    },
+    {
+      "name": "Sequence",
+      "categoryId": "custom-tailoring/tuxedo",
+      "desc": "",
+      "images": [
+        "/uploads/1788183888331-592020301.jpg"
+      ],
+      "id": "1012",
+      "image": "/uploads/1788183888331-592020301.jpg",
+      "createdAt": "2026-08-31T13:44:51.119Z",
+      "fid": "1012",
+      "category": "custom-tailoring/tuxedo",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
+    },
+    {
+      "id": "3705",
+      "categoryId": "custom-tailoring/bandhgala",
+      "name": "Matte Charcoal Silk Linen",
+      "desc": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.",
+      "image": "/images/Arkive17june-1559 copy.jpg",
+      "images": [
+        "/images/Arkive17june-1559 copy.jpg"
+      ],
+      "createdAt": "2026-08-31T13:48:17.093Z",
+      "updatedAt": "2026-08-31T13:48:17.104Z",
+      "fid": "3705",
+      "category": "custom-tailoring/bandhgala"
     }
   ]
 }

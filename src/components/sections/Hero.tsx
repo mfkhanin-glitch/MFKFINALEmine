@@ -112,7 +112,7 @@ export function Hero() {
           <>
             {/* ── Semantic H1 for Search Engines (Invisible visually, 100% indexed by Google) ── */}
             <h1 className="sr-only">
-              MF.Khan Vizag — Luxury Wedding Suits, Designer Sherwanis &amp; Bespoke Tailoring Visakhapatnam
+              MF.Khan Vizag — Luxury Wedding Suits, Designer Sherwanis &amp; Custom Tailoring Visakhapatnam
             </h1>
 
             <h2 className="mb-0" style={{ lineHeight: 1.05 }}>

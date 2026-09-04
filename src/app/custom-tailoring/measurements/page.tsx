@@ -3,7 +3,7 @@ import { CustomTailoringMeasurementsView } from '@/components/sections/CustomTai
 
 export const metadata: Metadata = {
   title: 'Custom Tailoring Measurements & Fitting | MF.Khan Vizag',
-  description: 'Submit your bespoke anatomical measurements online or schedule a master baste fitting trial at our 9,000 sq ft flagship atelier at Rednam Gardens, Visakhapatnam.',
+  description: 'Submit your custom tailored anatomical measurements online or schedule a master baste fitting trial at our 9,000 sq ft flagship atelier at Rednam Gardens, Visakhapatnam.',
   keywords: [
     'custom tailoring measurements vizag', 'suit fitting visakhapatnam', 'sherwani trial fitting',
     'baste fitting vizag', 'mf khan flagship appointment'

@@ -1275,8 +1275,8 @@ export default function AdminDashboard() {
            <div className="space-y-6">
              <div className="flex justify-between items-center border-b border-white/10 pb-4">
                <div>
-                 <h2 className="text-2xl font-serif text-[#E8E0D0]">Atelier Bespoke Consultations & Inquiries</h2>
-                 <p className="text-xs text-white/50 mt-1">Direct bespoke tailoring leads submitted via the 7-Step Custom Experience</p>
+                 <h2 className="text-2xl font-serif text-[#E8E0D0]">Custom Tailoring Consultations & Inquiries</h2>
+                 <p className="text-xs text-white/50 mt-1">Direct custom tailoring leads submitted via the 7-Step Custom Experience</p>
                </div>
                <button onClick={fetchInquiries} className="px-4 py-2 border border-white/20 text-xs uppercase text-white hover:border-accent transition-colors">
                  Refresh Leads
@@ -1288,7 +1288,7 @@ export default function AdminDashboard() {
              ) : (
                <div className="grid grid-cols-1 gap-6">
                  {inquiries.slice().reverse().map((inquiry, idx) => {
-                   const isBespoke = inquiry.occasion || inquiry.selectedCollection || inquiry.selectedFabric;
+                   const isCustomOrder = inquiry.occasion || inquiry.selectedCollection || inquiry.selectedFabric;
                    const clientName = inquiry.fullName || `${inquiry.firstName || ''} ${inquiry.lastName || ''}`.trim() || 'Valued Client';
                    const clientPhone = inquiry.phone || inquiry.whatsapp || inquiry.mobile || '';
 
@@ -1300,9 +1300,9 @@ export default function AdminDashboard() {
                          <div>
                            <div className="flex items-center gap-3">
                              <h3 className="text-xl text-accent font-serif">{clientName}</h3>
-                             {isBespoke && (
+                             {isCustomOrder && (
                                <span className="bg-accent text-black text-[9px] font-mono uppercase font-bold px-2 py-0.5 tracking-wider">
-                                 Bespoke Lead
+                                 Custom Tailoring Lead
                                </span>
                              )}
                              <span className="bg-white/10 text-white/70 text-[9px] font-mono uppercase px-2 py-0.5">
@@ -1335,7 +1335,7 @@ export default function AdminDashboard() {
                        </div>
 
                        {/* Tailoring Selections Summary */}
-                       {isBespoke && (
+                       {isCustomOrder && (
                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-black/60 p-4 border border-white/5 text-xs font-mono">
                            <div>
                              <span className="text-accent text-[9px] uppercase block">Occasion</span>
@@ -1386,7 +1386,7 @@ export default function AdminDashboard() {
                  </div>
                  <div>
                    <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">URL Slug *</label>
-                   <input required type="text" value={blogFormData.slug} onChange={e => setBlogFormData({...blogFormData, slug: e.target.value})} placeholder="e.g. art-of-bespoke" className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent lowercase" />
+                   <input required type="text" value={blogFormData.slug} onChange={e => setBlogFormData({...blogFormData, slug: e.target.value})} placeholder="e.g. art-of-fine-tailoring" className="w-full bg-black border border-white/20 text-white p-3 outline-none focus:border-accent lowercase" />
                  </div>
                  <div>
                    <label className="text-xs uppercase tracking-widest text-white/50 block mb-2">Category *</label>
@@ -1559,7 +1559,7 @@ export default function AdminDashboard() {
                   { id: 'all', label: 'All Categories' },
                   { id: 'wedding', label: 'Wedding Wear' },
                   { id: 'formals', label: 'Formal Wear' },
-                  { id: 'custom', label: 'Bespoke Atelier' }
+                  { id: 'custom', label: 'Fine Tailoring' }
                 ].map(filter => (
                   <button
                     key={filter.id}

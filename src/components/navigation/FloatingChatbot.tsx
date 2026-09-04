@@ -11,7 +11,7 @@ export function FloatingChatbot() {
   if (pathname && pathname.startsWith('/admin')) return null;
 
   const whatsappUrl = `https://wa.me/919988393389?text=${encodeURIComponent(
-    'Hello MF.Khan International, I would like to inquire about your luxury collections and bespoke tailoring services.'
+    'Hello MF.Khan International, I would like to inquire about your luxury collections and custom tailoring services.'
   )}`;
 
   return (

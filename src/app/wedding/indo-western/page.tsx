@@ -22,7 +22,7 @@ export default function WeddingIndoWesternPage() {
         </div>
 
         <p className="sr-only">
-          MF.Khan International presents an exclusive Indo-Western wedding collection for Visakhapatnam grooms seeking contemporary fusion silhouettes with traditional hand-embroidery. Since 1940, our master tailors have engineered asymmetrical cuts, bandhgala jackets, and layered achkans in rich silk and fine velvet for three generations of weddings across Vizag. Experience bespoke fittings at our 9,000 sq ft flagship showroom on Old Jail Road.
+          MF.Khan International presents an exclusive Indo-Western wedding collection for Visakhapatnam grooms seeking contemporary fusion silhouettes with traditional hand-embroidery. Since 1940, our master tailors have engineered asymmetrical cuts, bandhgala jackets, and layered achkans in rich silk and fine velvet for three generations of weddings across Vizag. Experience fine tailoring fittings at our 9,000 sq ft flagship showroom on Old Jail Road.
         </p>
 
         {loading && items.length === 0 ? (

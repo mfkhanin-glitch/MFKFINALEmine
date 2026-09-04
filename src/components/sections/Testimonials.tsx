@@ -12,7 +12,7 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    quote: "Absolutely outstanding experience! Got a bespoke suit stitched for a wedding, and the craftsmanship is top-class—perfect fit, premium fabric, and stunning design details. Worth every penny.",
+    quote: "Absolutely outstanding experience! Got a custom tailored suit stitched for a wedding, and the craftsmanship is top-class—perfect fit, premium fabric, and stunning design details. Worth every penny.",
     author: "Vamsi Sai",
     source: "Google Review",
     rating: 5

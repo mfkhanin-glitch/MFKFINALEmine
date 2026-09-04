@@ -13,6 +13,8 @@ import {
   FUNNEL_FABRICS, FUNNEL_SILHOUETTES, PRIMARY_GARMENT_CHOICES,
   FunnelFabric, FunnelSilhouette, PrimaryGarmentCategoryItem
 } from '@/lib/custom-tailoring-funnel-data';
+import { TailoringOptionCard } from '@/components/tailoring/TailoringOptionCard';
+import { DigitalMeasurementPortalView } from './DigitalMeasurementPortalView';
 
 interface CustomTailoringFunnelProps {
   initialCategories?: any[];
@@ -214,7 +216,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
       phone: consultationForm.phone,
       whatsapp: consultationForm.whatsapp || consultationForm.phone,
       email: consultationForm.email || 'client@mfkhan.com',
-      occasion: selectedSilhouette?.category === 'suiting' ? 'Suiting Bespoke' : 'Ethnic Wedding',
+      occasion: selectedSilhouette?.category === 'suiting' ? 'Suiting Fine Tailoring' : 'Ethnic Wedding',
       inquiryType: `Custom Tailoring Commission (${measurementMode.toUpperCase()} Measurements)`,
       designReference: designRefCode,
       primaryCategory: selectedPrimaryChoice?.title,
@@ -273,7 +275,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
 
   // Pre-filled WhatsApp message
   const whatsappMessage = encodeURIComponent(
-    `👑 *MF.KHAN ATELIER BESPOKE COMMISSION*\n` +
+    `👑 *MF.KHAN ATELIER CUSTOM TAILORED ORDER*\n` +
     `*Reference:* ${designRefCode}\n\n` +
     `*1. Looking For:* ${selectedPrimaryChoice?.title || 'Custom Menswear'}\n` +
     `*2. Garment Cut:* ${selectedSilhouette?.name || 'Custom Cut'}\n` +
@@ -346,7 +348,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
               What are you looking for?
             </h1>
             <p className="text-xs sm:text-sm text-white/60 font-light">
-              Select a garment category to begin your bespoke tailoring journey.
+              Select a garment category to begin your custom tailoring journey.
             </p>
           </div>
 
@@ -360,7 +362,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
               >
                 <Image
                   src={getCategoryCover(choice.id, choice.image)}
-                  alt={`Bespoke ${getCategoryTitle(choice.id, choice.title)} - MF Khan Visakhapatnam`}
+                  alt={`Custom ${getCategoryTitle(choice.id, choice.title)} - MF Khan Visakhapatnam`}
                   fill
                   unoptimized
                   priority
@@ -647,214 +649,231 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
             </p>
           </div>
 
-          {/* Customisation Sections */}
-          <div className="space-y-6 bg-white/[0.02] border border-white/10 p-5 sm:p-8 rounded-xl">
-            
-            {/* Lapels (Suiting) */}
-            {selectedSilhouette.availableOptions.lapels && (
-              <div className="space-y-2.5">
-                <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                  Lapel Style
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {selectedSilhouette.availableOptions.lapels.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setCustomDetails(prev => ({ ...prev, lapel: opt.name }))}
-                      className={`p-3 rounded border text-left transition-all ${
-                        customDetails.lapel === opt.name
-                          ? 'border-accent bg-accent/10 text-white'
-                          : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                      }`}
-                    >
-                      <div className="text-xs font-medium text-white">{opt.name}</div>
-                      <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                    </button>
-                  ))}
-                </div>
+          {/* Master 2D Black and Gold Visual Grid Matching the Technical Reference */}
+          <div className="space-y-8 sm:space-y-10">
+
+            {/* ── ROW 1: LAPEL STYLE (3 cols) & BUTTON STANCE (2 cols) ── */}
+            {(selectedSilhouette.availableOptions.lapels || selectedSilhouette.availableOptions.buttonConfigs) && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                
+                {/* LAPEL STYLE */}
+                {selectedSilhouette.availableOptions.lapels && (
+                  <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                      <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                        Lapel Style
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+                      {selectedSilhouette.availableOptions.lapels.map((opt) => (
+                        <TailoringOptionCard
+                          key={opt.id}
+                          id={opt.id}
+                          name={opt.name}
+                          desc={opt.desc}
+                          category="lapel"
+                          isSelected={customDetails.lapel === opt.name}
+                          onSelect={() => setCustomDetails(prev => ({ ...prev, lapel: opt.name }))}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* BUTTON STANCE & CLOSURE */}
+                {selectedSilhouette.availableOptions.buttonConfigs && (
+                  <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                      <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                        Button Stance &amp; Closure
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                      {selectedSilhouette.availableOptions.buttonConfigs.map((opt) => (
+                        <TailoringOptionCard
+                          key={opt.id}
+                          id={opt.id}
+                          name={opt.name}
+                          desc={opt.desc}
+                          category="button"
+                          isSelected={customDetails.buttonConfig === opt.name}
+                          onSelect={() => setCustomDetails(prev => ({ ...prev, buttonConfig: opt.name }))}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
               </div>
             )}
 
-            {/* Collars (Ethnic / Bandhgala) */}
-            {selectedSilhouette.availableOptions.collars && (
-              <div className="space-y-2.5">
-                <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                  Collar Architecture
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selectedSilhouette.availableOptions.collars.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setCustomDetails(prev => ({ ...prev, collar: opt.name }))}
-                      className={`p-3 rounded border text-left transition-all ${
-                        customDetails.collar === opt.name
-                          ? 'border-accent bg-accent/10 text-white'
-                          : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                      }`}
-                    >
-                      <div className="text-xs font-medium text-white">{opt.name}</div>
-                      <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                    </button>
-                  ))}
-                </div>
+            {/* ── ETHNIC SPECIFICATIONS: COLLAR & FRONT PLACKET (if Sherwani / Indo-Western) ── */}
+            {(selectedSilhouette.availableOptions.collars || selectedSilhouette.availableOptions.frontClosures) && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                {selectedSilhouette.availableOptions.collars && (
+                  <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                      <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                        Collar Architecture
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                      {selectedSilhouette.availableOptions.collars.map((opt) => (
+                        <TailoringOptionCard
+                          key={opt.id}
+                          id={opt.id}
+                          name={opt.name}
+                          desc={opt.desc}
+                          category="collar"
+                          isSelected={customDetails.collar === opt.name}
+                          onSelect={() => setCustomDetails(prev => ({ ...prev, collar: opt.name }))}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {selectedSilhouette.availableOptions.frontClosures && (
+                  <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                      <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                        Front Placket &amp; Fastening
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                      {selectedSilhouette.availableOptions.frontClosures.map((opt) => (
+                        <TailoringOptionCard
+                          key={opt.id}
+                          id={opt.id}
+                          name={opt.name}
+                          desc={opt.desc}
+                          category="closure"
+                          isSelected={customDetails.frontClosure === opt.name}
+                          onSelect={() => setCustomDetails(prev => ({ ...prev, frontClosure: opt.name }))}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
-            {/* Button Configuration / Front Closure */}
-            {selectedSilhouette.availableOptions.buttonConfigs && (
-              <div className="space-y-2.5">
-                <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                  Button Stance & Closure
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selectedSilhouette.availableOptions.buttonConfigs.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setCustomDetails(prev => ({ ...prev, buttonConfig: opt.name }))}
-                      className={`p-3 rounded border text-left transition-all ${
-                        customDetails.buttonConfig === opt.name
-                          ? 'border-accent bg-accent/10 text-white'
-                          : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                      }`}
-                    >
-                      <div className="text-xs font-medium text-white">{opt.name}</div>
-                      <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                    </button>
-                  ))}
-                </div>
+            {/* ── ROW 2: POCKET STYLING (3 cols) & VENT DRAPE (2 cols) ── */}
+            {(selectedSilhouette.availableOptions.pockets || selectedSilhouette.availableOptions.vents) && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                
+                {/* POCKET STYLING */}
+                {selectedSilhouette.availableOptions.pockets && (
+                  <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                      <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                        Pocket Styling
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+                      {selectedSilhouette.availableOptions.pockets.map((opt) => (
+                        <TailoringOptionCard
+                          key={opt.id}
+                          id={opt.id}
+                          name={opt.name}
+                          desc={opt.desc}
+                          category="pocket"
+                          isSelected={customDetails.pocket === opt.name}
+                          onSelect={() => setCustomDetails(prev => ({ ...prev, pocket: opt.name }))}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* VENT DRAPE */}
+                {selectedSilhouette.availableOptions.vents && (
+                  <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                      <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                        Vent Drape
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                      {selectedSilhouette.availableOptions.vents.map((opt) => (
+                        <TailoringOptionCard
+                          key={opt.id}
+                          id={opt.id}
+                          name={opt.name}
+                          desc={opt.desc}
+                          category="vent"
+                          isSelected={customDetails.vent === opt.name}
+                          onSelect={() => setCustomDetails(prev => ({ ...prev, vent: opt.name }))}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
               </div>
             )}
 
-            {/* Front Closure (Indo-Western / Sherwani) */}
-            {selectedSilhouette.availableOptions.frontClosures && (
-              <div className="space-y-2.5">
-                <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                  Front Placket & Fastening
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selectedSilhouette.availableOptions.frontClosures.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setCustomDetails(prev => ({ ...prev, frontClosure: opt.name }))}
-                      className={`p-3 rounded border text-left transition-all ${
-                        customDetails.frontClosure === opt.name
-                          ? 'border-accent bg-accent/10 text-white'
-                          : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                      }`}
-                    >
-                      <div className="text-xs font-medium text-white">{opt.name}</div>
-                      <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Pockets */}
-            {selectedSilhouette.availableOptions.pockets && (
-              <div className="space-y-2.5">
-                <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                  Pocket Styling
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {selectedSilhouette.availableOptions.pockets.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setCustomDetails(prev => ({ ...prev, pocket: opt.name }))}
-                      className={`p-3 rounded border text-left transition-all ${
-                        customDetails.pocket === opt.name
-                          ? 'border-accent bg-accent/10 text-white'
-                          : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                      }`}
-                    >
-                      <div className="text-xs font-medium text-white">{opt.name}</div>
-                      <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Vents */}
-            {selectedSilhouette.availableOptions.vents && (
-              <div className="space-y-2.5">
-                <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                  Vent Drape
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selectedSilhouette.availableOptions.vents.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setCustomDetails(prev => ({ ...prev, vent: opt.name }))}
-                      className={`p-3 rounded border text-left transition-all ${
-                        customDetails.vent === opt.name
-                          ? 'border-accent bg-accent/10 text-white'
-                          : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                      }`}
-                    >
-                      <div className="text-xs font-medium text-white">{opt.name}</div>
-                      <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Trousers */}
+            {/* ── ROW 3: TROUSER CUT & STYLE (Full Width 3 cols) ── */}
             {selectedSilhouette.availableOptions.trousers && (
-              <div className="space-y-2.5">
-                <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                  Trouser Cut & Style
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Trouser Cut &amp; Style
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 mt-2">
                   {selectedSilhouette.availableOptions.trousers.map((opt) => (
-                    <button
+                    <TailoringOptionCard
                       key={opt.id}
-                      type="button"
-                      onClick={() => setCustomDetails(prev => ({ ...prev, trouser: opt.name }))}
-                      className={`p-3 rounded border text-left transition-all ${
-                        customDetails.trouser === opt.name
-                          ? 'border-accent bg-accent/10 text-white'
-                          : 'border-white/10 hover:border-white/30 bg-black/40 text-white/70'
-                      }`}
-                    >
-                      <div className="text-xs font-medium text-white">{opt.name}</div>
-                      <div className="text-[10px] text-white/50 leading-tight mt-0.5">{opt.desc}</div>
-                    </button>
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="trouser"
+                      isSelected={customDetails.trouser === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, trouser: opt.name }))}
+                    />
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Bespoke Monogram Initial */}
-            <div className="space-y-2 pt-2 border-t border-white/10">
-              <label className="text-xs uppercase tracking-wider text-accent font-semibold block">
-                Bespoke Monogram / Initials (Optional)
-              </label>
-              <input
-                type="text"
-                maxLength={6}
-                value={customDetails.monogram || ''}
-                onChange={(e) => setCustomDetails(prev => ({ ...prev, monogram: e.target.value.toUpperCase() }))}
-                placeholder="e.g. M.F.K. (Embroidered inside lining)"
-                className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white placeholder:text-white/30 focus:outline-none"
-              />
+            {/* ── MONOGRAM / INITIALS ── */}
+            <div className="relative border border-[#D4AF37]/25 rounded-2xl p-5 sm:p-7 bg-black/40 backdrop-blur-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <h4 className="text-xs uppercase tracking-widest text-[#D4AF37] font-serif font-semibold">
+                    Custom Monogram / Initials (Optional)
+                  </h4>
+                  <p className="text-[11px] text-white/50 font-serif">
+                    Hand-embroidered in gold metallic silk inside the jacket breast pocket lining.
+                  </p>
+                </div>
+                <div className="w-full sm:w-64">
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={customDetails.monogram || ''}
+                    onChange={(e) => setCustomDetails(prev => ({ ...prev, monogram: e.target.value.toUpperCase() }))}
+                    placeholder="e.g. M.F.K."
+                    className="w-full bg-[#050505] border border-[#D4AF37]/30 focus:border-[#D4AF37] p-3 rounded-xl text-xs text-white placeholder:text-white/30 focus:outline-none font-mono tracking-widest text-center uppercase"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Action Button */}
-            <div className="pt-4">
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={handleProceedToMeasurements}
-                className="w-full py-4 bg-accent hover:bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-widest rounded transition-all shadow-lg flex items-center justify-center gap-2"
+                className="w-full py-4 bg-[#D4AF37] hover:bg-white text-black font-serif font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] rounded-xl transition-all shadow-[0_0_20px_rgba(212,175,55,0.35)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Proceed to Measurements Input</span>
+                <span>Proceed to Measurements &amp; Fitting</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -893,46 +912,10 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
             </p>
           </div>
 
-          {/* Mode Switcher Cards */}
+          {/* Mode Switcher Cards: Digital Measurements (1st Preference) & Atelier Fitting (2nd Preference) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             
-            {/* Option 1: In-Store Atelier Fitting (Offline) */}
-            <div
-              onClick={() => setMeasurementMode('offline')}
-              className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
-                measurementMode === 'offline'
-                  ? 'border-accent bg-accent/[0.08] ring-1 ring-accent'
-                  : 'border-white/10 hover:border-white/30 bg-white/[0.02]'
-              }`}
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                  {measurementMode === 'offline' && (
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
-                      Selected
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <h3 className="text-base sm:text-lg font-serif text-white font-medium">
-                    In-Store Atelier Fitting (Offline)
-                  </h3>
-                  <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                    Book an anatomical fitting at our 9,000 sq. ft. Flagship Atelier on Rednam Gardens, Vizag. Includes trial baste fitting.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
-                <span>Master Tailor Consultation</span>
-                <Check className="w-3.5 h-3.5" />
-              </div>
-            </div>
-
-            {/* Option 2: Digital Measurement Input (Online) */}
+            {/* Option 1: Digital Measurement Input (Online) - 1st Preference */}
             <div
               onClick={() => setMeasurementMode('online')}
               className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
@@ -946,24 +929,70 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                   <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
                     <Smartphone className="w-5 h-5" />
                   </div>
-                  {measurementMode === 'online' && (
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
-                      Selected
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[9px] uppercase font-mono tracking-wider text-accent/80 bg-accent/10 border border-accent/20 px-2 py-0.5 rounded">
+                      1st Preference
                     </span>
-                  )}
+                    {measurementMode === 'online' && (
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
+                        Selected
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-serif text-white font-medium">
                     Digital Measurement Input (Online)
                   </h3>
                   <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                    Provide your key body measurements or standard jacket size. You can also courier your best-fitting suit to our atelier.
+                    Provide your custom anatomical measurements or standard size. Exact measurement portal with diagrams and precision metrics.
                   </p>
                 </div>
               </div>
 
               <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
                 <span>Tailored & Shipped to Doorstep</span>
+                <Check className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+            {/* Option 2: In-Store Atelier Fitting (Offline) - 2nd Preference */}
+            <div
+              onClick={() => setMeasurementMode('offline')}
+              className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+                measurementMode === 'offline'
+                  ? 'border-accent bg-accent/[0.08] ring-1 ring-accent'
+                  : 'border-white/10 hover:border-white/30 bg-white/[0.02]'
+              }`}
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
+                    <Building2 className="w-5 h-5" />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[9px] uppercase font-mono tracking-wider text-white/50 bg-white/5 border border-white/10 px-2 py-0.5 rounded">
+                      2nd Preference
+                    </span>
+                    {measurementMode === 'offline' && (
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
+                        Selected
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-serif text-white font-medium">
+                    In-Store Atelier Reservation (Offline)
+                  </h3>
+                  <p className="text-xs text-white/60 mt-1 leading-relaxed">
+                    Book an anatomical trial fitting at our 9,000 sq. ft. Flagship Atelier on Rednam Gardens, Visakhapatnam with our master tailor.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
+                <span>Master Tailor Consultation</span>
                 <Check className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -988,16 +1017,15 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                       required
                       value={consultationForm.preferredDate}
                       onChange={(e) => setConsultationForm(prev => ({ ...prev, preferredDate: e.target.value }))}
-                      className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 focus:border-accent p-2.5 rounded text-xs text-white focus:outline-none"
                     />
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs text-white/70 block">Preferred Time Slot *</label>
+                  <div>
+                    <label className="text-[11px] text-white/60 block mb-1">Preferred Time Window</label>
                     <select
                       value={consultationForm.preferredTime}
                       onChange={(e) => setConsultationForm(prev => ({ ...prev, preferredTime: e.target.value }))}
-                      className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 focus:border-accent p-2.5 rounded text-xs text-white focus:outline-none"
                     >
                       <option value="Morning (11:00 AM - 2:00 PM)">Morning (11:00 AM - 2:00 PM)</option>
                       <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
@@ -1005,175 +1033,57 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                     </select>
                   </div>
                 </div>
-
-                <div className="p-3 bg-black/40 rounded border border-white/5 text-[11px] text-white/60 flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Flagship Atelier:</strong> MF Khan International, Rednam Gardens, Jail Road, Visakhapatnam - 530002.
-                  </span>
-                </div>
               </div>
             )}
 
-            {/* ── Online Digital Measurements ── */}
+            {/* Direct Measurement Portal UI for Suits & Sherwanis */}
             {measurementMode === 'online' && (
-              <div className="space-y-6">
-                <h4 className="text-xs uppercase tracking-widest text-accent font-semibold border-b border-white/10 pb-2">
-                  Digital Size & Anatomical Measurements
-                </h4>
-
-                {/* Standard Size Selector Chips */}
-                <div className="space-y-2">
-                  <label className="text-xs text-white/70 block">
-                    Standard Suit / Jacket Size Reference:
-                  </label>
-                  <div className="flex overflow-x-auto gap-2 pb-1 hide-scrollbar">
-                    {['36 (S)', '38 (M)', '40 (L)', '42 (XL)', '44 (2XL)', '46 (3XL)', 'Custom'].map((sz) => (
-                      <button
-                        key={sz}
-                        type="button"
-                        onClick={() => setOnlineMeasurements(prev => ({ ...prev, standardSize: sz }))}
-                        className={`px-4 py-2 rounded text-xs font-medium whitespace-nowrap transition-all ${
-                          onlineMeasurements.standardSize === sz
-                            ? 'bg-accent text-black font-semibold'
-                            : 'bg-black/60 border border-white/15 text-white/70 hover:text-white'
-                        }`}
-                      >
-                        {sz}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Optional Exact Measurements Grid */}
-                <div className="space-y-3 pt-2">
-                  <span className="text-[11px] text-white/50 block">
-                    Body Measurements in Inches (Leave blank if you prefer our stylist to assist over phone):
-                  </span>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label className="text-[10px] text-white/60 block mb-1">Chest / Bust (in)</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 40"
-                        value={onlineMeasurements.chest}
-                        onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, chest: e.target.value }))}
-                        className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] text-white/60 block mb-1">Waist (in)</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 34"
-                        value={onlineMeasurements.waist}
-                        onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, waist: e.target.value }))}
-                        className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] text-white/60 block mb-1">Shoulder Width (in)</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 18.5"
-                        value={onlineMeasurements.shoulder}
-                        onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, shoulder: e.target.value }))}
-                        className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] text-white/60 block mb-1">Sleeve Length (in)</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 25"
-                        value={onlineMeasurements.sleeve}
-                        onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, sleeve: e.target.value }))}
-                        className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] text-white/60 block mb-1">Trouser Length (in)</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 40"
-                        value={onlineMeasurements.trouserLength}
-                        onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, trouserLength: e.target.value }))}
-                        className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] text-white/60 block mb-1">Your Height</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 5ft 10in"
-                        value={onlineMeasurements.height}
-                        onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, height: e.target.value }))}
-                        className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Courier Best Fitting Option */}
-                <label className="flex items-center gap-2.5 p-3 rounded bg-black/40 border border-white/10 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={onlineMeasurements.sampleGarmentCourier}
-                    onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, sampleGarmentCourier: e.target.checked }))}
-                    className="accent-[#C4AC5E] w-4 h-4 rounded"
-                  />
-                  <span className="text-xs text-white/80">
-                    I will courier my best-fitting sample suit to the MF Khan Vizag atelier for clone measurements.
-                  </span>
-                </label>
-              </div>
+              <DigitalMeasurementPortalView />
             )}
 
-            {/* ── Client Contact Details ── */}
-            <div className="space-y-4 pt-4 border-t border-white/10">
-              <h4 className="text-xs uppercase tracking-widest text-accent font-semibold">
-                Client Information
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-xs text-white/70 block">Full Name *</label>
+            {/* Client Contact Info */}
+            <div className="space-y-3 bg-white/[0.02] border border-white/10 p-5 rounded-lg">
+              <h3 className="text-xs uppercase tracking-wider text-accent font-semibold">
+                Your Contact Information
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[11px] text-white/60 block mb-1">Full Name *</label>
                   <input
                     type="text"
                     required
-                    placeholder="Enter your full name"
+                    placeholder="Your Full Name"
                     value={consultationForm.fullName}
                     onChange={(e) => setConsultationForm(prev => ({ ...prev, fullName: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                    className="w-full bg-black/60 border border-white/15 focus:border-accent p-2.5 rounded text-xs text-white focus:outline-none"
                   />
                 </div>
-
-                <div className="space-y-1">
-                  <label className="text-xs text-white/70 block">Phone / WhatsApp Number *</label>
+                <div>
+                  <label className="text-[11px] text-white/60 block mb-1">Phone Number (WhatsApp) *</label>
                   <input
                     type="tel"
                     required
                     placeholder="+91 98765 43210"
                     value={consultationForm.phone}
-                    onChange={(e) => setConsultationForm(prev => ({ ...prev, phone: e.target.value, whatsapp: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                    onChange={(e) => setConsultationForm(prev => ({ ...prev, phone: e.target.value }))}
+                    className="w-full bg-black/60 border border-white/15 focus:border-accent p-2.5 rounded text-xs text-white focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs text-white/70 block">Special Requirements / Notes (Optional)</label>
+              <div>
+                <label className="text-[11px] text-white/60 block mb-1">Special Requirements / Notes (Optional)</label>
                 <textarea
                   rows={2}
-                  placeholder="Event date, fabric preference, custom styling requests..."
+                  placeholder="e.g. Wedding is on Dec 15th, need double baste trial..."
                   value={consultationForm.additionalNotes}
                   onChange={(e) => setConsultationForm(prev => ({ ...prev, additionalNotes: e.target.value }))}
-                  className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                  className="w-full bg-black/60 border border-white/15 focus:border-accent p-2.5 rounded text-xs text-white focus:outline-none"
                 />
               </div>
             </div>
 
-            {/* Submit CTA */}
+            {/* Confirm Submit Button */}
             <div className="pt-2">
               <button
                 type="submit"
@@ -1181,10 +1091,10 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                 className="w-full py-4 bg-accent hover:bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-widest rounded transition-all shadow-xl flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
-                  <span>Securing Your Commission...</span>
+                  <span>Securing Your Order...</span>
                 ) : (
                   <>
-                    <span>Confirm Bespoke Commission</span>
+                    <span>Confirm Custom Tailored Order</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
@@ -1208,10 +1118,10 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
 
           <div className="space-y-2">
             <span className="text-[10px] uppercase font-mono tracking-widest text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
-              Commission Reference: {designRefCode}
+              Order Reference: {designRefCode}
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif text-[#E8E0D0] leading-tight">
-              Your Bespoke Commission is <span className="text-accent">Reserved</span>
+              Your Custom Tailored Order is <span className="text-accent">Reserved</span>
             </h2>
             <p className="text-xs sm:text-sm text-white/70 max-w-md mx-auto leading-relaxed">
               Our Master Tailor at the Visakhapatnam Flagship Atelier has received your garment specifications.
@@ -1299,7 +1209,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
             <div className="space-y-1">
               <span className="text-[10px] uppercase font-mono tracking-widest text-accent">Flagship Atelier</span>
               <h3 className="text-xl sm:text-2xl font-serif text-white">Visit MF.Khan International</h3>
-              <p className="text-xs text-white/60">9,000 sq. ft. Luxury Menswear & Bespoke Tailoring Showroom</p>
+              <p className="text-xs text-white/60">9,000 sq. ft. Luxury Menswear & Custom Tailoring Showroom</p>
             </div>
 
             <div className="space-y-3 text-xs text-white/80 border-t border-white/10 pt-4">

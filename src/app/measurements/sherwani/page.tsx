@@ -13,7 +13,7 @@ export default function SherwaniMeasurementsPage() {
     <div className="min-h-screen pt-40 pb-24 bg-[#0a0a09]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <FadeIn className="text-center mb-20 space-y-4">
-          <span className="text-accent text-[10px] uppercase tracking-[0.4em] font-bold">Bespoke Excellence</span>
+          <span className="text-accent text-[10px] uppercase tracking-[0.4em] font-bold">Fine Tailoring Excellence</span>
           <h1 className="text-4xl md:text-6xl font-serif font-light text-[#E8E0D0]">Sherwani Measurement Form</h1>
           <p className="text-white/60 font-light max-w-2xl mx-auto">
             Please follow the guide below to provide accurate measurements for your custom Sherwani.
@@ -23,12 +23,14 @@ export default function SherwaniMeasurementsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
           {/* Left Side: Guide & Reference */}
           <div className="space-y-12">
-            <FadeIn delay={100} className="relative aspect-[3/4] w-full bg-[#111] border border-white/5 rounded-sm overflow-hidden">
+            <FadeIn delay={100} className="relative aspect-[9/16] max-h-[620px] w-full bg-[#0a0a09] border border-white/10 rounded-sm overflow-hidden mx-auto shadow-2xl">
               <Image 
-                src="/images/measurements/sherwani-guide.png" 
+                src="/images/measurements/sherwani-custom-guide.jpg" 
                 alt="Sherwani Measurement Guide" 
                 fill 
-                className="object-contain p-8"
+                className="object-contain p-2"
+                priority
+                unoptimized
               />
             </FadeIn>
 
@@ -100,20 +102,20 @@ export default function SherwaniMeasurementsPage() {
               <h3 className="text-xl font-serif text-accent border-b border-white/5 pb-4">Measurements (Inches)</h3>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
                 {[
-                  { id: 'neck', label: 'Neck' },
-                  { id: 'shoulder', label: 'Full Shoulder' },
-                  { id: 'sleeves', label: 'Sleeves' },
-                  { id: 'wrist', label: 'Wrist' },
-                  { id: 'chest', label: 'Chest' },
-                  { id: 'stomach', label: 'Stomach' },
+                  { id: 'neck', label: '1. Neck Collar', highlight: true },
+                  { id: 'shoulder', label: '2. Shoulder', highlight: true },
+                  { id: 'chest', label: '3. Chest', highlight: true },
+                  { id: 'stomach', label: '4. Stomach', highlight: true },
+                  { id: 'hips', label: '5. Hips', highlight: true },
+                  { id: 'sleeves', label: '6. Sleeve Length', highlight: true },
+                  { id: 'length', label: '7. Sherwani Length', highlight: true },
                   { id: 'waist', label: 'Waist' },
-                  { id: 'hips', label: 'Hips' },
-                  { id: 'length', label: 'Sherwani Length' },
+                  { id: 'wrist', label: 'Wrist' },
                   { id: 'inseam', label: 'Trouser Inseam' },
                   { id: 'height', label: 'Your Height' },
                 ].map((field) => (
                   <div key={field.id} className="space-y-2">
-                    <Label htmlFor={field.id} className="text-[10px] uppercase tracking-widest text-white/60">{field.label}</Label>
+                    <Label htmlFor={field.id} className={`text-[10px] uppercase tracking-widest ${field.highlight ? 'text-accent font-semibold' : 'text-white/60'}`}>{field.label}</Label>
                     <Input id={field.id} className="bg-transparent border-white/10 focus:border-accent transition-colors" placeholder='0.0"' />
                   </div>
                 ))}

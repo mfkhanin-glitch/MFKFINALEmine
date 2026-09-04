@@ -9,6 +9,7 @@ import {
 import { FUNNEL_SILHOUETTES, FUNNEL_FABRICS } from '@/lib/custom-tailoring-funnel-data';
 import { useTailoringFunnel } from '@/context/TailoringFunnelContext';
 import { CustomTailoringStepHeader } from './CustomTailoringStepHeader';
+import { DigitalMeasurementPortalView } from './DigitalMeasurementPortalView';
 
 export function CustomTailoringMeasurementsView() {
   const router = useRouter();
@@ -50,15 +51,35 @@ export function CustomTailoringMeasurementsView() {
     setIsSubmitting(true);
 
     try {
+      let fittingSummary = '';
+      if (measurementMode === 'offline') {
+        fittingSummary = `Flagship Atelier Fitting (Date: ${consultationForm.preferredDate || 'TBD'}, Slot: ${consultationForm.preferredTime})`;
+      } else {
+        const isSuit = (onlineMeasurements.garmentCategory || 'suit') === 'suit';
+        const unitLabel = (onlineMeasurements.unit || (isSuit ? 'cm' : 'in')).toUpperCase();
+        if (isSuit) {
+          fittingSummary = `Digital Suit Measurement Profile (Base Size: ${onlineMeasurements.standardSize}, Unit: ${unitLabel})
+- Jacket: Length: ${onlineMeasurements.jacketLength || '-'}, Shoulder: ${onlineMeasurements.jacketShoulder || '-'}, Chest: ${onlineMeasurements.jacketChest || onlineMeasurements.chest || '-'}, Sleeves: ${onlineMeasurements.jacketSleeves || onlineMeasurements.sleeve || '-'}, Stomach: ${onlineMeasurements.jacketStomach || '-'}, Hip: ${onlineMeasurements.jacketHip || '-'}, Waist: ${onlineMeasurements.jacketWaist || onlineMeasurements.waist || '-'}
+- Pants: Waist: ${onlineMeasurements.pantsWaist || onlineMeasurements.waist || '-'}, Hips: ${onlineMeasurements.pantsHips || '-'}, Knee: ${onlineMeasurements.pantsKnee || '-'}, Thigh: ${onlineMeasurements.pantsThigh || '-'}, Bottom: ${onlineMeasurements.pantsBottom || '-'}, Rise: ${onlineMeasurements.pantsRise || '-'}, Length: ${onlineMeasurements.pantsLength || onlineMeasurements.trouserLength || '-'}
+- Fitting Notes: ${onlineMeasurements.fittingNotes || 'Standard drape'}
+- Courier Clone Garment: ${onlineMeasurements.sampleGarmentCourier ? 'Yes' : 'No'}`;
+        } else {
+          fittingSummary = `Digital Sherwani & Ethnic Measurement Profile (Base Size: ${onlineMeasurements.standardSize}, Unit: ${unitLabel})
+- Measurements: Neck: ${onlineMeasurements.neck || '-'}, Shoulder: ${onlineMeasurements.shoulder || '-'}, Sleeves: ${onlineMeasurements.sleeve || '-'}, Wrist: ${onlineMeasurements.wrist || '-'}, Chest: ${onlineMeasurements.chest || '-'}, Stomach: ${onlineMeasurements.stomach || '-'}, Waist: ${onlineMeasurements.waist || '-'}, Hips: ${onlineMeasurements.hips || '-'}, Length: ${onlineMeasurements.sherwaniLength || '-'}, Inseam: ${onlineMeasurements.trouserInseam || '-'}, Height: ${onlineMeasurements.height || '-'}
+- Fitting Notes: ${onlineMeasurements.fittingNotes || 'Standard regal drape'}
+- Courier Clone Garment: ${onlineMeasurements.sampleGarmentCourier ? 'Yes' : 'No'}`;
+        }
+      }
+
       const payload = {
         name: consultationForm.fullName,
         phone: consultationForm.phone,
         email: consultationForm.email || undefined,
-        message: `[BESPOKE COMMISSION - ${designRefCode}]
+        message: `[CUSTOM TAILORED ORDER - ${designRefCode}]
 Garment: ${activeSil.name} (${selectedPrimaryChoice?.title || 'Custom Tailoring'})
 Fabric: ${activeFab.name} [${activeFab.refCode}] - ${activeFab.composition}
 Styling: Lapel: ${customDetails.lapel || 'Standard'} | Buttons: ${customDetails.buttonConfig || 'Standard'} | Pockets: ${customDetails.pocket || 'Standard'} | Vents: ${customDetails.vent || 'Standard'} | Trousers: ${customDetails.trouser || 'Standard'} | Monogram: ${customDetails.monogram || 'None'}
-Fitting Mode: ${measurementMode === 'offline' ? `Flagship Atelier Fitting (Date: ${consultationForm.preferredDate || 'TBD'}, Slot: ${consultationForm.preferredTime})` : `Online Measurements (Size: ${onlineMeasurements.standardSize}, Chest: ${onlineMeasurements.chest || '-'}, Waist: ${onlineMeasurements.waist || '-'}, Shoulder: ${onlineMeasurements.shoulder || '-'}, Sleeve: ${onlineMeasurements.sleeve || '-'}, Inseam: ${onlineMeasurements.trouserLength || '-'}, Courier Sample: ${onlineMeasurements.sampleGarmentCourier ? 'Yes' : 'No'})`}
+Fitting Mode: ${fittingSummary}
 Notes: ${consultationForm.additionalNotes || 'None'}`
       };
 
@@ -76,7 +97,7 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
   };
 
   return (
-    <div className="w-full text-[#E8E0D0] transition-all space-y-8 sm:space-y-12 max-w-4xl mx-auto">
+    <div className="w-full text-[#E8E0D0] transition-all space-y-8 sm:space-y-12 max-w-6xl mx-auto">
       {/* Funnel Navigation Bar */}
       <CustomTailoringStepHeader />
 
@@ -108,46 +129,10 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
         </p>
       </div>
 
-      {/* Mode Switcher Cards */}
+      {/* Mode Switcher Cards: Digital Measurements (1st Preference) & Atelier Fitting (2nd Preference) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         
-        {/* Option 1: In-Store Atelier Fitting (Offline) */}
-        <div
-          onClick={() => setMeasurementMode('offline')}
-          className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
-            measurementMode === 'offline'
-              ? 'border-accent bg-accent/[0.08] ring-1 ring-accent'
-              : 'border-white/10 hover:border-white/30 bg-white/[0.02]'
-          }`}
-        >
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
-                <Building2 className="w-5 h-5" />
-              </div>
-              {measurementMode === 'offline' && (
-                <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
-                  Selected
-                </span>
-              )}
-            </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-serif text-white font-medium">
-                In-Store Atelier Fitting (Offline)
-              </h3>
-              <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                Book an anatomical fitting at our 9,000 sq. ft. Flagship Atelier on Rednam Gardens, Vizag. Includes trial baste fitting.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
-            <span>Master Tailor Consultation</span>
-            <Check className="w-3.5 h-3.5" />
-          </div>
-        </div>
-
-        {/* Option 2: Digital Measurement Input (Online) */}
+        {/* Option 1: Digital Measurement Input (Online) - 1st Preference */}
         <div
           onClick={() => setMeasurementMode('online')}
           className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
@@ -161,24 +146,70 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
               <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
                 <Smartphone className="w-5 h-5" />
               </div>
-              {measurementMode === 'online' && (
-                <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
-                  Selected
+              <div className="flex items-center gap-1.5">
+                <span className="text-[9px] uppercase font-mono tracking-wider text-accent/80 bg-accent/10 border border-accent/20 px-2 py-0.5 rounded">
+                  1st Preference
                 </span>
-              )}
+                {measurementMode === 'online' && (
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
+                    Selected
+                  </span>
+                )}
+              </div>
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-serif text-white font-medium">
                 Digital Measurement Input (Online)
               </h3>
               <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                Provide your key body measurements or standard jacket size. You can also courier your best-fitting suit to our atelier.
+                Provide your custom anatomical measurements or standard size. Exact measurement portal with diagrams and precision metrics.
               </p>
             </div>
           </div>
 
           <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
             <span>Tailored & Shipped to Doorstep</span>
+            <Check className="w-3.5 h-3.5" />
+          </div>
+        </div>
+
+        {/* Option 2: In-Store Atelier Fitting (Offline) - 2nd Preference */}
+        <div
+          onClick={() => setMeasurementMode('offline')}
+          className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+            measurementMode === 'offline'
+              ? 'border-accent bg-accent/[0.08] ring-1 ring-accent'
+              : 'border-white/10 hover:border-white/30 bg-white/[0.02]'
+          }`}
+        >
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="text-[9px] uppercase font-mono tracking-wider text-white/50 bg-white/5 border border-white/10 px-2 py-0.5 rounded">
+                  2nd Preference
+                </span>
+                {measurementMode === 'offline' && (
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
+                    Selected
+                  </span>
+                )}
+              </div>
+            </div>
+            <div>
+              <h3 className="text-base sm:text-lg font-serif text-white font-medium">
+                In-Store Atelier Reservation (Offline)
+              </h3>
+              <p className="text-xs text-white/60 mt-1 leading-relaxed">
+                Book an anatomical trial fitting at our 9,000 sq. ft. Flagship Atelier on Rednam Gardens, Visakhapatnam with our master tailor.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
+            <span>Master Tailor Consultation</span>
             <Check className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -230,118 +261,9 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
           </div>
         )}
 
-        {/* ── Online Digital Measurements ── */}
+        {/* ── Online Digital Measurements (Direct Measurement Portal UI) ── */}
         {measurementMode === 'online' && (
-          <div className="space-y-6">
-            <h4 className="text-xs uppercase tracking-widest text-accent font-semibold border-b border-white/10 pb-2">
-              Digital Size & Anatomical Measurements
-            </h4>
-
-            {/* Standard Size Selector Chips */}
-            <div className="space-y-2">
-              <label className="text-xs text-white/70 block">
-                Standard Suit / Jacket Size Reference:
-              </label>
-              <div className="flex overflow-x-auto gap-2 pb-1 hide-scrollbar">
-                {['36 (S)', '38 (M)', '40 (L)', '42 (XL)', '44 (2XL)', '46 (3XL)', 'Custom'].map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => setOnlineMeasurements(prev => ({ ...prev, standardSize: sz }))}
-                    className={`px-4 py-2 rounded text-xs font-medium whitespace-nowrap transition-all ${
-                      onlineMeasurements.standardSize === sz
-                        ? 'bg-accent text-black font-semibold'
-                        : 'bg-black/60 border border-white/15 text-white/70 hover:text-white'
-                    }`}
-                  >
-                    {sz}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Optional Exact Measurements Grid */}
-            <div className="space-y-3 pt-2">
-              <span className="text-[11px] text-white/50 block">
-                Body Measurements in Inches (Leave blank if you prefer our stylist to assist over phone):
-              </span>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="text-[10px] text-white/60 block mb-1">Chest / Bust (in)</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 40"
-                    value={onlineMeasurements.chest}
-                    onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, chest: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] text-white/60 block mb-1">Waist (in)</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 34"
-                    value={onlineMeasurements.waist}
-                    onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, waist: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] text-white/60 block mb-1">Shoulder Width (in)</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 18.5"
-                    value={onlineMeasurements.shoulder}
-                    onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, shoulder: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] text-white/60 block mb-1">Sleeve Length (in)</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 25"
-                    value={onlineMeasurements.sleeve}
-                    onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, sleeve: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] text-white/60 block mb-1">Trouser Length (in)</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 40"
-                    value={onlineMeasurements.trouserLength}
-                    onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, trouserLength: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] text-white/60 block mb-1">Your Height</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 5ft 10in"
-                    value={onlineMeasurements.height}
-                    onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, height: e.target.value }))}
-                    className="w-full bg-black/60 border border-white/15 p-2.5 rounded text-xs text-white focus:outline-none focus:border-accent"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Courier Best Fitting Option */}
-            <label className="flex items-center gap-2.5 p-3 rounded bg-black/40 border border-white/10 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={onlineMeasurements.sampleGarmentCourier}
-                onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, sampleGarmentCourier: e.target.checked }))}
-                className="accent-[#C4AC5E] w-4 h-4 rounded"
-              />
-              <span className="text-xs text-white/80">
-                I will courier my best-fitting sample suit to the MF Khan Vizag atelier for clone measurements.
-              </span>
-            </label>
-          </div>
+          <DigitalMeasurementPortalView />
         )}
 
         {/* ── Client Contact Details ── */}
@@ -396,10 +318,10 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
             className="w-full py-4 bg-accent hover:bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-widest rounded transition-all shadow-xl flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
-              <span>Securing Your Commission...</span>
+              <span>Securing Your Order...</span>
             ) : (
               <>
-                <span>Confirm Bespoke Commission</span>
+                <span>Confirm Custom Tailored Order</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}

@@ -21,7 +21,7 @@ export function ExperienceSection() {
             Best of Both Worlds
           </h2>
           <p className="text-white/60 text-xs md:text-base font-light max-w-lg mx-auto leading-relaxed pt-1">
-            Choose ready-to-wear luxury ensembles or commission bespoke garments crafted to your exact metrics.
+            Choose ready-to-wear luxury ensembles or commission custom tailored garments crafted to your exact metrics.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export function ExperienceSection() {
             <Link href="/custom-tailoring" className="block w-full h-full relative">
               <Image
                 src="/images/Arkive17june-1559 copy.jpg"
-                alt="Bespoke Custom Tailoring MF Khan Visakhapatnam"
+                alt="Custom Tailoring MF Khan Visakhapatnam"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 quality={90}
@@ -78,7 +78,7 @@ export function ExperienceSection() {
               
               <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 md:p-8 flex flex-col justify-end items-center text-center">
                 <span className="text-accent text-[8px] md:text-[10px] uppercase tracking-[0.25em] font-semibold mb-1 hidden sm:block">
-                  Bespoke Atelier
+                  Fine Tailoring
                 </span>
                 <h3 className="text-sm sm:text-xl md:text-3xl font-serif text-[#FAF9F6] mb-2.5 sm:mb-4 leading-snug">
                   Custom Tailored

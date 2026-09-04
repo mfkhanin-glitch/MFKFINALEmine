@@ -7,10 +7,13 @@
       "desc": "Deep midnight blue micro-velvet dinner jacket adorned with subtle floral motif embroidery and satin shawl collar for timeless evening luxury.",
       "image": "/images/designer-suits/mf-khan-midnight-botanical-velvet-tuxedo-vizag.jpg",
       "images": [
-        "/images/designer-suits/mf-khan-midnight-botanical-velvet-tuxedo-vizag.jpg"
+        "/images/designer-suits/mf-khan-midnight-botanical-velvet-tuxedo-vizag.jpg",
+        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788290665144-455547854.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-09-01T19:24:31.453Z",
+      "fid": "1001",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1002",
@@ -22,7 +25,9 @@
         "/images/designer-suits/mf-khan-onyx-paisley-sovereign-bandhgala-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1002",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1003",
@@ -34,7 +39,9 @@
         "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-1-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1003",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1004",
@@ -46,7 +53,9 @@
         "/images/designer-suits/mf-khan-azure-silver-leaf-tuxedo-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1004",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1005",
@@ -58,7 +67,9 @@
         "/images/designer-suits/mf-khan-navy-silver-regalia-bandhgala-angle-2-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1005",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1006",
@@ -70,7 +81,9 @@
         "/images/designer-suits/mf-khan-obsidian-pinstripe-velvet-tuxedo-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1006",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1007",
@@ -82,7 +95,9 @@
         "/images/designer-suits/mf-khan-imperial-gilded-bandhgala-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1007",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1008",
@@ -94,7 +109,9 @@
         "/images/designer-suits/mf-khan-classic-midnight-velvet-three-piece-tuxedo-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1008",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1009",
@@ -106,7 +123,9 @@
         "/images/designer-suits/mf-khan-burgundy-emerald-velvet-ceremonial-duo-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1009",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1010",
@@ -118,7 +137,9 @@
         "/images/designer-suits/mf-khan-burgundy-velvet-grandeur-tuxedo-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1010",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1011",
@@ -130,7 +151,9 @@
         "/images/designer-suits/mf-khan-aurelia-gilded-crest-tuxedo-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1011",
+      "category": "wedding/designer-suits"
     },
     {
       "id": "1201",
@@ -141,7 +164,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1201",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1202",
@@ -152,7 +178,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1202",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1203",
@@ -163,7 +192,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1203",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1204",
@@ -174,7 +206,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1204",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1205",
@@ -185,7 +220,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1205",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1206",
@@ -196,7 +234,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1206",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1207",
@@ -207,7 +248,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1207",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1208",
@@ -218,7 +262,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1208",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1209",
@@ -229,7 +276,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1209",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1210",
@@ -240,7 +290,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1210",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1211",
@@ -251,7 +304,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1211",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1212",
@@ -262,7 +318,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1212",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1213",
@@ -273,7 +332,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1213",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1214",
@@ -284,7 +346,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1214",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1215",
@@ -295,7 +360,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1215",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1216",
@@ -306,7 +374,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1216",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1217",
@@ -317,7 +388,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1217",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1218",
@@ -328,7 +402,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1218",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1219",
@@ -339,7 +416,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1219",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1220",
@@ -350,7 +430,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1220",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1221",
@@ -361,7 +444,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1221",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1222",
@@ -372,7 +458,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1222",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1223",
@@ -383,7 +472,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1223",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1224",
@@ -394,7 +486,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-embroidery.jpg"
-      ]
+      ],
+      "fid": "1224",
+      "category": "wedding/sherwani",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1301",
@@ -405,7 +500,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/jodhpuri-suits-cover.jpg"
-      ]
+      ],
+      "fid": "1301",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1302",
@@ -416,7 +514,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1302",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1303",
@@ -427,7 +528,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1303",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1304",
@@ -438,7 +542,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1304",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1305",
@@ -449,7 +556,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1305",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1306",
@@ -460,7 +570,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1306",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1307",
@@ -471,7 +584,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1307",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1308",
@@ -482,7 +598,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1308",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1309",
@@ -493,7 +612,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1309",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1310",
@@ -504,7 +626,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1310",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1311",
@@ -515,7 +640,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1311",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1312",
@@ -526,7 +654,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1312",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1313",
@@ -537,7 +668,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1313",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1314",
@@ -548,7 +682,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1314",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1315",
@@ -559,7 +696,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1315",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1316",
@@ -570,7 +710,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1316",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1317",
@@ -581,7 +724,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1317",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1318",
@@ -592,7 +738,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1318",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1319",
@@ -603,7 +752,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1319",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1320",
@@ -614,7 +766,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1320",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1321",
@@ -625,7 +780,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1321",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1322",
@@ -636,7 +794,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1322",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1323",
@@ -647,7 +808,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1323",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1324",
@@ -658,7 +822,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/wedding-jodhpuri.jpg"
-      ]
+      ],
+      "fid": "1324",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2001",
@@ -670,7 +837,9 @@
       "images": [
         "/uploads/1788184615108-743009711.jpg"
       ],
-      "updatedAt": "2026-09-01T13:05:20.547Z"
+      "updatedAt": "2026-09-01T13:05:20.547Z",
+      "fid": "2001",
+      "category": "formals/business-suits"
     },
     {
       "id": "2002",
@@ -681,7 +850,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2002",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2003",
@@ -692,7 +864,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2003",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2004",
@@ -703,7 +878,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2004",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2005",
@@ -714,7 +892,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2005",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2006",
@@ -725,7 +906,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2006",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2007",
@@ -736,7 +920,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2007",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2008",
@@ -747,7 +934,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2008",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2009",
@@ -758,7 +948,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2009",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2010",
@@ -769,7 +962,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2010",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2011",
@@ -780,7 +976,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2011",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2012",
@@ -791,7 +990,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2012",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2013",
@@ -802,7 +1004,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2013",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2014",
@@ -813,7 +1018,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2014",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2015",
@@ -824,7 +1032,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2015",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2016",
@@ -835,7 +1046,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2016",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2017",
@@ -846,7 +1060,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2017",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2018",
@@ -857,7 +1074,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2018",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2019",
@@ -868,7 +1088,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2019",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2020",
@@ -879,7 +1102,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2020",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2021",
@@ -890,7 +1116,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2021",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2022",
@@ -901,7 +1130,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2022",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2023",
@@ -912,7 +1144,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2023",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2024",
@@ -923,7 +1158,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-suit.jpg"
-      ]
+      ],
+      "fid": "2024",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2101",
@@ -934,7 +1172,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2101",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2102",
@@ -946,7 +1187,9 @@
       "images": [
         "/images/formals-blazer.jpg"
       ],
-      "updatedAt": "2026-04-08T13:22:12.823Z"
+      "updatedAt": "2026-04-08T13:22:12.823Z",
+      "fid": "2102",
+      "category": "formals/blazers"
     },
     {
       "id": "2103",
@@ -957,7 +1200,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2103",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2104",
@@ -968,7 +1214,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2104",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2105",
@@ -979,7 +1228,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2105",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2106",
@@ -990,7 +1242,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2106",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2107",
@@ -1001,7 +1256,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2107",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2108",
@@ -1012,7 +1270,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2108",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2109",
@@ -1023,7 +1284,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2109",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2110",
@@ -1034,7 +1298,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2110",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2111",
@@ -1045,7 +1312,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2111",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2112",
@@ -1056,7 +1326,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2112",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2113",
@@ -1067,7 +1340,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2113",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2114",
@@ -1078,7 +1354,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2114",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2115",
@@ -1089,7 +1368,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2115",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2116",
@@ -1100,7 +1382,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2116",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2117",
@@ -1111,7 +1396,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2117",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2118",
@@ -1122,7 +1410,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2118",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2119",
@@ -1133,7 +1424,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2119",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2120",
@@ -1144,7 +1438,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2120",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2121",
@@ -1155,7 +1452,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2121",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2122",
@@ -1166,7 +1466,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2122",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2123",
@@ -1177,7 +1480,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2123",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2124",
@@ -1188,18 +1494,25 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-blazer.jpg"
-      ]
+      ],
+      "fid": "2124",
+      "category": "formals/blazers",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2201",
       "categoryId": "formals/shirts",
       "name": "Signature Formal Shirt No. 1",
       "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
+      "image": "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422295303-906002843.jpg",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
-        "/images/formals-shirt.jpg"
-      ]
+        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422295303-906002843.jpg",
+        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422302116-114233643.jpg"
+      ],
+      "fid": "2201",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-03T07:58:24.386Z"
     },
     {
       "id": "2202",
@@ -1210,7 +1523,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2202",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2203",
@@ -1221,7 +1537,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2203",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2204",
@@ -1232,7 +1551,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2204",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2205",
@@ -1243,7 +1565,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2205",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2206",
@@ -1254,7 +1579,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2206",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2207",
@@ -1265,7 +1593,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2207",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2208",
@@ -1276,7 +1607,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2208",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2209",
@@ -1287,7 +1621,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2209",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2210",
@@ -1298,7 +1635,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2210",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2211",
@@ -1309,7 +1649,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2211",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2212",
@@ -1320,7 +1663,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2212",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2213",
@@ -1331,7 +1677,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2213",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2214",
@@ -1342,7 +1691,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2214",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2215",
@@ -1353,7 +1705,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2215",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2216",
@@ -1364,7 +1719,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2216",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2217",
@@ -1375,7 +1733,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2217",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2218",
@@ -1386,7 +1747,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2218",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2219",
@@ -1397,7 +1761,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2219",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2220",
@@ -1408,7 +1775,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2220",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2221",
@@ -1419,7 +1789,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2221",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2222",
@@ -1430,7 +1803,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2222",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2223",
@@ -1441,7 +1817,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2223",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "2224",
@@ -1452,29 +1831,10 @@
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
         "/images/formals-shirt.jpg"
-      ]
-    },
-    {
-      "name": "Mohammed ka sherwani",
-      "categoryId": "formals/shirts",
-      "desc": "Mohammed beta ko yeh sherwani boht pasand hai",
-      "image": "/images/formals-shirt.jpg",
-      "id": "1775634772243",
-      "createdAt": "2026-04-08T07:52:52.243Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ]
-    },
-    {
-      "name": "Mohammed ka shirt",
-      "categoryId": "formals/shirts",
-      "desc": "Mohammed ko pasand hai",
-      "image": "/images/formals-shirt.jpg",
-      "id": "1775635017770",
-      "createdAt": "2026-04-08T07:56:57.770Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ]
+      ],
+      "fid": "2224",
+      "category": "formals/shirts",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "name": "BS EXP",
@@ -1485,7 +1845,10 @@
       ],
       "id": "2025",
       "image": "/uploads/1775749663770-821882982.jpeg",
-      "createdAt": "2026-04-09T15:47:49.202Z"
+      "createdAt": "2026-04-09T15:47:49.202Z",
+      "fid": "2025",
+      "category": "formals/business-suits",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1401",
@@ -1496,7 +1859,10 @@
       "createdAt": "2026-04-10T17:53:00.000Z",
       "images": [
         "/images/pattu-dhoti-1.png"
-      ]
+      ],
+      "fid": "1401",
+      "category": "wedding/pattu-dhoti",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1402",
@@ -1507,7 +1873,10 @@
       "createdAt": "2026-04-10T17:53:00.000Z",
       "images": [
         "/images/pattu-dhoti-2.png"
-      ]
+      ],
+      "fid": "1402",
+      "category": "wedding/pattu-dhoti",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "name": "VK EXP 1",
@@ -1518,19 +1887,10 @@
       ],
       "id": "1403",
       "image": "/uploads/1775915058704-764009379.jpeg",
-      "createdAt": "2026-04-11T13:44:25.747Z"
-    },
-    {
-      "id": "1101",
-      "categoryId": "wedding/indo-western",
-      "name": "Emerald Garden Velvet Indo-Western",
-      "desc": "Emerald green luxury velvet Indo-Western jacket with metallic silver embroidery, mandarin collar, and tailored trousers. Perfect for Sangeet, cocktails, and wedding celebrations.",
-      "image": "/images/indo-western-cover.jpg",
-      "images": [
-        "/images/indo-western-cover.jpg"
-      ],
-      "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-31T00:00:00.000Z"
+      "createdAt": "2026-04-11T13:44:25.747Z",
+      "fid": "1403",
+      "category": "wedding/pattu-dhoti",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "1102",
@@ -1542,7 +1902,9 @@
         "/images/indo-western/mf-khan-ivory-minimalist-open-bandhgala-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1102",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1103",
@@ -1555,7 +1917,9 @@
         "/images/indo-western/mf-khan-regal-mirror-ivory-sherwani-side-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-25T19:55:18.155Z"
+      "updatedAt": "2026-08-25T19:55:18.155Z",
+      "fid": "1103",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1104",
@@ -1567,7 +1931,9 @@
         "/images/indo-western/mf-khan-gilded-petal-ivory-sherwani-visakhapatnam.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1104",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1105",
@@ -1583,20 +1949,24 @@
         "/images/indo-western/mf-khan-blush-aurora-rose-gold-sherwani-full-5.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1105",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1106",
       "categoryId": "wedding/indo-western",
       "name": "Alabaster Crest",
-      "desc": "Classic off-white bandhgala with refined shoulder silhouette, pearl-finish buttons, and subtle bespoke edge stitch detailing.",
+      "desc": "Classic off-white bandhgala with refined shoulder silhouette, pearl-finish buttons, and subtle fine pick-stitch edge detailing.",
       "image": "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-1.jpg",
       "images": [
         "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-1.jpg",
         "/images/indo-western/mf-khan-alabaster-crest-classic-bandhgala-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1106",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1107",
@@ -1615,7 +1985,9 @@
         "/images/indo-western/mf-khan-cowl-drape-ivory-kurta-stole-angle-8.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1107",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1108",
@@ -1628,7 +2000,9 @@
         "/images/indo-western/mf-khan-teal-slate-layered-indo-western-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1108",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1109",
@@ -1641,7 +2015,9 @@
         "/images/indo-western/mf-khan-regal-pagri-ivory-sherwani-stole-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1109",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1110",
@@ -1655,7 +2031,9 @@
         "/images/indo-western/mf-khan-forest-charcoal-textured-bandhgala-angle-3.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1110",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1111",
@@ -1669,7 +2047,9 @@
         "/images/indo-western/mf-khan-obsidian-rose-embroidered-sherwani-angle-3.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1111",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1112",
@@ -1682,7 +2062,9 @@
         "/images/indo-western/mf-khan-velvet-midnight-embroidered-bandhgala-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1112",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1113",
@@ -1697,7 +2079,9 @@
         "/images/indo-western/mf-khan-midnight-pinstripe-kurta-pyjama-angle-4.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1113",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1114",
@@ -1709,13 +2093,15 @@
         "/images/indo-western/mf-khan-onyx-blossom-designer-bandhgala-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1114",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1115",
       "categoryId": "wedding/indo-western",
       "name": "Ivory Bloom",
-      "desc": "Off-white bespoke bandhgala jacket enriched with all-over botanical jaal embroidery and delicate pearl threadwork.",
+      "desc": "Off-white tailored bandhgala jacket enriched with all-over botanical jaal embroidery and delicate pearl threadwork.",
       "image": "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-1.jpg",
       "images": [
         "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-1.jpg",
@@ -1723,7 +2109,9 @@
         "/images/indo-western/mf-khan-alabaster-leaf-botanical-sherwani-angle-3.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1115",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1116",
@@ -1737,7 +2125,9 @@
         "/images/indo-western/mf-khan-amethyst-velvet-imperial-bandhgala-angle-3.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1116",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1117",
@@ -1749,7 +2139,9 @@
         "/images/indo-western/mf-khan-peacock-silk-draped-sherwani-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1117",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1118",
@@ -1761,7 +2153,9 @@
         "/images/indo-western/mf-khan-teal-asymmetric-draped-bandhgala-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1118",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1119",
@@ -1774,7 +2168,9 @@
         "/images/indo-western/mf-khan-silver-mist-textured-bandhgala-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1119",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1120",
@@ -1786,7 +2182,9 @@
         "/images/indo-western/mf-khan-coral-dawn-nehru-jacket-set-vizag.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1120",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1121",
@@ -1799,7 +2197,9 @@
         "/images/indo-western/mf-khan-pastel-mandala-emblem-bandhgala-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1121",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1122",
@@ -1815,7 +2215,9 @@
         "/images/indo-western/mf-khan-obsidian-stardust-sparkle-sherwani-angle-5.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1122",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1123",
@@ -1829,19 +2231,9 @@
         "/images/indo-western/mf-khan-charcoal-navy-jacquard-duo-sherwani-angle-3.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
-    },
-    {
-      "id": "1124",
-      "categoryId": "wedding/indo-western",
-      "name": "Navy Imperial",
-      "desc": "Deep midnight navy jacquard bandhgala jacket with micro-geometric weave and polished onyx metal buttons.",
-      "image": "/images/indo-western/mf-khan-navy-jacquard-textured-bandhgala-vizag.jpg",
-      "images": [
-        "/images/indo-western/mf-khan-navy-jacquard-textured-bandhgala-vizag.jpg"
-      ],
-      "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1123",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1125",
@@ -1854,7 +2246,9 @@
         "/images/indo-western/mf-khan-emerald-heritage-velvet-bandhgala-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1125",
+      "category": "wedding/indo-western"
     },
     {
       "id": "1126",
@@ -1867,7 +2261,9 @@
         "/images/indo-western/mf-khan-gilded-dynasty-embroidered-bandhgala-angle-2.jpg"
       ],
       "createdAt": "2026-08-26T00:00:00.000Z",
-      "updatedAt": "2026-08-26T00:00:00.000Z"
+      "updatedAt": "2026-08-26T00:00:00.000Z",
+      "fid": "1126",
+      "category": "wedding/indo-western"
     },
     {
       "id": "3301",
@@ -1879,7 +2275,9 @@
         "/uploads/1788183357862-75008582.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T13:36:36.719Z"
+      "updatedAt": "2026-08-31T13:36:36.719Z",
+      "fid": "3301",
+      "category": "custom-tailoring/double-breasted"
     },
     {
       "id": "3302",
@@ -1891,7 +2289,9 @@
         "/images/executive-charcoal.png"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3302",
+      "category": "custom-tailoring/double-breasted"
     },
     {
       "id": "3303",
@@ -1903,7 +2303,9 @@
         "/images/fabric-wool.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3303",
+      "category": "custom-tailoring/double-breasted"
     },
     {
       "id": "3304",
@@ -1915,7 +2317,9 @@
         "/images/blue-blazer.jpeg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3304",
+      "category": "custom-tailoring/double-breasted"
     },
     {
       "id": "3305",
@@ -1927,7 +2331,9 @@
         "/images/Arkive17june-1377 copy.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3305",
+      "category": "custom-tailoring/double-breasted"
     },
     {
       "id": "3306",
@@ -1939,7 +2345,9 @@
         "/images/fitting-slim.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3306",
+      "category": "custom-tailoring/double-breasted"
     },
     {
       "id": "3101",
@@ -1951,7 +2359,9 @@
         "/uploads/1788183648069-325775485.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T13:41:06.074Z"
+      "updatedAt": "2026-08-31T13:41:06.074Z",
+      "fid": "3101",
+      "category": "custom-tailoring/tuxedo"
     },
     {
       "id": "3102",
@@ -1963,7 +2373,9 @@
         "/uploads/1788183801964-445697097.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T13:43:24.778Z"
+      "updatedAt": "2026-08-31T13:43:24.778Z",
+      "fid": "3102",
+      "category": "custom-tailoring/tuxedo"
     },
     {
       "id": "3103",
@@ -1975,7 +2387,9 @@
         "/uploads/1788183822452-959486230.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T13:43:45.582Z"
+      "updatedAt": "2026-08-31T13:43:45.582Z",
+      "fid": "3103",
+      "category": "custom-tailoring/tuxedo"
     },
     {
       "id": "3105",
@@ -1987,7 +2401,9 @@
         "/uploads/1788183936522-35379164.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T13:45:39.301Z"
+      "updatedAt": "2026-08-31T13:45:39.301Z",
+      "fid": "3105",
+      "category": "custom-tailoring/tuxedo"
     },
     {
       "id": "3001",
@@ -1999,7 +2415,9 @@
         "/images/fabric-wool.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3001",
+      "category": "custom-tailoring/suit"
     },
     {
       "id": "3002",
@@ -2011,7 +2429,9 @@
         "/images/blue-blazer.jpeg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3002",
+      "category": "custom-tailoring/suit"
     },
     {
       "id": "3003",
@@ -2023,7 +2443,9 @@
         "/images/fitting-tailored.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3003",
+      "category": "custom-tailoring/suit"
     },
     {
       "id": "3004",
@@ -2035,7 +2457,9 @@
         "/images/formals-suit.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3004",
+      "category": "custom-tailoring/suit"
     },
     {
       "id": "3005",
@@ -2047,7 +2471,9 @@
         "/images/Arkive17june-1377 copy.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3005",
+      "category": "custom-tailoring/suit"
     },
     {
       "id": "3006",
@@ -2059,7 +2485,9 @@
         "/images/executive-charcoal.png"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3006",
+      "category": "custom-tailoring/suit"
     },
     {
       "id": "3201",
@@ -2071,7 +2499,9 @@
         "/images/fabric-wool.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3201",
+      "category": "custom-tailoring/three-piece"
     },
     {
       "id": "3202",
@@ -2083,7 +2513,9 @@
         "/images/formals-suit.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3202",
+      "category": "custom-tailoring/three-piece"
     },
     {
       "id": "3203",
@@ -2095,7 +2527,9 @@
         "/images/Arkive17june-1377 copy.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3203",
+      "category": "custom-tailoring/three-piece"
     },
     {
       "id": "3204",
@@ -2107,7 +2541,9 @@
         "/images/fitting-tailored.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3204",
+      "category": "custom-tailoring/three-piece"
     },
     {
       "id": "3205",
@@ -2119,7 +2555,9 @@
         "/images/fitting-slim.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3205",
+      "category": "custom-tailoring/three-piece"
     },
     {
       "id": "3206",
@@ -2131,7 +2569,9 @@
         "/images/blue-blazer.jpeg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3206",
+      "category": "custom-tailoring/three-piece"
     },
     {
       "id": "3501",
@@ -2143,7 +2583,9 @@
         "/images/sherwani-collections.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3501",
+      "category": "custom-tailoring/sherwani"
     },
     {
       "id": "3502",
@@ -2155,7 +2597,9 @@
         "/images/festive-sherwani.jpeg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3502",
+      "category": "custom-tailoring/sherwani"
     },
     {
       "id": "3503",
@@ -2167,7 +2611,9 @@
         "/images/custom-tailoring/ethnic-fabrics-cover.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3503",
+      "category": "custom-tailoring/sherwani"
     },
     {
       "id": "3504",
@@ -2179,7 +2625,9 @@
         "/images/pattu-dhoti-2.png"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3504",
+      "category": "custom-tailoring/sherwani"
     },
     {
       "id": "3505",
@@ -2191,7 +2639,9 @@
         "/images/Arkive17june-1559 copy.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3505",
+      "category": "custom-tailoring/sherwani"
     },
     {
       "id": "3601",
@@ -2203,7 +2653,9 @@
         "/images/207 01.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3601",
+      "category": "custom-tailoring/indo-western-3pc"
     },
     {
       "id": "3602",
@@ -2215,7 +2667,9 @@
         "/images/wedding-embroidery.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3602",
+      "category": "custom-tailoring/indo-western-3pc"
     },
     {
       "id": "3603",
@@ -2227,7 +2681,9 @@
         "/images/Arkive17june-1559 copy.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3603",
+      "category": "custom-tailoring/indo-western-3pc"
     },
     {
       "id": "3604",
@@ -2239,7 +2695,9 @@
         "/images/sherwani-collections.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3604",
+      "category": "custom-tailoring/indo-western-classic"
     },
     {
       "id": "3605",
@@ -2251,7 +2709,9 @@
         "/images/custom-tailoring/ethnic-fabrics-cover.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3605",
+      "category": "custom-tailoring/indo-western-classic"
     },
     {
       "id": "3701",
@@ -2263,7 +2723,9 @@
         "/images/fabric-wool.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3701",
+      "category": "custom-tailoring/bandhgala"
     },
     {
       "id": "3702",
@@ -2275,7 +2737,9 @@
         "/images/executive-charcoal.png"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3702",
+      "category": "custom-tailoring/bandhgala"
     },
     {
       "id": "3703",
@@ -2287,7 +2751,9 @@
         "/images/207 01.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3703",
+      "category": "custom-tailoring/bandhgala"
     },
     {
       "id": "3704",
@@ -2299,7 +2765,9 @@
         "/images/fabric-velvet.jpg"
       ],
       "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z"
+      "updatedAt": "2026-08-31T12:36:06.921Z",
+      "fid": "3704",
+      "category": "custom-tailoring/bandhgala"
     },
     {
       "name": "Sequence",
@@ -2310,7 +2778,10 @@
       ],
       "id": "1012",
       "image": "/uploads/1788183888331-592020301.jpg",
-      "createdAt": "2026-08-31T13:44:51.119Z"
+      "createdAt": "2026-08-31T13:44:51.119Z",
+      "fid": "1012",
+      "category": "custom-tailoring/tuxedo",
+      "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {
       "id": "3705",
@@ -2322,7 +2793,9 @@
         "/images/Arkive17june-1559 copy.jpg"
       ],
       "createdAt": "2026-08-31T13:48:17.093Z",
-      "updatedAt": "2026-08-31T13:48:17.104Z"
+      "updatedAt": "2026-08-31T13:48:17.104Z",
+      "fid": "3705",
+      "category": "custom-tailoring/bandhgala"
     }
   ]
 }

@@ -61,7 +61,7 @@ export const OCCASIONS_LIST: OccasionOption[] = [
   {
     id: 'Daily Wear',
     title: 'Daily Wear',
-    subtitle: 'Effortless Luxury Bespoke Staples',
+    subtitle: 'Effortless Luxury Tailored Staples',
     image: '/images/fitting-classic.jpg',
     recommendedGarments: ['Custom Shirt', 'Custom Trouser', 'Blazer'],
   },

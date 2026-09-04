@@ -13,7 +13,7 @@
       "hubImage": "/images/designer-suit-collections.jpg",
       "desc": "Impeccable modern wedding suits tailored to contemporary silhouettes with traditional craftsmanship.",
       "displayOrder": 1,
-      "productCount": 0
+      "productCount": 11
     },
     {
       "id": "wedding/indo-western",
@@ -28,7 +28,7 @@
       "hubImage": "/uploads/1788159265578-447178530.jpg",
       "desc": "Asymmetrical cuts, bandhgala jackets, and layered achkans in rich silk and fine velvet.",
       "displayOrder": 2,
-      "productCount": 0
+      "productCount": 24
     },
     {
       "id": "wedding/sherwani",
@@ -43,7 +43,7 @@
       "hubImage": "/images/sherwani-collections.jpg",
       "desc": "Heavy silk, rich velvet, and intricate hand-embroidery tailored for royal grooms.",
       "displayOrder": 3,
-      "productCount": 0
+      "productCount": 24
     },
     {
       "id": "wedding/pattu-dhoti",
@@ -58,7 +58,7 @@
       "hubImage": "/images/pattu-dhoti-2.png",
       "desc": "Pure South Indian ceremonial pattu silk dhoti, angavastram, and matching tailored kurtas.",
       "displayOrder": 4,
-      "productCount": 0
+      "productCount": 3
     },
     {
       "id": "wedding/jodhpuri-suits",
@@ -73,7 +73,7 @@
       "hubImage": "/images/jodhpuri-suits-cover.jpg",
       "desc": "Royal closed-neck bandhgala jackets crafted in opulent velvet and structured fabrics.",
       "displayOrder": 5,
-      "productCount": 0
+      "productCount": 24
     },
     {
       "id": "formals/business-suits",
@@ -88,7 +88,7 @@
       "hubImage": "/uploads/1788182582908-715770548.jpg",
       "desc": "Hand-crafted two-piece and three-piece business suits in super 120s to 180s wool.",
       "displayOrder": 6,
-      "productCount": 0
+      "productCount": 25
     },
     {
       "id": "formals/blazers",
@@ -103,7 +103,7 @@
       "hubImage": "/uploads/1788182636189-710682635.jpg",
       "desc": "Structured sports jackets and formal blazers in textured linen, hopsack, and cashmere wool.",
       "displayOrder": 7,
-      "productCount": 0
+      "productCount": 24
     },
     {
       "id": "formals/shirts",
@@ -118,20 +118,20 @@
       "hubImage": "/uploads/1788182822777-867386438.jpg",
       "desc": "Custom collar, cuff, and monogrammed dress shirts tailored in 100% long-staple cotton.",
       "displayOrder": 8,
-      "productCount": 0
+      "productCount": 24
     },
     {
       "id": "custom-tailoring",
       "slug": "custom-tailoring",
       "section": "custom",
-      "sectionLabel": "Bespoke Atelier",
+      "sectionLabel": "Fine Tailoring Atelier",
       "title": "Custom Tailoring ",
       "subtitle": "Choose what inspires you. We tailor the rest since 1940.",
       "badge": "Flagship Hub",
       "href": "/custom-tailoring",
       "coverImage": "/uploads/1788184615108-743009711.jpg",
       "hubImage": "/uploads/1788184615108-743009711.jpg",
-      "desc": "Vizag's definitive custom tailoring atelier. Master craftsmanship and personalized bespoke journeys.",
+      "desc": "Vizag's definitive custom tailoring atelier. Master craftsmanship and personalized fine tailoring journeys.",
       "displayOrder": 9,
       "productCount": 0
     },
@@ -146,7 +146,7 @@
       "href": "/custom-tailoring",
       "coverImage": "/uploads/1788176684790-87162329.jpg",
       "hubImage": "/uploads/1788176684790-87162329.jpg",
-      "desc": "Bespoke executive and black-tie suiting handcrafted to your anatomical profile.",
+      "desc": "Custom tailored executive and black-tie suiting handcrafted to your anatomical profile.",
       "displayOrder": 10,
       "productCount": 0
     },
@@ -161,9 +161,9 @@
       "href": "/custom-tailoring",
       "coverImage": "/images/sherwani-collections.jpg",
       "hubImage": "/images/sherwani-collections.jpg",
-      "desc": "Authentic ceremonial wedding sherwanis with custom canvas and bespoke embroidery.",
+      "desc": "Authentic ceremonial wedding sherwanis with custom canvas and fine hand embroidery.",
       "displayOrder": 11,
-      "productCount": 0
+      "productCount": 5
     },
     {
       "id": "custom-tailoring/indo-western",
@@ -193,7 +193,7 @@
       "hubImage": "/images/jodhpuri-suits-cover.jpg",
       "desc": "Royal Mandarin collar bandhgala jackets and coordinated tailored trousers.",
       "displayOrder": 13,
-      "productCount": 0
+      "productCount": 5
     },
     {
       "id": "custom-tailoring/tuxedo",
@@ -208,7 +208,7 @@
       "hubImage": "/uploads/1788176856567-33842521.jpg",
       "desc": "Designed for black-tie galas, receptions and evening occasions with satin silk lapels.",
       "displayOrder": 14,
-      "productCount": 0
+      "productCount": 5
     },
     {
       "id": "custom-tailoring/suit",
@@ -223,7 +223,7 @@
       "hubImage": "/uploads/1788176975244-552071142.jpg",
       "desc": "Clean, versatile and timeless single-breasted 2-piece tailored suit.",
       "displayOrder": 15,
-      "productCount": 0
+      "productCount": 6
     },
     {
       "id": "custom-tailoring/three-piece",
@@ -238,7 +238,7 @@
       "hubImage": "/uploads/1788176837513-676709200.jpg",
       "desc": "Complete formal silhouette with jacket, tailored waistcoat and trousers.",
       "displayOrder": 16,
-      "productCount": 0
+      "productCount": 6
     },
     {
       "id": "custom-tailoring/double-breasted",
@@ -253,7 +253,7 @@
       "hubImage": "/uploads/1788176902308-410039657.jpg",
       "desc": "Structured, masculine and distinctive crossover jacket with peak lapels.",
       "displayOrder": 17,
-      "productCount": 0
+      "productCount": 6
     },
     {
       "id": "custom-tailoring/indo-western-3pc",
@@ -268,7 +268,7 @@
       "hubImage": "/uploads/1788182521382-791110367.jpg",
       "desc": "Layered open-front achkan jacket over tailored kurta and churidar.",
       "displayOrder": 18,
-      "productCount": 0
+      "productCount": 3
     },
     {
       "id": "custom-tailoring/indo-western-classic",
@@ -283,13 +283,13 @@
       "hubImage": "/uploads/1788182702947-773809645.jpg",
       "desc": "Asymmetrical button stance, mandarin collar, and contemporary cutaway.",
       "displayOrder": 19,
-      "productCount": 0
+      "productCount": 2
     },
     {
       "id": "custom-tailoring/custom-shirts",
       "slug": "custom-shirts",
       "section": "custom",
-      "sectionLabel": "Bespoke Garment",
+      "sectionLabel": "Custom Garment",
       "title": "Shirts",
       "subtitle": "200s Egyptian Giza Cotton & Single-Needle Precision.",
       "badge": "Tailoring Wardrobe",
@@ -304,7 +304,7 @@
       "id": "custom-tailoring/custom-trousers",
       "slug": "custom-trousers",
       "section": "custom",
-      "sectionLabel": "Bespoke Garment",
+      "sectionLabel": "Custom Garment",
       "title": "Trousers",
       "subtitle": "Side Adjusters, Pleats & Hand-Cut Extended Waistbands.",
       "badge": "Tailoring Wardrobe",
@@ -319,7 +319,7 @@
       "id": "custom-tailoring/custom-blazers",
       "slug": "custom-blazers",
       "section": "custom",
-      "sectionLabel": "Bespoke Garment",
+      "sectionLabel": "Custom Garment",
       "title": "Blazers",
       "subtitle": "Unstructured Smart Tailoring & Lightweight Worsted Tweeds.",
       "badge": "Tailoring Wardrobe",

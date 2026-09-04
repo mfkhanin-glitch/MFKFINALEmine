@@ -81,7 +81,7 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
           What are you looking for?
         </h1>
         <p className="text-xs sm:text-sm text-white/60 font-light">
-          Select a garment category to begin your bespoke tailoring journey.
+          Select a garment category to begin your custom tailoring journey.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
           >
             <Image
               src={getCategoryCover(choice.id, choice.image)}
-              alt={`Bespoke ${getCategoryTitle(choice.id, choice.title)} - MF Khan Visakhapatnam`}
+              alt={`Custom ${getCategoryTitle(choice.id, choice.title)} - MF Khan Visakhapatnam`}
               fill
               unoptimized
               priority
@@ -157,7 +157,7 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
             <div className="space-y-1">
               <span className="text-[10px] uppercase font-mono tracking-widest text-accent">Flagship Atelier</span>
               <h3 className="text-xl sm:text-2xl font-serif text-white">Visit MF.Khan International</h3>
-              <p className="text-xs text-white/60">9,000 sq. ft. Luxury Menswear & Bespoke Tailoring Showroom</p>
+              <p className="text-xs text-white/60">9,000 sq. ft. Luxury Menswear & Custom Tailoring Showroom</p>
             </div>
 
             <div className="space-y-3 text-xs text-white/80 border-t border-white/10 pt-4">

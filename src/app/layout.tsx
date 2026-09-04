@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: 'MF.Khan International | Wedding Suits & Sherwanis, Vizag',
     template: '%s'
   },
-  description: 'MF.Khan International — Vizag\'s most trusted destination for luxury wedding suits, designer sherwanis, and bespoke tailoring since 1940. Founded by Mohammed Faizulla Khan. Visit our 9,000 sq ft flagship at Rednam Gardens, Visakhapatnam.',
+  description: 'MF.Khan International — Vizag\'s most trusted destination for luxury wedding suits, designer sherwanis, and fine tailoring since 1940. Founded by Mohammed Faizulla Khan. Visit our 9,000 sq ft flagship at Rednam Gardens, Visakhapatnam.',
   keywords: [
     'mf khan', 'mf.khan', 'mf khan international', 'mf.khan international', 'mfkhan international',
     'mf khan vizag', 'mf.khan vizag', 'mf khan visakhapatnam', 'mf.khan visakhapatnam',
@@ -22,9 +22,8 @@ export const metadata: Metadata = {
     'wedding suits vizag', 'wedding suits in vizag', 'best wedding suits visakhapatnam',
     'sherwani vizag', 'sherwani visakhapatnam', 'designer sherwani vizag',
     'indo western vizag', 'indo western visakhapatnam',
-    'embroidery suits vizag', 'hand embroidery suits vizag',
-    'designer suits vizag', 'designer suits visakhapatnam',
-    'bespoke tailoring vizag', 'largest tailoring store visakhapatnam',
+    'embroidery suits vizag', 'hand embroidery suits vizag', 'designer suits vizag', 'designer suits visakhapatnam',
+    'custom tailoring vizag', 'fine tailoring vizag', 'bespoke tailoring vizag', 'largest tailoring store visakhapatnam',
     'men\'s wedding wear vizag', 'custom sherwani vizag', 'tuxedo vizag',
     'luxury fabrics vizag', 'raymond tailoring vizag', 'siyaram tailoring vizag',
     'manyavar vizag', 'manyavar alternative vizag', 'ethnic wear vizag', 'ethnic wear visakhapatnam',
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'MF.Khan International | Luxury Menswear & Wedding Tailoring Since 1940',
-    description: 'MF.Khan International — Vizag\'s largest menswear destination since 1940. Bespoke wedding suits, designer sherwanis, and tuxedos at Rednam Gardens, Visakhapatnam.',
+    description: 'MF.Khan International — Vizag\'s largest menswear destination since 1940. Custom tailored wedding suits, designer sherwanis, and tuxedos at Rednam Gardens, Visakhapatnam.',
     url: 'https://www.mfkhaninternational.com',
     siteName: 'MF.Khan Vizag',
     images: [
@@ -58,16 +57,27 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MF.Khan International | Quality Conscious Since 1940',
-    description: 'MF.Khan International — the definitive luxury menswear destination in Visakhapatnam with 85 years of sartorial heritage.',
+    title: 'MF.Khan International | Luxury Menswear & Wedding Tailoring Vizag',
+    description: 'Vizag\'s largest menswear destination since 1940. Custom tailored wedding suits, designer sherwanis, and tuxedos at Rednam Gardens, Visakhapatnam.',
     images: ['/og-image.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   appleWebApp: {
     title: 'MF.Khan Vizag',
     statusBarStyle: 'black-translucent',
   },
   verification: {
-    google: 'GF6Xc8Ie3fswK7EiIewhQ5yu-l_WZBlmk--ve0wRBHo',
+    google: 'google-site-verification-code',
   },
 };
 
@@ -82,9 +92,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark scroll-smooth">
       <head>
-        <meta name="google-site-verification" content="GF6Xc8Ie3fswK7EiIewhQ5yu-l_WZBlmk--ve0wRBHo" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500&display=swap" rel="stylesheet" />
@@ -94,33 +103,25 @@ export default function RootLayout({
             __html: JSON.stringify([
               {
                 "@context": "https://schema.org",
-                "@type": "WebSite",
-                "name": "MF Khan International",
-                "alternateName": ["MF Khan", "MF.Khan", "MF Khan Vizag", "MF Khan International", "MF.Khan International", "M.F. Khan", "MFKhan", "MFKhan International"],
-                "url": "https://www.mfkhaninternational.com/",
-                "potentialAction": {
-                  "@type": "SearchAction",
-                  "target": {
-                    "@type": "EntryPoint",
-                    "urlTemplate": "https://www.mfkhaninternational.com/collections?q={search_term_string}"
-                  },
-                  "query-input": "required name=search_term_string"
-                }
-              },
-              {
-                "@context": "https://schema.org",
                 "@type": "ClothingStore",
+                "@id": "https://www.mfkhaninternational.com/#store",
                 "name": "MF Khan International",
-                "alternateName": ["MF Khan", "MF.Khan", "MF.Khan International", "MF Khan Vizag", "MFKhan International"],
-                "image": [
-                  "https://www.mfkhaninternational.com/og-image.jpg",
-                  "https://www.mfkhaninternational.com/og-home.jpg"
+                "alternateName": [
+                  "MF.Khan",
+                  "MF Khan",
+                  "MFKhan",
+                  "M.F. Khan",
+                  "MF Khan Vizag",
+                  "MF.Khan International Visakhapatnam",
+                  "MF Khan Tailors"
                 ],
+                "image": "https://www.mfkhaninternational.com/og-image.jpg",
+                "logo": "https://www.mfkhaninternational.com/finalfav.png",
                 "url": "https://www.mfkhaninternational.com",
-                "telephone": "+919182167662",
+                "telephone": "+918912564244",
                 "address": {
                   "@type": "PostalAddress",
-                  "streetAddress": "10-12-1, Jail Rd, opposite SBI Main Branch, near Pages Book Shop, Rednam Alcazar, Rednam Gardens, Ram Nagar",
+                  "streetAddress": "Old Jail Rd, opp. CMR Shopping Mall, Judge Court Junction, Rednam Gardens, Ram Nagar",
                   "addressLocality": "Visakhapatnam",
                   "addressRegion": "Andhra Pradesh",
                   "postalCode": "530002",
@@ -128,10 +129,9 @@ export default function RootLayout({
                 },
                 "geo": {
                   "@type": "GeoCoordinates",
-                  "latitude": 17.7199676,
-                  "longitude": 83.3066573
+                  "latitude": "17.7167",
+                  "longitude": "83.3000"
                 },
-                "hasMap": "https://maps.app.goo.gl/CvW6fPhqtD71xzRN8",
                 "openingHoursSpecification": {
                   "@type": "OpeningHoursSpecification",
                   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -139,39 +139,19 @@ export default function RootLayout({
                   "closes": "21:30"
                 },
                 "priceRange": "₹₹₹",
-                "description": "MF Khan International is Vizag's largest and most trusted menswear destination — a 9,000 sq ft flagship at Rednam Gardens, Visakhapatnam. Founded by Mohammed Faizulla Khan in 1940, MF Khan International offers bespoke wedding suits, designer sherwanis, Indo-Western wear, tuxedos, and international luxury fabrics.",
+                "description": "MF Khan International is Vizag's largest and most trusted menswear destination — a 9,000 sq ft flagship at Rednam Gardens, Visakhapatnam. Founded by Mohammed Faizulla Khan in 1940, MF Khan International offers custom tailored wedding suits, designer sherwanis, Indo-Western wear, tuxedos, and international luxury fabrics.",
                 "foundingDate": "1940",
                 "founder": {
                   "@type": "Person",
                   "name": "Mohammed Faizulla Khan"
                 },
-                "aggregateRating": {
-                  "@type": "AggregateRating",
-                  "ratingValue": "4.8",
-                  "reviewCount": "997",
-                  "bestRating": "5"
-                },
-                "brand": {
-                  "@type": "Brand",
-                  "name": "MF Khan International"
-                },
-                "sameAs": [
-                  "https://www.instagram.com/mfkhaninternational",
-                  "https://www.facebook.com/saniaMfkhanInternational",
-                  "https://www.linkedin.com/company/mfkhan-international",
-                  "https://in.pinterest.com/mfkhaninternational",
-                  "https://x.com/mfkhan_suits",
-                  "https://www.youtube.com/@Mfkhaninternational",
-                  "https://www.threads.com/@mfkhaninternational",
-                  "https://share.google/s9jqHFoARC3iieIYi",
-                  "https://www.justdial.com/Visakhapatnam/M-F-Khan-Tailors-Near-Police-Mess-Rednam-Gardens/0891P891STD12502"
-                ],
                 "currenciesAccepted": "INR",
                 "paymentAccepted": "Cash, Credit Card, UPI, Net Banking",
                 "knowsAbout": [
                   "Wedding suits Visakhapatnam",
                   "Designer Sherwanis Vizag",
-                  "Bespoke tailoring Vizag",
+                  "Fine tailoring Vizag",
+                  "Custom tailoring Visakhapatnam",
                   "Luxury menswear Visakhapatnam",
                   "Indo-Western wear Vizag",
                   "Tuxedo tailoring Vizag",
@@ -184,7 +164,7 @@ export default function RootLayout({
                   "@type": "OfferCatalog",
                   "name": "Men's Luxury & Wedding Collection",
                   "itemListElement": [
-                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bespoke Wedding Suits & Tuxedos" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Tailored Wedding Suits & Tuxedos" } },
                     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hand-Embroidered Royal Sherwanis" } },
                     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Indo-Western & Fusion Ceremonial Wear" } },
                     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Tailored Business Suits & Blazers" } },

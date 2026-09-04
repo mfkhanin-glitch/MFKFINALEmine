@@ -10,7 +10,7 @@ export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'MF.Khan | Wedding Collection, Vizag',
-  description: 'Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Bespoke groom sherwanis, designer suits, and ceremonial wear since 1940.',
+  description: 'Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Custom tailored groom sherwanis, designer suits, and ceremonial wear since 1940.',
   keywords: [
     'wedding collection vizag', 'groom sherwani visakhapatnam', 'wedding suits shop vizag',
     'reception wear for men vizag', 'indo western wedding wear vizag', 'mf khan wedding suits',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'MF.Khan | Wedding Collection, Vizag',
-    description: 'Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Bespoke groom sherwanis, designer suits, and ceremonial wear since 1940.',
+    description: 'Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Custom tailored groom sherwanis, designer suits, and ceremonial wear since 1940.',
     url: 'https://www.mfkhaninternational.com/wedding',
     siteName: 'MF.Khan International',
     images: ['/images/sherwani-collections.jpg'],
@@ -47,7 +47,7 @@ export default async function WeddingPage() {
             Discover your <span className="text-accent">Dream Wedding</span> Collection
           </h1>
           <p className="text-sm sm:text-base md:text-lg font-serif italic text-accent/90 tracking-wide max-w-2xl mx-auto font-light">
-            Curated Ceremonial Attire & Royal Bespoke Tailoring for the Modern Groom
+            Curated Ceremonial Attire & Royal Custom Tailoring for the Modern Groom
           </p>
           <p className="sr-only">
             Since 1940, MF.Khan has dressed three generations of Visakhapatnam grooms. Today, MF.Khan International houses the city&apos;s most extensive ceremonial wardrobe in our 9,000 square foot flagship — from ready-to-wear to fine custom tailoring in international fabrics. Select from our curated collections below, or commission a garment built to your exact specifications in our atelier.

@@ -56,11 +56,11 @@ export default function PrivacyPolicyPage() {
               <span className="text-xs font-mono text-accent">01.</span> Information We Collect
             </h2>
             <p className="text-white/70">
-              We collect information that allows us to provide you with bespoke tailoring, appointment scheduling, and personalized style consultations:
+              We collect information that allows us to provide you with custom tailoring, appointment scheduling, and personalized style consultations:
             </p>
             <ul className="list-disc list-inside space-y-2 text-white/70 pl-2">
               <li><strong className="text-white">Personal Contact Details:</strong> Name, phone number, email address, and delivery location provided during inquiries or store visits.</li>
-              <li><strong className="text-white">Bespoke Fit & Measurements:</strong> Tailoring measurements, style preferences, posture records, and garment customization specifications.</li>
+              <li><strong className="text-white">Custom Fit & Measurements:</strong> Tailoring measurements, style preferences, posture records, and garment customization specifications.</li>
               <li><strong className="text-white">Consultation Communications:</strong> Details shared via our online inquiry forms, direct calls, or WhatsApp consultations.</li>
               <li><strong className="text-white">Website Analytics:</strong> Anonymous technical data including IP address, browser type, device details, and pages viewed to optimize user experience.</li>
             </ul>
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
               Your data is strictly used to serve your sartorial requirements. Specifically, we use your information to:
             </p>
             <ul className="list-disc list-inside space-y-2 text-white/70 pl-2">
-              <li>Process and craft bespoke suits, sherwanis, and custom tailoring orders.</li>
+              <li>Process and craft custom tailored suits, sherwanis, and custom tailoring orders.</li>
               <li>Schedule, confirm, and update showroom trials, fittings, and appointments.</li>
               <li>Communicate order statuses, fabric availability, and delivery timelines.</li>
               <li>Provide tailored garment recommendations based on your historical preferences.</li>

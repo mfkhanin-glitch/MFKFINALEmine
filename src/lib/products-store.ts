@@ -105,7 +105,7 @@ export function normalizeProduct(p: any): ProductItem {
     ...p,
     id: String(p.id || '').trim(),
     fid: p.fid ? String(p.fid).trim() : String(p.id || '').trim(),
-    name: p.name || 'Luxury Bespoke Piece',
+    name: p.name || 'Luxury Custom Piece',
     categoryId: p.categoryId || p.category || 'wedding/designer-suits',
     category: p.categoryId || p.category || 'wedding/designer-suits',
     desc: p.desc || '',
