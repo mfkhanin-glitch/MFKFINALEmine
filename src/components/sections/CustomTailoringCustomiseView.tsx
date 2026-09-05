@@ -116,6 +116,22 @@ export function CustomTailoringCustomiseView() {
           }
         }
 
+        // Button Styles (Sherwani)
+        if (activeSil.availableOptions.buttonStyles && activeSil.availableOptions.buttonStyles.length > 0) {
+          if (next.frontClosure !== 'Front Open') {
+            const isValid = activeSil.availableOptions.buttonStyles.some(bs => bs.name === next.buttonStyle || bs.id === next.buttonStyle);
+            if (!isValid) {
+              next.buttonStyle = activeSil.availableOptions.buttonStyles[0].name;
+              changed = true;
+            }
+          } else {
+            if (next.buttonStyle) {
+              delete next.buttonStyle;
+              changed = true;
+            }
+          }
+        }
+
         // Lengths (Sherwani & Indo-Western)
         if (activeSil.availableOptions.lengths && activeSil.availableOptions.lengths.length > 0) {
           const isValid = activeSil.availableOptions.lengths.some(l => l.name === next.length || l.id === next.length);
@@ -350,7 +366,7 @@ export function CustomTailoringCustomiseView() {
               <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
                   <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
-                    Front Placket &amp; Fastening
+                    Front / Closure
                   </h3>
                 </div>
                 <div className={`grid ${activeSil.availableOptions.frontClosures.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 sm:gap-4 mt-2`}>
@@ -362,12 +378,41 @@ export function CustomTailoringCustomiseView() {
                       desc={opt.desc}
                       category="closure"
                       isSelected={customDetails.frontClosure === opt.name}
-                      onSelect={() => setCustomDetails(prev => ({ ...prev, frontClosure: opt.name }))}
+                      onSelect={() => setCustomDetails(prev => ({
+                        ...prev,
+                        frontClosure: opt.name,
+                        buttonStyle: opt.name === 'Front Open' ? undefined : (prev.buttonStyle || 'Matching Fabric')
+                      }))}
                     />
                   ))}
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* ── CONDITIONAL: BUTTON STYLE (Sherwani with Concealed or Visible Buttons) ── */}
+        {activeSil.availableOptions.buttonStyles && (customDetails.frontClosure === 'Concealed Buttons' || customDetails.frontClosure === 'Visible Buttons') && (
+          <div className="relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl transition-all duration-300">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+              <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                Button Style
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:gap-5 mt-2">
+              {activeSil.availableOptions.buttonStyles.map((opt) => (
+                <TailoringOptionCard
+                  key={opt.id}
+                  id={opt.id}
+                  name={opt.name}
+                  desc={opt.desc}
+                  category="button"
+                  isSelected={customDetails.buttonStyle === opt.name}
+                  onSelect={() => setCustomDetails(prev => ({ ...prev, buttonStyle: opt.name }))}
+                />
+              ))}
+            </div>
           </div>
         )}
 

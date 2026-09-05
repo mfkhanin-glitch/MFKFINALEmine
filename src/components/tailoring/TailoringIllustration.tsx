@@ -171,6 +171,7 @@ const GOLD_MUTED = 'rgba(212, 175, 55, 0.45)';
 
 export function TailoringIllustration({
   type,
+  category,
   className = 'w-full h-full',
   isHighlighted = false,
 }: TailoringIllustrationProps) {
@@ -200,61 +201,266 @@ export function TailoringIllustration({
 
   // 2. Specialized Vector Technical Schematics for Sherwani & Ethnic Specifications
 
-  // A. Front Placket: Traditional Exposed Buttons
-  if (normType.includes('buttoned') || normType.includes('exposed button')) {
-    return (
-      <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="200" height="200" fill="#050505" rx="12" />
-        <rect x="2" y="2" width="196" height="196" stroke={GOLD_LINE} strokeWidth="1.5" strokeOpacity="0.4" fill="none" rx="10" />
-        {/* Stand Collar */}
-        <path d="M 72 42 C 72 26, 84 22, 100 22 C 116 22, 128 26, 128 42 Z" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2" fill="#0d0d0d" />
-        {/* Shoulder Lines */}
-        <path d="M 72 42 L 20 62 L 24 190 M 128 42 L 180 62 L 176 190" stroke={GOLD_MUTED} strokeWidth="1.3" />
-        {/* Chest Darts */}
-        <path d="M 58 75 L 64 165 M 142 75 L 136 165" stroke={GOLD_MUTED} strokeWidth="1" strokeDasharray="2 2" />
-        {/* Welt Breast Pocket with Gold Pocket Square */}
-        <rect x="42" y="78" width="28" height="6" stroke={GOLD_LINE} strokeWidth="1.2" fill="#0c0c0c" />
-        <path d="M 46 78 L 56 68 L 66 78 Z" stroke={GOLD_HIGHLIGHT} strokeWidth="1.2" fill="#15120a" />
-        {/* Center Placket Frame */}
-        <rect x="94" y="42" width="12" height="154" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.5" fill="#0a0a0a" />
-        {/* 7 Royal Crest Buttons */}
-        {[52, 70, 88, 106, 124, 142, 160].map((cy, idx) => (
-          <g key={idx}>
-            <circle cx="100" cy={cy} r="4.5" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.5" fill="#141108" />
-            <circle cx="100" cy={cy} r="2" fill={GOLD_HIGHLIGHT} />
-          </g>
-        ))}
-      </svg>
-    );
-  }
-
-  // B. Front Placket: Concealed Fly Placket with Jeweled Hook
+  // A. Front / Closure: Concealed Buttons (Clean, seamless front with hidden placket - 0 visible buttons)
   if (normType.includes('concealed') || normType.includes('hidden')) {
     return (
       <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="200" height="200" fill="#050505" rx="12" />
         <rect x="2" y="2" width="196" height="196" stroke={GOLD_LINE} strokeWidth="1.5" strokeOpacity="0.4" fill="none" rx="10" />
-        {/* Stand Collar */}
-        <path d="M 72 42 C 72 26, 84 22, 100 22 C 116 22, 128 26, 128 42 Z" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2" fill="#0d0d0d" />
-        {/* Shoulders */}
-        <path d="M 72 42 L 20 62 L 24 190 M 128 42 L 180 62 L 176 190" stroke={GOLD_MUTED} strokeWidth="1.3" />
-        {/* Ultra-Clean Center Seam (Invisible Fly) */}
-        <line x1="100" y1="42" x2="100" y2="196" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.8" />
-        <line x1="97" y1="42" x2="97" y2="196" stroke={GOLD_MUTED} strokeWidth="0.8" strokeDasharray="3 3" />
-        {/* Single Jeweled Royal Neck Brooch / Fastener */}
-        <g transform="translate(100, 52)">
-          <polygon points="0,-7 6,-3 7,4 2,8 -6,6 -8,-1" stroke={GOLD_HIGHLIGHT} strokeWidth="1.5" fill="#1c180e" />
-          <circle cx="0" cy="0" r="3" fill={GOLD_HIGHLIGHT} />
-          <circle cx="0" cy="11" r="1.5" fill={GOLD_HIGHLIGHT} />
-        </g>
-        {/* Chest Welt Pocket */}
-        <rect x="42" y="80" width="28" height="5" stroke={GOLD_LINE} strokeWidth="1.2" fill="#0c0c0c" />
-        <text x="100" y="180" fill={GOLD_MUTED} fontSize="8" fontFamily="serif" textAnchor="middle" letterSpacing="1.5">SEAMLESS CONCEALED</text>
+        {/* Structured Stand Mandarin Collar */}
+        <path d="M 72 38 C 72 24, 84 20, 100 20 C 116 20, 128 24, 128 38 Z" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2" fill="#0d0d0d" />
+        <path d="M 78 38 C 78 28, 88 24, 100 24 C 112 24, 122 28, 122 38" stroke={GOLD_MUTED} strokeWidth="1" />
+        {/* Tailored Shoulders & Elongated Body */}
+        <path d="M 72 38 L 22 58 L 26 192 M 128 38 L 178 58 L 174 192" stroke={GOLD_MUTED} strokeWidth="1.3" />
+        {/* Subtle Chest Seam Lines */}
+        <path d="M 72 38 L 44 64 L 46 192 M 128 38 L 156 64 L 154 192" stroke={GOLD_MUTED} strokeWidth="0.8" opacity="0.4" />
+        {/* Pure Uninterrupted Concealed Center Placket - Zero Visible Buttons */}
+        <line x1="100" y1="38" x2="100" y2="194" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2" />
+        {/* Hidden Under-Placket Stitch Guide */}
+        <line x1="96" y1="38" x2="96" y2="194" stroke={GOLD_MUTED} strokeWidth="0.8" strokeDasharray="3 3" />
+        {/* Tailored Breast Pocket */}
+        <rect x="42" y="74" width="28" height="5" stroke={GOLD_LINE} strokeWidth="1.2" fill="#0c0c0c" />
+        <line x1="42" y1="74" x2="70" y2="74" stroke={GOLD_HIGHLIGHT} strokeWidth="1.2" />
+        <text x="100" y="184" fill={GOLD_MUTED} fontSize="8" fontFamily="serif" textAnchor="middle" letterSpacing="1.5">CONCEALED PLACKET</text>
       </svg>
     );
   }
 
-  // C. Front Placket: Angrakha Diagonal Crossover Wrap
+  // B. Front / Closure: Visible Buttons (Traditional straight row of exposed gold buttons)
+  if (normType.includes('visible') || (category === 'closure' && (normType.includes('button') || normType.includes('exposed')))) {
+    return (
+      <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="#050505" rx="12" />
+        <rect x="2" y="2" width="196" height="196" stroke={GOLD_LINE} strokeWidth="1.5" strokeOpacity="0.4" fill="none" rx="10" />
+        {/* Structured Stand Mandarin Collar */}
+        <path d="M 72 38 C 72 24, 84 20, 100 20 C 116 20, 128 24, 128 38 Z" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2" fill="#0d0d0d" />
+        {/* Tailored Shoulders & Torso */}
+        <path d="M 72 38 L 22 58 L 26 192 M 128 38 L 178 58 L 174 192" stroke={GOLD_MUTED} strokeWidth="1.3" />
+        {/* Chest Welt Pocket with Gold Pocket Square */}
+        <rect x="42" y="74" width="28" height="6" stroke={GOLD_LINE} strokeWidth="1.2" fill="#0c0c0c" />
+        <path d="M 46 74 L 56 64 L 66 74 Z" stroke={GOLD_HIGHLIGHT} strokeWidth="1.2" fill="#15120a" />
+        {/* Center Placket Column */}
+        <rect x="94" y="38" width="12" height="156" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.4" fill="#0a0a0a" />
+        {/* Traditional Straight Row of 7 Refined Exposed Gold Buttons */}
+        {[48, 66, 84, 102, 120, 138, 156].map((cy, idx) => (
+          <g key={idx}>
+            <circle cx="100" cy={cy} r="4.5" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.5" fill="#141108" />
+            <circle cx="100" cy={cy} r="2.2" stroke={GOLD_MUTED} strokeWidth="0.8" fill="none" />
+            <circle cx="100" cy={cy} r="1" fill={GOLD_HIGHLIGHT} />
+          </g>
+        ))}
+        <text x="100" y="184" fill={GOLD_MUTED} fontSize="8" fontFamily="serif" textAnchor="middle" letterSpacing="1.5">VISIBLE BUTTONS</text>
+      </svg>
+    );
+  }
+
+  // C. Front / Closure: Front Open (Structured Open-Coat Sherwani Layered with Visible Inner Kurta Underneath)
+  if (normType.includes('open') || normType.includes('front-open') || normType.includes('front open')) {
+    return (
+      <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="#050505" rx="12" />
+        <rect x="2" y="2" width="196" height="196" stroke={GOLD_LINE} strokeWidth="1.5" strokeOpacity="0.4" fill="none" rx="10" />
+
+        {/* ── LAYER 1 (INNER GARMENT): INNER KURTA VISIBLE UNDERNEATH ── */}
+        {/* Inner Kurta Collar: High Closed Mandarin Stand Collar */}
+        <path d="M 86 30 C 86 20, 114 20, 114 30 Z" stroke={GOLD_HIGHLIGHT} strokeWidth="1.8" fill="#14120c" />
+        <path d="M 90 30 C 90 24, 110 24, 110 30" stroke={GOLD_MUTED} strokeWidth="0.8" />
+        {/* Inner Kurta Center Torso Panel behind open coat */}
+        <path d="M 86 30 L 64 90 L 56 194 L 144 194 L 136 90 L 114 30 Z" fill="#0b0a07" />
+        {/* Inner Kurta Center Placket */}
+        <line x1="100" y1="30" x2="100" y2="194" stroke={GOLD_LINE} strokeWidth="1" strokeOpacity="0.75" />
+        {/* Kurta Pintuck Textile Lines running down inner layer */}
+        <line x1="94" y1="34" x2="94" y2="194" stroke={GOLD_MUTED} strokeWidth="0.6" strokeDasharray="3 2" />
+        <line x1="106" y1="34" x2="106" y2="194" stroke={GOLD_MUTED} strokeWidth="0.6" strokeDasharray="3 2" />
+        {/* Delicate button loop knots on inner kurta */}
+        {[42, 56, 70, 84].map((cy, idx) => (
+          <circle key={idx} cx="100" cy={cy} r="1.5" fill={GOLD_HIGHLIGHT} />
+        ))}
+
+        {/* ── LAYER 2 (OUTER GARMENT): STRUCTURED OPEN SHERWANI COAT ── */}
+        {/* Left Open Sherwani Panel */}
+        <path
+          d="M 86 30 L 68 34 L 18 56 L 22 194 L 62 194 L 72 130 L 74 88 L 84 36 Z"
+          stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE}
+          strokeWidth="1.8"
+          fill="#060606"
+        />
+        {/* Left Coat Structured Facing / Royal Border Trim along open edge */}
+        <path
+          d="M 84 36 L 74 88 L 72 130 L 62 194"
+          stroke={GOLD_HIGHLIGHT}
+          strokeWidth="2.2"
+        />
+        <path
+          d="M 81 36 L 71 88 L 69 130 L 59 194"
+          stroke={GOLD_MUTED}
+          strokeWidth="0.8"
+          strokeDasharray="2 2"
+        />
+        {/* Left Chest Welt Pocket on outer coat */}
+        <rect x="36" y="74" width="22" height="4.5" stroke={GOLD_LINE} strokeWidth="1.1" fill="#0d0d0d" />
+
+        {/* Right Open Sherwani Panel */}
+        <path
+          d="M 114 30 L 132 34 L 182 56 L 178 194 L 138 194 L 128 130 L 126 88 L 116 36 Z"
+          stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE}
+          strokeWidth="1.8"
+          fill="#060606"
+        />
+        {/* Right Coat Structured Facing / Royal Border Trim along open edge */}
+        <path
+          d="M 116 36 L 126 88 L 128 130 L 138 194"
+          stroke={GOLD_HIGHLIGHT}
+          strokeWidth="2.2"
+        />
+        <path
+          d="M 119 36 L 129 88 L 131 130 L 141 194"
+          stroke={GOLD_MUTED}
+          strokeWidth="0.8"
+          strokeDasharray="2 2"
+        />
+
+        {/* Collar Lapel Notch Indicator where coat stands open around neck */}
+        <path d="M 68 34 L 84 36 M 132 34 L 116 36" stroke={GOLD_HIGHLIGHT} strokeWidth="1.5" />
+
+        {/* Outer Elongated Hem Break */}
+        <line x1="22" y1="194" x2="62" y2="194" stroke={GOLD_LINE} strokeWidth="1.5" />
+        <line x1="138" y1="194" x2="178" y2="194" stroke={GOLD_LINE} strokeWidth="1.5" />
+
+        {/* Clear Occasionwear Indicator Badge */}
+        <text x="100" y="174" fill={GOLD_HIGHLIGHT} fontSize="7" fontFamily="serif" textAnchor="middle" letterSpacing="1.2">OPEN SHERWANI COAT</text>
+        <text x="100" y="186" fill={GOLD_MUTED} fontSize="6.5" fontFamily="serif" textAnchor="middle" letterSpacing="1">INNER KURTA LAYER</text>
+      </svg>
+    );
+  }
+
+  // D. Button Style: Matching Fabric (Covered button in matching Sherwani fabric weave)
+  if (normType.includes('matching-fabric') || normType.includes('matching fabric') || (category === 'button' && normType.includes('fabric'))) {
+    return (
+      <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="#050505" rx="12" />
+        <rect x="2" y="2" width="196" height="196" stroke={GOLD_LINE} strokeWidth="1.5" strokeOpacity="0.4" fill="none" rx="10" />
+
+        {/* Outer Covered Button Circular Border */}
+        <circle cx="100" cy="92" r="48" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2.2" fill="#0e0d0a" />
+        {/* Soft Beveled Fabric Dome Contour */}
+        <circle cx="100" cy="92" r="42" stroke={GOLD_MUTED} strokeWidth="1" strokeDasharray="3 2" fill="#12100b" />
+
+        {/* Fine Textile Weave Texture (Twill/Brocade Crosshatch) */}
+        <g stroke={GOLD_MUTED} strokeWidth="0.8" opacity="0.6">
+          <line x1="72" y1="92" x2="100" y2="64" />
+          <line x1="68" y1="106" x2="114" y2="60" />
+          <line x1="72" y1="120" x2="128" y2="64" />
+          <line x1="86" y1="124" x2="132" y2="78" />
+          <line x1="100" y1="120" x2="128" y2="92" />
+          <line x1="100" y1="64" x2="128" y2="92" />
+          <line x1="86" y1="60" x2="132" y2="106" />
+          <line x1="72" y1="64" x2="128" y2="120" />
+          <line x1="68" y1="78" x2="114" y2="124" />
+          <line x1="72" y1="92" x2="100" y2="120" />
+        </g>
+
+        {/* Center Fabric Tuft / Covered Dimple */}
+        <circle cx="100" cy="92" r="7" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.5" fill="#1a160e" />
+        <circle cx="100" cy="92" r="2.5" fill={GOLD_HIGHLIGHT} />
+
+        {/* Label */}
+        <text x="100" y="165" fill={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} fontSize="8" fontFamily="serif" textAnchor="middle" letterSpacing="1.3">MATCHING FABRIC</text>
+        <text x="100" y="178" fill={GOLD_MUTED} fontSize="7" fontFamily="serif" textAnchor="middle" letterSpacing="1">HAND-COVERED DOME</text>
+      </svg>
+    );
+  }
+
+  // E. Button Style: Metal (Refined antique metallic buttons for formal Sherwani)
+  if (normType === 'metal' || (category === 'button' && normType.includes('metal'))) {
+    return (
+      <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="#050505" rx="12" />
+        <rect x="2" y="2" width="196" height="196" stroke={GOLD_LINE} strokeWidth="1.5" strokeOpacity="0.4" fill="none" rx="10" />
+
+        {/* Outer Beaded / Milled Coin Rim */}
+        <circle cx="100" cy="92" r="48" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2" fill="#0c0a06" />
+        {/* Concentric Metallic Grooves */}
+        <circle cx="100" cy="92" r="43" stroke={GOLD_LINE} strokeWidth="1.2" />
+        <circle cx="100" cy="92" r="37" stroke={GOLD_MUTED} strokeWidth="0.8" fill="#16130b" />
+
+        {/* Regal Sunburst / Radial Crest Engraving */}
+        {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+          <line
+            key={deg}
+            x1="100"
+            y1="92"
+            x2={100 + 35 * Math.cos((deg * Math.PI) / 180)}
+            y2={92 + 35 * Math.sin((deg * Math.PI) / 180)}
+            stroke={GOLD_MUTED}
+            strokeWidth="0.8"
+            opacity="0.5"
+          />
+        ))}
+
+        {/* Center Imperial Crest / Shield Medallion */}
+        <circle cx="100" cy="92" r="18" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.5" fill="#1f1a0e" />
+        {/* Crown Motif */}
+        <path d="M 91 96 L 94 86 L 100 90 L 106 86 L 109 96 Z" stroke={GOLD_HIGHLIGHT} strokeWidth="1.2" fill={GOLD_HIGHLIGHT} fillOpacity="0.3" />
+        <circle cx="100" cy="92" r="2" fill={GOLD_HIGHLIGHT} />
+
+        {/* Polished Metallic Specular Arcs */}
+        <path d="M 64 68 A 45 45 0 0 1 100 47" stroke={GOLD_HIGHLIGHT} strokeWidth="1.8" strokeLinecap="round" />
+
+        {/* Label */}
+        <text x="100" y="165" fill={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} fontSize="8" fontFamily="serif" textAnchor="middle" letterSpacing="1.3">REFINED METAL</text>
+        <text x="100" y="178" fill={GOLD_MUTED} fontSize="7" fontFamily="serif" textAnchor="middle" letterSpacing="1">ROYAL CREST ENGRAVED</text>
+      </svg>
+    );
+  }
+
+  // F. Button Style: Embroidered (Decorative handcrafted Indian occasionwear button)
+  if (normType.includes('embroidered') || (category === 'button' && normType.includes('zardozi'))) {
+    return (
+      <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="#050505" rx="12" />
+        <rect x="2" y="2" width="196" height="196" stroke={GOLD_LINE} strokeWidth="1.5" strokeOpacity="0.4" fill="none" rx="10" />
+
+        {/* Base Dome */}
+        <circle cx="100" cy="92" r="48" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="2" fill="#0d0c08" />
+
+        {/* Scalloped Zardozi Outer Rim (12 Petal Loops) */}
+        {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
+          const cx = 100 + 44 * Math.cos((deg * Math.PI) / 180);
+          const cy = 92 + 44 * Math.sin((deg * Math.PI) / 180);
+          return (
+            <circle key={deg} cx={cx} cy={cy} r="3.5" stroke={GOLD_HIGHLIGHT} strokeWidth="0.9" fill="#18140c" />
+          );
+        })}
+
+        {/* Handcrafted Bullion Petal Radiations (8 Floral Leaves) */}
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+          const rad = (deg * Math.PI) / 180;
+          const x1 = 100 + 16 * Math.cos(rad);
+          const y1 = 92 + 16 * Math.sin(rad);
+          const x2 = 100 + 38 * Math.cos(rad);
+          const y2 = 92 + 38 * Math.sin(rad);
+          return (
+            <g key={deg}>
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.5" />
+              <circle cx={x2} cy={y2} r="2" fill={GOLD_HIGHLIGHT} />
+            </g>
+          );
+        })}
+
+        {/* Center Faceted Royal Potli Jewel Core */}
+        <circle cx="100" cy="92" r="14" stroke={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} strokeWidth="1.8" fill="#1e190e" />
+        <circle cx="100" cy="92" r="8" stroke={GOLD_MUTED} strokeWidth="1" strokeDasharray="2 1" />
+        <circle cx="100" cy="92" r="3.5" fill={GOLD_HIGHLIGHT} />
+
+        {/* Label */}
+        <text x="100" y="165" fill={isHighlighted ? GOLD_HIGHLIGHT : GOLD_LINE} fontSize="8" fontFamily="serif" textAnchor="middle" letterSpacing="1.3">HAND-EMBROIDERED</text>
+        <text x="100" y="178" fill={GOLD_MUTED} fontSize="7" fontFamily="serif" textAnchor="middle" letterSpacing="1">ZARDOZI THREADWORK</text>
+      </svg>
+    );
+  }
+
+  // G. Front Placket: Angrakha Diagonal Crossover Wrap (Indo-Western)
   if (normType.includes('asymmetric') || normType.includes('angrakha') || normType.includes('wrap') || normType.includes('diagonal')) {
     return (
       <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">

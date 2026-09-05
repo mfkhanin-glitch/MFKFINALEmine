@@ -15,6 +15,7 @@ export interface CustomDetails {
   trouser?: string;
   collar?: string;
   frontClosure?: string;
+  buttonStyle?: string;
   length?: string;
   slit?: string;
   embellishment?: string;

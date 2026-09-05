@@ -36,6 +36,7 @@ export interface FunnelSilhouette {
     trousers?: { id: string; name: string; desc: string }[];
     collars?: { id: string; name: string; desc: string }[];
     frontClosures?: { id: string; name: string; desc: string }[];
+    buttonStyles?: { id: string; name: string; desc: string }[];
     lengths?: { id: string; name: string; desc: string }[];
     embellishments?: { id: string; name: string; desc: string }[];
     buttons?: { id: string; name: string; desc: string }[];
@@ -660,9 +661,14 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'royal-high', name: 'Imperial High Stand Collar', desc: '1.75" majestic bandhgala neck commanding imperial presence.' },
       ],
       frontClosures: [
-        { id: 'placket-buttoned', name: 'Exposed Button Placket', desc: 'Traditional center front featuring 7 antique royal crest buttons.' },
-        { id: 'placket-concealed', name: 'Concealed Fly Placket', desc: 'Ultra-clean seamless front with single jeweled neck broach.' },
-        { id: 'placket-asymmetric', name: 'Angrakha Crossover Placket', desc: 'Mughal diagonal overlapping chest wrap with ceremonial side fastening.' },
+        { id: 'concealed-buttons', name: 'Concealed Buttons', desc: 'Clean, seamless front placket with hidden buttons.' },
+        { id: 'visible-buttons', name: 'Visible Buttons', desc: 'Traditional straight row of refined exposed buttons.' },
+        { id: 'front-open', name: 'Front Open', desc: 'Structured open-coat silhouette revealing a layered inner kurta.' },
+      ],
+      buttonStyles: [
+        { id: 'matching-fabric', name: 'Matching Fabric', desc: 'Covered buttons finished in identical sherwani fabric.' },
+        { id: 'metal', name: 'Metal', desc: 'Refined metallic buttons suitable for formal occasions.' },
+        { id: 'embroidered', name: 'Embroidered', desc: 'Handcrafted ceremonial thread-embroidery buttons.' },
       ],
       lengths: [
         { id: 'length-below-knee', name: 'Classic Below-Knee Cut', desc: 'Traditional royal proportion falling 2" below knee for elongated stature.' },
