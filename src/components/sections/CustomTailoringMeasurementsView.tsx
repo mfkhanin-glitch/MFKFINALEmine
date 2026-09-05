@@ -130,88 +130,88 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
       </div>
 
       {/* Mode Switcher Cards: Digital Measurements (1st Preference) & Atelier Fitting (2nd Preference) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
         
         {/* Option 1: Digital Measurement Input (Online) - 1st Preference */}
         <div
           onClick={() => setMeasurementMode('online')}
-          className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+          className={`p-3 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
             measurementMode === 'online'
               ? 'border-accent bg-accent/[0.08] ring-1 ring-accent'
               : 'border-white/10 hover:border-white/30 bg-white/[0.02]'
           }`}
         >
-          <div className="space-y-3">
+          <div className="space-y-2 sm:space-y-3">
             <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
-                <Smartphone className="w-5 h-5" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
+                <Smartphone className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-[9px] uppercase font-mono tracking-wider text-accent/80 bg-accent/10 border border-accent/20 px-2 py-0.5 rounded">
-                  1st Preference
+              <div className="flex items-center gap-1">
+                <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-wider text-accent/80 bg-accent/10 border border-accent/20 px-1.5 py-0.5 rounded">
+                  1st Pref
                 </span>
                 {measurementMode === 'online' && (
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
+                  <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2 py-0.5 rounded-full">
                     Selected
                   </span>
                 )}
               </div>
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-serif text-white font-medium">
-                Digital Measurement Input (Online)
+              <h3 className="text-xs sm:text-lg font-serif text-white font-medium leading-snug">
+                Digital Input (Online)
               </h3>
             </div>
           </div>
 
-          <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
-            <span>Tailored & Shipped to Doorstep</span>
-            <Check className="w-3.5 h-3.5" />
+          <div className="pt-2 sm:pt-4 text-[10px] sm:text-[11px] text-accent font-medium flex items-center gap-1">
+            <span className="truncate">Shipped to Doorstep</span>
+            <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
           </div>
         </div>
 
         {/* Option 2: In-Store Atelier Fitting (Offline) - 2nd Preference */}
         <div
           onClick={() => setMeasurementMode('offline')}
-          className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+          className={`p-3 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
             measurementMode === 'offline'
               ? 'border-accent bg-accent/[0.08] ring-1 ring-accent'
               : 'border-white/10 hover:border-white/30 bg-white/[0.02]'
           }`}
         >
-          <div className="space-y-3">
+          <div className="space-y-2 sm:space-y-3">
             <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
-                <Building2 className="w-5 h-5" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
+                <Building2 className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-[9px] uppercase font-mono tracking-wider text-white/50 bg-white/5 border border-white/10 px-2 py-0.5 rounded">
-                  2nd Preference
+              <div className="flex items-center gap-1">
+                <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-wider text-white/50 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
+                  2nd Pref
                 </span>
                 {measurementMode === 'offline' && (
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
+                  <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2 py-0.5 rounded-full">
                     Selected
                   </span>
                 )}
               </div>
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-serif text-white font-medium">
-                In-Store Atelier Reservation (Offline)
+              <h3 className="text-xs sm:text-lg font-serif text-white font-medium leading-snug">
+                Atelier Booking (Offline)
               </h3>
             </div>
           </div>
 
-          <div className="pt-4 text-[11px] text-accent font-medium flex items-center gap-1">
-            <span>Master Tailor Consultation</span>
-            <Check className="w-3.5 h-3.5" />
+          <div className="pt-2 sm:pt-4 text-[10px] sm:text-[11px] text-accent font-medium flex items-center gap-1">
+            <span className="truncate">Master Tailor Trial</span>
+            <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
           </div>
         </div>
 
       </div>
 
       {/* Form Content Based on Mode */}
-      <form onSubmit={handleSubmitCommission} className="space-y-6 bg-white/[0.02] border border-white/10 p-5 sm:p-8 rounded-xl">
+      <form onSubmit={handleSubmitCommission} className="space-y-5 sm:space-y-6 bg-white/[0.02] border border-white/10 p-3.5 sm:p-8 rounded-xl">
         
         {/* ── Offline Appointment Details ── */}
         {measurementMode === 'offline' && (
@@ -220,36 +220,36 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
               Atelier Appointment Schedule
             </h4>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-xs text-white/70 block">Preferred Date *</label>
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              <div className="space-y-1">
+                <label className="text-[11px] sm:text-xs text-white/70 block">Preferred Date *</label>
                 <input
                   type="date"
                   required
                   value={consultationForm.preferredDate}
                   onChange={(e) => setConsultationForm(prev => ({ ...prev, preferredDate: e.target.value }))}
-                  className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                  className="w-full bg-black/60 border border-white/15 focus:border-accent p-2 sm:p-3 rounded text-xs text-white focus:outline-none h-9 sm:h-10"
                 />
               </div>
 
-              <div className="space-y-1.5">
-                <label className="text-xs text-white/70 block">Preferred Time Slot *</label>
+              <div className="space-y-1">
+                <label className="text-[11px] sm:text-xs text-white/70 block">Time Slot *</label>
                 <select
                   value={consultationForm.preferredTime}
                   onChange={(e) => setConsultationForm(prev => ({ ...prev, preferredTime: e.target.value }))}
-                  className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                  className="w-full bg-black/60 border border-white/15 focus:border-accent p-2 sm:p-3 rounded text-xs text-white focus:outline-none h-9 sm:h-10"
                 >
-                  <option value="Morning (11:00 AM - 2:00 PM)">Morning (11:00 AM - 2:00 PM)</option>
-                  <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
-                  <option value="Evening (5:00 PM - 8:30 PM)">Evening (5:00 PM - 8:30 PM)</option>
+                  <option value="Morning (11:00 AM - 2:00 PM)">Morning (11AM-2PM)</option>
+                  <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2PM-5PM)</option>
+                  <option value="Evening (5:00 PM - 8:30 PM)">Evening (5PM-8:30PM)</option>
                 </select>
               </div>
             </div>
 
-            <div className="p-3 bg-black/40 rounded border border-white/5 text-[11px] text-white/60 flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+            <div className="p-2.5 sm:p-3 bg-black/40 rounded border border-white/5 text-[10px] sm:text-[11px] text-white/60 flex items-start gap-2">
+              <MapPin className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
               <span>
-                <strong>Flagship Atelier:</strong> MF Khan International, 10-12-1, Jail Rd, opposite SBI Main Branch, near Pages Book Shop, Rednam Alcazar, Rednam Gardens, Ram Nagar, Visakhapatnam, Andhra Pradesh 530002.
+                <strong>Flagship Atelier:</strong> MF Khan International, 10-12-1, Jail Rd, opposite SBI Main Branch, Rednam Gardens, Visakhapatnam.
               </span>
             </div>
           </div>
@@ -261,33 +261,33 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
         )}
 
         {/* ── Client Contact Details ── */}
-        <div className="space-y-4 pt-4 border-t border-white/10">
+        <div className="space-y-3 sm:space-y-4 pt-3 sm:pt-4 border-t border-white/10">
           <h4 className="text-xs uppercase tracking-widest text-accent font-semibold">
             Client Information
           </h4>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
             <div className="space-y-1">
-              <label className="text-xs text-white/70 block">Full Name *</label>
+              <label className="text-[11px] sm:text-xs text-white/70 block">Full Name *</label>
               <input
                 type="text"
                 required
-                placeholder="Enter your full name"
+                placeholder="Your full name"
                 value={consultationForm.fullName}
                 onChange={(e) => setConsultationForm(prev => ({ ...prev, fullName: e.target.value }))}
-                className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                className="w-full bg-black/60 border border-white/15 focus:border-accent p-2 sm:p-3 rounded text-xs text-white focus:outline-none h-9 sm:h-10"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs text-white/70 block">Phone / WhatsApp Number *</label>
+              <label className="text-[11px] sm:text-xs text-white/70 block">Phone / WhatsApp *</label>
               <input
                 type="tel"
                 required
                 placeholder="+91 98765 43210"
                 value={consultationForm.phone}
                 onChange={(e) => setConsultationForm(prev => ({ ...prev, phone: e.target.value, whatsapp: e.target.value }))}
-                className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"
+                className="w-full bg-black/60 border border-white/15 focus:border-accent p-2 sm:p-3 rounded text-xs text-white focus:outline-none h-9 sm:h-10"
               />
             </div>
           </div>

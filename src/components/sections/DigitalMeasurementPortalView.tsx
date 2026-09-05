@@ -96,24 +96,24 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
   };
 
   return (
-    <div className="space-y-8 transition-all">
+    <div className="space-y-4 sm:space-y-8 transition-all">
       {/* ── Category Switcher Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-xl bg-white/[0.03] border border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3 sm:p-5 rounded-xl bg-white/[0.03] border border-white/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-accent text-[10px] uppercase tracking-[0.35em] font-bold">
+            <span className="text-accent text-[9px] sm:text-[10px] uppercase tracking-[0.25em] sm:tracking-[0.35em] font-bold">
               {activeTab === 'suit' ? 'Architectural Precision' : 'Fine Tailoring Excellence'}
             </span>
             {selectedPrimaryChoice && (
-              <span className="text-[10px] bg-accent/15 text-accent px-2 py-0.5 rounded border border-accent/20 font-mono">
+              <span className="text-[9px] sm:text-[10px] bg-accent/15 text-accent px-1.5 py-0.5 rounded border border-accent/20 font-mono">
                 {selectedPrimaryChoice.title}
               </span>
             )}
           </div>
-          <h2 className="text-xl sm:text-2xl font-serif text-[#E8E0D0] mt-1">
+          <h2 className="text-lg sm:text-2xl font-serif text-[#E8E0D0] mt-1">
             {activeTab === 'suit' ? 'Mens Suit & Tuxedo Measurements' : 'Sherwani & Indo-Western Measurements'}
           </h2>
-          <p className="text-xs text-white/50 mt-0.5">
+          <p className="hidden sm:block text-xs text-white/50 mt-0.5">
             {activeTab === 'suit' 
               ? 'Engineering the perfect silhouette requires precise anatomical data. Reference our charts below.'
               : 'Follow our specialized guide for royal sherwanis, achkans, and Indo-Western cuts.'}
@@ -121,11 +121,11 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex items-center p-1 bg-black/60 border border-white/10 rounded-lg shrink-0">
+        <div className="flex items-center p-0.5 sm:p-1 bg-black/60 border border-white/10 rounded-lg shrink-0">
           <button
             type="button"
             onClick={() => handleTabChange('suit')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all ${
+            className={`flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-md text-xs font-medium transition-all ${
               activeTab === 'suit'
                 ? 'bg-accent text-black font-semibold shadow-lg'
                 : 'text-white/60 hover:text-white hover:bg-white/5'
@@ -137,7 +137,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
           <button
             type="button"
             onClick={() => handleTabChange('sherwani')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all ${
+            className={`flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-md text-xs font-medium transition-all ${
               activeTab === 'sherwani'
                 ? 'bg-accent text-black font-semibold shadow-lg'
                 : 'text-white/60 hover:text-white hover:bg-white/5'
@@ -150,25 +150,25 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
       </div>
 
       {/* ── Base Size Selector & Unit Toggle ── */}
-      <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="p-3 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-2.5 sm:space-y-4">
+        <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 sm:pb-3">
           <div>
             <label className="text-xs font-medium text-white/80 block">
-              Select Base Standard Size
+              Select Base Size
             </label>
-            <span className="text-[11px] text-white/40">
+            <span className="hidden sm:inline text-[11px] text-white/40">
               Select your regular off-the-rack size, then customize individual points below.
             </span>
           </div>
 
           {/* Unit Toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <span className="text-[10px] uppercase tracking-wider text-white/50">Unit:</span>
             <div className="flex items-center bg-black/50 border border-white/10 rounded p-0.5">
               <button
                 type="button"
                 onClick={() => handleUnitToggle('cm')}
-                className={`px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded transition-all ${
+                className={`px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] font-mono uppercase tracking-wider rounded transition-all ${
                   unit === 'cm' ? 'bg-accent text-black font-bold' : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -177,24 +177,24 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
               <button
                 type="button"
                 onClick={() => handleUnitToggle('in')}
-                className={`px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded transition-all ${
+                className={`px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] font-mono uppercase tracking-wider rounded transition-all ${
                   unit === 'in' ? 'bg-accent text-black font-bold' : 'text-white/60 hover:text-white'
                 }`}
               >
-                Inches (&quot;)
+                Inches
               </button>
             </div>
           </div>
         </div>
 
         {/* Standard Size Chips */}
-        <div className="flex overflow-x-auto gap-2 pb-1 hide-scrollbar">
+        <div className="flex overflow-x-auto gap-1.5 sm:gap-2 pb-1 hide-scrollbar">
           {standardSizes.map((sz) => (
             <button
               key={sz}
               type="button"
               onClick={() => handleFieldChange('standardSize', sz)}
-              className={`px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all border ${
+              className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all border ${
                 onlineMeasurements.standardSize === sz
                   ? 'border-accent bg-accent text-black font-bold shadow-md'
                   : 'border-white/10 bg-black/40 text-white/70 hover:border-white/30 hover:text-white'
@@ -207,13 +207,13 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
       </div>
 
       {/* ── Two-Column Portal Layout (Left: Guide & Reference Charts | Right: Precision Inputs) ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-start">
         
         {/* ════ LEFT COLUMN: Guide Image & Size Reference Tables ════ */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-3 sm:space-y-6">
           
           {/* Guide Visual Box with Zoom action */}
-          <div className="space-y-2">
+          <div className="space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between text-xs text-white/60">
               <span className="uppercase tracking-widest text-[10px] font-semibold text-accent flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -221,17 +221,17 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
               </span>
               <button
                 type="button"
-                onClick={() => setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-guide.png')}
+                onClick={() => setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg')}
                 className="text-[10px] text-white/50 hover:text-accent flex items-center gap-1 transition-colors"
               >
                 <ZoomIn className="w-3 h-3" />
-                Click to Enlarge
+                Tap to Enlarge
               </button>
             </div>
 
             <div 
               onClick={() => setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg')}
-              className={`group relative ${activeTab === 'suit' ? 'aspect-[3/4]' : 'aspect-[9/16] max-h-[560px]'} w-full bg-[#0a0a09] border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-accent/40 transition-all shadow-xl`}
+              className={`group relative ${activeTab === 'suit' ? 'aspect-[16/9] sm:aspect-[3/4] max-h-[190px] sm:max-h-none' : 'aspect-[16/9] sm:aspect-[9/16] max-h-[190px] sm:max-h-[560px]'} w-full bg-[#0a0a09] border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-accent/40 transition-all shadow-xl`}
             >
               <Image 
                 src={activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg'}
@@ -247,132 +247,138 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
             </div>
           </div>
 
-          {/* Reference Size Tables (Direct from Portal) */}
-          {activeTab === 'suit' ? (
-            <div className="space-y-6">
-              {/* Jacket Size Chart */}
-              <div className="space-y-2">
-                <h4 className="text-sm font-serif text-[#E8E0D0] flex items-center justify-between">
-                  <span>Jacket Size Chart</span>
-                  <span className="text-[10px] text-white/40 font-mono">Chest & Shoulder</span>
-                </h4>
-                <div className="border border-white/10 rounded-lg overflow-hidden bg-[#111]/70 backdrop-blur-sm">
-                  <Table>
-                    <TableHeader className="bg-white/5">
-                      <TableRow className="border-white/10 hover:bg-transparent">
-                        <TableHead className="text-accent text-[9px] uppercase tracking-widest">Size</TableHead>
-                        <TableHead className="text-accent text-[9px] uppercase tracking-widest">Chest</TableHead>
-                        <TableHead className="text-accent text-[9px] uppercase tracking-widest">Shoulder</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {['36', '38', '40', '42', '44'].map((s) => (
-                        <TableRow key={s} className="border-white/5 hover:bg-white/[0.03] transition-colors">
-                          <TableCell className="text-[#E8E0D0] text-xs font-mono font-medium">{s}</TableCell>
-                          <TableCell className="text-white/70 text-xs">{s}&quot;</TableCell>
-                          <TableCell className="text-white/70 text-xs">{parseInt(s) / 2 - 1}&quot;</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              </div>
+          {/* Reference Size Tables (Collapsible on mobile to save vertical height) */}
+          <details className="group border border-white/10 rounded-lg p-2.5 sm:p-4 bg-[#111]/40 transition-all">
+            <summary className="cursor-pointer text-[11px] sm:text-xs font-serif text-accent flex items-center justify-between uppercase tracking-wider py-0.5 select-none">
+              <span>Standard Size Reference Chart</span>
+              <span className="text-[10px] text-white/50 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            
+            <div className="mt-3 space-y-4">
+              {activeTab === 'suit' ? (
+                <div className="space-y-4">
+                  {/* Jacket Size Chart */}
+                  <div className="space-y-1.5">
+                    <h4 className="text-xs font-serif text-[#E8E0D0] flex items-center justify-between">
+                      <span>Jacket Size Chart</span>
+                      <span className="text-[9px] text-white/40 font-mono">Chest &amp; Shoulder</span>
+                    </h4>
+                    <div className="border border-white/10 rounded-lg overflow-hidden bg-[#111]/70 backdrop-blur-sm">
+                      <Table>
+                        <TableHeader className="bg-white/5">
+                          <TableRow className="border-white/10 hover:bg-transparent">
+                            <TableHead className="text-accent text-[9px] uppercase tracking-widest py-1.5">Size</TableHead>
+                            <TableHead className="text-accent text-[9px] uppercase tracking-widest py-1.5">Chest</TableHead>
+                            <TableHead className="text-accent text-[9px] uppercase tracking-widest py-1.5">Shoulder</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {['36', '38', '40', '42', '44'].map((s) => (
+                            <TableRow key={s} className="border-white/5 hover:bg-white/[0.03] transition-colors">
+                              <TableCell className="text-[#E8E0D0] text-xs font-mono font-medium py-1.5">{s}</TableCell>
+                              <TableCell className="text-white/70 text-xs py-1.5">{s}&quot;</TableCell>
+                              <TableCell className="text-white/70 text-xs py-1.5">{parseInt(s) / 2 - 1}&quot;</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </div>
 
-              {/* Trousers Size Chart */}
-              <div className="space-y-2">
-                <h4 className="text-sm font-serif text-[#E8E0D0] flex items-center justify-between">
-                  <span>Trousers Size Chart</span>
-                  <span className="text-[10px] text-white/40 font-mono">Waist & Hip</span>
-                </h4>
-                <div className="border border-white/10 rounded-lg overflow-hidden bg-[#111]/70 backdrop-blur-sm">
-                  <Table>
-                    <TableHeader className="bg-white/5">
-                      <TableRow className="border-white/10 hover:bg-transparent">
-                        <TableHead className="text-accent text-[9px] uppercase tracking-widest">Size</TableHead>
-                        <TableHead className="text-accent text-[9px] uppercase tracking-widest">Waist</TableHead>
-                        <TableHead className="text-accent text-[9px] uppercase tracking-widest">Hip</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {['30', '32', '34', '36', '38'].map((s) => (
-                        <TableRow key={s} className="border-white/5 hover:bg-white/[0.03] transition-colors">
-                          <TableCell className="text-[#E8E0D0] text-xs font-mono font-medium">{s}</TableCell>
-                          <TableCell className="text-white/70 text-xs">{s}&quot;</TableCell>
-                          <TableCell className="text-white/70 text-xs">{parseInt(s) + 6}&quot;</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                  {/* Trousers Size Chart */}
+                  <div className="space-y-1.5">
+                    <h4 className="text-xs font-serif text-[#E8E0D0] flex items-center justify-between">
+                      <span>Trousers Size Chart</span>
+                      <span className="text-[9px] text-white/40 font-mono">Waist &amp; Hip</span>
+                    </h4>
+                    <div className="border border-white/10 rounded-lg overflow-hidden bg-[#111]/70 backdrop-blur-sm">
+                      <Table>
+                        <TableHeader className="bg-white/5">
+                          <TableRow className="border-white/10 hover:bg-transparent">
+                            <TableHead className="text-accent text-[9px] uppercase tracking-widest py-1.5">Size</TableHead>
+                            <TableHead className="text-accent text-[9px] uppercase tracking-widest py-1.5">Waist</TableHead>
+                            <TableHead className="text-accent text-[9px] uppercase tracking-widest py-1.5">Hip</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {['30', '32', '34', '36', '38'].map((s) => (
+                            <TableRow key={s} className="border-white/5 hover:bg-white/[0.03] transition-colors">
+                              <TableCell className="text-[#E8E0D0] text-xs font-mono font-medium py-1.5">{s}</TableCell>
+                              <TableCell className="text-white/70 text-xs py-1.5">{s}&quot;</TableCell>
+                              <TableCell className="text-white/70 text-xs py-1.5">{parseInt(s) + 6}&quot;</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                /* Sherwani Standard Reference Table */
+                <div className="space-y-2">
+                  <h4 className="text-xs font-serif text-[#E8E0D0] flex items-center justify-between">
+                    <span>Standard Size Reference</span>
+                    <span className="text-[9px] text-white/40 font-mono">Royal Silhouette</span>
+                  </h4>
+                  <div className="border border-white/10 rounded-lg overflow-hidden bg-[#111]/70 backdrop-blur-sm">
+                    <Table>
+                      <TableHeader className="bg-white/5">
+                        <TableRow className="border-white/10 hover:bg-transparent">
+                          <TableHead className="text-accent uppercase text-[9px] tracking-widest py-1.5">Size</TableHead>
+                          <TableHead className="text-accent uppercase text-[9px] tracking-widest py-1.5">Chest</TableHead>
+                          <TableHead className="text-accent uppercase text-[9px] tracking-widest py-1.5">Length</TableHead>
+                          <TableHead className="text-accent uppercase text-[9px] tracking-widest py-1.5">Sleeve</TableHead>
+                          <TableHead className="text-accent uppercase text-[9px] tracking-widest py-1.5">Shoulder</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {[
+                          { s: '36', c: '36', l: '38', sl: '23', sh: '17' },
+                          { s: '38', c: '38', l: '39', sl: '24', sh: '18' },
+                          { s: '40', c: '40', l: '40', sl: '25', sh: '19' },
+                          { s: '42', c: '42', l: '41', sl: '26', sh: '20' },
+                          { s: '44', c: '44', l: '42', sl: '27', sh: '21' },
+                        ].map((row) => (
+                          <TableRow key={row.s} className="border-white/5 hover:bg-white/[0.03] transition-colors">
+                            <TableCell className="text-[#E8E0D0] text-xs font-mono font-medium py-1.5">{row.s}</TableCell>
+                            <TableCell className="text-white/70 text-xs py-1.5">{row.c}&quot;</TableCell>
+                            <TableCell className="text-white/70 text-xs py-1.5">{row.l}&quot;</TableCell>
+                            <TableCell className="text-white/70 text-xs py-1.5">{row.sl}&quot;</TableCell>
+                            <TableCell className="text-white/70 text-xs py-1.5">{row.sh}&quot;</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </div>
+              )}
             </div>
-          ) : (
-            /* Sherwani Standard Reference Table */
-            <div className="space-y-2">
-              <h4 className="text-sm font-serif text-[#E8E0D0] flex items-center justify-between">
-                <span>Standard Size Reference</span>
-                <span className="text-[10px] text-white/40 font-mono">Royal Silhouette</span>
-              </h4>
-              <div className="border border-white/10 rounded-lg overflow-hidden bg-[#111]/70 backdrop-blur-sm">
-                <Table>
-                  <TableHeader className="bg-white/5">
-                    <TableRow className="border-white/10 hover:bg-transparent">
-                      <TableHead className="text-accent uppercase text-[9px] tracking-widest">Size</TableHead>
-                      <TableHead className="text-accent uppercase text-[9px] tracking-widest">Chest</TableHead>
-                      <TableHead className="text-accent uppercase text-[9px] tracking-widest">Length</TableHead>
-                      <TableHead className="text-accent uppercase text-[9px] tracking-widest">Sleeve</TableHead>
-                      <TableHead className="text-accent uppercase text-[9px] tracking-widest">Shoulder</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {[
-                      { s: '36', c: '36', l: '38', sl: '23', sh: '17' },
-                      { s: '38', c: '38', l: '39', sl: '24', sh: '18' },
-                      { s: '40', c: '40', l: '40', sl: '25', sh: '19' },
-                      { s: '42', c: '42', l: '41', sl: '26', sh: '20' },
-                      { s: '44', c: '44', l: '42', sl: '27', sh: '21' },
-                    ].map((row) => (
-                      <TableRow key={row.s} className="border-white/5 hover:bg-white/[0.03] transition-colors">
-                        <TableCell className="text-[#E8E0D0] text-xs font-mono font-medium">{row.s}</TableCell>
-                        <TableCell className="text-white/70 text-xs">{row.c}&quot;</TableCell>
-                        <TableCell className="text-white/70 text-xs">{row.l}&quot;</TableCell>
-                        <TableCell className="text-white/70 text-xs">{row.sl}&quot;</TableCell>
-                        <TableCell className="text-white/70 text-xs">{row.sh}&quot;</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-              <p className="text-[10px] text-white/40 italic">
-                * All chart dimensions are in inches. Standard body reference proportions.
-              </p>
-            </div>
-          )}
+          </details>
 
-          <div className="p-3.5 rounded-lg bg-accent/5 border border-accent/20 text-xs text-white/70 flex items-start gap-2.5">
-            <HelpCircle className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-            <p className="text-[11px] leading-relaxed">
-              Unsure of certain measurements? Fill what you know or leave blank — our Master Tailor will connect via WhatsApp or phone to finalize your fitting profile.
+          <div className="p-2.5 sm:p-3.5 rounded-lg bg-accent/5 border border-accent/20 text-xs text-white/70 flex items-start gap-2">
+            <HelpCircle className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
+            <p className="text-[10px] sm:text-[11px] leading-relaxed">
+              Unsure of certain measurements? Fill what you know or leave blank — our Master Tailor will confirm your profile on WhatsApp.
             </p>
           </div>
         </div>
 
         {/* ════ RIGHT COLUMN: Precision Measurement Inputs ════ */}
-        <div className="lg:col-span-7 bg-[#111]/50 backdrop-blur-md p-6 sm:p-8 border border-white/10 rounded-xl space-y-8 shadow-2xl">
+        <div className="lg:col-span-7 bg-[#111]/50 backdrop-blur-md p-3 sm:p-8 border border-white/10 rounded-xl space-y-4 sm:space-y-8 shadow-2xl">
           
           {activeTab === 'suit' ? (
             <>
               {/* 1. JACKET MEASUREMENTS */}
-              <div className="space-y-5">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <h3 className="text-base sm:text-lg font-serif text-accent flex items-center gap-2">
-                    <Scissors className="w-4 h-4" />
-                    <span>Jacket Measurements ({unit.toUpperCase()})</span>
+              <div className="space-y-3 sm:space-y-5">
+                <div className="flex items-center justify-between border-b border-white/10 pb-2 sm:pb-3">
+                  <h3 className="text-sm sm:text-lg font-serif text-accent flex items-center gap-1.5 sm:gap-2">
+                    <Scissors className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <span>Jacket ({unit.toUpperCase()})</span>
                   </h3>
-                  <span className="text-[10px] uppercase font-mono text-white/40 tracking-wider">7 Precision Points</span>
+                  <span className="text-[9px] sm:text-[10px] uppercase font-mono text-white/40 tracking-wider">7 Points</span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4">
                   {[
                     { id: 'jacketLength', label: 'Length', placeholder: unit === 'cm' ? '74 cm' : '29"' },
                     { id: 'jacketShoulder', label: 'Shoulder', placeholder: unit === 'cm' ? '46 cm' : '18"' },
@@ -382,8 +388,8 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                     { id: 'jacketHip', label: 'Hip', placeholder: unit === 'cm' ? '104 cm' : '41"' },
                     { id: 'jacketWaist', label: 'Waist', placeholder: unit === 'cm' ? '88 cm' : '34"' },
                   ].map((f) => (
-                    <div key={f.id} className="space-y-1.5">
-                      <Label htmlFor={f.id} className="text-[10px] uppercase tracking-widest text-white/70 block">
+                    <div key={f.id} className="space-y-1">
+                      <Label htmlFor={f.id} className="text-[9px] sm:text-[10px] uppercase tracking-widest text-white/70 block truncate">
                         {f.label}
                       </Label>
                       <Input
@@ -391,7 +397,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                         value={(onlineMeasurements as any)[f.id] || ''}
                         onChange={(e) => handleFieldChange(f.id as any, e.target.value)}
                         placeholder={f.placeholder}
-                        className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-10"
+                        className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-8 sm:h-10 px-2.5 sm:px-3"
                       />
                     </div>
                   ))}
@@ -399,16 +405,16 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
               </div>
 
               {/* 2. PANTS MEASUREMENTS */}
-              <div className="space-y-5 pt-2 border-t border-white/10">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <h3 className="text-base sm:text-lg font-serif text-accent flex items-center gap-2">
-                    <Ruler className="w-4 h-4" />
-                    <span>Pants Measurements ({unit.toUpperCase()})</span>
+              <div className="space-y-3 sm:space-y-5 pt-2 border-t border-white/10">
+                <div className="flex items-center justify-between border-b border-white/10 pb-2 sm:pb-3">
+                  <h3 className="text-sm sm:text-lg font-serif text-accent flex items-center gap-1.5 sm:gap-2">
+                    <Ruler className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <span>Pants ({unit.toUpperCase()})</span>
                   </h3>
-                  <span className="text-[10px] uppercase font-mono text-white/40 tracking-wider">7 Precision Points</span>
+                  <span className="text-[9px] sm:text-[10px] uppercase font-mono text-white/40 tracking-wider">7 Points</span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4">
                   {[
                     { id: 'pantsWaist', label: 'Waist', placeholder: unit === 'cm' ? '86 cm' : '34"' },
                     { id: 'pantsHips', label: 'Hips', placeholder: unit === 'cm' ? '102 cm' : '40"' },
@@ -418,8 +424,8 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                     { id: 'pantsRise', label: 'Rise', placeholder: unit === 'cm' ? '28 cm' : '11"' },
                     { id: 'pantsLength', label: 'Trouser Length', placeholder: unit === 'cm' ? '102 cm' : '40"' },
                   ].map((f) => (
-                    <div key={f.id} className="space-y-1.5">
-                      <Label htmlFor={f.id} className="text-[10px] uppercase tracking-widest text-white/70 block">
+                    <div key={f.id} className="space-y-1">
+                      <Label htmlFor={f.id} className="text-[9px] sm:text-[10px] uppercase tracking-widest text-white/70 block truncate">
                         {f.label}
                       </Label>
                       <Input
@@ -427,7 +433,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                         value={(onlineMeasurements as any)[f.id] || ''}
                         onChange={(e) => handleFieldChange(f.id as any, e.target.value)}
                         placeholder={f.placeholder}
-                        className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-10"
+                        className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-8 sm:h-10 px-2.5 sm:px-3"
                       />
                     </div>
                   ))}
@@ -436,31 +442,31 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
             </>
           ) : (
             /* ── SHERWANI & INDO-WESTERN MEASUREMENTS ── */
-            <div className="space-y-5">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 className="text-base sm:text-lg font-serif text-accent flex items-center gap-2">
-                  <Ruler className="w-4 h-4" />
+            <div className="space-y-3 sm:space-y-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2 sm:pb-3">
+                <h3 className="text-sm sm:text-lg font-serif text-accent flex items-center gap-1.5 sm:gap-2">
+                  <Ruler className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>Measurements ({unit === 'in' ? 'Inches' : 'CM'})</span>
                 </h3>
-                <span className="text-[10px] uppercase font-mono text-white/40 tracking-wider">11 Precision Points</span>
+                <span className="text-[9px] sm:text-[10px] uppercase font-mono text-white/40 tracking-wider">11 Points</span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4">
                 {[
                   { id: 'neck', label: '1. Neck Collar', placeholder: unit === 'in' ? '16"' : '40 cm', highlight: true },
                   { id: 'shoulder', label: '2. Shoulder', placeholder: unit === 'in' ? '18.5"' : '47 cm', highlight: true },
                   { id: 'chest', label: '3. Chest', placeholder: unit === 'in' ? '40"' : '102 cm', highlight: true },
                   { id: 'stomach', label: '4. Stomach', placeholder: unit === 'in' ? '36"' : '91 cm', highlight: true },
                   { id: 'hips', label: '5. Hips', placeholder: unit === 'in' ? '41"' : '104 cm', highlight: true },
-                  { id: 'sleeve', label: '6. Sleeve Length', placeholder: unit === 'in' ? '25"' : '63 cm', highlight: true },
+                  { id: 'sleeve', label: '6. Sleeve', placeholder: unit === 'in' ? '25"' : '63 cm', highlight: true },
                   { id: 'sherwaniLength', label: '7. Length', placeholder: unit === 'in' ? '41"' : '104 cm', highlight: true },
                   { id: 'waist', label: 'Waist', placeholder: unit === 'in' ? '34"' : '86 cm' },
                   { id: 'wrist', label: 'Wrist', placeholder: unit === 'in' ? '7.5"' : '19 cm' },
-                  { id: 'trouserInseam', label: 'Trouser Inseam', placeholder: unit === 'in' ? '31"' : '79 cm' },
-                  { id: 'height', label: 'Your Height', placeholder: unit === 'in' ? '5ft 10in' : '178 cm' },
+                  { id: 'trouserInseam', label: 'Inseam', placeholder: unit === 'in' ? '31"' : '79 cm' },
+                  { id: 'height', label: 'Height', placeholder: unit === 'in' ? '5ft 10in' : '178 cm' },
                 ].map((f) => (
-                  <div key={f.id} className="space-y-1.5">
-                    <Label htmlFor={f.id} className={`text-[10px] uppercase tracking-widest block ${f.highlight ? 'text-accent font-semibold' : 'text-white/70'}`}>
+                  <div key={f.id} className="space-y-1">
+                    <Label htmlFor={f.id} className={`text-[9px] sm:text-[10px] uppercase tracking-widest block truncate ${f.highlight ? 'text-accent font-semibold' : 'text-white/70'}`}>
                       {f.label}
                     </Label>
                     <Input
@@ -468,7 +474,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                       value={(onlineMeasurements as any)[f.id] || ''}
                       onChange={(e) => handleFieldChange(f.id as any, e.target.value)}
                       placeholder={f.placeholder}
-                      className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-10"
+                      className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-8 sm:h-10 px-2.5 sm:px-3"
                     />
                   </div>
                 ))}
@@ -477,39 +483,38 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
           )}
 
           {/* 3. ADDITIONAL DETAILS & FITTING PREFERENCES */}
-          <div className="space-y-2 pt-2 border-t border-white/10">
-            <Label htmlFor="fittingNotes" className="text-[10px] uppercase tracking-widest text-white/70 block">
-              Additional Details / Fitting Preferences (Optional)
+          <div className="space-y-1.5 sm:space-y-2 pt-2 border-t border-white/10">
+            <Label htmlFor="fittingNotes" className="text-[9px] sm:text-[10px] uppercase tracking-widest text-white/70 block">
+              Additional Details / Preferences (Optional)
             </Label>
             <Textarea
               id="fittingNotes"
               value={onlineMeasurements.fittingNotes || ''}
               onChange={(e) => handleFieldChange('fittingNotes', e.target.value)}
-              placeholder="Tell us about your posture, shoulder slope, looseness preferences, or styling specifics..."
-              className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/30 h-24"
+              placeholder="Posture, shoulder slope, fit preferences..."
+              className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/30 h-16 sm:h-24 p-2 sm:p-3"
             />
           </div>
 
           {/* 4. COURIER SAMPLE GARMENT OPTION */}
           <div className="pt-2 border-t border-white/10">
-            <label className="flex items-start gap-3 p-3.5 rounded-lg bg-black/40 border border-white/10 cursor-pointer hover:border-accent/40 transition-all">
+            <label className="flex items-start gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 rounded-lg bg-black/40 border border-white/10 cursor-pointer hover:border-accent/40 transition-all">
               <input
                 type="checkbox"
                 checked={onlineMeasurements.sampleGarmentCourier || false}
                 onChange={(e) => setOnlineMeasurements(prev => ({ ...prev, sampleGarmentCourier: e.target.checked }))}
-                className="accent-accent w-4 h-4 rounded mt-0.5 cursor-pointer"
+                className="accent-accent w-4 h-4 rounded mt-0.5 cursor-pointer shrink-0"
               />
-              <div className="space-y-0.5">
-                <span className="text-xs text-white font-medium block">
-                  Courier Sample Garment Clone Service
+              <div className="text-xs">
+                <span className="text-white font-medium block">
+                  I will courier an existing well-fitting sample garment
                 </span>
-                <p className="text-[11px] text-white/60 leading-relaxed">
-                  I will courier my best-fitting sample suit or kurta to the MF Khan Flagship Atelier on Jail Road, Visakhapatnam for digital cloning and return.
-                </p>
+                <span className="text-[10px] text-white/50 block">
+                  Our Master Tailor will replicate your exact measurements and return it undamaged with your order.
+                </span>
               </div>
             </label>
           </div>
-
         </div>
       </div>
 
