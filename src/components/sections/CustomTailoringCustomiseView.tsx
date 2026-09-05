@@ -105,6 +105,9 @@ export function CustomTailoringCustomiseView() {
             next.collar = activeSil.availableOptions.collars[0].name;
             changed = true;
           }
+        } else if (next.collar) {
+          delete next.collar;
+          changed = true;
         }
 
         // Front Closures
@@ -130,6 +133,21 @@ export function CustomTailoringCustomiseView() {
               changed = true;
             }
           }
+        } else if (next.buttonStyle) {
+          delete next.buttonStyle;
+          changed = true;
+        }
+
+        // Trousers / Lower Silhouette
+        if (activeSil.availableOptions.trousers && activeSil.availableOptions.trousers.length > 0) {
+          const isValid = activeSil.availableOptions.trousers.some(t => t.name === next.trouser || t.id === next.trouser);
+          if (!isValid) {
+            next.trouser = activeSil.availableOptions.trousers[0].name;
+            changed = true;
+          }
+        } else if (next.trouser && !activeSil.availableOptions.trousers) {
+          delete next.trouser;
+          changed = true;
         }
 
         // Lengths (Sherwani & Indo-Western)
@@ -139,6 +157,9 @@ export function CustomTailoringCustomiseView() {
             next.length = activeSil.availableOptions.lengths[0].name;
             changed = true;
           }
+        } else if (next.length) {
+          delete next.length;
+          changed = true;
         }
 
         // Slits (Sherwani & Indo-Western)
@@ -148,6 +169,9 @@ export function CustomTailoringCustomiseView() {
             next.slit = activeSil.availableOptions.slits[0].name;
             changed = true;
           }
+        } else if (next.slit) {
+          delete next.slit;
+          changed = true;
         }
 
         // Embellishments (Sherwani & Indo-Western)
@@ -157,6 +181,9 @@ export function CustomTailoringCustomiseView() {
             next.embellishment = activeSil.availableOptions.embellishments[0].name;
             changed = true;
           }
+        } else if (next.embellishment) {
+          delete next.embellishment;
+          changed = true;
         }
 
         return changed ? next : prev;
@@ -338,7 +365,7 @@ export function CustomTailoringCustomiseView() {
 
         {/* ── ETHNIC SPECIFICATIONS: COLLAR & FRONT PLACKET (Sherwani / Indo-Western) ── */}
         {!activeSil.availableOptions.buttonConfigs && (activeSil.availableOptions.collars || activeSil.availableOptions.frontClosures) && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+          <div className={activeSil.availableOptions.collars ? "grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8" : "w-full"}>
             {activeSil.availableOptions.collars && (
               <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
@@ -363,13 +390,13 @@ export function CustomTailoringCustomiseView() {
             )}
 
             {activeSil.availableOptions.frontClosures && (
-              <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+              <div className={`${activeSil.availableOptions.collars ? 'lg:col-span-6' : 'w-full'} relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl`}>
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
                   <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Front / Closure
                   </h3>
                 </div>
-                <div className={`grid ${activeSil.availableOptions.frontClosures.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 sm:gap-4 mt-2`}>
+                <div className={`grid ${activeSil.availableOptions.frontClosures.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 ${activeSil.availableOptions.collars ? 'sm:gap-4' : 'sm:gap-5'} mt-2`}>
                   {activeSil.availableOptions.frontClosures.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}

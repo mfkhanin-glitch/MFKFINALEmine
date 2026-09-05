@@ -655,11 +655,6 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     shortDesc: 'Traditional, structured and majestic ceremonial wedding groom attire.',
     timeline: '16 - 21 Days',
     availableOptions: {
-      collars: [
-        { id: 'mandarin', name: 'Mandarin Stand Collar', desc: 'Traditional 1.25" structured upright collar for regal posture.' },
-        { id: 'curved-mandarin', name: 'Curved Royal Collar', desc: 'Soft rounded front collar edges with refined zari border contour.' },
-        { id: 'royal-high', name: 'Imperial High Stand Collar', desc: '1.75" majestic bandhgala neck commanding imperial presence.' },
-      ],
       frontClosures: [
         { id: 'concealed-buttons', name: 'Concealed Buttons', desc: 'Clean, seamless front placket with hidden buttons.' },
         { id: 'visible-buttons', name: 'Visible Buttons', desc: 'Traditional straight row of refined exposed buttons.' },
@@ -670,25 +665,6 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'metal', name: 'Metal', desc: 'Refined metallic buttons suitable for formal occasions.' },
         { id: 'embroidered', name: 'Embroidered', desc: 'Handcrafted ceremonial thread-embroidery buttons.' },
       ],
-      lengths: [
-        { id: 'length-below-knee', name: 'Classic Below-Knee Cut', desc: 'Traditional royal proportion falling 2" below knee for elongated stature.' },
-        { id: 'length-knee', name: 'Knee-Length Achkan Cut', desc: 'Modern contemporary length tailored for crisp ceremonial movement.' },
-        { id: 'length-flared', name: 'Anarkali Flared Gher Hem', desc: 'Regal Mughal flare from waist down for grand wedding groom presence.' },
-      ],
-      slits: [
-        { id: 'slit-front-side', name: 'Front & Side Slits', desc: 'Traditional 3-slit architecture for fluid ceremonial strides.' },
-        { id: 'slit-side-only', name: 'Side Slits Only', desc: 'Clean unbroken front drape with side vents for a sleek modern achkan line.' },
-      ],
-      trousers: [
-        { id: 'churidar', name: 'Royal Silk Churidars', desc: 'Traditional gathered silk churidar with graceful stacked ankle pleats.' },
-        { id: 'tailored-slim', name: 'Tailored Slim Trousers', desc: 'Modern straight-fit trousers with clean break for crossover elegance.' },
-        { id: 'dhoti', name: 'Pleated Cowl Dhoti Pants', desc: 'Pre-stitched traditional dhoti drape offering majestic royal volume.' },
-      ],
-      embellishments: [
-        { id: 'statement-jaal', name: 'All-Over Zardozi Jaal', desc: 'Rich hand-embroidered bullion and dabka work across the entire coat.' },
-        { id: 'border-zari', name: 'Neckline, Cuff & Hem Borders', desc: 'Targeted royal border embroidery accentuating posture and frame.' },
-        { id: 'pure-brocade', name: 'Pure Woven Silk Brocade', desc: 'Unembroidered luxury celebrating rich Banarasi / Raw Silk weave.' },
-      ]
     }
   },
 
