@@ -228,7 +228,7 @@ export function CustomTailoringCustomiseView() {
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-2">
+                <div className={`grid ${activeSil.availableOptions.buttonConfigs.length >= 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-2 sm:gap-4 mt-2`}>
                   {activeSil.availableOptions.buttonConfigs.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}

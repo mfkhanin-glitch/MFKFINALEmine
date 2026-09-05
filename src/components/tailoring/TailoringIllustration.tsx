@@ -57,6 +57,8 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   '2-button': '/images/tailoring/button-2.jpg',
   '2 button': '/images/tailoring/button-2.jpg',
   '2-button-satin': '/images/tailoring/button-2.jpg',
+  '2 button satin': '/images/tailoring/button-2.jpg',
+  '2-button satin': '/images/tailoring/button-2.jpg',
   '1-button': '/images/tailoring/button-1.jpg',
   '1 button': '/images/tailoring/button-1.jpg',
   '1-button-satin': '/images/tailoring/button-1.jpg',

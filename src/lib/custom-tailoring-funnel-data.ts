@@ -521,6 +521,7 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
       ],
       buttonConfigs: [
         { id: '1-button-satin', name: '1 Button Satin', desc: 'Classic black-tie standard with satin covered button.' },
+        { id: '2-button-satin', name: '2 Button Satin', desc: 'Contemporary black-tie silhouette with twin satin covered buttons.' },
         { id: 'double-breasted-satin', name: '4 × 1 DB Satin', desc: 'Formal evening grandeur with satin crossover.' },
       ],
       pockets: [
