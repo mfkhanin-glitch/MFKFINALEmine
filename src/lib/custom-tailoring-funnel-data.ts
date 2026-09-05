@@ -656,14 +656,14 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     timeline: '16 - 21 Days',
     availableOptions: {
       frontClosures: [
-        { id: 'concealed-buttons', name: 'Concealed Buttons', desc: 'Clean, seamless front placket with hidden buttons.' },
-        { id: 'visible-buttons', name: 'Visible Buttons', desc: 'Traditional straight row of refined exposed buttons.' },
-        { id: 'front-open', name: 'Front Open', desc: 'Structured open-coat silhouette revealing a layered inner kurta.' },
+        { id: 'concealed-buttons', name: 'Concealed Buttons', desc: 'Clean front with hidden buttons under a concealed placket.' },
+        { id: 'visible-buttons', name: 'Visible Buttons', desc: 'Traditional look with visible buttons running down the front.' },
+        { id: 'front-open', name: 'Front Open', desc: 'Open coat style worn over an inner layer for a regal, multi-layered look.' },
       ],
       buttonStyles: [
-        { id: 'matching-fabric', name: 'Matching Fabric', desc: 'Covered buttons finished in identical sherwani fabric.' },
-        { id: 'metal', name: 'Metal', desc: 'Refined metallic buttons suitable for formal occasions.' },
-        { id: 'embroidered', name: 'Embroidered', desc: 'Handcrafted ceremonial thread-embroidery buttons.' },
+        { id: 'matching-fabric', name: 'Matching Fabric', desc: 'Buttons in the same fabric as the Sherwani for a seamless look.' },
+        { id: 'metal', name: 'Metal', desc: 'Premium metal buttons for a refined and traditional finish.' },
+        { id: 'embroidered', name: 'Embroidered', desc: 'Handcrafted embroidered buttons for a rich and heritage look.' },
       ],
     }
   },

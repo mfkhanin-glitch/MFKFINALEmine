@@ -160,9 +160,24 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'side satin braid (galon)': '/images/tailoring/trouser-satin-braid.jpg',
   'single-pleat': '/images/tailoring/trouser-single-pleat.jpg',
   'single pleat': '/images/tailoring/trouser-single-pleat.jpg',
-  'single pleat tuxedo': '/images/tailoring/trouser-single-pleat.jpg',
   'double-pleat': '/images/tailoring/trouser-double-pleat.jpg',
   'double pleat': '/images/tailoring/trouser-double-pleat.jpg',
+
+  // Sherwani Front / Closure (Cropped directly from Master Reference Image)
+  'concealed-buttons': '/images/tailoring/sherwani-concealed-buttons.jpg',
+  'concealed buttons': '/images/tailoring/sherwani-concealed-buttons.jpg',
+  'visible-buttons': '/images/tailoring/sherwani-visible-buttons.jpg',
+  'visible buttons': '/images/tailoring/sherwani-visible-buttons.jpg',
+  'front-open': '/images/tailoring/sherwani-front-open.jpg',
+  'front open': '/images/tailoring/sherwani-front-open.jpg',
+
+  // Sherwani Button Styles (Cropped directly from Master Reference Image)
+  'matching-fabric': '/images/tailoring/sherwani-button-matching-fabric.jpg',
+  'matching fabric': '/images/tailoring/sherwani-button-matching-fabric.jpg',
+  'metal': '/images/tailoring/sherwani-button-metal.jpg',
+  'premium metal': '/images/tailoring/sherwani-button-metal.jpg',
+  'embroidered': '/images/tailoring/sherwani-button-embroidered.jpg',
+  'handcrafted embroidered': '/images/tailoring/sherwani-button-embroidered.jpg',
 };
 
 const GOLD_LINE = '#D4AF37';
