@@ -196,15 +196,15 @@ export function CustomTailoringCustomiseView() {
         {activeSil.availableOptions.lapels ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             {/* LAPEL STYLE */}
-            <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+            <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
               {/* Embedded Header */}
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                   Lapel Style
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-2">
                 {activeSil.availableOptions.lapels.map((opt) => (
                   <TailoringOptionCard
                     key={opt.id}
@@ -221,14 +221,14 @@ export function CustomTailoringCustomiseView() {
 
             {/* BUTTON STANCE & CLOSURE */}
             {activeSil.availableOptions.buttonConfigs && (
-              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Button Stance &amp; Closure
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-2">
                   {activeSil.availableOptions.buttonConfigs.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}
@@ -248,14 +248,14 @@ export function CustomTailoringCustomiseView() {
           /* BANDHGALA / JODHPURI SUIT: Collar Architecture (7 cols) + Button Stance (5 cols) */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             {/* COLLAR ARCHITECTURE */}
-            <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+            <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                   Collar Architecture
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-2">
                 {activeSil.availableOptions.collars.map((opt) => (
                   <TailoringOptionCard
                     key={opt.id}
@@ -271,14 +271,14 @@ export function CustomTailoringCustomiseView() {
             </div>
 
             {/* BUTTON STANCE & CLOSURE */}
-            <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+            <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                   Button Stance &amp; Closure
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-2">
                 {activeSil.availableOptions.buttonConfigs.map((opt) => (
                   <TailoringOptionCard
                     key={opt.id}
@@ -297,14 +297,14 @@ export function CustomTailoringCustomiseView() {
 
         {/* ── THREE-PIECE EXCLUSIVE: WAISTCOAT ARCHITECTURE & STYLING ── */}
         {activeSil.availableOptions.waistcoats && (
-          <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-              <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+          <div className="relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+              <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                 Waistcoat Architecture &amp; Model
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 mt-2">
+            <div className="grid grid-cols-3 gap-2 sm:gap-5 mt-2">
               {activeSil.availableOptions.waistcoats.map((opt) => (
                 <TailoringOptionCard
                   key={opt.id}
@@ -320,17 +320,17 @@ export function CustomTailoringCustomiseView() {
           </div>
         )}
 
-        {/* ── ETHNIC SPECIFICATIONS: COLLAR & FRONT PLACKET (if Sherwani / Indo-Western without standard button stance) ── */}
+        {/* ── ETHNIC SPECIFICATIONS: COLLAR & FRONT PLACKET (Sherwani / Indo-Western) ── */}
         {!activeSil.availableOptions.buttonConfigs && (activeSil.availableOptions.collars || activeSil.availableOptions.frontClosures) && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             {activeSil.availableOptions.collars && (
-              <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Collar Architecture
                   </h3>
                 </div>
-                <div className={`grid grid-cols-1 ${activeSil.availableOptions.collars.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-4 mt-2`}>
+                <div className={`grid ${activeSil.availableOptions.collars.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 sm:gap-4 mt-2`}>
                   {activeSil.availableOptions.collars.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}
@@ -347,13 +347,13 @@ export function CustomTailoringCustomiseView() {
             )}
 
             {activeSil.availableOptions.frontClosures && (
-              <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className="lg:col-span-6 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Front Placket &amp; Fastening
                   </h3>
                 </div>
-                <div className={`grid grid-cols-1 ${activeSil.availableOptions.frontClosures.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-4 mt-2`}>
+                <div className={`grid ${activeSil.availableOptions.frontClosures.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 sm:gap-4 mt-2`}>
                   {activeSil.availableOptions.frontClosures.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}
@@ -371,18 +371,18 @@ export function CustomTailoringCustomiseView() {
           </div>
         )}
 
-        {/* ── ETHNIC LENGTH & SLIT ARCHITECTURE (for Sherwani & Indo-Western) ── */}
+        {/* ── ETHNIC LENGTH & SLIT ARCHITECTURE (Sherwani & Indo-Western) ── */}
         {(activeSil.availableOptions.lengths || activeSil.availableOptions.slits) && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             {/* LENGTH & HEMLINE */}
             {activeSil.availableOptions.lengths && (
-              <div className={`${activeSil.availableOptions.slits ? 'lg:col-span-7' : 'lg:col-span-12'} relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl`}>
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className={`${activeSil.availableOptions.slits ? 'lg:col-span-7' : 'lg:col-span-12'} relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl`}>
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Length &amp; Hemline Architecture
                   </h3>
                 </div>
-                <div className={`grid grid-cols-1 ${activeSil.availableOptions.lengths.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-4 mt-2`}>
+                <div className={`grid ${activeSil.availableOptions.lengths.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 sm:gap-4 mt-2`}>
                   {activeSil.availableOptions.lengths.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}
@@ -400,13 +400,13 @@ export function CustomTailoringCustomiseView() {
 
             {/* CEREMONIAL SLIT ARCHITECTURE */}
             {activeSil.availableOptions.slits && (
-              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Ceremonial Slit Drape
                   </h3>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-2">
                   {activeSil.availableOptions.slits.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}
@@ -430,14 +430,14 @@ export function CustomTailoringCustomiseView() {
             
             {/* POCKET STYLING */}
             {activeSil.availableOptions.pockets && (
-              <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Pocket Styling
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-2">
                   {activeSil.availableOptions.pockets.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}
@@ -455,14 +455,14 @@ export function CustomTailoringCustomiseView() {
 
             {/* VENT DRAPE */}
             {activeSil.availableOptions.vents && (
-              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+              <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                     Vent Drape
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-2">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-2">
                   {activeSil.availableOptions.vents.map((opt) => (
                     <TailoringOptionCard
                       key={opt.id}
@@ -483,14 +483,14 @@ export function CustomTailoringCustomiseView() {
 
         {/* ── ROW 3: TROUSER CUT & STYLE / LOWER SILHOUETTE ── */}
         {activeSil.availableOptions.trousers && (
-          <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-              <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+          <div className="relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+              <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                 {activeSil.category === 'ethnic' ? 'Lower Silhouette & Bottoms' : 'Trouser Cut & Style'}
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 mt-2">
+            <div className="grid grid-cols-3 gap-2 sm:gap-5 mt-2">
               {activeSil.availableOptions.trousers.map((opt) => (
                 <TailoringOptionCard
                   key={opt.id}
@@ -506,16 +506,16 @@ export function CustomTailoringCustomiseView() {
           </div>
         )}
 
-        {/* ── ETHNIC EMBELLISHMENT & ZARI ARTISTRY (for Sherwani & Indo-Western) ── */}
+        {/* ── ETHNIC EMBELLISHMENT & ZARI ARTISTRY (Sherwani & Indo-Western) ── */}
         {activeSil.availableOptions.embellishments && (
-          <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
-              <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+          <div className="relative border border-[#D4AF37]/35 rounded-xl sm:rounded-2xl p-3 sm:p-7 pt-5 sm:pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-3 sm:px-4 py-0.5 border-x border-[#D4AF37]/40">
+              <h3 className="text-[10px] sm:text-sm font-serif uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                 Zari Artistry &amp; Embellishment
               </h3>
             </div>
 
-            <div className={`grid grid-cols-1 ${activeSil.availableOptions.embellishments.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3.5 sm:gap-5 mt-2`}>
+            <div className={`grid ${activeSil.availableOptions.embellishments.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 sm:gap-5 mt-2`}>
               {activeSil.availableOptions.embellishments.map((opt) => (
                 <TailoringOptionCard
                   key={opt.id}
