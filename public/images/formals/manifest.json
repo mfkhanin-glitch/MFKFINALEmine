@@ -9,13 +9,13 @@
     "price": 32500,
     "occasion": "Executive Meetings & Corporate",
     "images": [
-      "/images/formals/business-suits/look-19-shot-1.webp",
-      "/images/formals/business-suits/look-19-shot-2.webp",
-      "/images/formals/business-suits/look-19-shot-3.webp",
-      "/images/formals/business-suits/look-19-shot-4.webp",
-      "/images/formals/business-suits/look-19-shot-5.webp"
+      "/images/formals/business-suits/mf-khan-charcoal-boardroom-suit-visakhapatnam-shot-01.webp",
+      "/images/formals/business-suits/mf-khan-charcoal-boardroom-suit-visakhapatnam-shot-02.webp",
+      "/images/formals/business-suits/mf-khan-charcoal-boardroom-suit-visakhapatnam-shot-03.webp",
+      "/images/formals/business-suits/mf-khan-charcoal-boardroom-suit-visakhapatnam-shot-04.webp",
+      "/images/formals/business-suits/mf-khan-charcoal-boardroom-suit-visakhapatnam-shot-05.webp"
     ],
-    "image": "/images/formals/business-suits/look-19-shot-1.webp"
+    "image": "/images/formals/business-suits/mf-khan-charcoal-boardroom-suit-visakhapatnam-shot-01.webp"
   },
   {
     "folder": "--Look 20 - Formals-classic- events-office",
@@ -27,11 +27,11 @@
     "price": 34500,
     "occasion": "Keynotes & Formal Conferences",
     "images": [
-      "/images/formals/business-suits/look-20-shot-1.webp",
-      "/images/formals/business-suits/look-20-shot-2.webp",
-      "/images/formals/business-suits/look-20-shot-3.webp"
+      "/images/formals/business-suits/mf-khan-navy-herringbone-formal-suit-vizag-shot-01.webp",
+      "/images/formals/business-suits/mf-khan-navy-herringbone-formal-suit-vizag-shot-02.webp",
+      "/images/formals/business-suits/mf-khan-navy-herringbone-formal-suit-vizag-shot-03.webp"
     ],
-    "image": "/images/formals/business-suits/look-20-shot-1.webp"
+    "image": "/images/formals/business-suits/mf-khan-navy-herringbone-formal-suit-vizag-shot-01.webp"
   },
   {
     "folder": "--Look 21 - Formals sharp-office-meetings",
@@ -43,11 +43,11 @@
     "price": 33500,
     "occasion": "Board Meetings & Leadership",
     "images": [
-      "/images/formals/business-suits/look-21-shot-1.webp",
-      "/images/formals/business-suits/look-21-shot-2.webp",
-      "/images/formals/business-suits/look-21-shot-3.webp"
+      "/images/formals/business-suits/mf-khan-anthracite-pinnacle-business-suit-vizag-shot-01.webp",
+      "/images/formals/business-suits/mf-khan-anthracite-pinnacle-business-suit-vizag-shot-02.webp",
+      "/images/formals/business-suits/mf-khan-anthracite-pinnacle-business-suit-vizag-shot-03.webp"
     ],
-    "image": "/images/formals/business-suits/look-21-shot-1.webp"
+    "image": "/images/formals/business-suits/mf-khan-anthracite-pinnacle-business-suit-vizag-shot-01.webp"
   },
   {
     "folder": "Look 26 - Formals + Cover",
@@ -59,12 +59,12 @@
     "price": 38000,
     "occasion": "Signature Executive & Formal Galas",
     "images": [
-      "/images/formals/business-suits/look-26-shot-1.webp",
-      "/images/formals/business-suits/look-26-shot-2.webp",
-      "/images/formals/business-suits/look-26-shot-3.webp",
-      "/images/formals/business-suits/look-26-shot-4.webp"
+      "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp",
+      "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-02.webp",
+      "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-03.webp",
+      "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-04.webp"
     ],
-    "image": "/images/formals/business-suits/look-26-shot-1.webp"
+    "image": "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp"
   },
   {
     "folder": "--Look 27 - Formals-classic-wedding-engagement",
@@ -76,10 +76,10 @@
     "price": 36000,
     "occasion": "Engagements & Black-Tie Galas",
     "images": [
-      "/images/formals/business-suits/look-27-shot-1.webp",
-      "/images/formals/business-suits/look-27-shot-2.webp"
+      "/images/formals/business-suits/mf-khan-classic-black-tie-formal-suit-visakhapatnam-shot-01.webp",
+      "/images/formals/business-suits/mf-khan-classic-black-tie-formal-suit-visakhapatnam-shot-02.webp"
     ],
-    "image": "/images/formals/business-suits/look-27-shot-1.webp"
+    "image": "/images/formals/business-suits/mf-khan-classic-black-tie-formal-suit-visakhapatnam-shot-01.webp"
   },
   {
     "folder": "--Look 22 - Formals-office-work to wine",
@@ -91,10 +91,10 @@
     "price": 24500,
     "occasion": "Work to Wine & Smart Casual",
     "images": [
-      "/images/formals/blazers/look-22-shot-1.webp",
-      "/images/formals/blazers/look-22-shot-2.webp"
+      "/images/formals/blazers/mf-khan-work-to-wine-tailored-blazer-vizag-shot-01.webp",
+      "/images/formals/blazers/mf-khan-work-to-wine-tailored-blazer-vizag-shot-02.webp"
     ],
-    "image": "/images/formals/blazers/look-22-shot-1.webp"
+    "image": "/images/formals/blazers/mf-khan-work-to-wine-tailored-blazer-vizag-shot-01.webp"
   },
   {
     "folder": "--Look 23 - Formals- office-work to wine- annual gala",
@@ -106,13 +106,13 @@
     "price": 28500,
     "occasion": "Annual Gala & Award Ceremonies",
     "images": [
-      "/images/formals/blazers/look-23-shot-1.webp",
-      "/images/formals/blazers/look-23-shot-2.webp",
-      "/images/formals/blazers/look-23-shot-3.webp",
-      "/images/formals/blazers/look-23-shot-4.webp",
-      "/images/formals/blazers/look-23-shot-5.webp"
+      "/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-01.webp",
+      "/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-02.webp",
+      "/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-03.webp",
+      "/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-04.webp",
+      "/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-05.webp"
     ],
-    "image": "/images/formals/blazers/look-23-shot-1.webp"
+    "image": "/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-01.webp"
   },
   {
     "folder": "--Look 24 - Formals- cocktail nights",
@@ -124,13 +124,13 @@
     "price": 27500,
     "occasion": "Cocktail Evenings & Receptions",
     "images": [
-      "/images/formals/blazers/look-24-shot-1.webp",
-      "/images/formals/blazers/look-24-shot-2.webp",
-      "/images/formals/blazers/look-24-shot-3.webp",
-      "/images/formals/blazers/look-24-shot-4.webp",
-      "/images/formals/blazers/look-24-shot-5.webp"
+      "/images/formals/blazers/mf-khan-midnight-cocktail-nights-blazer-visakhapatnam-shot-01.webp",
+      "/images/formals/blazers/mf-khan-midnight-cocktail-nights-blazer-visakhapatnam-shot-02.webp",
+      "/images/formals/blazers/mf-khan-midnight-cocktail-nights-blazer-visakhapatnam-shot-03.webp",
+      "/images/formals/blazers/mf-khan-midnight-cocktail-nights-blazer-visakhapatnam-shot-04.webp",
+      "/images/formals/blazers/mf-khan-midnight-cocktail-nights-blazer-visakhapatnam-shot-05.webp"
     ],
-    "image": "/images/formals/blazers/look-24-shot-1.webp"
+    "image": "/images/formals/blazers/mf-khan-midnight-cocktail-nights-blazer-visakhapatnam-shot-01.webp"
   },
   {
     "folder": "--Look 25 - Formals-engagement- wedding",
@@ -142,11 +142,11 @@
     "price": 29500,
     "occasion": "Engagements & Wedding Celebrations",
     "images": [
-      "/images/formals/blazers/look-25-shot-1.webp",
-      "/images/formals/blazers/look-25-shot-2.webp",
-      "/images/formals/blazers/look-25-shot-3.webp"
+      "/images/formals/blazers/mf-khan-imperial-celebration-blazer-vizag-shot-01.webp",
+      "/images/formals/blazers/mf-khan-imperial-celebration-blazer-vizag-shot-02.webp",
+      "/images/formals/blazers/mf-khan-imperial-celebration-blazer-vizag-shot-03.webp"
     ],
-    "image": "/images/formals/blazers/look-25-shot-1.webp"
+    "image": "/images/formals/blazers/mf-khan-imperial-celebration-blazer-vizag-shot-01.webp"
   },
   {
     "folder": "--Look 34 - formal Shirt- events-cocktails",
@@ -158,11 +158,11 @@
     "price": 6500,
     "occasion": "Events & Evening Cocktails",
     "images": [
-      "/images/formals/shirts/look-34-shot-1.webp",
-      "/images/formals/shirts/look-34-shot-2.webp",
-      "/images/formals/shirts/look-34-shot-3.webp"
+      "/images/formals/shirts/mf-khan-evening-soiree-luxury-formal-shirt-visakhapatnam-shot-01.webp",
+      "/images/formals/shirts/mf-khan-evening-soiree-luxury-formal-shirt-visakhapatnam-shot-02.webp",
+      "/images/formals/shirts/mf-khan-evening-soiree-luxury-formal-shirt-visakhapatnam-shot-03.webp"
     ],
-    "image": "/images/formals/shirts/look-34-shot-1.webp"
+    "image": "/images/formals/shirts/mf-khan-evening-soiree-luxury-formal-shirt-visakhapatnam-shot-01.webp"
   },
   {
     "folder": "--Look 35 - semi formal Shirt- work to wine-meetings",
@@ -174,11 +174,11 @@
     "price": 5800,
     "occasion": "Meetings & Work-to-Wine",
     "images": [
-      "/images/formals/shirts/look-35-shot-1.webp",
-      "/images/formals/shirts/look-35-shot-2.webp",
-      "/images/formals/shirts/look-35-shot-3.webp"
+      "/images/formals/shirts/mf-khan-contemporary-oxford-formal-shirt-vizag-shot-01.webp",
+      "/images/formals/shirts/mf-khan-contemporary-oxford-formal-shirt-vizag-shot-02.webp",
+      "/images/formals/shirts/mf-khan-contemporary-oxford-formal-shirt-vizag-shot-03.webp"
     ],
-    "image": "/images/formals/shirts/look-35-shot-1.webp"
+    "image": "/images/formals/shirts/mf-khan-contemporary-oxford-formal-shirt-vizag-shot-01.webp"
   },
   {
     "folder": "--Look 36 -Formal Shirt-office wear-board meetings",
@@ -190,11 +190,11 @@
     "price": 6200,
     "occasion": "Boardroom Meetings & Executive Wear",
     "images": [
-      "/images/formals/shirts/look-36-shot-1.webp",
-      "/images/formals/shirts/look-36-shot-2.webp",
-      "/images/formals/shirts/look-36-shot-3.webp"
+      "/images/formals/shirts/mf-khan-executive-boardroom-white-shirt-vizag-shot-01.webp",
+      "/images/formals/shirts/mf-khan-executive-boardroom-white-shirt-vizag-shot-02.webp",
+      "/images/formals/shirts/mf-khan-executive-boardroom-white-shirt-vizag-shot-03.webp"
     ],
-    "image": "/images/formals/shirts/look-36-shot-1.webp"
+    "image": "/images/formals/shirts/mf-khan-executive-boardroom-white-shirt-vizag-shot-01.webp"
   },
   {
     "folder": "--Look 38 - formal Shirt- office-board meetings- work to wine",
@@ -206,10 +206,10 @@
     "price": 5900,
     "occasion": "Office, Boardroom & Work to Wine",
     "images": [
-      "/images/formals/shirts/look-38-shot-1.webp",
-      "/images/formals/shirts/look-38-shot-2.webp",
-      "/images/formals/shirts/look-38-shot-3.webp"
+      "/images/formals/shirts/mf-khan-all-day-performance-formal-shirt-vizag-shot-01.webp",
+      "/images/formals/shirts/mf-khan-all-day-performance-formal-shirt-vizag-shot-02.webp",
+      "/images/formals/shirts/mf-khan-all-day-performance-formal-shirt-vizag-shot-03.webp"
     ],
-    "image": "/images/formals/shirts/look-38-shot-1.webp"
+    "image": "/images/formals/shirts/mf-khan-all-day-performance-formal-shirt-vizag-shot-01.webp"
   }
 ]
