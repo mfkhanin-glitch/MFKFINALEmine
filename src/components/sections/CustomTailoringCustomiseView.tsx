@@ -42,11 +42,14 @@ export function CustomTailoringCustomiseView() {
       setCustomDetails(prev => {
         const next = { ...prev };
 
+        let changed = false;
+
         // Lapels
         if (activeSil.availableOptions.lapels && activeSil.availableOptions.lapels.length > 0) {
           const isValid = activeSil.availableOptions.lapels.some(l => l.name === next.lapel || l.id === next.lapel);
           if (!isValid) {
             next.lapel = activeSil.availableOptions.lapels[0].name;
+            changed = true;
           }
         }
 
@@ -55,6 +58,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.buttonConfigs.some(b => b.name === next.buttonConfig || b.id === next.buttonConfig);
           if (!isValid) {
             next.buttonConfig = activeSil.availableOptions.buttonConfigs[0].name;
+            changed = true;
           }
         }
 
@@ -63,6 +67,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.waistcoats.some(w => w.name === next.waistcoat || w.id === next.waistcoat);
           if (!isValid) {
             next.waistcoat = activeSil.availableOptions.waistcoats[0].name;
+            changed = true;
           }
         }
 
@@ -71,6 +76,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.pockets.some(p => p.name === next.pocket || p.id === next.pocket);
           if (!isValid) {
             next.pocket = activeSil.availableOptions.pockets[0].name;
+            changed = true;
           }
         }
 
@@ -79,6 +85,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.vents.some(v => v.name === next.vent || v.id === next.vent);
           if (!isValid) {
             next.vent = activeSil.availableOptions.vents[0].name;
+            changed = true;
           }
         }
 
@@ -87,6 +94,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.trousers.some(t => t.name === next.trouser || t.id === next.trouser);
           if (!isValid) {
             next.trouser = activeSil.availableOptions.trousers[0].name;
+            changed = true;
           }
         }
 
@@ -95,6 +103,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.collars.some(c => c.name === next.collar || c.id === next.collar);
           if (!isValid) {
             next.collar = activeSil.availableOptions.collars[0].name;
+            changed = true;
           }
         }
 
@@ -103,6 +112,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.frontClosures.some(fc => fc.name === next.frontClosure || fc.id === next.frontClosure);
           if (!isValid) {
             next.frontClosure = activeSil.availableOptions.frontClosures[0].name;
+            changed = true;
           }
         }
 
@@ -111,6 +121,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.lengths.some(l => l.name === next.length || l.id === next.length);
           if (!isValid) {
             next.length = activeSil.availableOptions.lengths[0].name;
+            changed = true;
           }
         }
 
@@ -119,6 +130,7 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.slits.some(s => s.name === next.slit || s.id === next.slit);
           if (!isValid) {
             next.slit = activeSil.availableOptions.slits[0].name;
+            changed = true;
           }
         }
 
@@ -127,10 +139,11 @@ export function CustomTailoringCustomiseView() {
           const isValid = activeSil.availableOptions.embellishments.some(e => e.name === next.embellishment || e.id === next.embellishment);
           if (!isValid) {
             next.embellishment = activeSil.availableOptions.embellishments[0].name;
+            changed = true;
           }
         }
 
-        return next;
+        return changed ? next : prev;
       });
     }
   }, [activeSil, setCustomDetails]);

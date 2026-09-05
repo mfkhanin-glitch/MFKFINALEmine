@@ -20,7 +20,7 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [products, setProducts] = useState<any[]>([]);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = useRef(0);
   const [isVisible, setIsVisible] = useState(true);
   const autoCloseTimer = useRef<NodeJS.Timeout | null>(null);
 
@@ -32,33 +32,42 @@ export function Header() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Directional scroll effect
+  // Directional scroll effect - optimized with ref and passive listener
   useEffect(() => {
     const isHomePage = pathname === '/';
+    let ticking = false;
+
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      if (isHomePage) {
-        setIsHeaderVisible(true);
-      } else {
-        if (currentScrollY < 60) {
-          setIsHeaderVisible(true);
-        } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
-          // Scrolling DOWN -> vanish on non-homepage routes
-          setIsHeaderVisible(false);
-        } else if (currentScrollY < lastScrollY) {
-          // Scrolling UP -> reveal
-          setIsHeaderVisible(true);
-        }
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+          const prevScrollY = lastScrollYRef.current;
+          
+          if (isHomePage) {
+            setIsHeaderVisible(true);
+          } else {
+            if (currentScrollY < 60) {
+              setIsHeaderVisible(true);
+            } else if (currentScrollY > prevScrollY && currentScrollY > 100) {
+              // Scrolling DOWN -> vanish on non-homepage routes
+              setIsHeaderVisible(false);
+            } else if (currentScrollY < prevScrollY) {
+              // Scrolling UP -> reveal
+              setIsHeaderVisible(true);
+            }
+          }
+          
+          lastScrollYRef.current = currentScrollY;
+          setIsScrolled(currentScrollY > 80);
+          ticking = false;
+        });
+        ticking = true;
       }
-      
-      setLastScrollY(currentScrollY);
-      setIsScrolled(currentScrollY > 80);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY, pathname]);
+  }, [pathname]);
 
   // Reset auto-close timer
   const resetAutoClose = () => {
@@ -71,11 +80,6 @@ export function Header() {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 80);
-    };
-    window.addEventListener('scroll', handleScroll);
-
     const handleLoadingComplete = () => {
       // Nav bar comes in immediately after the minimal loader fades
       setTimeout(() => setIsVisible(true), 200);
@@ -99,7 +103,6 @@ export function Header() {
       .catch(() => { });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('loadingComplete', handleLoadingComplete);
       if (autoCloseTimer.current) clearTimeout(autoCloseTimer.current);
     };
