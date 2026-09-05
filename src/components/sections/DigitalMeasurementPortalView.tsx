@@ -231,15 +231,27 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
 
             <div 
               onClick={() => setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg')}
-              className={`group relative ${activeTab === 'suit' ? 'aspect-[16/9] sm:aspect-[3/4] max-h-[190px] sm:max-h-none' : 'aspect-[16/9] sm:aspect-[9/16] max-h-[190px] sm:max-h-[560px]'} w-full bg-[#0a0a09] border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-accent/40 transition-all shadow-xl`}
+              className="group relative w-full bg-[#0a0a09] border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-accent/40 transition-all shadow-xl"
             >
-              <Image 
-                src={activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg'}
-                alt={activeTab === 'suit' ? 'Suit Measurement Guide' : 'Sherwani Measurement Guide'}
-                fill 
-                unoptimized
-                className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-500"
-              />
+              {activeTab === 'suit' ? (
+                <Image 
+                  src="/images/suit-measurement-guide.png"
+                  alt="Suit Measurement Guide"
+                  width={1024}
+                  height={740}
+                  unoptimized
+                  className="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500"
+                />
+              ) : (
+                <Image 
+                  src="/images/measurements/sherwani-custom-guide.jpg"
+                  alt="Sherwani Measurement Guide"
+                  width={605}
+                  height={1024}
+                  unoptimized
+                  className="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500"
+                />
+              )}
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs">
                 <ZoomIn className="w-4 h-4 text-accent" />
                 <span className="uppercase tracking-wider text-[11px] font-medium">Expand Anatomical Diagram</span>
@@ -525,7 +537,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
           onClick={() => setZoomedImage(null)}
         >
           <div 
-            className={`relative ${zoomedImage.includes('sherwani') ? 'max-w-xl aspect-[9/16]' : 'max-w-4xl aspect-[3/4]'} w-full max-h-[92vh] bg-[#0a0a09] rounded-xl border border-white/20 overflow-hidden shadow-2xl p-4 flex items-center justify-center`}
+            className={`relative ${zoomedImage.includes('sherwani') ? 'max-w-md aspect-[605/1024]' : 'max-w-4xl aspect-[1024/740]'} w-full max-h-[90vh] bg-[#0a0a09] rounded-xl border border-white/20 overflow-hidden shadow-2xl p-1 flex items-center justify-center`}
             onClick={(e) => e.stopPropagation()}
           >
             <button

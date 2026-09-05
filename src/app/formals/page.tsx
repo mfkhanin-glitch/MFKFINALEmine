@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 export default async function FormalsPage() {
   const allCategories = await getCategories();
   const formalsCategories = [
-    allCategories.find(c => c.id === 'formals/business-suits') || { title: 'Business Suits', href: '/formals/business-suits', desc: 'The authoritative uniform', hubImage: '/images/formals-suit.jpg', coverImage: '/images/formals-suit.jpg' },
-    allCategories.find(c => c.id === 'formals/blazers') || { title: 'Blazers', href: '/formals/blazers', desc: 'Versatile structured elegance', hubImage: '/images/formals-blazer.jpg', coverImage: '/images/formals-blazer.jpg' },
-    allCategories.find(c => c.id === 'formals/shirts') || { title: 'Shirts', href: '/formals/shirts', desc: 'The foundational standard', hubImage: '/images/formals-shirt.jpg', coverImage: '/images/formals-shirt.jpg' }
+    allCategories.find(c => c.id === 'formals/business-suits') || { title: 'Business Suits', href: '/formals/business-suits', desc: 'The authoritative uniform', hubImage: '/images/formals/business-suits/look-26-shot-1.webp', coverImage: '/images/formals/business-suits/look-26-shot-1.webp' },
+    allCategories.find(c => c.id === 'formals/blazers') || { title: 'Blazers', href: '/formals/blazers', desc: 'Versatile structured elegance', hubImage: '/images/formals/blazers/look-23-shot-1.webp', coverImage: '/images/formals/blazers/look-23-shot-1.webp' },
+    allCategories.find(c => c.id === 'formals/shirts') || { title: 'Shirts', href: '/formals/shirts', desc: 'The foundational standard', hubImage: '/images/formals/shirts/look-34-shot-1.webp', coverImage: '/images/formals/shirts/look-34-shot-1.webp' }
   ];
 
   return (

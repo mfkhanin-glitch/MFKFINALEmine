@@ -1,6 +1,258 @@
 {
   "products": [
     {
+      "id": "2001",
+      "fid": "2001",
+      "name": "MF Khan Signature Sovereign Business Suit",
+      "categoryId": "formals/business-suits",
+      "category": "formals/business-suits",
+      "desc": "Our flagship formal suit tailored with canvassed chest piece, pick-stitched lapels, and horn buttons. Crafted in Super 150s wool for commanding boardroom presence and signature galas.",
+      "price": 38000,
+      "fabric": "Super 150s Pure Wool",
+      "occasion": "Executive Boardroom, Galas & Signature Occasions",
+      "image": "/images/formals/business-suits/look-26-shot-1.webp",
+      "images": [
+        "/images/formals/business-suits/look-26-shot-1.webp",
+        "/images/formals/business-suits/look-26-shot-2.webp",
+        "/images/formals/business-suits/look-26-shot-3.webp",
+        "/images/formals/business-suits/look-26-shot-4.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.668Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2002",
+      "fid": "2002",
+      "name": "Executive Charcoal Boardroom Suit",
+      "categoryId": "formals/business-suits",
+      "category": "formals/business-suits",
+      "desc": "Bespoke corporate two-piece suit with structured shoulder construction and clean drape, tailored for high-stakes meetings and executive leadership.",
+      "price": 32500,
+      "fabric": "Super 130s Merino Wool",
+      "occasion": "Corporate Meetings & Executive Office",
+      "image": "/images/formals/business-suits/look-19-shot-1.webp",
+      "images": [
+        "/images/formals/business-suits/look-19-shot-1.webp",
+        "/images/formals/business-suits/look-19-shot-2.webp",
+        "/images/formals/business-suits/look-19-shot-3.webp",
+        "/images/formals/business-suits/look-19-shot-4.webp",
+        "/images/formals/business-suits/look-19-shot-5.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2003",
+      "fid": "2003",
+      "name": "Classic Navy Herringbone Business Suit",
+      "categoryId": "formals/business-suits",
+      "category": "formals/business-suits",
+      "desc": "Timeless tailored two-piece silhouette crafted from Super 130s pure wool with subtle herringbone texture and hand-finished notch lapels.",
+      "price": 34500,
+      "fabric": "Super 130s Wool Herringbone",
+      "occasion": "Keynotes & Formal Conferences",
+      "image": "/images/formals/business-suits/look-20-shot-1.webp",
+      "images": [
+        "/images/formals/business-suits/look-20-shot-1.webp",
+        "/images/formals/business-suits/look-20-shot-2.webp",
+        "/images/formals/business-suits/look-20-shot-3.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2004",
+      "fid": "2004",
+      "name": "Sharp Anthracite Pinnacle Business Suit",
+      "categoryId": "formals/business-suits",
+      "category": "formals/business-suits",
+      "desc": "Architectural modern cut featuring razor-sharp chest contouring and waist suppression for a sleek, authoritative stance.",
+      "price": 33500,
+      "fabric": "Super 140s Italian Wool",
+      "occasion": "Board Meetings & Executive Presentations",
+      "image": "/images/formals/business-suits/look-21-shot-1.webp",
+      "images": [
+        "/images/formals/business-suits/look-21-shot-1.webp",
+        "/images/formals/business-suits/look-21-shot-2.webp",
+        "/images/formals/business-suits/look-21-shot-3.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2005",
+      "fid": "2005",
+      "name": "Classic Black-Tie Formal Suit",
+      "categoryId": "formals/business-suits",
+      "category": "formals/business-suits",
+      "desc": "Distinguished formal evening two-piece suit with satin-framed lapel accents and bespoke taper trousers for gala receptions and formal engagements.",
+      "price": 36000,
+      "fabric": "Pure Midnight Wool with Silk Satin Accents",
+      "occasion": "Black-Tie Galas & Receptions",
+      "image": "/images/formals/business-suits/look-27-shot-1.webp",
+      "images": [
+        "/images/formals/business-suits/look-27-shot-1.webp",
+        "/images/formals/business-suits/look-27-shot-2.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2101",
+      "fid": "2101",
+      "name": "Annual Gala Sovereign Evening Blazer",
+      "categoryId": "formals/blazers",
+      "category": "formals/blazers",
+      "desc": "Elevated formal blazer with subtle luster fabric weave, structured peak lapels, and bespoke lining for annual corporate galas and award ceremonies.",
+      "price": 28500,
+      "fabric": "Lustrous Cashmere Wool Blend",
+      "occasion": "Annual Galas & Award Ceremonies",
+      "image": "/images/formals/blazers/look-23-shot-1.webp",
+      "images": [
+        "/images/formals/blazers/look-23-shot-1.webp",
+        "/images/formals/blazers/look-23-shot-2.webp",
+        "/images/formals/blazers/look-23-shot-3.webp",
+        "/images/formals/blazers/look-23-shot-4.webp",
+        "/images/formals/blazers/look-23-shot-5.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2102",
+      "fid": "2102",
+      "name": "Midnight Cocktail Nights Statement Blazer",
+      "categoryId": "formals/blazers",
+      "category": "formals/blazers",
+      "desc": "Contemporary structured blazer engineered with satin detailing and sculpted silhouette for cocktail nights and luxury celebrations.",
+      "price": 27500,
+      "fabric": "High-Twist Wool with Satin Trim",
+      "occasion": "Cocktail Evenings & Luxury Soirees",
+      "image": "/images/formals/blazers/look-24-shot-1.webp",
+      "images": [
+        "/images/formals/blazers/look-24-shot-1.webp",
+        "/images/formals/blazers/look-24-shot-2.webp",
+        "/images/formals/blazers/look-24-shot-3.webp",
+        "/images/formals/blazers/look-24-shot-4.webp",
+        "/images/formals/blazers/look-24-shot-5.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2103",
+      "fid": "2103",
+      "name": "Work-to-Wine Versatile Tailored Blazer",
+      "categoryId": "formals/blazers",
+      "category": "formals/blazers",
+      "desc": "Unstructured elegance with lightweight half-canvas drape, seamlessly transitioning from boardroom discussions to relaxed evening lounges.",
+      "price": 24500,
+      "fabric": "Italian Hopsack Wool",
+      "occasion": "Work to Wine & Executive Smart Casual",
+      "image": "/images/formals/blazers/look-22-shot-1.webp",
+      "images": [
+        "/images/formals/blazers/look-22-shot-1.webp",
+        "/images/formals/blazers/look-22-shot-2.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2104",
+      "fid": "2104",
+      "name": "Imperial Celebration Tailored Blazer",
+      "categoryId": "formals/blazers",
+      "category": "formals/blazers",
+      "desc": "Richly textured ceremonial blazer with gold-tone interior monogramming and precision shoulder pads for wedding parties and celebratory dinners.",
+      "price": 29500,
+      "fabric": "Textured Jacquard & Wool Blend",
+      "occasion": "Engagements & Celebratory Dinners",
+      "image": "/images/formals/blazers/look-25-shot-1.webp",
+      "images": [
+        "/images/formals/blazers/look-25-shot-1.webp",
+        "/images/formals/blazers/look-25-shot-2.webp",
+        "/images/formals/blazers/look-25-shot-3.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2201",
+      "fid": "2201",
+      "name": "Executive Boardroom Crisp White Shirt",
+      "categoryId": "formals/shirts",
+      "category": "formals/shirts",
+      "desc": "Crisp two-ply poplin shirt engineered with double cuffs and collar stays for razor-sharp boardroom authority.",
+      "price": 6200,
+      "fabric": "100% Two-Ply 120s Egyptian Cotton",
+      "occasion": "Boardroom Meetings & Executive Wear",
+      "image": "/images/formals/shirts/look-36-shot-1.webp",
+      "images": [
+        "/images/formals/shirts/look-36-shot-1.webp",
+        "/images/formals/shirts/look-36-shot-2.webp",
+        "/images/formals/shirts/look-36-shot-3.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2202",
+      "fid": "2202",
+      "name": "Evening Soiree Luxury Formal Shirt",
+      "categoryId": "formals/shirts",
+      "category": "formals/shirts",
+      "desc": "Super 140s Egyptian Giza cotton formal shirt with concealed fly front and reinforced spread collar for formal events and cocktails.",
+      "price": 6500,
+      "fabric": "Super 140s Giza Cotton",
+      "occasion": "Evening Events & Cocktail Galas",
+      "image": "/images/formals/shirts/look-34-shot-1.webp",
+      "images": [
+        "/images/formals/shirts/look-34-shot-1.webp",
+        "/images/formals/shirts/look-34-shot-2.webp",
+        "/images/formals/shirts/look-34-shot-3.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2203",
+      "fid": "2203",
+      "name": "Contemporary Semi-Formal Oxford Shirt",
+      "categoryId": "formals/shirts",
+      "category": "formals/shirts",
+      "desc": "Fine twill luxury shirt with mother-of-pearl buttons and soft structured collar, versatile for client pitches and after-hours meetings.",
+      "price": 5800,
+      "fabric": "Royal Oxford Cotton Twill",
+      "occasion": "Meetings & Work-to-Wine",
+      "image": "/images/formals/shirts/look-35-shot-1.webp",
+      "images": [
+        "/images/formals/shirts/look-35-shot-1.webp",
+        "/images/formals/shirts/look-35-shot-2.webp",
+        "/images/formals/shirts/look-35-shot-3.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
+      "id": "2204",
+      "fid": "2204",
+      "name": "Sovereign All-Day Performance Formal Shirt",
+      "categoryId": "formals/shirts",
+      "category": "formals/shirts",
+      "desc": "Breathable wrinkle-resistant luxury cotton shirt with micro-texture finish designed for all-day comfort and commanding boardroom presence.",
+      "price": 5900,
+      "fabric": "Wrinkle-Resistant Compact Cotton",
+      "occasion": "All-Day Executive Wear & Travel",
+      "image": "/images/formals/shirts/look-38-shot-1.webp",
+      "images": [
+        "/images/formals/shirts/look-38-shot-1.webp",
+        "/images/formals/shirts/look-38-shot-2.webp",
+        "/images/formals/shirts/look-38-shot-3.webp"
+      ],
+      "createdAt": "2026-09-05T13:12:07.681Z",
+      "updatedAt": "2026-09-05T13:12:07.681Z"
+    },
+    {
       "id": "1001",
       "categoryId": "wedding/designer-suits",
       "name": "Midnight Botanical Velvet Tuxedo",
@@ -825,1029 +1077,6 @@
       ],
       "fid": "1324",
       "category": "wedding/jodhpuri-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2001",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 1",
-      "desc": "Tested Persistence Business Suit",
-      "image": "/uploads/1788184615108-743009711.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/uploads/1788184615108-743009711.jpg"
-      ],
-      "updatedAt": "2026-09-01T13:05:20.547Z",
-      "fid": "2001",
-      "category": "formals/business-suits"
-    },
-    {
-      "id": "2002",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2002",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2003",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2003",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2004",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2004",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2005",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2005",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2006",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2006",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2007",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2007",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2008",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2008",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2009",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2009",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2010",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2010",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2011",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2011",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2012",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2012",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2013",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2013",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2014",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2014",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2015",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2015",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2016",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2016",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2017",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2017",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2018",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2018",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2019",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2019",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2020",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2020",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2021",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2021",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2022",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2022",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2023",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2023",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2024",
-      "categoryId": "formals/business-suits",
-      "name": "Business Suit No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-suit.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-suit.jpg"
-      ],
-      "fid": "2024",
-      "category": "formals/business-suits",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2101",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2101",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2102",
-      "categoryId": "formals/blazers",
-      "name": "TRIAL 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "updatedAt": "2026-04-08T13:22:12.823Z",
-      "fid": "2102",
-      "category": "formals/blazers"
-    },
-    {
-      "id": "2103",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2103",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2104",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2104",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2105",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2105",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2106",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2106",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2107",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2107",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2108",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2108",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2109",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2109",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2110",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2110",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2111",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2111",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2112",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2112",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2113",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2113",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2114",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2114",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2115",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2115",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2116",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2116",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2117",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2117",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2118",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2118",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2119",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2119",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2120",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2120",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2121",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2121",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2122",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2122",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2123",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2123",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2124",
-      "categoryId": "formals/blazers",
-      "name": "Tailored Blazer No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-blazer.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-blazer.jpg"
-      ],
-      "fid": "2124",
-      "category": "formals/blazers",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2201",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 1",
-      "desc": "Signature Detail Collection 2026",
-      "image": "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422295303-906002843.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422295303-906002843.jpg",
-        "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788422302116-114233643.jpg"
-      ],
-      "fid": "2201",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-03T07:58:24.386Z"
-    },
-    {
-      "id": "2202",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 2",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2202",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2203",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 3",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2203",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2204",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 4",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2204",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2205",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 5",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2205",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2206",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 6",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2206",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2207",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 7",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2207",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2208",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 8",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2208",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2209",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 9",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2209",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2210",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 10",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2210",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2211",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 11",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2211",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2212",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 12",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2212",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2213",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 13",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2213",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2214",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 14",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2214",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2215",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 15",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2215",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2216",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 16",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2216",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2217",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 17",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2217",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2218",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 18",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2218",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2219",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 19",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2219",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2220",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 20",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2220",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2221",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 21",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2221",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2222",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 22",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2222",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2223",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 23",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2223",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "id": "2224",
-      "categoryId": "formals/shirts",
-      "name": "Signature Formal Shirt No. 24",
-      "desc": "Signature Detail Collection 2026",
-      "image": "/images/formals-shirt.jpg",
-      "createdAt": "2026-04-08T07:47:53.021Z",
-      "images": [
-        "/images/formals-shirt.jpg"
-      ],
-      "fid": "2224",
-      "category": "formals/shirts",
-      "updatedAt": "2026-09-01T19:24:30.346Z"
-    },
-    {
-      "name": "BS EXP",
-      "categoryId": "formals/business-suits",
-      "desc": "EXP 1",
-      "images": [
-        "/uploads/1775749663770-821882982.jpeg"
-      ],
-      "id": "2025",
-      "image": "/uploads/1775749663770-821882982.jpeg",
-      "createdAt": "2026-04-09T15:47:49.202Z",
-      "fid": "2025",
-      "category": "formals/business-suits",
       "updatedAt": "2026-09-01T19:24:30.346Z"
     },
     {

@@ -23,12 +23,12 @@ export default function SuitMeasurementsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
           {/* Left Side: Guide & Reference */}
           <div className="space-y-12">
-            <FadeIn delay={100} className="relative aspect-[3/4] w-full bg-[#111] border border-white/5 rounded-sm overflow-hidden">
+            <FadeIn delay={100} className="relative aspect-[1024/740] w-full bg-[#111] border border-white/5 rounded-sm overflow-hidden shadow-xl">
               <Image 
                 src="/images/suit-measurement-guide.png" 
                 alt="Suit Measurement Guide" 
                 fill 
-                className="object-contain p-4"
+                className="object-contain"
               />
             </FadeIn>
 
