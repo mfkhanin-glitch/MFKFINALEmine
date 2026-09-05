@@ -23,12 +23,14 @@ export function CustomTailoringConfirmationView() {
   const activeFab = selectedFabric || FUNNEL_FABRICS[0];
 
   const stylingDetails = [
+    customDetails.jodhpuriStyle ? `Jodhpuri Style: ${customDetails.jodhpuriStyle}` : '',
     customDetails.lapel ? `Lapel: ${customDetails.lapel}` : '',
     customDetails.buttonConfig ? `Buttons: ${customDetails.buttonConfig}` : '',
     customDetails.waistcoat ? `Waistcoat: ${customDetails.waistcoat}` : '',
     customDetails.pocket ? `Pocket: ${customDetails.pocket}` : '',
     customDetails.vent ? `Vent: ${customDetails.vent}` : '',
     customDetails.trouser ? `Trousers/Lower: ${customDetails.trouser}` : '',
+    customDetails.trouserWaist ? `Trouser Waist: ${customDetails.trouserWaist}` : '',
     customDetails.collar ? `Collar: ${customDetails.collar}` : '',
     customDetails.frontClosure ? `Front Closure: ${customDetails.frontClosure}` : '',
     customDetails.buttonStyle ? `Button Style: ${customDetails.buttonStyle}` : '',

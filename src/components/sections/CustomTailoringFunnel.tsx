@@ -106,6 +106,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
     pocket?: string;
     vent?: string;
     trouser?: string;
+    trouserWaist?: string;
     collar?: string;
     frontClosure?: string;
     length?: string;
@@ -180,6 +181,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
     if (sil.availableOptions.pockets?.length) initialDetails.pocket = sil.availableOptions.pockets[0].name;
     if (sil.availableOptions.vents?.length) initialDetails.vent = sil.availableOptions.vents[0].name;
     if (sil.availableOptions.trousers?.length) initialDetails.trouser = sil.availableOptions.trousers[0].name;
+    if (sil.availableOptions.trouserWaists?.length) initialDetails.trouserWaist = sil.availableOptions.trouserWaists[0].name;
     if (sil.availableOptions.collars?.length) initialDetails.collar = sil.availableOptions.collars[0].name;
     if (sil.availableOptions.frontClosures?.length) initialDetails.frontClosure = sil.availableOptions.frontClosures[0].name;
     if (sil.availableOptions.lengths?.length) initialDetails.length = sil.availableOptions.lengths[0].name;
@@ -658,14 +660,14 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                 
                 {/* LAPEL STYLE */}
                 {selectedSilhouette.availableOptions.lapels && (
-                  <div className="lg:col-span-7 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                  <div className={`${selectedSilhouette.availableOptions.lapels.length >= 4 ? 'lg:col-span-12' : 'lg:col-span-7'} relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl`}>
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
                       <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                         Lapel Style
                       </h3>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-2">
+                    <div className={`grid ${selectedSilhouette.availableOptions.lapels.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3'} gap-3.5 sm:gap-4 mt-2`}>
                       {selectedSilhouette.availableOptions.lapels.map((opt) => (
                         <TailoringOptionCard
                           key={opt.id}
@@ -683,7 +685,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
 
                 {/* BUTTON STANCE & CLOSURE */}
                 {selectedSilhouette.availableOptions.buttonConfigs && (
-                  <div className="lg:col-span-5 relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                  <div className={`${selectedSilhouette.availableOptions.lapels && selectedSilhouette.availableOptions.lapels.length >= 4 ? 'lg:col-span-12 max-w-2xl mx-auto w-full' : 'lg:col-span-5'} relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl`}>
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
                       <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
                         Button Stance &amp; Closure
@@ -836,6 +838,31 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                       category="trouser"
                       isSelected={customDetails.trouser === opt.name}
                       onSelect={() => setCustomDetails(prev => ({ ...prev, trouser: opt.name }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ── ROW 3B: TROUSER WAIST ── */}
+            {selectedSilhouette.availableOptions.trouserWaists && (
+              <div className="relative border border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 pt-7 bg-black/40 backdrop-blur-sm shadow-xl">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#080808] px-4 py-0.5 border-x border-[#D4AF37]/40">
+                  <h3 className="text-xs sm:text-sm font-serif uppercase tracking-[0.25em] text-[#D4AF37] whitespace-nowrap">
+                    Trouser Waist
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 mt-2">
+                  {selectedSilhouette.availableOptions.trouserWaists.map((opt) => (
+                    <TailoringOptionCard
+                      key={opt.id}
+                      id={opt.id}
+                      name={opt.name}
+                      desc={opt.desc}
+                      category="trouserWaist"
+                      isSelected={customDetails.trouserWaist === opt.name}
+                      onSelect={() => setCustomDetails(prev => ({ ...prev, trouserWaist: opt.name }))}
                     />
                   ))}
                 </div>

@@ -40,11 +40,20 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
   }, []);
 
   // If user lands directly without primary choice, default to Suits & Tuxedos
+  // If choice has no subcategories (e.g. Indo-Western, Sherwani, Bandhgala), go straight to fabrics
   useEffect(() => {
-    if (isLoaded && !selectedPrimaryChoice) {
-      setSelectedPrimaryChoice(PRIMARY_GARMENT_CHOICES[0]);
+    if (isLoaded) {
+      if (!selectedPrimaryChoice) {
+        setSelectedPrimaryChoice(PRIMARY_GARMENT_CHOICES[0]);
+      } else if (!selectedPrimaryChoice.hasSubCategories) {
+        if (selectedPrimaryChoice.directSilhouetteId) {
+          const foundSil = FUNNEL_SILHOUETTES.find(s => s.id === selectedPrimaryChoice.directSilhouetteId);
+          if (foundSil) setSelectedSilhouette(foundSil);
+        }
+        router.push('/custom-tailoring/fabrics');
+      }
     }
-  }, [isLoaded, selectedPrimaryChoice, setSelectedPrimaryChoice]);
+  }, [isLoaded, selectedPrimaryChoice, setSelectedPrimaryChoice, setSelectedSilhouette, router]);
 
   const activeChoice = selectedPrimaryChoice || PRIMARY_GARMENT_CHOICES[0];
 

@@ -13,6 +13,7 @@ export interface CustomDetails {
   pocket?: string;
   vent?: string;
   trouser?: string;
+  trouserWaist?: string;
   collar?: string;
   frontClosure?: string;
   buttonStyle?: string;
@@ -21,6 +22,7 @@ export interface CustomDetails {
   embellishment?: string;
   buttonDetail?: string;
   monogram?: string;
+  jodhpuriStyle?: string;
 }
 
 export interface OnlineMeasurements {

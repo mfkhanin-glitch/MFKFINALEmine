@@ -78,7 +78,7 @@ export function CustomTailoringMeasurementsView() {
         message: `[CUSTOM TAILORED ORDER - ${designRefCode}]
 Garment: ${activeSil.name} (${selectedPrimaryChoice?.title || 'Custom Tailoring'})
 Fabric: ${activeFab.name} [${activeFab.refCode}] - ${activeFab.composition}
-Styling: Lapel: ${customDetails.lapel || 'Standard'} | Buttons: ${customDetails.buttonConfig || 'Standard'} | Pockets: ${customDetails.pocket || 'Standard'} | Vents: ${customDetails.vent || 'Standard'} | Trousers: ${customDetails.trouser || 'Standard'} | Monogram: ${customDetails.monogram || 'None'}
+Styling: ${customDetails.jodhpuriStyle ? `Jodhpuri Style: ${customDetails.jodhpuriStyle} | ` : ''}${customDetails.lapel ? `Lapel: ${customDetails.lapel} | ` : ''}Buttons: ${customDetails.buttonConfig || 'Standard'} | Pockets: ${customDetails.pocket || 'Standard'} | Vents: ${customDetails.vent || 'Standard'} | Trousers: ${customDetails.trouser || 'Standard'}${customDetails.trouserWaist ? ` | Trouser Waist: ${customDetails.trouserWaist}` : ''} | Monogram: ${customDetails.monogram || 'None'}
 Fitting Mode: ${fittingSummary}
 Notes: ${consultationForm.additionalNotes || 'None'}`
       };

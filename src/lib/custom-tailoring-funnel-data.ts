@@ -34,6 +34,7 @@ export interface FunnelSilhouette {
     pockets?: { id: string; name: string; desc: string }[];
     vents?: { id: string; name: string; desc: string }[];
     trousers?: { id: string; name: string; desc: string }[];
+    trouserWaists?: { id: string; name: string; desc: string }[];
     collars?: { id: string; name: string; desc: string }[];
     frontClosures?: { id: string; name: string; desc: string }[];
     buttonStyles?: { id: string; name: string; desc: string }[];
@@ -41,6 +42,7 @@ export interface FunnelSilhouette {
     embellishments?: { id: string; name: string; desc: string }[];
     buttons?: { id: string; name: string; desc: string }[];
     slits?: { id: string; name: string; desc: string }[];
+    jodhpuriStyles?: { id: string; name: string; desc: string }[];
   };
 }
 
@@ -314,9 +316,10 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '380 GSM (Ceremonial Heavy)',
     pattern: 'Gold Zari Brocade',
     availability: 'In Stock',
-    compatibleSilhouettes: ['sherwani', 'indo-western-3pc', 'indo-western-classic'],
+    compatibleSilhouettes: ['sherwani', 'indo-western', 'indo-western-3pc', 'indo-western-classic'],
     silhouetteSuitabilityNotes: {
       'sherwani': 'Traditional handloom gold zari jaal for regal groom wedding ceremonies.',
+      'indo-western': 'Rich brocade long coat paired with tailored fusion styling.',
       'indo-western-3pc': 'Rich brocade long coat paired with solid inner silk kurta.',
       'indo-western-classic': 'Imperial royal look for reception and sangeet night.'
     }
@@ -356,9 +359,10 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '420 GSM (Royal Wedding)',
     pattern: 'Embroidered Velvet',
     availability: 'Limited Edition',
-    compatibleSilhouettes: ['sherwani', 'indo-western-3pc', 'indo-western-classic'],
+    compatibleSilhouettes: ['sherwani', 'indo-western', 'indo-western-3pc', 'indo-western-classic'],
     silhouetteSuitabilityNotes: {
       'sherwani': 'Silk velvet base with hand-beaded metallic dabka embroidery for royal groom attire.',
+      'indo-western': 'Velvet open jacket providing rich contrast over fine silk layers.',
       'indo-western-3pc': 'Velvet open jacket providing rich contrast over fine silk layers.',
       'indo-western-classic': 'Opulent ceremonial weight providing structured fall.'
     }
@@ -379,8 +383,9 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '290 GSM',
     pattern: 'Embossed Jacquard',
     availability: 'In Stock',
-    compatibleSilhouettes: ['indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri'],
+    compatibleSilhouettes: ['indo-western', 'indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri'],
     silhouetteSuitabilityNotes: {
+      'indo-western': 'Matte floral geometry designed specifically for modern ceremonial fusion ensembles.',
       'indo-western-3pc': 'Matte floral geometry designed specifically for open-coat layered silhouettes.',
       'indo-western-classic': 'Breathable, structured fusion drape for groom and wedding attendees.',
       'bandhgala-jodhpuri': 'Tone-on-tone matte embossing creates subtle regal elegance under chandelier lighting.'
@@ -400,8 +405,9 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '310 GSM',
     pattern: 'Micro Damask Relief',
     availability: 'In Stock',
-    compatibleSilhouettes: ['indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri'],
+    compatibleSilhouettes: ['indo-western', 'indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri'],
     silhouetteSuitabilityNotes: {
+      'indo-western': 'Signature deep wine tone tailored to complement contrast inner layers and tailored trousers.',
       'indo-western-3pc': 'Signature deep wine tone tailored to complement contrast inner kurtas and trousers.',
       'indo-western-classic': 'Striking evening color for reception entrances.',
       'bandhgala-jodhpuri': 'Custom closed-neck silhouette in deep celebratory wine.'
@@ -444,8 +450,9 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     weight: '260 GSM',
     pattern: 'Slub Texture',
     availability: 'In Stock',
-    compatibleSilhouettes: ['indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri', 'sherwani'],
+    compatibleSilhouettes: ['indo-western', 'indo-western-3pc', 'indo-western-classic', 'bandhgala-jodhpuri', 'sherwani'],
     silhouetteSuitabilityNotes: {
+      'indo-western': 'Lightweight slub drape ideal for effortless movement during wedding celebrations.',
       'indo-western-3pc': 'Lightweight slub drape ideal for effortless movement during sangeet and reception dances.',
       'indo-western-classic': 'Contemporary minimalist fusion aesthetic.',
       'bandhgala-jodhpuri': 'Understated textured elegance for daytime celebrations.',
@@ -487,10 +494,10 @@ export const PRIMARY_GARMENT_CHOICES: PrimaryGarmentCategoryItem[] = [
   {
     id: 'indo-western',
     title: 'Indo-Western',
-    subtitle: 'Three-Piece Open Coat or Classic Fusion',
+    subtitle: 'Contemporary Ceremonial Fusion Attire',
     image: '/images/indo-western-cover.jpg',
-    hasSubCategories: true,
-    subCategoryIds: ['indo-western-3pc', 'indo-western-classic'],
+    hasSubCategories: false,
+    directSilhouetteId: 'indo-western',
   },
   {
     id: 'bandhgala',
@@ -516,9 +523,8 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     timeline: '14 - 18 Days',
     availableOptions: {
       lapels: [
-        { id: 'shawl-satin', name: 'Satin Shawl Lapel', desc: 'Smooth, unbroken curve of pure silk satin.' },
-        { id: 'peak-satin', name: 'Satin Peak Lapel', desc: 'Sharp, dramatic upward points with silk facing.' },
-        { id: 'wide-peak-satin', name: 'Wide Satin Peak', desc: 'Dramatic vintage Hollywood black-tie proportions.' },
+        { id: 'peak-satin', name: 'Peak Lapel', desc: 'A sharp, powerful point pointing upwards towards the shoulders.' },
+        { id: 'shawl-satin', name: 'Shawl Lapel', desc: 'Graceful, continuous curve for a sleek, classic look.' },
       ],
       buttonConfigs: [
         { id: '1-button-satin', name: '1 Button Satin', desc: 'Classic black-tie standard with satin covered button.' },
@@ -531,13 +537,18 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'patch', name: 'Satin Patch Pockets', desc: 'Relaxed sartorial smoking jacket character.' },
       ],
       vents: [
-        { id: 'no-vent', name: 'No Vent', desc: 'Unbroken rear drape for purist black-tie.' },
-        { id: 'double', name: 'Double Vent', desc: 'Ease of movement with formal drape.' },
+        { id: 'no-vent', name: 'No Vent', desc: 'Unbroken sleek closed back — purist black-tie drape.' },
+        { id: 'double', name: 'Double Vents', desc: 'Two side vents for ease of movement with formal drape.' },
       ],
       trousers: [
-        { id: 'satin-braid', name: 'Side Satin Braid (Galon)', desc: 'Silk satin stripe along outer side seam.' },
-        { id: 'single-pleat', name: 'Single Pleat Tuxedo', desc: 'Tailored drape with tapered hem.' },
-        { id: 'clean-edge', name: 'Clean Edge Flat Front', desc: 'Understated matte finish without braid.' },
+        { id: 'flat-front', name: 'Flat Front', desc: 'Clean, flat front silhouette without pleats.' },
+        { id: 'single-pleat', name: 'Single Pleat', desc: 'Single pleat for refined comfort and classic drape.' },
+        { id: 'double-pleat', name: 'Double Pleat', desc: 'Double pleat offering generous comfort and classic style.' },
+      ],
+      trouserWaists: [
+        { id: 'belt-loops', name: 'Belt Loops', desc: 'Classic waistband construction with traditional belt loops.' },
+        { id: 'side-adjusters', name: 'Side Adjusters', desc: 'Tailored buckle side adjusters for a clean, beltless look.' },
+        { id: 'extended-waistband', name: 'Extended Waistband', desc: 'Extended tab fastening for a sleek, contemporary front.' },
       ]
     }
   },
@@ -564,13 +575,18 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'patch', name: 'Patch Pockets', desc: 'Relaxed, sartorial charm.' },
       ],
       vents: [
-        { id: 'double', name: 'Double Vent', desc: 'British elegance with superior mobility.' },
-        { id: 'single', name: 'Single Vent', desc: 'Clean center back drape.' },
+        { id: 'double', name: 'Double Vents', desc: 'Two side vents — British bespoke standard with superior mobility.' },
+        { id: 'single', name: 'Single Vent', desc: 'One central split — clean unbroken center back drape.' },
       ],
       trousers: [
-        { id: 'flat-front', name: 'Flat Front', desc: 'Slim, clean modern silhouette.' },
-        { id: 'single-pleat', name: 'Single Pleat', desc: 'Comfortable drape with tapered hem.' },
-        { id: 'double-pleat', name: 'Double Pleat', desc: 'High-waisted sartorial statement.' },
+        { id: 'flat-front', name: 'Flat Front', desc: 'Clean, flat front silhouette without pleats.' },
+        { id: 'single-pleat', name: 'Single Pleat', desc: 'Single pleat for refined comfort and classic drape.' },
+        { id: 'double-pleat', name: 'Double Pleat', desc: 'Double pleat offering generous comfort and classic style.' },
+      ],
+      trouserWaists: [
+        { id: 'belt-loops', name: 'Belt Loops', desc: 'Classic waistband construction with traditional belt loops.' },
+        { id: 'side-adjusters', name: 'Side Adjusters', desc: 'Tailored buckle side adjusters for a clean, beltless look.' },
+        { id: 'extended-waistband', name: 'Extended Waistband', desc: 'Extended tab fastening for a sleek, contemporary front.' },
       ]
     }
   },
@@ -583,9 +599,10 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     timeline: '14 - 18 Days',
     availableOptions: {
       lapels: [
-        { id: 'peak', name: 'Peak Lapel', desc: 'Commanding formal power.' },
-        { id: 'notch', name: 'Notch Lapel', desc: 'Subtle, timeless balance.' },
-        { id: 'wide-peak', name: 'Wide Peak', desc: 'Dramatic vintage British proportions.' },
+        { id: 'notch-3pc', name: 'Notch Lapel', desc: 'Subtle, timeless balance revealing the tailored vest.' },
+        { id: 'peak-3pc', name: 'Peak Lapel', desc: 'Sharp upward angles for commanding presence.' },
+        { id: 'wide-peak-3pc', name: 'Wide Peak Lapel', desc: 'Dramatic vintage British proportions with structured authority.' },
+        { id: 'shawl-3pc', name: 'Shawl Lapel', desc: 'Smooth, unbroken curve framing the waistcoat for formal occasions.' },
       ],
       buttonConfigs: [
         { id: '2-button', name: '2 Button Jacket', desc: 'The gold standard single-breasted jacket stance.' },
@@ -602,13 +619,18 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'patch', name: 'Patch Pockets', desc: 'Tactile heritage country aesthetic.' },
       ],
       vents: [
-        { id: 'double', name: 'Double Vent', desc: 'British elegance with superior mobility.' },
-        { id: 'single', name: 'Single Vent', desc: 'Clean center back drape.' },
+        { id: 'double', name: 'Double Vents', desc: 'Two side vents — British bespoke standard with superior mobility.' },
+        { id: 'single', name: 'Single Vent', desc: 'One central split — clean unbroken center back drape.' },
       ],
       trousers: [
-        { id: 'flat-front', name: 'Flat Front', desc: 'Slim clean modern silhouette.' },
-        { id: 'single-pleat', name: 'Single Pleat', desc: 'Tailored drape with tapered hem.' },
-        { id: 'double-pleat', name: 'Double Pleat', desc: 'High-waisted sartorial statement.' },
+        { id: 'flat-front', name: 'Flat Front', desc: 'Clean, flat front silhouette without pleats.' },
+        { id: 'single-pleat', name: 'Single Pleat', desc: 'Single pleat for refined comfort and classic drape.' },
+        { id: 'double-pleat', name: 'Double Pleat', desc: 'Double pleat offering generous comfort and classic style.' },
+      ],
+      trouserWaists: [
+        { id: 'belt-loops', name: 'Belt Loops', desc: 'Classic waistband construction with traditional belt loops.' },
+        { id: 'side-adjusters', name: 'Side Adjusters', desc: 'Tailored buckle side adjusters for a clean, beltless look.' },
+        { id: 'extended-waistband', name: 'Extended Waistband', desc: 'Extended tab fastening for a sleek, contemporary front.' },
       ]
     }
   },
@@ -621,9 +643,8 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     timeline: '14 - 16 Days',
     availableOptions: {
       lapels: [
-        { id: 'wide-peak', name: 'Wide Peak Lapel', desc: 'Broad, majestic sweeping lapel.' },
-        { id: 'standard-peak', name: 'Standard Peak Lapel', desc: 'Proportional modern peak.' },
-        { id: 'shawl', name: 'Shawl Collar', desc: 'Distinctive evening crossover character.' },
+        { id: 'db-peak', name: 'Peak Lapel', desc: 'A sharp, powerful point on a classic double-breasted front closure.' },
+        { id: 'db-shawl', name: 'Shawl Lapel', desc: 'Graceful, continuous curve on a modern, sleek double-breasted design.' },
       ],
       buttonConfigs: [
         { id: '6x2', name: '6 × 2 Button', desc: 'Classic authoritative double-breasted stance.' },
@@ -635,13 +656,18 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'patch', name: 'Patch Pockets', desc: 'Neapolitan casual sprezzatura.' },
       ],
       vents: [
-        { id: 'double', name: 'Double Vent', desc: 'Essential for double-breasted drape.' },
-        { id: 'no-vent', name: 'No Vent', desc: 'Clean unbroken rear drape.' },
+        { id: 'double', name: 'Double Vents', desc: 'Two side vents — essential for double-breasted drape and mobility.' },
+        { id: 'no-vent', name: 'No Vent', desc: 'Closed back — clean unbroken sleek rear drape.' },
       ],
       trousers: [
-        { id: 'double-pleat', name: 'Double Pleat', desc: 'Classic high-rise drape.' },
-        { id: 'single-pleat', name: 'Single Pleat', desc: 'Balanced sartorial drape.' },
-        { id: 'flat-front', name: 'Flat Front', desc: 'Modern tapered silhouette.' },
+        { id: 'flat-front', name: 'Flat Front', desc: 'Clean, flat front silhouette without pleats.' },
+        { id: 'single-pleat', name: 'Single Pleat', desc: 'Single pleat for refined comfort and classic drape.' },
+        { id: 'double-pleat', name: 'Double Pleat', desc: 'Double pleat offering generous comfort and classic style.' },
+      ],
+      trouserWaists: [
+        { id: 'belt-loops', name: 'Belt Loops', desc: 'Classic waistband construction with traditional belt loops.' },
+        { id: 'side-adjusters', name: 'Side Adjusters', desc: 'Tailored buckle side adjusters for a clean, beltless look.' },
+        { id: 'extended-waistband', name: 'Extended Waistband', desc: 'Extended tab fastening for a sleek, contemporary front.' },
       ]
     }
   },
@@ -656,9 +682,9 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     timeline: '16 - 21 Days',
     availableOptions: {
       frontClosures: [
-        { id: 'concealed-buttons', name: 'Concealed Buttons', desc: 'Clean front with hidden buttons under a concealed placket.' },
         { id: 'visible-buttons', name: 'Visible Buttons', desc: 'Traditional look with visible buttons running down the front.' },
         { id: 'front-open', name: 'Front Open', desc: 'Open coat style worn over an inner layer for a regal, multi-layered look.' },
+        { id: 'concealed-buttons', name: 'Concealed Buttons', desc: 'Clean front with hidden buttons under a concealed placket.' },
       ],
       buttonStyles: [
         { id: 'matching-fabric', name: 'Matching Fabric', desc: 'Buttons in the same fabric as the Sherwani for a seamless look.' },
@@ -668,7 +694,38 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     }
   },
 
-  // ── Indo-Western Sub-Categories ──
+  // ── Indo-Western (Direct) ──
+  {
+    id: 'indo-western',
+    name: 'INDO-WESTERN',
+    category: 'ethnic',
+    image: '/uploads/indo-western-1101.jpg',
+    shortDesc: 'Contemporary ceremonial fusion attire blending Indian artistry with sharp suiting lines.',
+    timeline: '14 - 18 Days',
+    availableOptions: {
+      frontClosures: [
+        { id: 'centre-button-closure', name: 'Centre Button Closure', desc: 'A traditional single front closure running vertically down the centre.' },
+        { id: 'concealed-closure', name: 'Concealed Closure', desc: 'Clean uninterrupted front with hidden buttons or fastening.' },
+        { id: 'asymmetric-offset-closure', name: 'Asymmetric / Offset Closure', desc: 'The front overlaps slightly toward one side, creating a distinctly Indian structured silhouette.' },
+        { id: 'front-open-indowestern', name: 'Front Open', desc: 'An open Indo Western coat worn over an inner kurta or waistcoat, clearly showing the multi layer construction.' },
+      ],
+      collars: [
+        { id: 'band-collar', name: 'Band Collar', desc: 'Classic individual design band collar.' },
+        { id: 'high-band-collar', name: 'High Band Collar', desc: 'Structured high band collar for Indo-Western.' },
+        { id: 'band-collar-subtle-embroidery', name: 'Band Collar with subtle embroidery', desc: 'Refined band collar highlighted with subtle hand embroidery.' },
+      ],
+      embellishments: [
+        { id: 'no-embellishment', name: 'No Embellishment', desc: 'Clean minimal silhouette with no additional embroidery.' },
+        { id: 'collar-embroidery', name: 'Collar Embroidery', desc: 'Intricate hand embroidery detailed along the collar.' },
+        { id: 'cuff-embroidery', name: 'Cuff Embroidery', desc: 'Handcrafted embroidery along the sleeve cuffs.' },
+        { id: 'tonal-embroidery', name: 'Tonal Embroidery', desc: 'Subtle tone-on-tone embroidery across the fabric.' },
+        { id: 'minimal-front-embroidery', name: 'Minimal Front Embroidery', desc: 'Understated embroidery on placket and chest.' },
+        { id: 'statement-embroidery', name: 'Statement Embroidery', desc: 'Opulent regal embroidery across shoulders, chest, and front.' },
+      ]
+    }
+  },
+
+  // ── Indo-Western Sub-Categories (Aliases for legacy sessions) ──
   {
     id: 'indo-western-3pc',
     name: '3-PIECE OPEN COAT INDO-WESTERN',
@@ -677,21 +734,24 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     shortDesc: 'Layered ensemble with structured open long jacket, inner kurta/vest, and tailored trousers.',
     timeline: '14 - 18 Days',
     availableOptions: {
-      collars: [
-        { id: 'mandarin-open', name: 'Structured Open Mandarin', desc: 'Framed lapel stand.' },
-        { id: 'shawl-mandarin', name: 'Shawl Mandarin Fusion', desc: 'Sleek curve.' },
-      ],
       frontClosures: [
-        { id: 'open-front', name: 'Open Front with Inner Vest', desc: 'Classic 3-piece layered model.' },
-        { id: 'single-hook', name: 'Single Jeweled Fastener', desc: 'Understated closure.' },
+        { id: 'centre-button-closure', name: 'Centre Button Closure', desc: 'A traditional single front closure running vertically down the centre.' },
+        { id: 'concealed-closure', name: 'Concealed Closure', desc: 'Clean uninterrupted front with hidden buttons or fastening.' },
+        { id: 'asymmetric-offset-closure', name: 'Asymmetric / Offset Closure', desc: 'The front overlaps slightly toward one side, creating a distinctly Indian structured silhouette.' },
+        { id: 'front-open-indowestern', name: 'Front Open', desc: 'An open Indo Western coat worn over an inner kurta or waistcoat, clearly showing the multi layer construction.' },
       ],
-      lengths: [
-        { id: 'knee', name: 'Knee Length Coat', desc: 'Balanced royal height.' },
-        { id: 'mid-thigh', name: 'Mid-Thigh Cut', desc: 'Modern compact posture.' },
+      collars: [
+        { id: 'band-collar', name: 'Band Collar', desc: 'Classic individual design band collar.' },
+        { id: 'high-band-collar', name: 'High Band Collar', desc: 'Structured high band collar for Indo-Western.' },
+        { id: 'band-collar-subtle-embroidery', name: 'Band Collar with subtle embroidery', desc: 'Refined band collar highlighted with subtle hand embroidery.' },
       ],
       embellishments: [
-        { id: 'collar-cuff', name: 'Embroidered Border & Cuffs', desc: 'Subtle zari accents.' },
-        { id: 'textured-self', name: 'Rich Jacquard Self-Pattern', desc: 'Pure fabric luxury.' },
+        { id: 'no-embellishment', name: 'No Embellishment', desc: 'Clean minimal silhouette with no additional embroidery.' },
+        { id: 'collar-embroidery', name: 'Collar Embroidery', desc: 'Intricate hand embroidery detailed along the collar.' },
+        { id: 'cuff-embroidery', name: 'Cuff Embroidery', desc: 'Handcrafted embroidery along the sleeve cuffs.' },
+        { id: 'tonal-embroidery', name: 'Tonal Embroidery', desc: 'Subtle tone-on-tone embroidery across the fabric.' },
+        { id: 'minimal-front-embroidery', name: 'Minimal Front Embroidery', desc: 'Understated embroidery on placket and chest.' },
+        { id: 'statement-embroidery', name: 'Statement Embroidery', desc: 'Opulent regal embroidery across shoulders, chest, and front.' },
       ]
     }
   },
@@ -703,21 +763,24 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     shortDesc: 'Contemporary single-piece asymmetric or buttoned Indo-Western achkan cut.',
     timeline: '14 - 18 Days',
     availableOptions: {
-      collars: [
-        { id: 'mandarin', name: 'Mandarin Stand', desc: 'Clean collar.' },
-        { id: 'asymmetric-wrap', name: 'Asymmetric Cross Collar', desc: 'Modern geometric line.' },
-      ],
       frontClosures: [
-        { id: 'asymmetric-slit', name: 'Asymmetric Diagonal Fastening', desc: 'Modern cross closure.' },
-        { id: 'center-concealed', name: 'Concealed Front + Studs', desc: 'Minimalist front.' },
+        { id: 'centre-button-closure', name: 'Centre Button Closure', desc: 'A traditional single front closure running vertically down the centre.' },
+        { id: 'concealed-closure', name: 'Concealed Closure', desc: 'Clean uninterrupted front with hidden buttons or fastening.' },
+        { id: 'asymmetric-offset-closure', name: 'Asymmetric / Offset Closure', desc: 'The front overlaps slightly toward one side, creating a distinctly Indian structured silhouette.' },
+        { id: 'front-open-indowestern', name: 'Front Open', desc: 'An open Indo Western coat worn over an inner kurta or waistcoat, clearly showing the multi layer construction.' },
       ],
-      lengths: [
-        { id: 'mid-thigh', name: 'Mid-Thigh Cut', desc: 'Contemporary posture.' },
-        { id: 'knee', name: 'Knee Length', desc: 'Elongated silhouette.' },
+      collars: [
+        { id: 'band-collar', name: 'Band Collar', desc: 'Classic individual design band collar.' },
+        { id: 'high-band-collar', name: 'High Band Collar', desc: 'Structured high band collar for Indo-Western.' },
+        { id: 'band-collar-subtle-embroidery', name: 'Band Collar with subtle embroidery', desc: 'Refined band collar highlighted with subtle hand embroidery.' },
       ],
       embellishments: [
-        { id: 'chest-crest', name: 'Hand-Embroidered Pocket Crest', desc: 'Single pocket heraldry.' },
-        { id: 'subtle-thread', name: 'Tone-on-Tone Piping', desc: 'Contrast satin piping.' },
+        { id: 'no-embellishment', name: 'No Embellishment', desc: 'Clean minimal silhouette with no additional embroidery.' },
+        { id: 'collar-embroidery', name: 'Collar Embroidery', desc: 'Intricate hand embroidery detailed along the collar.' },
+        { id: 'cuff-embroidery', name: 'Cuff Embroidery', desc: 'Handcrafted embroidery along the sleeve cuffs.' },
+        { id: 'tonal-embroidery', name: 'Tonal Embroidery', desc: 'Subtle tone-on-tone embroidery across the fabric.' },
+        { id: 'minimal-front-embroidery', name: 'Minimal Front Embroidery', desc: 'Understated embroidery on placket and chest.' },
+        { id: 'statement-embroidery', name: 'Statement Embroidery', desc: 'Opulent regal embroidery across shoulders, chest, and front.' },
       ]
     }
   },
@@ -728,17 +791,14 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
     name: 'BANDHGALA / JODHPURI SUIT',
     category: 'ethnic',
     image: '/images/wedding-jodhpuri.jpg',
-    shortDesc: 'Aristocratic closed-neck structured jacket with tailored slim trousers or classic Jodhpuri breeches.',
+    shortDesc: 'Aristocratic closed-neck structured jacket with bespoke tailored trousers.',
     timeline: '14 - 18 Days',
     availableOptions: {
-      collars: [
-        { id: 'classic-mandarin', name: 'Classic Mandarin Collar', desc: 'Standard 1.25" upright stand collar for seamless royal poise.' },
-        { id: 'curved-mandarin', name: 'Curved Italian Stand Collar', desc: 'Soft rounded front collar edges offering relaxed neck comfort.' },
-        { id: 'high-regal-collar', name: 'Imperial High Collar', desc: '1.5" structured aristocratic stand collar commanding authority.' },
-      ],
-      buttonConfigs: [
-        { id: '5-button-bandhgala', name: '5 Button Front Closure', desc: 'Traditional aristocratic Jodhpuri standard with crest buttons.' },
-        { id: '6-button-high', name: '6 Button High Fastening', desc: 'Military-inspired closed stance for elongated upright posture.' },
+      jodhpuriStyles: [
+        { id: 'classic-bandhgala', name: 'The Classic Bandhgala', desc: 'A timeless tailored jacket with a closed high collar, perfect for supreme formality.' },
+        { id: 'asymmetric-jodhpuri', name: 'Asymmetric Jodhpuri', desc: 'A contemporary style with an overlapping, offset closure for a sleek, modern look.' },
+        { id: 'closed-button-bandhgala', name: 'Closed Button Bandhgala', desc: 'A clean, seamless closed front with a standing collar, featuring a full hidden button placket with textured gold trim.' },
+        { id: 'open-coat-jodhpuri', name: 'Open Coat Jodhpuri', desc: 'An open front variant, designed to be layered, showcasing an inner kurta and waistcoat with matching gold details.' },
       ],
       pockets: [
         { id: 'chest-flaps', name: 'Flap Pockets + Welt Chest', desc: 'Traditional structured Jodhpuri pocketing with clean welt chest pocket.' },
@@ -746,13 +806,18 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'patch', name: 'Sartorial Patch Pockets', desc: 'Tactile heritage Royal Club aesthetic.' },
       ],
       vents: [
-        { id: 'double', name: 'Double Side Vents', desc: 'British-Indian bespoke standard providing fluid mobility.' },
-        { id: 'single', name: 'Single Center Vent', desc: 'Clean uninterrupted back drape.' },
+        { id: 'double', name: 'Double Vents', desc: 'Two side vents — British-Indian bespoke standard providing fluid mobility.' },
+        { id: 'single', name: 'Single Vent', desc: 'One central split — clean uninterrupted back drape.' },
       ],
       trousers: [
-        { id: 'tailored-slim', name: 'Tailored Slim Trousers', desc: 'Contemporary straight cut with crisp crease and clean break.' },
-        { id: 'jodhpuri-breech', name: 'Classic Jodhpuri Breeches', desc: 'Authentic flared upper thigh with snug calf buttoned closure.' },
-        { id: 'single-pleat-formal', name: 'Pleated Heritage Trousers', desc: 'Comfortable high-rise drape tailored for ceremonial poise.' },
+        { id: 'flat-front', name: 'Flat Front', desc: 'Clean, flat front silhouette without pleats.' },
+        { id: 'single-pleat', name: 'Single Pleat', desc: 'Single pleat for refined comfort and classic drape.' },
+        { id: 'double-pleat', name: 'Double Pleat', desc: 'Double pleat offering generous comfort and classic style.' },
+      ],
+      trouserWaists: [
+        { id: 'belt-loops', name: 'Belt Loops', desc: 'Classic waistband construction with traditional belt loops.' },
+        { id: 'side-adjusters', name: 'Side Adjusters', desc: 'Tailored buckle side adjusters for a clean, beltless look.' },
+        { id: 'extended-waistband', name: 'Extended Waistband', desc: 'Extended tab fastening for a sleek, contemporary front.' },
       ]
     }
   },

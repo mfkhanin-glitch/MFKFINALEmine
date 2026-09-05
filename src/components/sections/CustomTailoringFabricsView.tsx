@@ -12,6 +12,9 @@ import {
 import { useTailoringFunnel } from '@/context/TailoringFunnelContext';
 import { CustomTailoringStepHeader } from './CustomTailoringStepHeader';
 
+// Module-level cache to ensure instantaneous subsequent navigations with zero flicker
+let globalProductsCache: any[] | null = null;
+
 export function CustomTailoringFabricsView() {
   const router = useRouter();
   const { 
@@ -23,8 +26,8 @@ export function CustomTailoringFabricsView() {
     isLoaded
   } = useTailoringFunnel();
 
-  const [dynamicProducts, setDynamicProducts] = useState<any[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [dynamicProducts, setDynamicProducts] = useState<any[]>(globalProductsCache || []);
+  const [loading, setLoading] = useState<boolean>(!globalProductsCache);
 
   // If user lands directly without a silhouette, default gracefully
   useEffect(() => {
@@ -33,13 +36,14 @@ export function CustomTailoringFabricsView() {
     }
   }, [isLoaded, selectedSilhouette, setSelectedSilhouette]);
 
-  // Fetch live fabrics synchronized with Admin Dashboard
+  // Fetch live fabrics synchronized with Admin Dashboard in the background without layout shifts
   useEffect(() => {
-    setLoading(true);
-    fetch(`/api/products?t=${Date.now()}`)
+    let isMounted = true;
+    fetch('/api/products')
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data)) {
+        if (isMounted && Array.isArray(data)) {
+          globalProductsCache = data;
           setDynamicProducts(data);
         }
       })
@@ -47,37 +51,50 @@ export function CustomTailoringFabricsView() {
         console.error("Error fetching live fabrics from admin inventory:", err);
       })
       .finally(() => {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const activeSil = selectedSilhouette || FUNNEL_SILHOUETTES[0];
   const activeSilId = activeSil.id;
 
-  // 1. Filter fabrics from the live admin database matching this silhouette
-  const adminFabrics = dynamicProducts.filter((p: any) => {
-    const cat = p.categoryId || p.category || '';
-    if (cat === activeSilId || cat === `custom-tailoring/${activeSilId}`) return true;
-    if (activeSilId === 'double-breasted' && (cat === 'custom-tailoring/double-breasted' || cat === 'custom-tailoring/double-breasted-suits' || cat === 'double-breasted')) return true;
-    if (activeSilId === 'tuxedo' && (cat === 'custom-tailoring/tuxedo' || cat === 'custom-tailoring/tuxedos' || cat === 'tuxedo')) return true;
-    if (activeSilId === 'three-piece' && (cat === 'custom-tailoring/three-piece' || cat === 'custom-tailoring/three-piece-suits' || cat === 'three-piece')) return true;
-    if (activeSilId === 'suit' && (cat === 'custom-tailoring/suit' || cat === 'custom-tailoring/two-piece-suit' || cat === 'suit')) return true;
-    if (activeSilId === 'sherwani' && (cat === 'custom-tailoring/sherwani' || cat === 'custom-tailoring/sherwanis' || cat === 'sherwani')) return true;
-    if (activeSilId === 'indo-western-3pc' && (cat === 'custom-tailoring/indo-western-3pc' || cat === 'custom-tailoring/indo-western' || cat === 'indo-western-3pc')) return true;
-    if (activeSilId === 'indo-western-classic' && (cat === 'custom-tailoring/indo-western-classic' || cat === 'custom-tailoring/indo-western' || cat === 'indo-western-classic')) return true;
-    if (activeSilId.includes('indo-western') && (cat === 'custom-tailoring/indo-western' || cat === 'custom-tailoring/indo-western-3pc' || cat === 'custom-tailoring/indo-western-classic' || cat === 'indo-western')) return true;
-    if (activeSilId.includes('bandhgala') && (cat === 'custom-tailoring/bandhgala' || cat === 'custom-tailoring/bandhgalas' || cat === 'custom-tailoring/bandhgala-jodhpuri' || cat === 'bandhgala')) return true;
-    if (cat === 'custom-tailoring/fabrics') return true;
-    return false;
-  });
-
-  // Curated fallback if admin has no items for this category yet
-  const fallbackFabrics = FUNNEL_FABRICS.filter((fab) => {
+  // 1. Primary stable curated fabrics for this silhouette (instantaneous, never glitches)
+  const curatedFabrics = FUNNEL_FABRICS.filter((fab) => {
     return fab.compatibleSilhouettes.includes(activeSilId);
   });
 
-  // The active fabrics to display (admin takes priority, falling back to curated)
-  const fabricsToDisplay = adminFabrics.length > 0 ? adminFabrics : fallbackFabrics;
+  // 2. Filter any genuinely new custom fabrics added via admin dashboard (appended seamlessly)
+  const extraAdminFabrics = dynamicProducts.filter((p: any) => {
+    const cat = p.categoryId || p.category || '';
+    const isSilhouetteMatch = 
+      cat === activeSilId || 
+      cat === `custom-tailoring/${activeSilId}` ||
+      (activeSilId === 'double-breasted' && (cat === 'custom-tailoring/double-breasted' || cat === 'custom-tailoring/double-breasted-suits' || cat === 'double-breasted')) ||
+      (activeSilId === 'tuxedo' && (cat === 'custom-tailoring/tuxedo' || cat === 'custom-tailoring/tuxedos' || cat === 'tuxedo')) ||
+      (activeSilId === 'three-piece' && (cat === 'custom-tailoring/three-piece' || cat === 'custom-tailoring/three-piece-suits' || cat === 'three-piece')) ||
+      (activeSilId === 'suit' && (cat === 'custom-tailoring/suit' || cat === 'custom-tailoring/two-piece-suit' || cat === 'suit')) ||
+      (activeSilId === 'sherwani' && (cat === 'custom-tailoring/sherwani' || cat === 'custom-tailoring/sherwanis' || cat === 'sherwani')) ||
+      (activeSilId.includes('indo-western') && (cat === 'custom-tailoring/indo-western' || cat === 'custom-tailoring/indo-western-3pc' || cat === 'custom-tailoring/indo-western-classic' || cat === 'indo-western')) ||
+      (activeSilId.includes('bandhgala') && (cat === 'custom-tailoring/bandhgala' || cat === 'custom-tailoring/bandhgalas' || cat === 'custom-tailoring/bandhgala-jodhpuri' || cat === 'bandhgala')) ||
+      cat === 'custom-tailoring/fabrics';
+
+    if (!isSilhouetteMatch) return false;
+
+    // Do not duplicate fabrics already present in the curated list
+    const isAlreadyInCurated = curatedFabrics.some(
+      cf => cf.name.toLowerCase().trim() === (p.name || '').toLowerCase().trim() ||
+            cf.id === p.id ||
+            cf.refCode.toLowerCase().trim() === (p.id || '').toLowerCase().trim()
+    );
+    return !isAlreadyInCurated;
+  });
+
+  // Stable, instant display: curated fabrics first, then custom admin fabrics
+  const fabricsToDisplay = [...curatedFabrics, ...extraAdminFabrics];
 
   const handleSelectFabric = (fab: any) => {
     const normalized: FunnelFabric = {
@@ -157,7 +174,7 @@ export function CustomTailoringFabricsView() {
 
             return (
               <div 
-                key={fab.id ? `${fab.id}-${idx}` : `fab-${idx}`}
+                key={fab.id || `fab-${idx}`}
                 onClick={() => handleSelectFabric(fab)}
                 className="flex flex-col group cursor-pointer"
               >

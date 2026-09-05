@@ -10,7 +10,7 @@ export interface TailoringOptionCardProps {
   desc: string;
   isSelected: boolean;
   onSelect: () => void;
-  category?: 'lapel' | 'button' | 'pocket' | 'vent' | 'trouser' | 'collar' | 'closure' | 'waistcoat' | 'length' | 'embellishment' | 'slit';
+  category?: 'lapel' | 'button' | 'pocket' | 'vent' | 'trouser' | 'trouserWaist' | 'collar' | 'closure' | 'waistcoat' | 'length' | 'embellishment' | 'slit' | 'jodhpuriStyle';
 }
 
 export function TailoringOptionCard({
@@ -21,7 +21,9 @@ export function TailoringOptionCard({
   onSelect,
   category,
 }: TailoringOptionCardProps) {
-  const isTrouser = category === 'trouser' || id.toLowerCase().includes('pleat') || id.toLowerCase().includes('flat') || id.toLowerCase().includes('churidar') || id.toLowerCase().includes('dhoti');
+  const isWaist = category === 'trouserWaist' || id.toLowerCase().includes('loop') || id.toLowerCase().includes('adjuster') || id.toLowerCase().includes('extended') || id.toLowerCase().includes('waist');
+  const isTrouserStyle = !isWaist && (category === 'trouser' || id.toLowerCase().includes('pleat') || id.toLowerCase().includes('flat') || id.toLowerCase().includes('churidar') || id.toLowerCase().includes('dhoti'));
+  const isWaistcoat = category === 'waistcoat';
 
   return (
     <button
@@ -36,7 +38,10 @@ export function TailoringOptionCard({
       {/* 1. Visual Box containing the authentic reference photo */}
       <div
         className={`relative w-full ${
-          isTrouser ? 'aspect-[16/10]' : 'aspect-square'
+          isWaistcoat ? 'aspect-[3/4]'
+          : isWaist ? 'aspect-[4/3]'
+          : isTrouserStyle ? 'aspect-[3/4]'
+          : 'aspect-square'
         } rounded-lg sm:rounded-xl overflow-hidden flex items-center justify-center bg-[#050505] transition-all duration-300 ${
           isSelected
             ? 'ring-1.5 sm:ring-2 ring-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)]'
@@ -62,7 +67,11 @@ export function TailoringOptionCard({
       {/* 2. Option Name Below the Visual (Uppercase Classical Serif) */}
       <div className="mt-2 sm:mt-3.5 space-y-0.5 w-full px-0.5 sm:px-1">
         <h4
-          className={`text-[10px] sm:text-sm font-serif uppercase tracking-wider sm:tracking-widest transition-colors leading-tight line-clamp-2 ${
+          className={`${
+            isWaist ? 'text-[11px] sm:text-sm' : 'text-[10px] sm:text-sm'
+          } font-serif uppercase tracking-wider sm:tracking-widest transition-colors leading-tight ${
+            isWaist ? 'line-clamp-1' : 'line-clamp-2'
+          } ${
             isSelected
               ? 'text-[#F3D98B] font-semibold'
               : 'text-[#E8E0D0] group-hover:text-white'
@@ -72,7 +81,9 @@ export function TailoringOptionCard({
         </h4>
 
         {/* 3. Short Description Below the Option Name (Italic / Warm Gold Tone) */}
-        <p className="text-[9px] sm:text-xs font-serif text-[#D4AF37]/80 leading-tight line-clamp-2">
+        <p className={`text-[9px] sm:text-xs font-serif text-[#D4AF37]/80 leading-tight ${
+          isWaist ? 'line-clamp-1' : 'line-clamp-2'
+        }`}>
           {desc}
         </p>
       </div>

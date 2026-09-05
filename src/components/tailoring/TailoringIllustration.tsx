@@ -2,7 +2,7 @@ import React from 'react';
 
 export interface TailoringIllustrationProps {
   type: string;
-  category?: 'lapel' | 'button' | 'pocket' | 'vent' | 'trouser' | 'collar' | 'closure' | 'waistcoat' | 'length' | 'embellishment' | 'slit';
+  category?: 'lapel' | 'button' | 'pocket' | 'vent' | 'trouser' | 'collar' | 'closure' | 'waistcoat' | 'length' | 'embellishment' | 'slit' | 'trouserWaist' | 'jodhpuriStyle';
   className?: string;
   isHighlighted?: boolean;
 }
@@ -35,9 +35,12 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'notch lapel': '/images/tailoring/lapel-notch.jpg',
   'peak': '/images/tailoring/lapel-peak.jpg',
   'peak lapel': '/images/tailoring/lapel-peak.jpg',
-  'peak-satin': '/images/tailoring/lapel-peak.jpg',
-  'satin peak lapel': '/images/tailoring/lapel-peak.jpg',
-  'satin-peak': '/images/tailoring/lapel-peak.jpg',
+  'peak-satin': '/images/tailoring/lapel-peak-satin.jpg',
+  'satin peak lapel': '/images/tailoring/lapel-peak-satin.jpg',
+  'satin-peak': '/images/tailoring/lapel-peak-satin.jpg',
+  'satin peak': '/images/tailoring/lapel-peak-satin.jpg',
+  'tuxedo-peak': '/images/tailoring/lapel-peak-satin.jpg',
+  'tuxedo peak': '/images/tailoring/lapel-peak-satin.jpg',
   'wide-peak': '/images/tailoring/lapel-wide-peak.jpg',
   'wide peak': '/images/tailoring/lapel-wide-peak.jpg',
   'wide-peak-satin': '/images/tailoring/lapel-wide-peak.jpg',
@@ -49,9 +52,54 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'shawl': '/images/tailoring/lapel-shawl.jpg',
   'shawl collar': '/images/tailoring/lapel-shawl.jpg',
   'shawl-collar': '/images/tailoring/lapel-shawl.jpg',
-  'shawl-satin': '/images/tailoring/lapel-shawl.jpg',
-  'satin-shawl': '/images/tailoring/lapel-shawl.jpg',
-  'satin shawl lapel': '/images/tailoring/lapel-shawl.jpg',
+  'shawl-satin': '/images/tailoring/lapel-shawl-satin.jpg',
+  'satin-shawl': '/images/tailoring/lapel-shawl-satin.jpg',
+  'satin shawl lapel': '/images/tailoring/lapel-shawl-satin.jpg',
+  'satin shawl': '/images/tailoring/lapel-shawl-satin.jpg',
+  'tuxedo-shawl': '/images/tailoring/lapel-shawl-satin.jpg',
+  'tuxedo shawl': '/images/tailoring/lapel-shawl-satin.jpg',
+
+  // Three Piece Suit Lapels (Jacket with Waistcoat visible)
+  'notch-3pc': '/images/tailoring/lapel-notch-3pc.jpg',
+  'notch lapel 3pc': '/images/tailoring/lapel-notch-3pc.jpg',
+  'peak-3pc': '/images/tailoring/lapel-peak-3pc.jpg',
+  'peak lapel 3pc': '/images/tailoring/lapel-peak-3pc.jpg',
+  'wide-peak-3pc': '/images/tailoring/lapel-wide-peak-3pc.jpg',
+  'wide peak lapel 3pc': '/images/tailoring/lapel-wide-peak-3pc.jpg',
+  'wide peak 3pc': '/images/tailoring/lapel-wide-peak-3pc.jpg',
+  'shawl-3pc': '/images/tailoring/lapel-shawl-3pc.jpg',
+  'shawl lapel 3pc': '/images/tailoring/lapel-shawl-3pc.jpg',
+  'shawl 3pc': '/images/tailoring/lapel-shawl-3pc.jpg',
+
+  // Double Breasted Lapels
+  'db-peak': '/images/tailoring/lapel-db-peak.jpg',
+  'peak-db': '/images/tailoring/lapel-db-peak.jpg',
+  'db peak': '/images/tailoring/lapel-db-peak.jpg',
+  'double-breasted-peak': '/images/tailoring/lapel-db-peak.jpg',
+  'double breasted peak': '/images/tailoring/lapel-db-peak.jpg',
+  'db-shawl': '/images/tailoring/lapel-db-shawl.jpg',
+  'shawl-db': '/images/tailoring/lapel-db-shawl.jpg',
+  'db shawl': '/images/tailoring/lapel-db-shawl.jpg',
+  'double-breasted-shawl': '/images/tailoring/lapel-db-shawl.jpg',
+  'double breasted shawl': '/images/tailoring/lapel-db-shawl.jpg',
+
+  // Jodhpuri / Bandhgala Silhouette Styles
+  'classic-bandhgala': '/images/tailoring/jodhpuri-classic.jpg',
+  'the-classic-bandhgala': '/images/tailoring/jodhpuri-classic.jpg',
+  'the classic bandhgala': '/images/tailoring/jodhpuri-classic.jpg',
+  'classic bandhgala': '/images/tailoring/jodhpuri-classic.jpg',
+  '1. the classic bandhgala': '/images/tailoring/jodhpuri-classic.jpg',
+  'asymmetric-jodhpuri': '/images/tailoring/jodhpuri-asymmetric.jpg',
+  'asymmetric jodhpuri': '/images/tailoring/jodhpuri-asymmetric.jpg',
+  '2. asymmetric jodhpuri': '/images/tailoring/jodhpuri-asymmetric.jpg',
+  'closed-button-bandhgala': '/images/tailoring/jodhpuri-closed.jpg',
+  'closed button bandhgala': '/images/tailoring/jodhpuri-closed.jpg',
+  'closed-bandhgala': '/images/tailoring/jodhpuri-closed.jpg',
+  'closed bandhgala': '/images/tailoring/jodhpuri-closed.jpg',
+  'open-coat-jodhpuri': '/images/tailoring/jodhpuri-open.jpg',
+  'open coat jodhpuri': '/images/tailoring/jodhpuri-open.jpg',
+  'open-jodhpuri': '/images/tailoring/jodhpuri-open.jpg',
+  'open jodhpuri': '/images/tailoring/jodhpuri-open.jpg',
 
   // Buttons
   '2-button': '/images/tailoring/button-2.jpg',
@@ -102,10 +150,18 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   // Vents
   'double': '/images/tailoring/vent-double.jpg',
   'double vent': '/images/tailoring/vent-double.jpg',
+  'double vents': '/images/tailoring/vent-double.jpg',
+  'double side vents': '/images/tailoring/vent-double.jpg',
+  'side vents': '/images/tailoring/vent-double.jpg',
   'single': '/images/tailoring/vent-single.jpg',
   'single vent': '/images/tailoring/vent-single.jpg',
+  'single center vent': '/images/tailoring/vent-single.jpg',
+  'single central vent': '/images/tailoring/vent-single.jpg',
   'no-vent': '/images/tailoring/vent-no-vent.jpg',
   'no vent': '/images/tailoring/vent-no-vent.jpg',
+  'no-vent (closed back)': '/images/tailoring/vent-no-vent.jpg',
+  'no vent closed back': '/images/tailoring/vent-no-vent.jpg',
+  'closed back': '/images/tailoring/vent-no-vent.jpg',
 
   // Collars
   'classic-mandarin': '/images/tailoring/collar-mandarin.jpg',
@@ -141,7 +197,7 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'slanted flap pockets': '/images/tailoring/pocket-patch.jpg',
   'sartorial patch pockets': '/images/tailoring/pocket-patch.jpg',
 
-  // Trousers & Breeches
+  // Trousers & Breeches (Trouser Style)
   'tailored-slim': '/images/tailoring/trouser-flat-front.jpg',
   'tailored slim trouser': '/images/tailoring/trouser-flat-front.jpg',
   'tailored slim trousers': '/images/tailoring/trouser-flat-front.jpg',
@@ -150,6 +206,15 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'jodhpuri breeches': '/images/tailoring/trouser-breeches.jpg',
   'single-pleat-formal': '/images/tailoring/trouser-single-pleat.jpg',
   'pleated heritage trousers': '/images/tailoring/trouser-single-pleat.jpg',
+  'pleated heritage trouser': '/images/tailoring/trouser-single-pleat.jpg',
+  'single pleat formal': '/images/tailoring/trouser-single-pleat.jpg',
+  'single-pleat': '/images/tailoring/trouser-single-pleat.jpg',
+  'single pleat': '/images/tailoring/trouser-single-pleat.jpg',
+  'single pleat trouser': '/images/tailoring/trouser-single-pleat.jpg',
+  'single pleat trousers': '/images/tailoring/trouser-single-pleat.jpg',
+  'single-pleat-trouser': '/images/tailoring/trouser-single-pleat.jpg',
+  'single-pleat-trousers': '/images/tailoring/trouser-single-pleat.jpg',
+  'single pleat tuxedo': '/images/tailoring/trouser-single-pleat.jpg',
   'flat-front': '/images/tailoring/trouser-flat-front.jpg',
   'flat front': '/images/tailoring/trouser-flat-front.jpg',
   'clean-edge': '/images/tailoring/trouser-flat-front.jpg',
@@ -158,10 +223,19 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'clean-edge-flat-front': '/images/tailoring/trouser-flat-front.jpg',
   'satin-braid': '/images/tailoring/trouser-satin-braid.jpg',
   'side satin braid (galon)': '/images/tailoring/trouser-satin-braid.jpg',
-  'single-pleat': '/images/tailoring/trouser-single-pleat.jpg',
-  'single pleat': '/images/tailoring/trouser-single-pleat.jpg',
   'double-pleat': '/images/tailoring/trouser-double-pleat.jpg',
   'double pleat': '/images/tailoring/trouser-double-pleat.jpg',
+
+  // Trouser Waistbands
+  'belt-loops': '/images/tailoring/trouser-waist-belt-loops.jpg',
+  'belt loops': '/images/tailoring/trouser-waist-belt-loops.jpg',
+  'belt-loop': '/images/tailoring/trouser-waist-belt-loops.jpg',
+  'side-adjusters': '/images/tailoring/trouser-waist-side-adjusters.jpg',
+  'side adjusters': '/images/tailoring/trouser-waist-side-adjusters.jpg',
+  'side-adjuster': '/images/tailoring/trouser-waist-side-adjusters.jpg',
+  'extended-waistband': '/images/tailoring/trouser-waist-extended.jpg',
+  'extended waistband': '/images/tailoring/trouser-waist-extended.jpg',
+  'extended-waist': '/images/tailoring/trouser-waist-extended.jpg',
 
   // Sherwani Front / Closure (Cropped directly from Master Reference Image)
   'concealed-buttons': '/images/tailoring/sherwani-concealed-buttons.jpg',
@@ -178,6 +252,48 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'premium metal': '/images/tailoring/sherwani-button-metal.jpg',
   'embroidered': '/images/tailoring/sherwani-button-embroidered.jpg',
   'handcrafted embroidered': '/images/tailoring/sherwani-button-embroidered.jpg',
+
+  // Indo-Western Front / Closure (Cropped directly from Master Reference Image)
+  'centre-button-closure': '/images/tailoring/indo-western-centre-button.jpg',
+  'centre button closure': '/images/tailoring/indo-western-centre-button.jpg',
+  'center-button-closure': '/images/tailoring/indo-western-centre-button.jpg',
+  'center button closure': '/images/tailoring/indo-western-centre-button.jpg',
+  'concealed-closure': '/images/tailoring/indo-western-concealed-closure.jpg',
+  'concealed closure': '/images/tailoring/indo-western-concealed-closure.jpg',
+  'asymmetric-offset-closure': '/images/tailoring/indo-western-asymmetric-closure.jpg',
+  'asymmetric / offset closure': '/images/tailoring/indo-western-asymmetric-closure.jpg',
+  'asymmetric offset closure': '/images/tailoring/indo-western-asymmetric-closure.jpg',
+  'asymmetric closure': '/images/tailoring/indo-western-asymmetric-closure.jpg',
+  'asymmetric-diagonal': '/images/tailoring/indo-western-asymmetric-closure.jpg',
+  'front-open-indowestern': '/images/tailoring/indo-western-open-front.jpg',
+  'front open indowestern': '/images/tailoring/indo-western-open-front.jpg',
+  'open-front-layered': '/images/tailoring/indo-western-open-front.jpg',
+  'open front / layered': '/images/tailoring/indo-western-open-front.jpg',
+  'open front layered': '/images/tailoring/indo-western-open-front.jpg',
+  '03 — front open': '/images/tailoring/indo-western-open-front.jpg',
+  '03 - front open': '/images/tailoring/indo-western-open-front.jpg',
+
+  // Indo-Western Collar (Cropped directly from Master Reference Image)
+  'band-collar': '/images/tailoring/indo-western-band-collar.jpg',
+  'band collar': '/images/tailoring/indo-western-band-collar.jpg',
+  'high-band-collar': '/images/tailoring/indo-western-high-band-collar.jpg',
+  'high band collar': '/images/tailoring/indo-western-high-band-collar.jpg',
+  'band-collar-subtle-embroidery': '/images/tailoring/indo-western-band-collar-embroidered.jpg',
+  'band collar with subtle embroidery': '/images/tailoring/indo-western-band-collar-embroidered.jpg',
+
+  // Indo-Western Embellishment (Cropped directly from Master Reference Image)
+  'no-embellishment': '/images/tailoring/indo-western-no-embellishment.jpg',
+  'no embellishment': '/images/tailoring/indo-western-no-embellishment.jpg',
+  'collar-embroidery': '/images/tailoring/indo-western-collar-embroidery.jpg',
+  'collar embroidery': '/images/tailoring/indo-western-collar-embroidery.jpg',
+  'cuff-embroidery': '/images/tailoring/indo-western-cuff-embroidery.jpg',
+  'cuff embroidery': '/images/tailoring/indo-western-cuff-embroidery.jpg',
+  'tonal-embroidery': '/images/tailoring/indo-western-tonal-embroidery.jpg',
+  'tonal embroidery': '/images/tailoring/indo-western-tonal-embroidery.jpg',
+  'minimal-front-embroidery': '/images/tailoring/indo-western-minimal-front-embroidery.jpg',
+  'minimal front embroidery': '/images/tailoring/indo-western-minimal-front-embroidery.jpg',
+  'statement-embroidery': '/images/tailoring/indo-western-statement-embroidery.jpg',
+  'statement embroidery': '/images/tailoring/indo-western-statement-embroidery.jpg',
 };
 
 const GOLD_LINE = '#D4AF37';
@@ -195,13 +311,14 @@ export function TailoringIllustration({
   // 1. Direct Realistic Reference Image from uploaded infographic
   const imageSrc = REALISTIC_IMAGE_MAP[normType];
   if (imageSrc) {
+    const isWaistcoat = category === 'waistcoat';
     return (
       <div className={`relative w-full h-full flex items-center justify-center overflow-hidden rounded-lg bg-[#050505] ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imageSrc}
           alt={type}
-          className={`w-full h-full object-cover transition-transform duration-300 ${
+          className={`w-full h-full ${isWaistcoat ? 'object-cover object-top' : 'object-cover'} transition-transform duration-300 ${
             isHighlighted ? 'scale-[1.03]' : ''
           }`}
           loading="eager"
