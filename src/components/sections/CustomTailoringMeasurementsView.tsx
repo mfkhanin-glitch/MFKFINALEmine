@@ -146,10 +146,7 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
                 <Smartphone className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div className="flex items-center gap-1">
-                <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-wider text-accent/80 bg-accent/10 border border-accent/20 px-1.5 py-0.5 rounded">
-                  1st Pref
-                </span>
+              <div>
                 {measurementMode === 'online' && (
                   <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2 py-0.5 rounded-full">
                     Selected
@@ -170,7 +167,7 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
           </div>
         </div>
 
-        {/* Option 2: In-Store Atelier Fitting (Offline) - 2nd Preference */}
+        {/* Option 2: In-Store Atelier Fitting (Offline) */}
         <div
           onClick={() => setMeasurementMode('offline')}
           className={`p-3 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
@@ -184,10 +181,7 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
                 <Building2 className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div className="flex items-center gap-1">
-                <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-wider text-white/50 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
-                  2nd Pref
-                </span>
+              <div>
                 {measurementMode === 'offline' && (
                   <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2 py-0.5 rounded-full">
                     Selected
@@ -222,7 +216,7 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
             
             <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
               <div className="space-y-1">
-                <label className="text-[11px] sm:text-xs text-white/70 block">Preferred Date *</label>
+                <label className="text-[11px] sm:text-xs text-white/70 block">Appointment Date *</label>
                 <input
                   type="date"
                   required
@@ -296,7 +290,7 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
             <label className="text-xs text-white/70 block">Special Requirements / Notes (Optional)</label>
             <textarea
               rows={2}
-              placeholder="Event date, fabric preference, custom styling requests..."
+              placeholder="Event date, fabric choice, custom styling requests..."
               value={consultationForm.additionalNotes}
               onChange={(e) => setConsultationForm(prev => ({ ...prev, additionalNotes: e.target.value }))}
               className="w-full bg-black/60 border border-white/15 focus:border-accent p-3 rounded text-xs text-white focus:outline-none"

@@ -494,16 +494,16 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
             </div>
           )}
 
-          {/* 3. ADDITIONAL DETAILS & FITTING PREFERENCES */}
+          {/* 3. ADDITIONAL DETAILS & FITTING INSTRUCTIONS */}
           <div className="space-y-1.5 sm:space-y-2 pt-2 border-t border-white/10">
             <Label htmlFor="fittingNotes" className="text-[9px] sm:text-[10px] uppercase tracking-widest text-white/70 block">
-              Additional Details / Preferences (Optional)
+              Additional Details / Instructions (Optional)
             </Label>
             <Textarea
               id="fittingNotes"
               value={onlineMeasurements.fittingNotes || ''}
               onChange={(e) => handleFieldChange('fittingNotes', e.target.value)}
-              placeholder="Posture, shoulder slope, fit preferences..."
+              placeholder="Posture, shoulder slope, fit details..."
               className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/30 h-16 sm:h-24 p-2 sm:p-3"
             />
           </div>

@@ -929,10 +929,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                   <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
                     <Smartphone className="w-5 h-5" />
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] uppercase font-mono tracking-wider text-accent/80 bg-accent/10 border border-accent/20 px-2 py-0.5 rounded">
-                      1st Preference
-                    </span>
+                  <div>
                     {measurementMode === 'online' && (
                       <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
                         Selected
@@ -953,7 +950,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
               </div>
             </div>
 
-            {/* Option 2: In-Store Atelier Fitting (Offline) - 2nd Preference */}
+            {/* Option 2: In-Store Atelier Fitting (Offline) */}
             <div
               onClick={() => setMeasurementMode('offline')}
               className={`p-5 sm:p-6 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
@@ -967,10 +964,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                   <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center">
                     <Building2 className="w-5 h-5" />
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] uppercase font-mono tracking-wider text-white/50 bg-white/5 border border-white/10 px-2 py-0.5 rounded">
-                      2nd Preference
-                    </span>
+                  <div>
                     {measurementMode === 'offline' && (
                       <span className="text-[10px] uppercase font-bold tracking-wider text-black bg-accent px-2.5 py-0.5 rounded-full">
                         Selected
@@ -1005,7 +999,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs text-white/70 block">Preferred Date *</label>
+                    <label className="text-xs text-white/70 block">Appointment Date *</label>
                     <input
                       type="date"
                       required
@@ -1015,7 +1009,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-white/60 block mb-1">Preferred Time Window</label>
+                    <label className="text-[11px] text-white/60 block mb-1">Time Slot Window</label>
                     <select
                       value={consultationForm.preferredTime}
                       onChange={(e) => setConsultationForm(prev => ({ ...prev, preferredTime: e.target.value }))}
