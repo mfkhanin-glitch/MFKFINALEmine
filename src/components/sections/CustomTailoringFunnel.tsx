@@ -944,9 +944,6 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                   <h3 className="text-base sm:text-lg font-serif text-white font-medium">
                     Digital Measurement Input (Online)
                   </h3>
-                  <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                    Provide your custom anatomical measurements or standard size. Exact measurement portal with diagrams and precision metrics.
-                  </p>
                 </div>
               </div>
 
@@ -985,9 +982,6 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
                   <h3 className="text-base sm:text-lg font-serif text-white font-medium">
                     In-Store Atelier Reservation (Offline)
                   </h3>
-                  <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                    Book an anatomical trial fitting at our 9,000 sq. ft. Flagship Atelier on Rednam Gardens, Visakhapatnam with our master tailor.
-                  </p>
                 </div>
               </div>
 
