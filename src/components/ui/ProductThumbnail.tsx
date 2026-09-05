@@ -41,11 +41,12 @@ export function ProductThumbnail({
   const isUpload = previewImg?.startsWith('/uploads/') || previewImg?.startsWith('data:');
   const cacheBust = item.updatedAt ? `?v=${new Date(item.updatedAt).getTime()}` : '';
   const finalSrc = previewImg ? (previewImg.includes('?') ? previewImg : `${previewImg}${cacheBust}`) : '/placeholder.png';
+  const imageAlt = item.imageAlt || item.seoAlt || (item.name ? `${item.name} | MF Khan International Bespoke Tailoring Visakhapatnam` : 'MF Khan International Bespoke Tailoring Visakhapatnam');
 
   return (
     <Image
       src={finalSrc}
-      alt={item.name || 'Product Image'}
+      alt={imageAlt}
       fill={fill}
       sizes={fill ? sizes : undefined}
       priority={priority}

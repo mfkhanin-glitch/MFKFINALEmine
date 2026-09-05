@@ -95,8 +95,8 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
             "@context": "https://schema.org/",
             "@type": "Product",
             "name": name,
-            "image": activeImage,
-            "description": product.desc,
+            "image": derivedThumbnails.map((img: string) => img.startsWith('http') ? img : `https://www.mfkhaninternational.com${img}`),
+            "description": product.seoDescription || product.desc,
             "sku": `MFK-${id}`,
             "brand": {
               "@type": "Brand",
@@ -128,7 +128,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                 className={`relative w-full aspect-[3/4] rounded-lg overflow-hidden border ${activeImage === thumb ? 'border-accent' : 'border-white/20 shrink-0 opacity-100'} transition-all`}
                 aria-label={`View image ${idx + 1}`}
               >
-                <Image src={thumb} alt={`MF.Khan ${name} detail ${idx + 1}`} fill className="object-cover opacity-100" />
+                <Image src={thumb} alt={product.imagesAlt?.[idx] || `${name} (Angle ${idx + 1}) - MF Khan International Bespoke Tailoring Visakhapatnam`} fill className="object-cover opacity-100" />
               </button>
             ))}
           </div>
@@ -139,7 +139,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
               <>
                 <Image
                   src={activeImage}
-                  alt={`MF.Khan International ${name} - Luxury Wedding Wear Visakhapatnam`}
+                  alt={product.imageAlt || `${name} - MF Khan International Bespoke Tailoring Visakhapatnam Vizag`}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -168,7 +168,7 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
                 className={`relative w-24 aspect-[3/4] shrink-0 rounded-lg overflow-hidden border ${activeImage === thumb ? 'border-accent' : 'border-white/20 opacity-100'}`}
                 aria-label={`View image ${idx + 1}`}
               >
-                <Image src={thumb} alt={`MF.Khan ${name} mobile thumbnail ${idx + 1}`} fill className="object-cover opacity-100" />
+                <Image src={thumb} alt={product.imagesAlt?.[idx] || `${name} (Angle ${idx + 1}) - MF Khan International Vizag`} fill className="object-cover opacity-100" />
               </button>
             ))}
           </div>

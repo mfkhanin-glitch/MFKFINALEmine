@@ -34,16 +34,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!product) return { title: 'Product Not Found | MF Khan International' };
 
     const category = product.categoryId?.split('/')[0] || 'Luxury Wear';
-    const title = `${product.name} | ${category} — MF Khan International Vizag`;
-    const description = `${product.desc} Experience the finest ${category} in Visakhapatnam at the MFKhan flagship store. Quality conscious since 1940.`;
+    const title = product.seoTitle || `${product.name} | ${category} — MF Khan International Vizag`;
+    const description = product.seoDescription || `${product.desc} Experience the finest ${category} in Visakhapatnam at the MFKhan flagship store. Quality conscious since 1940.`;
+
+    const mainImg = product.image || product.images?.[0];
+    const imageList = (product.images && product.images.length > 0 ? product.images : [mainImg]).filter(Boolean);
+    const ogImages = imageList.map((img: string, idx: number) => ({
+      url: img.startsWith('http') ? img : `https://www.mfkhaninternational.com${img}`,
+      width: 1400,
+      height: 2100,
+      alt: product.imagesAlt?.[idx] || product.imageAlt || `${product.name} - MF Khan International Vizag`,
+    }));
 
     return {
       title,
       description,
+      keywords: product.seoKeywords || ['mf khan', 'mf khan vizag', 'tailoring visakhapatnam'],
       openGraph: {
         title,
         description,
-        images: product.images?.[0] || product.image ? [product.images?.[0] || product.image] : [],
+        url: `https://www.mfkhaninternational.com/collection/${generateProductSlug(product.name, id)}`,
+        siteName: 'MF Khan International',
+        images: ogImages,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        images: ogImages.length > 0 ? [ogImages[0].url] : [],
       },
       alternates: {
         canonical: `https://www.mfkhaninternational.com/collection/${generateProductSlug(product.name, id)}`,
