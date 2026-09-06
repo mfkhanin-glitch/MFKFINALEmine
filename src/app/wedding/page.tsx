@@ -83,7 +83,7 @@ export default async function WeddingPage() {
         </div>
 
         <FadeIn className="text-center mt-12 md:mt-20">
-          <Link href="/contact" className="hero-btn-secondary">Book Wedding Consultation</Link>
+          <Link href="/custom-tailoring" className="hero-btn-secondary">Fine Tailoring for Customisation</Link>
         </FadeIn>
       </div>
     </div>
