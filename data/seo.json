@@ -43,127 +43,141 @@
     "og_image": "/og-home.jpg"
   },
   {
-    "page_path": "/advisor",
-    "meta_title": "Advisor in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive advisor tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/wedding",
+    "meta_title": "MF.Khan | Wedding Collection, Vizag",
+    "meta_description": "Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Custom tailored groom sherwanis, designer suits, and ceremonial wear since 1940.",
     "keywords": [
-      "advisor vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding collection vizag",
+      "groom sherwani visakhapatnam",
+      "wedding suits shop vizag",
+      "reception wear for men vizag",
+      "indo western wedding wear vizag",
+      "mf khan wedding suits",
+      "manyavar alternative vizag",
+      "best ethnic wedding wear visakhapatnam"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/advisor",
+    "canonical_url": "https://www.mfkhaninternational.com/wedding",
+    "og_image": "/images/sherwani-collections.jpg"
+  },
+  {
+    "page_path": "/wedding/designer-suits",
+    "meta_title": "Wedding Designer Suits in Visakhapatnam | MF.Khan International",
+    "meta_description": "MF.Khan International has been crafting wedding designer suits in Visakhapatnam since 1940, dressing three generations of grooms across Vizag's finest families. Our 9,000 sq ft flagship showroom on Jail Road houses an exclusive collection of designs and finer wool suiting, tailored to contemporary silhouettes with traditional craftsmanship.",
+    "keywords": [
+      "wedding designer suits vizag",
+      "mens wedding suits visakhapatnam",
+      "groom suits shop vizag",
+      "best wedding suits for men vizag"
+    ],
+    "canonical_url": "https://www.mfkhaninternational.com/wedding/designer-suits",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/blog",
-    "meta_title": "MF.Khan Blogs",
-    "meta_description": "Explore exclusive blog tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/wedding/indo-western",
+    "meta_title": "Indo-Western Wedding Wear in Visakhapatnam | MF.Khan International",
+    "meta_description": "Contemporary Indo-Western silhouettes blending royal Indian heritage with sharp European cuts for Sangeet, Mehendi, and Cocktails in Vizag.",
     "keywords": [
-      "blog vizag",
       "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/blog",
-    "og_image": "/og-image.jpg",
-    "og_title": "MF.Khan Blogs",
-    "og_description": "Explore exclusive blog tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "updated_at": "2026-09-06T12:37:42.117Z"
-  },
-  {
-    "page_path": "/collection/[id]",
-    "meta_title": "Product Not Found | MF Khan International",
-    "meta_description": "MF.Khan International — Vizag's premier destination for luxury menswear, wedding suits, and sherwanis since 1940.",
-    "keywords": [
-      "mf khan",
-      "mf.khan vizag",
-      "wedding suits vizag"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/collection/[id]",
+    "canonical_url": "https://www.mfkhaninternational.com/wedding/indo-western",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/collections",
-    "meta_title": "Collections in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive collections tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/wedding/sherwani",
+    "meta_title": "Wedding Sherwanis in Visakhapatnam | MF.Khan International",
+    "meta_description": "MF.Khan International presents an exclusive wedding sherwani collection for Visakhapatnam grooms seeking traditional elegance with modern tailoring. Since 1940, our master craftsmen have created sherwanis in heavy silk, rich velvet, and intricate hand-embroidery for three generations of wedding ceremonies across Vizag.",
     "keywords": [
-      "collections vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding sherwani vizag",
+      "groom sherwani visakhapatnam",
+      "best sherwani shop vizag",
+      "traditional wedding wear vizag",
+      "hand embroidered sherwani vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/collections",
+    "canonical_url": "https://www.mfkhaninternational.com/wedding/sherwani",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/collections/sherwanis",
-    "meta_title": "Sherwanis in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive sherwanis tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/wedding/pattu-dhoti",
+    "meta_title": "Pattu Dhoti & Pattu Pancha in Visakhapatnam | MF.Khan International",
+    "meta_description": "MF.Khan International presents an exclusive pattu-pancha and pattu-dhoti collection in Visakhapatnam, crafted from pure silk with authentic gold zari borders and meticulous hand-weaving. Since 1940, we have dressed three generations across Vizag in traditional South Indian ceremonial wear for weddings and festivals.",
     "keywords": [
-      "sherwanis vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "pattu dhoti vizag",
+      "pattu pancha visakhapatnam",
+      "silk dhoti shop vizag",
+      "traditional south indian wear vizag",
+      "gold zari dhoti vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/collections/sherwanis",
+    "canonical_url": "https://www.mfkhaninternational.com/wedding/pattu-dhoti",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/collections/suits",
-    "meta_title": "Suits in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive suits tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/wedding/jodhpuri-suits",
+    "meta_title": "Jodhpuri Suits & Royal Bandhgala in Vizag | MF.Khan International",
+    "meta_description": "Regal Jodhpuri suits and closed-neck bandhgalas tailored with precision canvas interlinings, imported silks, and handcrafted buttons in Visakhapatnam.",
     "keywords": [
-      "suits vizag",
       "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/collections/suits",
+    "canonical_url": "https://www.mfkhaninternational.com/wedding/jodhpuri-suits",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/collections/tuxedos",
-    "meta_title": "Tuxedos in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive tuxedos tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/formals",
+    "meta_title": "MF.Khan | Formals & Business Suits, Vizag",
+    "meta_description": "The definitive destination for premium formal wear and business suits in Vizag. MF Khan International offers fine tailoring and luxury fabrics for the modern professional.",
     "keywords": [
-      "tuxedos vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "business suits vizag",
+      "formal wear visakhapatnam",
+      "mens blazers vizag",
+      "executive tailoring visakhapatnam"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/collections/tuxedos",
+    "canonical_url": "https://www.mfkhaninternational.com/formals",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/collections/wedding-wear",
-    "meta_title": "Wedding Wear in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive wedding wear tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/formals/business-suits",
+    "meta_title": "Formal Men's Suits in Visakhapatnam | MF.Khan International",
+    "meta_description": "MF.Khan International has been tailoring formal men's suits in Visakhapatnam since 1940. Our suiting collection offers half-canvas and full-canvas construction options for the precise drape and structure you need. Browse our collection online and build your wardrobe with three generations of Vizag tailoring expertise.",
     "keywords": [
-      "wedding wear vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "formal suits vizag",
+      "mens suits visakhapatnam",
+      "custom suits vizag",
+      "fine tailoring vizag",
+      "business suits shop vizag",
+      "best tailoring shop vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/collections/wedding-wear",
+    "canonical_url": "https://www.mfkhaninternational.com/formals/business-suits",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/collections/womens-wear",
-    "meta_title": "Womens Wear in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive womens wear tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/formals/blazers",
+    "meta_title": "Bespoke Men's Blazers in Visakhapatnam | MF.Khan International",
+    "meta_description": "Handcrafted formal and evening blazers in rich velvets, textured tweeds, and lightweight linens tailored to your exact posture and proportions.",
     "keywords": [
-      "womens wear vizag",
       "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/collections/womens-wear",
+    "canonical_url": "https://www.mfkhaninternational.com/formals/blazers",
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/contact",
-    "meta_title": "Contact MF Khan International — Tailoring Consultation in Visakhapatnam",
-    "meta_description": "Reach out to MF Khan International in Visakhapatnam. Book your luxury wedding consultation, inquire about custom tailoring, or visit our 9,000 sq. ft. flagship store.",
+    "page_path": "/formals/shirts",
+    "meta_title": "Custom Tailored Dress Shirts in Vizag | MF.Khan International",
+    "meta_description": "Premium high-thread-count Egyptian Giza cotton, Italian silks, and bespoke collar styles engineered for immaculate drape and all-day comfort.",
     "keywords": [
-      "contact mf khan vizag",
-      "tailoring appointment visakhapatnam",
-      "mf khan location",
-      "wedding suit consultation vizag"
+      "mf.khan vizag",
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/contact",
+    "canonical_url": "https://www.mfkhaninternational.com/formals/shirts",
     "og_image": "/og-image.jpg"
   },
   {
@@ -183,41 +197,16 @@
     "og_image": "/images/custom-tailoring/tailoring_photo_5.jpg"
   },
   {
-    "page_path": "/custom-tailoring/confirmation",
-    "meta_title": "Custom Tailored Order Reserved | MF.Khan Vizag",
-    "meta_description": "Your custom tailoring order at MF.Khan International Visakhapatnam is reserved. Connect with our master tailor concierge.",
+    "page_path": "/custom-tailoring/models",
+    "meta_title": "Select Custom Silhouette & Model | MF.Khan Vizag",
+    "meta_description": "Select your tailored cut: Tuxedo, Two-Piece Suit, Three-Piece Suit, Double-Breasted Cut, or Indo-Western fusion at MF.Khan International Visakhapatnam.",
     "keywords": [
-      "mf khan",
-      "mf.khan vizag",
-      "wedding suits vizag"
+      "custom suit models vizag",
+      "tuxedo tailor visakhapatnam",
+      "double breasted suit vizag",
+      "three piece suit tailoring"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/confirmation",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/custom-tailoring/customise",
-    "meta_title": "Customise Lapels, Pockets & Monogram | Custom Tailoring - MF.Khan Vizag",
-    "meta_description": "Personalize every sartorial detail of your custom suit or sherwani at MF.Khan International Visakhapatnam. Select lapel styles, button arrangements, pocket designs, vents, and custom monogramming.",
-    "keywords": [
-      "custom suit lapels vizag",
-      "custom suit customisation",
-      "tailoring monogram vizag",
-      "custom pocket styles",
-      "double vented suit visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/customise",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/custom-tailoring/fabric-collections",
-    "meta_title": "Fabric Collections in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive fabric collections tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "fabric collections vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/fabric-collections",
+    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/models",
     "og_image": "/og-image.jpg"
   },
   {
@@ -236,15 +225,17 @@
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/custom-tailoring/international-fabrics",
-    "meta_title": "International Fabrics in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive international fabrics tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/custom-tailoring/customise",
+    "meta_title": "Customise Lapels, Pockets & Monogram | Custom Tailoring - MF.Khan Vizag",
+    "meta_description": "Personalize every sartorial detail of your custom suit or sherwani at MF.Khan International Visakhapatnam. Select lapel styles, button arrangements, pocket designs, vents, and custom monogramming.",
     "keywords": [
-      "international fabrics vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "custom suit lapels vizag",
+      "custom suit customisation",
+      "tailoring monogram vizag",
+      "custom pocket styles",
+      "double vented suit visakhapatnam"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/international-fabrics",
+    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/customise",
     "og_image": "/og-image.jpg"
   },
   {
@@ -262,104 +253,16 @@
     "og_image": "/og-image.jpg"
   },
   {
-    "page_path": "/custom-tailoring/models",
-    "meta_title": "Select Custom Silhouette & Model | MF.Khan Vizag",
-    "meta_description": "Select your tailored cut: Tuxedo, Two-Piece Suit, Three-Piece Suit, Double-Breasted Cut, or Indo-Western fusion at MF.Khan International Visakhapatnam.",
+    "page_path": "/custom-tailoring/confirmation",
+    "meta_title": "Custom Tailored Order Reserved | MF.Khan Vizag",
+    "meta_description": "Your custom tailoring order at MF.Khan International Visakhapatnam is reserved. Connect with our master tailor concierge.",
     "keywords": [
-      "custom suit models vizag",
-      "tuxedo tailor visakhapatnam",
-      "double breasted suit vizag",
-      "three piece suit tailoring"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/models",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/custom-tailoring/process",
-    "meta_title": "Process in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive process tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "process vizag",
       "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
-    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/process",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/formals",
-    "meta_title": "MF.Khan | Formals & Business Suits, Vizag",
-    "meta_description": "The definitive destination for premium formal wear and business suits in Vizag. MF Khan International offers fine tailoring and luxury fabrics for the modern professional.",
-    "keywords": [
-      "business suits vizag",
-      "formal wear visakhapatnam",
-      "mens blazers vizag",
-      "executive tailoring visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/formals",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/formals/blazers",
-    "meta_title": "Blazers in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive blazers tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "blazers vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/formals/blazers",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/formals/business-suits",
-    "meta_title": "Formal Men's Suits in Visakhapatnam | MF.Khan International",
-    "meta_description": "MF.Khan International has been tailoring formal men's suits in Visakhapatnam since 1940. Our suiting collection offers half-canvas and full-canvas construction options for the precise drape and structure you need. Browse our collection online and build your wardrobe with three generations of Vizag tailoring expertise.",
-    "keywords": [
-      "formal suits vizag",
-      "mens suits visakhapatnam",
-      "custom suits vizag",
-      "fine tailoring vizag",
-      "business suits shop vizag",
-      "best tailoring shop vizag"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/formals/business-suits",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/formals/shirts",
-    "meta_title": "Shirts in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive shirts tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "shirts vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/formals/shirts",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/groom",
-    "meta_title": "Groom in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive groom tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "groom vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/groom",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/hand-crafted",
-    "meta_title": "Hand Crafted in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive hand crafted tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "hand crafted vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/hand-crafted",
+    "canonical_url": "https://www.mfkhaninternational.com/custom-tailoring/confirmation",
     "og_image": "/og-image.jpg"
   },
   {
@@ -385,37 +288,92 @@
     "og_image": "https://www.mfkhaninternational.com/images/archive/faizulla-khan.jpg"
   },
   {
-    "page_path": "/measurements",
-    "meta_title": "Measurements in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive measurements tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "page_path": "/groom",
+    "meta_title": "Designer Selection",
+    "meta_description": "Personalized wedding wardrobe curation for grooms and families. Sherwanis, reception tuxedos, safas, stoles, and bespoke styling consultations.",
     "keywords": [
-      "measurements vizag",
       "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
+    ],
+    "canonical_url": "https://www.mfkhaninternational.com/groom",
+    "og_image": "/og-image.jpg"
+  },
+  {
+    "page_path": "/contact",
+    "meta_title": "Contact MF Khan International — Tailoring Consultation in Visakhapatnam",
+    "meta_description": "Reach out to MF Khan International in Visakhapatnam. Book your luxury wedding consultation, inquire about custom tailoring, or visit our 9,000 sq. ft. flagship store.",
+    "keywords": [
+      "contact mf khan vizag",
+      "tailoring appointment visakhapatnam",
+      "mf khan location",
+      "wedding suit consultation vizag"
+    ],
+    "canonical_url": "https://www.mfkhaninternational.com/contact",
+    "og_image": "/og-image.jpg"
+  },
+  {
+    "page_path": "/wishlist",
+    "meta_title": "Your Saved Sartorial Wishlist | MF.Khan International",
+    "meta_description": "Review your saved wedding suits, sherwanis, and luxury fabric selections ahead of your private showroom consultation.",
+    "keywords": [
+      "mf.khan vizag",
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
+    ],
+    "canonical_url": "https://www.mfkhaninternational.com/wishlist",
+    "og_image": "/og-image.jpg"
+  },
+  {
+    "page_path": "/blog",
+    "meta_title": "The Sartorial Journal & Menswear Guides | MF.Khan International",
+    "meta_description": "Read style guides on wedding suit etiquette, groom sherwani styling, luxury fabric care, and the heritage of tailoring in Visakhapatnam.",
+    "keywords": [
+      "mf.khan vizag",
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
+    ],
+    "canonical_url": "https://www.mfkhaninternational.com/blog",
+    "og_image": "/og-image.jpg"
+  },
+  {
+    "page_path": "/measurements",
+    "meta_title": "Mens Suits & Tuxedos",
+    "meta_description": "Step-by-step sizing guide and video tutorials for custom two-piece suits, three-piece suits, blazers, and sherwanis.",
+    "keywords": [
+      "mf.khan vizag",
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
     "canonical_url": "https://www.mfkhaninternational.com/measurements",
     "og_image": "/og-image.jpg"
   },
   {
     "page_path": "/measurements/sherwani",
-    "meta_title": "Sherwani in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive sherwani tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "meta_title": "Sherwani Measurement Guide | MF.Khan International Visakhapatnam",
+    "meta_description": "Custom measurement instructions for royal wedding sherwanis, bandhgalas, and churidars for grooms in Visakhapatnam.",
     "keywords": [
-      "sherwani vizag",
       "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
     "canonical_url": "https://www.mfkhaninternational.com/measurements/sherwani",
     "og_image": "/og-image.jpg"
   },
   {
     "page_path": "/measurements/suit",
-    "meta_title": "Suit in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive suit tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
+    "meta_title": "Suit Measurement Guide | MF.Khan International Visakhapatnam",
+    "meta_description": "Accurate measurement instructions for jacket length, chest, shoulder, sleeves, and trousers for bespoke suiting.",
     "keywords": [
-      "suit vizag",
       "mf.khan vizag",
-      "wedding wear visakhapatnam"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
     "canonical_url": "https://www.mfkhaninternational.com/measurements/suit",
     "og_image": "/og-image.jpg"
@@ -425,9 +383,10 @@
     "meta_title": "Privacy Policy | MF.Khan International",
     "meta_description": "Learn how MF.Khan International collects, protects, and handles your personal information for custom tailoring, appointments, and store inquiries.",
     "keywords": [
-      "mf khan",
       "mf.khan vizag",
-      "wedding suits vizag"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
     "canonical_url": "https://www.mfkhaninternational.com/privacy",
     "og_image": "/og-image.jpg"
@@ -437,105 +396,12 @@
     "meta_title": "Terms of Service | MF.Khan International",
     "meta_description": "Terms of Service and custom tailoring guidelines for MF.Khan International, Vizag’s premier destination for custom menswear since 1940.",
     "keywords": [
-      "mf khan",
       "mf.khan vizag",
-      "wedding suits vizag"
+      "wedding suits vizag",
+      "sherwani visakhapatnam",
+      "best tailor in vizag"
     ],
     "canonical_url": "https://www.mfkhaninternational.com/terms",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/wedding",
-    "meta_title": "MF.Khan | Wedding Collection, Vizag",
-    "meta_description": "Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Custom tailored groom sherwanis, designer suits, and ceremonial wear since 1940.",
-    "keywords": [
-      "wedding collection vizag",
-      "groom sherwani visakhapatnam",
-      "wedding suits shop vizag",
-      "reception wear for men vizag",
-      "indo western wedding wear vizag",
-      "mf khan wedding suits",
-      "manyavar alternative vizag",
-      "best ethnic wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/wedding",
-    "og_image": "/images/sherwani-collections.jpg"
-  },
-  {
-    "page_path": "/wedding/designer-shirts",
-    "meta_title": "Designer Shirts in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive designer shirts tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "designer shirts vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/wedding/designer-shirts",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/wedding/designer-suits",
-    "meta_title": "Wedding Designer Suits in Visakhapatnam | MF.Khan International",
-    "meta_description": "MF.Khan International has been crafting wedding designer suits in Visakhapatnam since 1940, dressing three generations of grooms across Vizag's finest families. Our 9,000 sq ft flagship showroom on Jail Road houses an exclusive collection of designs and finer wool suiting, tailored to contemporary silhouettes with traditional craftsmanship.",
-    "keywords": [
-      "wedding designer suits vizag",
-      "mens wedding suits visakhapatnam",
-      "groom suits shop vizag",
-      "best wedding suits for men vizag"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/wedding/designer-suits",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/wedding/indo-western",
-    "meta_title": "Indo Western in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive indo western tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "indo western vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/wedding/indo-western",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/wedding/pattu-dhoti",
-    "meta_title": "Pattu Dhoti & Pattu Pancha in Visakhapatnam | MF.Khan International",
-    "meta_description": "MF.Khan International presents an exclusive pattu-pancha and pattu-dhoti collection in Visakhapatnam, crafted from pure silk with authentic gold zari borders and meticulous hand-weaving. Since 1940, we have dressed three generations across Vizag in traditional South Indian ceremonial wear for weddings and festivals.",
-    "keywords": [
-      "pattu dhoti vizag",
-      "pattu pancha visakhapatnam",
-      "silk dhoti shop vizag",
-      "traditional south indian wear vizag",
-      "gold zari dhoti vizag"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/wedding/pattu-dhoti",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/wedding/sherwani",
-    "meta_title": "Wedding Sherwanis in Visakhapatnam | MF.Khan International",
-    "meta_description": "MF.Khan International presents an exclusive wedding sherwani collection for Visakhapatnam grooms seeking traditional elegance with modern tailoring. Since 1940, our master craftsmen have created sherwanis in heavy silk, rich velvet, and intricate hand-embroidery for three generations of wedding ceremonies across Vizag.",
-    "keywords": [
-      "wedding sherwani vizag",
-      "groom sherwani visakhapatnam",
-      "best sherwani shop vizag",
-      "traditional wedding wear vizag",
-      "hand embroidered sherwani vizag"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/wedding/sherwani",
-    "og_image": "/og-image.jpg"
-  },
-  {
-    "page_path": "/wishlist",
-    "meta_title": "Wishlist in Visakhapatnam | MF.Khan International",
-    "meta_description": "Explore exclusive wishlist tailored with 85 years of craftsmanship at MF.Khan International, Rednam Gardens, Visakhapatnam.",
-    "keywords": [
-      "wishlist vizag",
-      "mf.khan vizag",
-      "wedding wear visakhapatnam"
-    ],
-    "canonical_url": "https://www.mfkhaninternational.com/wishlist",
     "og_image": "/og-image.jpg"
   }
 ]
