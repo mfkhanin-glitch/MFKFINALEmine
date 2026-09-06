@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from 'react';
+import { SeoManagerTab } from '@/components/admin/SeoManagerTab';
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState<any[]>([]);
@@ -20,7 +21,7 @@ export default function AdminDashboard() {
   // Inquiries state
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'fabrics' | 'inquiries' | 'blogs' | 'measurements'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'fabrics' | 'inquiries' | 'blogs' | 'measurements' | 'seo'>('inventory');
   
   // Fabric Collections state
   const [fabrics, setFabrics] = useState<any[]>([]);
@@ -862,6 +863,16 @@ export default function AdminDashboard() {
           }`}
         >
           Custom Measurements ({measurements.length})
+        </button>
+
+        <button
+          onClick={() => setActiveTab('seo')}
+          className={`px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-2 ${
+            activeTab === 'seo' ? 'bg-accent text-black' : 'text-white/50 border border-white/20 hover:text-white hover:border-white/40'
+          }`}
+        >
+          <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+          Google SEO &amp; Links
         </button>
       </div>
 
@@ -2765,6 +2776,10 @@ export default function AdminDashboard() {
 
           </div>
         )}
+
+
+        {/* Google SEO & Links Tab */}
+        {activeTab === 'seo' && <SeoManagerTab />}
 
     </div>
   );
