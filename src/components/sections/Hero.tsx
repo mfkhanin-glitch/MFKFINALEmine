@@ -222,23 +222,18 @@ export function Hero() {
               </span>
             </div>
 
-            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-              <div className="flex flex-row items-center justify-center gap-3 sm:gap-4">
-                <Link href="/wedding" className="hero-btn-secondary">
-                  FOR HIM
-                </Link>
-                <Link href="/couture" className="hero-btn-secondary">
-                  FOR HER
-                </Link>
-              </div>
+            <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6">
               <a 
                 href="https://wa.me/919988393389" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="hero-btn-primary"
+                className="hero-btn-primary flex items-center gap-3"
               >
                 CONTACT US
               </a>
+              <Link href="#home-collections" className="hero-btn-secondary">
+                View Collections
+              </Link>
             </div>
           </>
         )}
