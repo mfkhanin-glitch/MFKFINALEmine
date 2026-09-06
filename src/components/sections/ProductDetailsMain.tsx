@@ -43,13 +43,36 @@ export function ProductDetailsMain({ id: slugOrId }: ProductDetailsMainProps) {
           const firstImage = (found.images && found.images.length > 0) ? found.images[0] : found.image;
           setActiveImage(firstImage);
           
-          let related = data.filter((p: any) => p.id !== id && p.categoryId === found.categoryId);
-          if (related.length < 4) {
-             const others = data.filter((p: any) => p.id !== id && !related.includes(p));
-             related = [...related, ...others].slice(0, 4);
-          } else {
-             related = related.slice(0, 4);
-          }
+          // Dynamic, diverse recommendation engine (no static repetition)
+          const shuffle = (array: any[]) => {
+            const arr = [...array];
+            for (let idx = arr.length - 1; idx > 0; idx--) {
+              const j = Math.floor(Math.random() * (idx + 1));
+              [arr[idx], arr[j]] = [arr[j], arr[idx]];
+            }
+            return arr;
+          };
+
+          const sameCategory = data.filter((p: any) => String(p.id) !== String(found.id) && p.categoryId === found.categoryId);
+          const parentCategory = (found.categoryId || '').split('/')[0];
+          const sameFamily = data.filter((p: any) => 
+            String(p.id) !== String(found.id) && 
+            p.categoryId !== found.categoryId && 
+            (p.categoryId || '').startsWith(parentCategory)
+          );
+
+          const shuffledCategory = shuffle(sameCategory);
+          const shuffledFamily = shuffle(sameFamily);
+          const shuffledOthers = shuffle(data.filter((p: any) => String(p.id) !== String(found.id)));
+
+          const combined = [...shuffledCategory, ...shuffledFamily, ...shuffledOthers];
+          const seen = new Set();
+          const related = combined.filter((p: any) => {
+            if (!p || !p.id || seen.has(p.id) || String(p.id) === String(found.id)) return false;
+            seen.add(p.id);
+            return true;
+          }).slice(0, 4);
+
           setRelatedProducts(related);
         }
         setLoading(false);
