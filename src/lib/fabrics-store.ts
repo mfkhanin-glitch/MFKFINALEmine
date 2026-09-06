@@ -31,9 +31,22 @@ export function normalizeFabric(f: any): FunnelFabric {
     weight: f.weight || '290 GSM',
     pattern: f.pattern || 'Solid',
     availability: f.availability || 'In Stock',
-    compatibleSilhouettes: Array.isArray(f.compatibleSilhouettes) 
-      ? f.compatibleSilhouettes 
-      : (typeof f.compatibleSilhouettes === 'string' ? f.compatibleSilhouettes.split(',').map((s: string) => s.trim()) : ['suit']),
+    compatibleSilhouettes: (() => {
+      const raw: string[] = Array.isArray(f.compatibleSilhouettes)
+        ? f.compatibleSilhouettes
+        : (typeof f.compatibleSilhouettes === 'string' ? f.compatibleSilhouettes.split(',').map((s: string) => s.trim()) : ['suit']);
+      const set = new Set(raw);
+      if (set.has('bandhgala') || set.has('bandhgala-jodhpuri')) {
+        set.add('bandhgala');
+        set.add('bandhgala-jodhpuri');
+      }
+      if (Array.from(set).some(s => s.startsWith('indo-western'))) {
+        set.add('indo-western');
+        set.add('indo-western-3pc');
+        set.add('indo-western-classic');
+      }
+      return Array.from(set);
+    })(),
     silhouetteSuitabilityNotes: f.silhouetteSuitabilityNotes || {}
   };
 }

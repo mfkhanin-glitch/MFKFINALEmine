@@ -824,7 +824,15 @@ export default function AdminDashboard() {
   const filteredFabrics = fabrics
     .filter((f) => {
       if (fabricCollectionFilter !== 'all' && f.collection !== fabricCollectionFilter) return false;
-      if (fabricSilhouetteFilter !== 'all' && !(f.compatibleSilhouettes || []).includes(fabricSilhouetteFilter)) return false;
+      if (fabricSilhouetteFilter !== 'all') {
+        const targetIds = fabricSilhouetteFilter === 'bandhgala'
+          ? ['bandhgala', 'bandhgala-jodhpuri']
+          : fabricSilhouetteFilter.startsWith('indo-western')
+          ? ['indo-western', 'indo-western-3pc', 'indo-western-classic']
+          : [fabricSilhouetteFilter];
+        const hasMatch = (f.compatibleSilhouettes || []).some((s: string) => targetIds.includes(s));
+        if (!hasMatch) return false;
+      }
       if (fabricSearchTerm.trim()) {
         const q = fabricSearchTerm.toLowerCase();
         const mName = (f.name || '').toLowerCase().includes(q);
@@ -2605,9 +2613,12 @@ export default function AdminDashboard() {
                                   checked={checked}
                                   onChange={() => {
                                     const current = fabricForm.compatibleSilhouettes || [];
+                                    const aliases = sil.id === 'bandhgala' 
+                                      ? ['bandhgala', 'bandhgala-jodhpuri']
+                                      : [sil.id];
                                     const updated = checked
-                                      ? current.filter(s => s !== sil.id)
-                                      : [...current, sil.id];
+                                      ? current.filter(s => !aliases.includes(s))
+                                      : [...current.filter(s => !aliases.includes(s)), ...aliases];
                                     setFabricForm({ ...fabricForm, compatibleSilhouettes: updated });
                                   }}
                                   className="accent-[#C4AC5E]"

@@ -67,7 +67,20 @@ export function CustomTailoringFabricsView() {
 
   const fabricsToDisplay = pool.filter((fab) => {
     if (fab.compatibleSilhouettes && Array.isArray(fab.compatibleSilhouettes)) {
-      return fab.compatibleSilhouettes.includes(activeSilId);
+      if (fab.compatibleSilhouettes.includes(activeSilId)) return true;
+      if ((activeSilId === 'bandhgala-jodhpuri' || activeSilId === 'bandhgala') && 
+          (fab.compatibleSilhouettes.includes('bandhgala') || fab.compatibleSilhouettes.includes('bandhgala-jodhpuri') || fab.compatibleSilhouettes.includes('jodhpuri'))) {
+        return true;
+      }
+      if (activeSilId.startsWith('indo-western') && 
+          (fab.compatibleSilhouettes.includes('indo-western') || fab.compatibleSilhouettes.includes('indo-western-3pc') || fab.compatibleSilhouettes.includes('indo-western-classic'))) {
+        return true;
+      }
+      if ((activeSilId === 'suit' || activeSilId === 'two-piece') && 
+          (fab.compatibleSilhouettes.includes('suit') || fab.compatibleSilhouettes.includes('two-piece'))) {
+        return true;
+      }
+      return false;
     }
     // Fallback match based on collection category
     if (activeSil.category === 'suiting' && fab.collection === 'suiting') return true;

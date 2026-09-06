@@ -19,7 +19,8 @@
       "tuxedo",
       "three-piece",
       "double-breasted",
-      "bandhgala"
+      "bandhgala",
+      "bandhgala-jodhpuri"
     ],
     "silhouetteSuitabilityNotes": {}
   },
@@ -208,7 +209,8 @@
       "double-breasted",
       "suit",
       "three-piece",
-      "bandhgala-jodhpuri"
+      "bandhgala-jodhpuri",
+      "bandhgala"
     ],
     "silhouetteSuitabilityNotes": {
       "double-breasted": "Dense micro-pattern creates rich British-Italian heritage depth across wide peak lapels.",
@@ -236,7 +238,8 @@
       "double-breasted",
       "suit",
       "three-piece",
-      "bandhgala-jodhpuri"
+      "bandhgala-jodhpuri",
+      "bandhgala"
     ],
     "silhouetteSuitabilityNotes": {
       "double-breasted": "High crease-recovery micro-texture that maintains sharp lines across the buttoned stance.",
@@ -386,7 +389,8 @@
     "availability": "Reserve",
     "compatibleSilhouettes": [
       "tuxedo",
-      "bandhgala-jodhpuri"
+      "bandhgala-jodhpuri",
+      "bandhgala"
     ],
     "silhouetteSuitabilityNotes": {
       "tuxedo": "Opulent Italian velvet with rich light play for statement gala cocktail jackets.",
@@ -410,7 +414,8 @@
     "availability": "Limited Edition",
     "compatibleSilhouettes": [
       "tuxedo",
-      "bandhgala-jodhpuri"
+      "bandhgala-jodhpuri",
+      "bandhgala"
     ],
     "silhouetteSuitabilityNotes": {
       "tuxedo": "Deep midnight-black velvet engineered for red-carpet tuxedos with satin silk trim.",
@@ -540,7 +545,8 @@
       "indo-western",
       "indo-western-3pc",
       "indo-western-classic",
-      "bandhgala-jodhpuri"
+      "bandhgala-jodhpuri",
+      "bandhgala"
     ],
     "silhouetteSuitabilityNotes": {
       "indo-western": "Matte floral geometry designed specifically for modern ceremonial fusion ensembles.",
@@ -568,7 +574,8 @@
       "indo-western",
       "indo-western-3pc",
       "indo-western-classic",
-      "bandhgala-jodhpuri"
+      "bandhgala-jodhpuri",
+      "bandhgala"
     ],
     "silhouetteSuitabilityNotes": {
       "indo-western": "Signature deep wine tone tailored to complement contrast inner layers and tailored trousers.",
@@ -619,7 +626,8 @@
       "indo-western-3pc",
       "indo-western-classic",
       "bandhgala-jodhpuri",
-      "sherwani"
+      "sherwani",
+      "bandhgala"
     ],
     "silhouetteSuitabilityNotes": {
       "indo-western": "Lightweight slub drape ideal for effortless movement during wedding celebrations.",
