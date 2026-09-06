@@ -7,6 +7,11 @@ import { generateProductSlug } from '@/lib/utils';
 
 export default function WeddingIndoWesternPage() {
   const { items, loading } = useCollectionProducts('wedding/indo-western');
+  const sortedItems = [...items].sort((a, b) => {
+    const numA = parseInt(String(a.id || '').replace(/\D/g, ''), 10) || 0;
+    const numB = parseInt(String(b.id || '').replace(/\D/g, ''), 10) || 0;
+    return numA - numB;
+  });
   const cat = useCategoryInfo('wedding/indo-western');
 
   return (
@@ -31,7 +36,7 @@ export default function WeddingIndoWesternPage() {
            </div>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-6 lg:gap-x-8 gap-y-8 sm:gap-y-12 max-w-7xl mx-auto">
-            {items.map((item, idx) => (
+            {sortedItems.map((item, idx) => (
               <FadeIn key={item.id ? `${item.id}-${idx}` : `iw-${idx}`} delay={(idx % 4) * 100}>
                 <Link 
                   href={`/collection/${generateProductSlug(item.name, item.id)}`} 
