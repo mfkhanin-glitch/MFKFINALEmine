@@ -113,6 +113,9 @@ const DEFAULT_CATEGORIES: Record<string, { title: string; subtitle: string; badg
   "custom-tailoring/suit": { title: "Two Piece Suit", subtitle: "Clean, versatile and timeless single-breasted 2-piece tailored suit.", badge: "Suits Model" },
   "custom-tailoring/three-piece": { title: "Three Piece Suit", subtitle: "Complete formal silhouette with tailored waistcoat and trousers.", badge: "Suits Model" },
   "custom-tailoring/double-breasted": { title: "Double Breasted Suit", subtitle: "Structured, masculine and distinctive crossover jacket.", badge: "Suits Model" },
+  "custom-tailoring/custom-blazers": { title: "Custom Blazers", subtitle: "Handcrafted blazers tailored to precision.", badge: "Wardrobe" },
+  "custom-tailoring/custom-shirts": { title: "Custom Shirts", subtitle: "Pure Egyptian and Giza cotton tailored to precision.", badge: "Wardrobe" },
+  "custom-tailoring/custom-trousers": { title: "Custom Trousers", subtitle: "Sartorial trousers crafted for all-day comfort.", badge: "Wardrobe" },
 };
 
 // Global cache for category metadata (titles, taglines, covers)
