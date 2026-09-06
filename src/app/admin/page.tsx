@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from 'react';
 import { SeoManagerTab } from '@/components/admin/SeoManagerTab';
+import { MasterToolkitTab } from '@/components/admin/MasterToolkitTab';
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState<any[]>([]);
@@ -21,7 +22,7 @@ export default function AdminDashboard() {
   // Inquiries state
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'fabrics' | 'inquiries' | 'blogs' | 'measurements' | 'seo'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'fabrics' | 'inquiries' | 'blogs' | 'measurements' | 'seo' | 'toolkit'>('inventory');
   
   // Fabric Collections state
   const [fabrics, setFabrics] = useState<any[]>([]);
@@ -910,6 +911,15 @@ export default function AdminDashboard() {
         >
           <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
           Google SEO &amp; Links
+        </button>
+        <button
+          onClick={() => setActiveTab('toolkit')}
+          className={`px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-2 ${
+            activeTab === 'toolkit' ? 'bg-accent text-black shadow-lg ring-1 ring-accent' : 'text-accent border border-accent/40 hover:bg-accent/15 hover:text-white'
+          }`}
+        >
+          <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span>⚡ Toolkit &amp; Hacks</span>
         </button>
       </div>
 
@@ -2663,6 +2673,8 @@ export default function AdminDashboard() {
 
         {/* Google SEO & Links Tab */}
         {activeTab === 'seo' && <SeoManagerTab />}
+        {/* Master Toolkit & Hacks Tab */}
+        {activeTab === 'toolkit' && <MasterToolkitTab />}
 
     </div>
   );
