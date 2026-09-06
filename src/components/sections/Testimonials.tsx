@@ -50,8 +50,8 @@ export function Testimonials() {
                 <Star key={i} className="w-3.5 h-3.5 fill-accent text-accent" />
               ))}
             </div>
-            <span className="text-[#E8E0D0]/80 tracking-[0.15em] uppercase font-mono text-[10.5px] sm:text-xs">
-              4.9 Rating <span className="text-white/30">|</span> <span className="text-accent font-semibold">1,000+ Verified Reviews on Google Maps</span>
+            <span className="text-accent tracking-[0.2em] uppercase font-mono text-[10.5px] sm:text-xs font-semibold">
+              1,000+ Verified Reviews on Google Maps
             </span>
           </div>
         </div>
