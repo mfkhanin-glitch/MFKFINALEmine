@@ -2232,7 +2232,7 @@ export default function AdminDashboard() {
                     Fabric Swatches &amp; Materials Library
                   </h2>
                   <p className="text-xs md:text-sm text-white/50 mt-1 max-w-2xl leading-relaxed">
-                    Manage the authentic mills (Cavalero, Canetti, J.Hampstead, Raymond Luxury, Banarasi Silks), GSM weights, and textures displayed to customers when designing custom Suits, Tuxedos, Royal Sherwanis, Indo-Western, and Bandhgalas.
+                    Manage luxury bespoke suiting weaves (Structured Wools, Chalkstripes, Flannels, Barathea Evening Weaves, Banarasi Silks), GSM weights, and textures displayed to customers when designing custom Suits, Tuxedos, Royal Sherwanis, Indo-Western, and Bandhgalas.
                   </p>
                 </div>
 
@@ -2284,7 +2284,7 @@ export default function AdminDashboard() {
                     type="text"
                     value={fabricSearchTerm}
                     onChange={(e) => setFabricSearchTerm(e.target.value)}
-                    placeholder="Search fabrics by name, ref code (e.g. ST-CAV-140), mill origin, composition..."
+                    placeholder="Search fabrics by name, ref code (e.g. MFK-FB-01), mill origin, composition..."
                     className="w-full bg-black border border-white/20 text-white pl-4 pr-10 py-2.5 text-xs outline-none focus:border-accent font-medium rounded-sm"
                   />
                   {fabricSearchTerm && (
@@ -2534,7 +2534,7 @@ export default function AdminDashboard() {
                           required
                           value={fabricForm.name}
                           onChange={(e) => setFabricForm({ ...fabricForm, name: e.target.value })}
-                          placeholder="e.g. 100% Super 150s Pure Wool by Canetti Italy"
+                          placeholder="e.g. 100% Super 150s Extra-Fine Worsted Wool"
                           className="w-full bg-black border border-white/20 text-white p-3 text-xs outline-none focus:border-accent font-serif uppercase tracking-wider rounded-sm"
                         />
                       </div>
