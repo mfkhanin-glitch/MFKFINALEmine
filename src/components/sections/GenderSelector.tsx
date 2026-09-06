@@ -13,7 +13,7 @@ export function GenderSelector() {
         {/* FOR HIM BUTTON */}
         <Link
           href="/wedding"
-          className="group relative flex-1 py-3.5 sm:py-5 px-2 sm:px-6 border border-accent/40 hover:border-accent bg-[#12110e] hover:bg-accent/10 transition-all duration-300 text-center shadow-[0_0_20px_rgba(196,172,94,0.08)] hover:shadow-[0_0_25px_rgba(196,172,94,0.25)] rounded-sm flex flex-col justify-center"
+          className="group relative flex-1 py-3.5 sm:py-5 px-2 sm:px-6 border border-accent/40 hover:border-accent bg-gradient-to-b from-[#26090d] to-[#180508] hover:from-[#350c12] hover:to-[#22070a] transition-all duration-300 text-center shadow-[0_0_20px_rgba(196,172,94,0.08)] hover:shadow-[0_0_25px_rgba(196,172,94,0.25)] rounded-sm flex flex-col justify-center"
         >
           <div className="flex items-center justify-center gap-1 sm:gap-2">
             <span 
@@ -32,7 +32,7 @@ export function GenderSelector() {
         {/* FOR HER BUTTON */}
         <Link
           href="/couture"
-          className="group relative flex-1 py-3.5 sm:py-5 px-2 sm:px-6 border border-accent/40 hover:border-accent bg-[#12110e] hover:bg-accent/10 transition-all duration-300 text-center shadow-[0_0_20px_rgba(196,172,94,0.08)] hover:shadow-[0_0_25px_rgba(196,172,94,0.25)] rounded-sm flex flex-col justify-center"
+          className="group relative flex-1 py-3.5 sm:py-5 px-2 sm:px-6 border border-accent/40 hover:border-accent bg-gradient-to-b from-[#26090d] to-[#180508] hover:from-[#350c12] hover:to-[#22070a] transition-all duration-300 text-center shadow-[0_0_20px_rgba(196,172,94,0.08)] hover:shadow-[0_0_25px_rgba(196,172,94,0.25)] rounded-sm flex flex-col justify-center"
         >
           <div className="flex items-center justify-center gap-1 sm:gap-2">
             <span 
