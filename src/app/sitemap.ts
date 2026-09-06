@@ -104,6 +104,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/measurements/suit',
       '/blog',
       '/bridal-lehengas-vizag',
+      '/mfkhan-international-reviews',
+      '/reviews',
       '/blog/bridal-lehengas-vizag',
       '/contact',
       '/privacy',
