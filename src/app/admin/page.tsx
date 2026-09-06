@@ -136,6 +136,29 @@ export default function AdminDashboard() {
     { id: 'formals/shirts', label: 'Formal Wear > Shirts', section: 'formals' },
   ];
 
+    const [syncingInventory, setSyncingInventory] = useState(false);
+
+  const handleSyncInventoryToCloud = async () => {
+    if (!confirm('Sync full product catalog (all designer suits, bridal lehengas, and formalwear) to Supabase Cloud Storage?')) return;
+    setSyncingInventory(true);
+    try {
+      const res = await fetch('/api/products/sync', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert(data.message || 'Inventory synced to cloud!');
+        await fetchProducts();
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('products-updated'));
+        }
+      } else {
+        alert('Sync error: ' + (data.error || 'Failed to sync'));
+      }
+    } catch (e: any) {
+      alert('Error syncing inventory: ' + e.message);
+    }
+    setSyncingInventory(false);
+  };
+
   const fetchProducts = async () => {
     setLoading(true);
     try {
@@ -905,6 +928,18 @@ export default function AdminDashboard() {
                       : 'Upload new garment designs with multiple camera angles and custom style codes.'}
                   </p>
                 </div>
+
+                {!editingId && (
+                  <button
+                    type="button"
+                    disabled={syncingInventory}
+                    onClick={handleSyncInventoryToCloud}
+                    className="text-xs uppercase tracking-widest text-accent bg-accent/10 hover:bg-accent/20 border border-accent/40 px-4 py-2 rounded transition-all font-mono flex items-center gap-2 self-start sm:self-auto"
+                    title="Push all committed designer suits and bridal lehengas to Supabase Cloud"
+                  >
+                    <span>{syncingInventory ? '⏳ Syncing...' : '⚡ Sync Catalog to Cloud'}</span>
+                  </button>
+                )}
 
                 {editingId && (
                   <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">

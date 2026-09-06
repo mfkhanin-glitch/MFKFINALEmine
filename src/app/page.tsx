@@ -95,7 +95,6 @@ export default function Home() {
     <div className="flex flex-col bg-[#0a0a09]">
       <Hero />
 
-      <GenderSelector />
 
       <FadeIn>
         <CollectionsPreview />

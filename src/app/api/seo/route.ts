@@ -30,7 +30,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ success: true, data: found || null, source: 'local' });
   }
 
-  // 2. Fetch all SEO records
+  const localList = getLocalSeoRecords();
+
+  // 2. Fetch all SEO records and merge with local
   if (supabase) {
     try {
       const { data, error } = await supabase
@@ -38,11 +40,25 @@ export async function GET(request: Request) {
         .select('*')
         .order('page_path', { ascending: true });
 
-      if (!error && data && data.length > 0) {
+      if (!error && data) {
+        const dbMap = new Map(data.map((r: any) => [r.page_path, r]));
+        // Merge: Base is all local SEO paths, augmented with cloud edits
+        const merged = localList.map(loc => {
+          const fromDb = dbMap.get(loc.page_path);
+          return fromDb ? { ...loc, ...fromDb } : loc;
+        });
+
+        // Append any paths created in Supabase directly
+        data.forEach((dbItem: any) => {
+          if (!merged.some(m => m.page_path === dbItem.page_path)) {
+            merged.push(dbItem);
+          }
+        });
+
         return NextResponse.json({
           success: true,
-          data,
-          source: 'supabase',
+          data: merged,
+          source: 'merged',
           supabaseConnected: true,
           sqlSchema: SUPABASE_SEO_SQL
         });
@@ -53,7 +69,6 @@ export async function GET(request: Request) {
   }
 
   // Fall back to local records
-  const localList = getLocalSeoRecords();
   return NextResponse.json({
     success: true,
     data: localList,
@@ -66,6 +81,29 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+
+    // Handle bulk sync all 31 pages to Supabase
+    if (body.sync_all && Array.isArray(body.records)) {
+      if (supabase) {
+        for (const rec of body.records) {
+          try {
+            await supabase.from('page_seo').upsert({
+              page_path: rec.page_path,
+              meta_title: rec.meta_title,
+              meta_description: rec.meta_description,
+              keywords: Array.isArray(rec.keywords) ? rec.keywords : (typeof rec.keywords === 'string' ? rec.keywords.split(',').map((s: string) => s.trim()).filter(Boolean) : []),
+              og_title: rec.og_title || rec.meta_title,
+              og_description: rec.og_description || rec.meta_description,
+              og_image: rec.og_image || '/og-image.jpg',
+              canonical_url: rec.canonical_url,
+              updated_at: new Date().toISOString()
+            }, { onConflict: 'page_path' });
+          } catch (e) {}
+        }
+      }
+      saveLocalSeoRecords(body.records);
+      return NextResponse.json({ success: true, count: body.records.length, syncedToSupabase: Boolean(supabase) });
+    }
     let { page_path, meta_title, meta_description, keywords, og_title, og_description, og_image, canonical_url } = body;
 
     if (!page_path || !meta_title || !meta_description) {

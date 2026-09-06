@@ -94,6 +94,8 @@ export function useCollectionProducts(category: string) {
 
 // Built-in initial category metadata for instant synchronous first-render without text flicker
 const DEFAULT_CATEGORIES: Record<string, { title: string; subtitle: string; badge?: string }> = {
+  "couture/bridal-lehenga": { title: "Bridal Lehenga", subtitle: "Regal Zardozi, Pure Handloom Silks & Fine Velvet by MFK Couture.", badge: "MFK Couture" },
+  "couture": { title: "MFK Couture", subtitle: "Explore our Exquisite Lehenga Collection for her", badge: "MFK Couture" },
   "wedding/designer-suits": { title: "Designer Suits", subtitle: "Impeccable modern tailoring for the contemporary groom.", badge: "Wedding" },
   "wedding/indo-western": { title: "Indo-Western", subtitle: "Seamless blend of eastern tradition and western structure.", badge: "Wedding" },
   "wedding/sherwani": { title: "Sherwani", subtitle: "The pinnacle of traditional elegance.", badge: "Wedding" },
