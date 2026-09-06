@@ -95,7 +95,7 @@ export function Hero() {
           muted
           playsInline
           poster="/images/hero-poster.jpg"
-          preload="auto"
+          preload="metadata"
           className="object-cover w-full h-full opacity-85 scale-105 bg-[#0a0a09] pointer-events-none"
         >
           <source src="/hero-video.mp4" type="video/mp4" />

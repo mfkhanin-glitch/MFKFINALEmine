@@ -28,7 +28,7 @@ export async function GET() {
 
     return NextResponse.json(augmentedCategories, {
       headers: {
-        'Cache-Control': 'no-store, max-age=0'
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600'
       }
     });
   } catch (error) {
