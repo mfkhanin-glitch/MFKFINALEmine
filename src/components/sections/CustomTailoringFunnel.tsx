@@ -62,7 +62,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
       (silId === 'suit' && (c.id === 'custom-tailoring/two-piece-suit' || c.id === 'custom-tailoring/suit')) ||
       (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
       (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
-      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
+      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo'))
     );
     return found?.coverImage || found?.hubImage || fallback;
   };
@@ -75,7 +75,7 @@ export function CustomTailoringFunnel({ initialCategories }: CustomTailoringFunn
       (silId === 'suit' && (c.id === 'custom-tailoring/two-piece-suit' || c.id === 'custom-tailoring/suit')) ||
       (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
       (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
-      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
+      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo'))
     );
     return found?.title || fallback;
   };

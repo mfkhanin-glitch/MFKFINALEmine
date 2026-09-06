@@ -13,7 +13,7 @@
       "hubImage": "/images/designer-suit-collections.jpg",
       "desc": "Impeccable modern wedding suits tailored to contemporary silhouettes with traditional craftsmanship.",
       "displayOrder": 1,
-      "productCount": 11
+      "productCount": 34
     },
     {
       "id": "wedding/indo-western",
@@ -254,6 +254,21 @@
       "desc": "Structured, masculine and distinctive crossover jacket with peak lapels.",
       "displayOrder": 17,
       "productCount": 6
+    },
+    {
+      "id": "couture/bridal-lehenga",
+      "slug": "bridal-lehenga",
+      "section": "couture",
+      "sectionLabel": "MFK Couture",
+      "title": "Bridal Lehenga",
+      "subtitle": "Regal Zardozi, Pure Handloom Silks & Fine Velvet by MFK Couture.",
+      "badge": "MFK Couture",
+      "href": "/couture/bridal-lehenga",
+      "coverImage": "/images/couture/bridal-lehenga/mf-khan-gulrukh-rani-pink-gota-patti-bridal-lehenga-vizag-drape.jpg",
+      "hubImage": "/images/couture/bridal-lehenga/mf-khan-gulrukh-rani-pink-gota-patti-bridal-lehenga-vizag-drape.jpg",
+      "desc": "Bespoke bridal lehengas handcrafted in pure raw silk, organza, and micro-velvet with heritage zardozi, dabka, and pearl karigari by MFK Couture Visakhapatnam.",
+      "displayOrder": 1,
+      "productCount": 13
     }
   ]
 }

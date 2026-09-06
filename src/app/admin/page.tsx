@@ -9,7 +9,7 @@ export default function AdminDashboard() {
   
   const [isSaving, setIsSaving] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [inventorySectionFilter, setInventorySectionFilter] = useState<'all' | 'custom' | 'wedding' | 'formals'>('all');
+  const [inventorySectionFilter, setInventorySectionFilter] = useState<'all' | 'custom' | 'wedding' | 'formals' | 'couture'>('all');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'default' | 'name' | 'id' | 'images'>('default');
 
@@ -126,6 +126,9 @@ export default function AdminDashboard() {
     { id: 'wedding/sherwani', label: 'Wedding Wear > Sherwani', section: 'wedding' },
     { id: 'wedding/pattu-dhoti', label: 'Wedding Wear > Pattu-Dhoti', section: 'wedding' },
     { id: 'wedding/jodhpuri-suits', label: 'Wedding Wear > Jodhpuri Suits', section: 'wedding' },
+
+    // MFK Couture (Women's Bridal)
+    { id: 'couture/bridal-lehenga', label: "MFK Couture > Bridal Lehenga", section: 'couture' },
 
     // Formal Wear
     { id: 'formals/business-suits', label: 'Formal Wear > Business Suits', section: 'formals' },
@@ -732,6 +735,7 @@ export default function AdminDashboard() {
   const customTailoringCount = products.filter(p => p.categoryId && (p.categoryId.startsWith('custom-tailoring') || p.categoryId === 'double-breasted' || p.categoryId === 'tuxedo' || p.categoryId === 'three-piece' || p.categoryId === 'suit' || p.categoryId === 'sherwani' || p.categoryId === 'bandhgala')).length;
   const weddingCount = products.filter(p => p.categoryId && p.categoryId.startsWith('wedding')).length;
   const formalsCount = products.filter(p => p.categoryId && p.categoryId.startsWith('formals')).length;
+  const coutureCount = products.filter(p => p.categoryId && p.categoryId.startsWith('couture')).length;
 
   // Calculate count per category
   const categoryCounts = categories.reduce((acc, cat) => {
@@ -765,6 +769,8 @@ export default function AdminDashboard() {
           matchesCategory = !!(p.categoryId && p.categoryId.startsWith('wedding'));
         } else if (inventorySectionFilter === 'formals') {
           matchesCategory = !!(p.categoryId && p.categoryId.startsWith('formals'));
+        } else if (inventorySectionFilter === 'couture') {
+          matchesCategory = !!(p.categoryId && p.categoryId.startsWith('couture'));
         } else {
           matchesCategory = true;
         }
@@ -979,6 +985,9 @@ export default function AdminDashboard() {
                       <option value="wedding/sherwani">Wedding Wear &gt; Sherwani</option>
                       <option value="wedding/pattu-dhoti">Wedding Wear &gt; Pattu-Dhoti</option>
                       <option value="wedding/jodhpuri-suits">Wedding Wear &gt; Jodhpuri Suits</option>
+                    </optgroup>
+                    <optgroup label="MFK Couture — Women's Bridal">
+                      <option value="couture/bridal-lehenga">MFK Couture &gt; Bridal Lehenga</option>
                     </optgroup>
                     <optgroup label="Formal Wear Collections">
                       <option value="formals/business-suits">Formal Wear &gt; Business Suits</option>

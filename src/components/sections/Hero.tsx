@@ -103,7 +103,9 @@ export function Hero() {
 
         {/* Cinematic gradients — pointer-events-none so touches pass through cleanly */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a09] via-[#0a0a09]/70 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09]/80 via-transparent to-[#0a0a09]/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09] via-transparent to-[#0a0a09]/30 pointer-events-none" />
+        {/* Deep seamless bottom fade out into page background with no flat lines */}
+        <div className="absolute inset-x-0 bottom-0 h-44 sm:h-72 bg-gradient-to-t from-[#0a0a09] via-[#0a0a09]/85 to-transparent pointer-events-none" />
       </div>
 
       {/* ── Main Layout ── */}

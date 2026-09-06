@@ -5,33 +5,57 @@ import { useParams } from 'next/navigation';
 import { FadeIn } from '@/components/animations/FadeIn';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Share2, Copy } from 'lucide-react';
+import { ArrowLeft, Share2, Copy, Check } from 'lucide-react';
 
-export default function BlogPostPage() {
+export default function BlogPostPage({ initialSlug }: { initialSlug?: string } = {}) {
   const params = useParams();
-  const slug = params.slug as string;
+  const slug = initialSlug || (params?.slug as string) || "bridal-lehengas-vizag";
   
   const [post, setPost] = useState<any | null>(null);
   const [allBlogs, setAllBlogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetch(`/api/blogs?t=${Date.now()}`, { cache: 'no-store' })
       .then(res => res.json())
       .then(data => {
-        const list = Array.isArray(data) ? data : [];
-        setAllBlogs(list);
-        const found = list.find((b: any) => b.slug === slug);
-        setPost(found || null);
+        const blogsArray = Array.isArray(data) ? data : (data.blogs || []);
+        setAllBlogs(blogsArray);
+        const found = blogsArray.find((b: any) => b.slug === slug);
+        if (found) {
+          setPost(found);
+        }
         setLoading(false);
       })
       .catch(() => setLoading(false));
   }, [slug]);
 
+  const handleCopyLink = () => {
+    if (typeof window !== 'undefined') {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const handleShare = () => {
+    if (typeof window !== 'undefined') {
+      if (navigator.share) {
+        navigator.share({
+          title: post?.meta_title || post?.title,
+          text: post?.excerpt,
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        handleCopyLink();
+      }
+    }
+  };
+
   if (loading) {
     return (
       <div className="bg-[#0a0a09] min-h-screen relative">
-        {/* Technical Grid Background */}
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIwIDBWMG0wIDQwVjIwbTIwIDBIMG00MCAwSDIwIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wMikiIGZpbGw9Im5vbmUiLz48L3N2Zz4=')] opacity-50 pointer-events-none" />
         <div className="min-h-[80vh] flex items-center justify-center relative z-10">
             <div className="w-8 h-8 rounded-full border border-accent/20 border-t-accent animate-spin" />
@@ -53,12 +77,63 @@ export default function BlogPostPage() {
 
   // Get up to 2 images
   const images = post.images && post.images.length > 0 ? post.images : (post.image ? [post.image] : []);
-  const readingTime = Math.ceil((post.content.length / 500)) || 5; // Rough estimate based on char length
-  
+  const readingTime = Math.ceil((post.content.length / 500)) || 5;
   const relatedPosts = allBlogs.filter(b => b.slug !== slug).slice(0, 2);
+
+  // Breadcrumbs
+  const breadcrumbs = post.breadcrumbs || [
+    { name: 'Home', url: '/' },
+    { name: 'Journal', url: '/blog' },
+    { name: post.title, url: `/blog/${slug}` }
+  ];
+
+  // Structured Data Schema
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": breadcrumbs.map((crumb: any, index: number) => ({
+          "@type": "ListItem",
+          "position": index + 1,
+          "name": crumb.name,
+          "item": crumb.url.startsWith('http') ? crumb.url : `https://mfkhaninternational.com${crumb.url}`
+        }))
+      },
+      {
+        "@type": "Article",
+        "headline": post.title,
+        "description": post.excerpt || post.meta_description,
+        "image": images.length > 0 ? images.map((img: string) => img.startsWith('http') ? img : `https://mfkhaninternational.com${img}`) : undefined,
+        "datePublished": post.date,
+        "dateModified": post.updatedAt || post.date,
+        "author": {
+          "@type": "Organization",
+          "name": "M.F. Khan International",
+          "url": "https://mfkhaninternational.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "MFK Couture by MFKhan International",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://mfkhaninternational.com/finalfav.png"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": post.canonical_url || `https://mfkhaninternational.com/blog/${slug}`
+        }
+      }
+    ]
+  };
 
   return (
     <div className="bg-[#0a0a09] min-h-screen selection:bg-accent/30 selection:text-white relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Technical Grid Overlay */}
       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIwIDBWMG0wIDQwVjIwbTIwIDBIMG00MCAwSDIwIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wNCkiIGZpbGw9Im5vbmUiLz48L3N2Zz4=')] pointer-events-none" style={{ backgroundSize: '100px 100px' }} />
       
@@ -70,16 +145,33 @@ export default function BlogPostPage() {
       
       <article className="pt-24 md:pt-32 pb-32 px-6 md:px-12 relative z-10">
         <div className="max-w-[1400px] mx-auto">
-          {/* Back Navigation */}
-          <FadeIn>
-            <Link href="/blog" className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] font-mono font-bold text-white/50 hover:text-accent transition-colors mb-12">
-              <ArrowLeft className="w-4 h-4" /> Back to Journal
-            </Link>
+          
+          {/* Breadcrumb Navigation */}
+          <FadeIn className="mb-10">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/40 flex-wrap">
+              {breadcrumbs.map((crumb: any, cIdx: number) => {
+                const isLast = cIdx === breadcrumbs.length - 1;
+                return (
+                  <span key={cIdx} className="flex items-center gap-2">
+                    {isLast ? (
+                      <span className="text-accent font-semibold tracking-wider">{crumb.name}</span>
+                    ) : (
+                      <>
+                        <Link href={crumb.url} className="hover:text-accent transition-colors">
+                          {crumb.name}
+                        </Link>
+                        <span className="text-white/20">/</span>
+                      </>
+                    )}
+                  </span>
+                );
+              })}
+            </nav>
           </FadeIn>
 
-          {/* Massive Header */}
+          {/* Massive Header / H1 */}
           <FadeIn delay={100} className="mb-16 md:mb-24">
-            <h1 className="text-5xl md:text-[80px] lg:text-[100px] text-[#E8E0D0] font-light leading-[1.1] tracking-tight max-w-[1200px]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+            <h1 className="text-5xl md:text-[80px] lg:text-[95px] text-[#E8E0D0] font-light leading-[1.1] tracking-tight max-w-[1250px]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
               {post.title}
             </h1>
           </FadeIn>
@@ -121,15 +213,40 @@ export default function BlogPostPage() {
               <div className="space-y-6">
                  <h3 className="text-[10px] uppercase tracking-[0.3em] font-mono text-white/40 mb-6 border-b border-white/10 pb-4">/ ACTIONS</h3>
                  <div className="grid grid-cols-2 gap-3">
-                   <button className="flex items-center justify-center gap-2 border border-accent/40 rounded-full px-4 py-2 hover:bg-accent/10 transition-colors">
-                     <Copy className="w-3 h-3 text-accent" />
-                     <span className="text-[10px] font-bold text-white font-mono">Copy Link</span>
+                   <button 
+                     onClick={handleCopyLink}
+                     className="flex items-center justify-center gap-2 border border-accent/40 rounded-full px-4 py-2 hover:bg-accent/10 transition-colors"
+                   >
+                     {copied ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3 text-accent" />}
+                     <span className="text-[10px] font-bold text-white font-mono">{copied ? 'Copied' : 'Copy Link'}</span>
                    </button>
-                   <button className="flex items-center justify-center gap-2 border border-white/20 rounded-full px-4 py-2 hover:bg-white/5 transition-colors">
+                   <button 
+                     onClick={handleShare}
+                     className="flex items-center justify-center gap-2 border border-white/20 rounded-full px-4 py-2 hover:bg-white/5 transition-colors"
+                   >
                      <Share2 className="w-3 h-3 text-white" />
                      <span className="text-[10px] font-bold text-white font-mono">Share</span>
                    </button>
                  </div>
+              </div>
+
+              {/* Quick Links to Collections */}
+              <div className="space-y-4 pt-6 border-t border-white/10">
+                <h4 className="text-[10px] uppercase tracking-[0.3em] font-mono text-white/40 mb-4">/ EXPLORE ATELIER</h4>
+                <div className="flex flex-col gap-2">
+                  <Link href="/couture" className="text-xs font-mono text-accent hover:underline flex items-center justify-between">
+                    <span>MFK COUTURE (FOR HER)</span>
+                    <span>→</span>
+                  </Link>
+                  <Link href="/wedding" className="text-xs font-mono text-white/60 hover:text-white flex items-center justify-between">
+                    <span>WEDDING SUITS (FOR HIM)</span>
+                    <span>→</span>
+                  </Link>
+                  <Link href="/contact" className="text-xs font-mono text-white/60 hover:text-white flex items-center justify-between">
+                    <span>BOOK CONSULTATION</span>
+                    <span>→</span>
+                  </Link>
+                </div>
               </div>
             </FadeIn>
 
@@ -137,7 +254,7 @@ export default function BlogPostPage() {
             <FadeIn delay={300} className="relative">
               <h3 className="text-[10px] uppercase tracking-[0.3em] font-mono text-white/40 mb-8 border-b border-white/10 pb-4">/ ARTICLE</h3>
               
-              {/* Images Block (Integrated into flow like technical diagrams) */}
+              {/* Images Block */}
               {images.length > 0 && (
                 <div className={`grid gap-4 md:gap-8 mb-16 ${images.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
                   {images.slice(0, 2).map((imgUrl: string, idx: number) => (
@@ -148,7 +265,7 @@ export default function BlogPostPage() {
                       <div className="relative aspect-[16/10] w-full bg-[#111]">
                         <Image
                           src={imgUrl}
-                          alt={`${post.title} - Figure ${idx + 1}`}
+                          alt={post.imageAlt ? `${post.imageAlt} - View 0${idx + 1}` : `${post.title} - Figure ${idx + 1}`}
                           fill
                           className="object-cover"
                           priority={idx === 0}

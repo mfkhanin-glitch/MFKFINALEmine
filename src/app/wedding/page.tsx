@@ -36,7 +36,7 @@ export default async function WeddingPage() {
     allCategories.find(c => c.id === 'wedding/indo-western') || { title: 'Indo-Western', href: '/wedding/indo-western', desc: 'Fusion garments', hubImage: '/images/indo-western-cover.jpg', coverImage: '/images/indo-western-cover.jpg' },
     allCategories.find(c => c.id === 'wedding/sherwani') || { title: 'Sherwani', href: '/wedding/sherwani', desc: 'Traditional wedding wear', hubImage: '/images/sherwani-collections.jpg', coverImage: '/images/sherwani-collections.jpg' },
     allCategories.find(c => c.id === 'wedding/pattu-dhoti') || { title: 'Pattu-Dhoti', href: '/wedding/pattu-dhoti', desc: 'Traditional South Indian wear', hubImage: '/images/pattu-dhoti-2.png', coverImage: '/images/pattu-dhoti-2.png' },
-    allCategories.find(c => c.id === 'wedding/jodhpuri-suits') || { title: 'Jodhpuri Suits', href: '/wedding/jodhpuri-suits', desc: 'Royal Bandhgala Attire', hubImage: '/images/jodhpuri-suits-cover.jpg', coverImage: '/images/jodhpuri-suits-cover.jpg' }
+    allCategories.find(c => c.id === 'wedding/jodhpuri-suits') || { title: 'Jodhpuri Suits', href: '/wedding/jodhpuri-suits', desc: 'Fine Bandhgala Attire', hubImage: '/images/jodhpuri-suits-cover.jpg', coverImage: '/images/jodhpuri-suits-cover.jpg' }
   ];
 
   return (
@@ -47,7 +47,7 @@ export default async function WeddingPage() {
             Discover your <span className="text-accent">Dream Wedding</span> Collection
           </h1>
           <p className="text-sm sm:text-base md:text-lg font-serif italic text-accent/90 tracking-wide max-w-2xl mx-auto font-light">
-            Curated Ceremonial Attire & Royal Custom Tailoring for the Modern Groom
+            Curated Ceremonial Attire & Fine Custom Tailoring for the Modern Groom
           </p>
           <p className="sr-only">
             Since 1940, MF.Khan has dressed three generations of Visakhapatnam grooms. Today, MF.Khan International houses the city&apos;s most extensive ceremonial wardrobe in our 9,000 square foot flagship — from ready-to-wear to fine custom tailoring in international fabrics. Select from our curated collections below, or commission a garment built to your exact specifications in our atelier.

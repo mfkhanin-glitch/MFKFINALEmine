@@ -103,6 +103,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/measurements/sherwani',
       '/measurements/suit',
       '/blog',
+      '/bridal-lehengas-vizag',
+      '/blog/bridal-lehengas-vizag',
       '/contact',
       '/privacy',
       '/terms',

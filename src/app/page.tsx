@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { Hero } from '@/components/sections/Hero';
 import { CollectionsPreview } from '@/components/sections/CollectionsPreview';
+import { GenderSelector } from '@/components/sections/GenderSelector';
 import { ProcessSteps } from '@/components/sections/ProcessSteps';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { FinalCTA } from '@/components/sections/FinalCTA';
@@ -94,7 +95,7 @@ export default function Home() {
     <div className="flex flex-col bg-[#0a0a09]">
       <Hero />
 
-      <LuxuryDivider />
+      <GenderSelector />
 
       <FadeIn>
         <CollectionsPreview />
@@ -108,8 +109,10 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
           <div className="max-w-4xl mx-auto text-center space-y-8 relative z-10">
             <FadeIn>
-              <h2 className="text-2xl md:text-4xl text-[#E8E0D0] font-light leading-relaxed font-serif">
-                Since <span className="italic text-accent">1940</span>, the <Link href="/contact" className="hover:text-accent transition-colors">MF.Khan</Link> name has stood for one thing in Visakhapatnam — <span className="font-medium">uncompromising quality.</span>
+              <h2 className="text-[20px] sm:text-2xl md:text-4xl text-[#E8E0D0] font-light leading-snug sm:leading-relaxed font-serif max-w-xl sm:max-w-4xl mx-auto">
+                <span className="block sm:inline">Since <span className="italic text-accent">1940</span>, the <Link href="/contact" className="hover:text-accent transition-colors">MF.Khan</Link> name has</span>{' '}
+                <span className="block sm:inline">stood for one thing in Visakhapatnam —</span>{' '}
+                <span className="block sm:inline font-medium">uncompromising quality.</span>
               </h2>
             </FadeIn>
 
