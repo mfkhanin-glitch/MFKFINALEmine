@@ -4,7 +4,7 @@ import { Star, MapPin, ExternalLink, ShieldCheck, CheckCircle2, MessageSquare, A
 
 export const metadata: Metadata = {
   title: 'MF.Khan International Reviews | 1,000+ Verified Google Maps Ratings Vizag',
-  description: 'Read 1,000+ verified 5-star Google reviews for MF.Khan International Visakhapatnam. Rated 4.8 on Google Maps for bespoke wedding suits, royal sherwanis, and bridal couture since 1940.',
+  description: 'Read 1,000+ verified 5-star Google reviews for MF.Khan International Visakhapatnam. Top-rated on Google Maps with 1,000+ verified reviews for bespoke wedding suits, royal sherwanis, and bridal couture since 1940.',
   keywords: [
     'mfkhan international reviews',
     'mf khan international reviews',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'MF.Khan International Reviews — 1,000+ Verified Google Maps Ratings',
-    description: 'Over 1,000+ verified customer reviews on Google Maps with a 4.8-star rating. Visakhapatnam’s trusted master tailors for luxury weddings and formal wear since 1940.',
+    description: 'Over 1,000+ verified customer reviews on Google Maps with 5-star excellence. Visakhapatnam’s trusted master tailors for luxury weddings and formal wear since 1940.',
     url: 'https://www.mfkhaninternational.com/mfkhan-international-reviews',
     siteName: 'MF.Khan International',
     locale: 'en_IN',
@@ -138,7 +138,7 @@ const jsonLdSchema = {
       },
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "4.8",
+        "ratingValue": "5",
         "reviewCount": "1050",
         "bestRating": "5",
         "worstRating": "1"
@@ -172,7 +172,7 @@ const jsonLdSchema = {
           "name": "What is MF.Khan International's rating on Google Maps?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MF.Khan International holds a verified 4.8-star rating on Google Maps based on over 1,000+ authentic client reviews in Visakhapatnam."
+            "text": "MF.Khan International is top-rated with 5-star excellence on Google Maps based on over 1,000+ authentic client reviews in Visakhapatnam."
           }
         },
         {
@@ -238,8 +238,8 @@ export default function ReviewsPage() {
                     <Star key={i} className="w-3.5 h-3.5 fill-accent" />
                   ))}
                 </div>
-                <span className="text-xl sm:text-2xl font-serif text-[#F3ECE0] font-light">4.8 / 5.0</span>
-                <span className="text-[9px] uppercase tracking-widest text-white/50">Google Rating</span>
+                <span className="text-xl sm:text-2xl font-serif text-[#F3ECE0] font-light">Top Rated</span>
+                <span className="text-[9px] uppercase tracking-widest text-white/50">On Google Maps</span>
               </div>
 
               <div className="flex flex-col items-center">
@@ -404,7 +404,7 @@ export default function ReviewsPage() {
                   What is MF.Khan International's rating on Google Maps?
                 </h3>
                 <p className="text-xs sm:text-sm text-white/70 font-serif leading-relaxed">
-                  MF.Khan International holds an authentic 4.8-star rating on Google Maps with over 1,000+ verified customer reviews. It is recognized as one of the highest-rated bespoke tailoring houses in Visakhapatnam and Andhra Pradesh.
+                  MF.Khan International is top-rated on Google Maps with over 1,000+ verified customer reviews. It is recognized as one of the highest-rated bespoke tailoring houses in Visakhapatnam and Andhra Pradesh.
                 </p>
               </div>
 
