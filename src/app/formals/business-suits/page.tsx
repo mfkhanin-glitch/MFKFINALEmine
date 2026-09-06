@@ -8,6 +8,11 @@ import { generateProductSlug } from '@/lib/utils';
 export default function BusinessSuitsPage() {
   const { items, loading } = useCollectionProducts('formals/business-suits');
   const cat = useCategoryInfo('formals/business-suits');
+  const sortedItems = [...items].sort((a, b) => {
+    const numA = parseInt(String(a.id || '').replace(/\D/g, ''), 10) || 0;
+    const numB = parseInt(String(b.id || '').replace(/\D/g, ''), 10) || 0;
+    return numA - numB;
+  });
 
   return (
     <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09] relative">
@@ -31,7 +36,7 @@ export default function BusinessSuitsPage() {
            </div>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-8 gap-y-12">
-            {items.map((item, idx) => (
+            {sortedItems.map((item, idx) => (
               <FadeIn key={item.id ? `${item.id}-${idx}` : `bs-${idx}`} delay={(idx % 4) * 100}>
                 <Link 
                   href={`/collection/${generateProductSlug(item.name, item.id)}`} 

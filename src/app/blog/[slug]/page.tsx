@@ -143,7 +143,7 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
       <div className="absolute top-[40%] left-[20%] text-white/10 font-mono text-xs">+</div>
       <div className="absolute bottom-[20%] right-[15%] text-white/10 font-mono text-xs">+</div>
       
-      <article className="pt-24 md:pt-32 pb-32 px-6 md:px-12 relative z-10">
+      <article className="pt-20 sm:pt-24 md:pt-32 pb-20 md:pb-32 px-4 sm:px-6 md:px-12 relative z-10">
         <div className="max-w-[1400px] mx-auto">
           
           {/* Breadcrumb Navigation */}
@@ -170,13 +170,13 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
           </FadeIn>
 
           {/* Massive Header / H1 */}
-          <FadeIn delay={100} className="mb-16 md:mb-24">
-            <h1 className="text-5xl md:text-[80px] lg:text-[95px] text-[#E8E0D0] font-light leading-[1.1] tracking-tight max-w-[1250px]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+          <FadeIn delay={100} className="mb-8 md:mb-20">
+            <h1 className="text-2xl sm:text-4xl md:text-[70px] lg:text-[85px] text-[#E8E0D0] font-light leading-[1.15] md:leading-[1.1] tracking-tight max-w-[1250px]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
               {post.title}
             </h1>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-16 lg:gap-32">
+          <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 lg:gap-32">
             {/* Left Sidebar - Technical Metadata */}
             <FadeIn delay={200} className="space-y-12">
               <div className="space-y-6">
@@ -277,25 +277,26 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
               )}
 
               {post.excerpt && (
-                <p className="text-xl md:text-2xl text-accent font-light leading-relaxed mb-12 border-l border-accent pl-6" style={{ fontFamily: '"Spectral", serif' }}>
+                <p className="text-sm sm:text-base md:text-2xl text-accent font-light leading-relaxed mb-8 md:mb-12 border-l-2 border-accent pl-4 md:pl-6" style={{ fontFamily: '"Spectral", serif' }}>
                   {post.excerpt}
                 </p>
               )}
 
               {/* Main HTML Content */}
               <div 
-                className="max-w-none text-[#E8E0D0] text-xl md:text-2xl font-light leading-loose 
-                [&_p]:text-[#E8E0D0] [&_p]:text-xl md:[&_p]:text-2xl [&_p]:font-light [&_p]:leading-loose [&_p]:mb-8
-                [&_h1]:font-serif [&_h1]:text-[#E8E0D0] [&_h1]:text-4xl [&_h1]:mb-6
-                [&_h2]:font-serif [&_h2]:text-[#E8E0D0] [&_h2]:text-3xl [&_h2]:mb-6
-                [&_h3]:font-serif [&_h3]:text-[#E8E0D0] [&_h3]:text-2xl [&_h3]:mb-4
+                className="max-w-none text-[#E8E0D0] text-sm sm:text-base md:text-lg font-light leading-relaxed md:leading-loose 
+                [&_p]:text-[#E8E0D0] [&_p]:text-sm sm:[&_p]:text-base md:[&_p]:text-lg [&_p]:font-light [&_p]:leading-relaxed md:[&_p]:leading-loose [&_p]:mb-5 md:[&_p]:mb-8
+                [&_h1]:font-serif [&_h1]:text-[#E8E0D0] [&_h1]:text-xl sm:[&_h1]:text-2xl md:[&_h1]:text-4xl [&_h1]:mb-4 md:[&_h1]:mb-6 [&_h1]:leading-snug
+                [&_h2]:font-serif [&_h2]:text-[#E8E0D0] [&_h2]:text-lg sm:[&_h2]:text-xl md:[&_h2]:text-3xl [&_h2]:mb-3 md:[&_h2]:mb-6 [&_h2]:leading-snug
+                [&_h3]:font-serif [&_h3]:text-[#E8E0D0] [&_h3]:text-base sm:[&_h3]:text-lg md:[&_h3]:text-2xl [&_h3]:mb-3 md:[&_h3]:mb-4 [&_h3]:leading-snug
                 [&_a]:text-accent hover:[&_a]:text-white [&_a]:transition-colors 
-                [&_strong]:text-white [&_strong]:font-normal
-                [&_blockquote]:border-l-accent [&_blockquote]:bg-white/5 [&_blockquote]:p-6 [&_blockquote]:italic [&_blockquote]:mb-8"
+                [&_strong]:text-white [&_strong]:font-semibold
+                [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-6 [&_ul]:space-y-2 [&_li]:text-sm sm:[&_li]:text-base md:[&_li]:text-lg [&_li]:text-[#E8E0D0]
+                [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-6 [&_ol]:space-y-2
+                [&_blockquote]:border-l-2 [&_blockquote]:border-l-accent [&_blockquote]:bg-white/5 [&_blockquote]:p-4 md:[&_blockquote]:p-6 [&_blockquote]:text-sm md:[&_blockquote]:text-base [&_blockquote]:italic [&_blockquote]:mb-6 md:[&_blockquote]:mb-8"
                 style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
                 dangerouslySetInnerHTML={{ __html: post.content }} 
               />
-
               {/* Related Articles Segment */}
               {relatedPosts.length > 0 && (
                 <div className="mt-32 pt-16 border-t border-white/10">

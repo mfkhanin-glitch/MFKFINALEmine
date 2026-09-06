@@ -28,7 +28,7 @@ export default function BlogPage() {
           <div className="text-center mb-10 md:mb-32 space-y-3 md:space-y-6">
             <FadeIn>
               <span className="gold-text uppercase tracking-[0.4em] md:tracking-[0.5em] text-[9px] md:text-xs font-bold" style={{ fontFamily: '"Spectral", serif' }}>The Library</span>
-              <h1 className="text-4xl md:text-8xl text-white font-light mt-3 md:mt-6" style={{ fontFamily: '"Cormorant Garamond", serif' }}>Journal</h1>
+              <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl text-white font-light mt-2 md:mt-6" style={{ fontFamily: '"Cormorant Garamond", serif' }}>Journal</h1>
               <p className="mt-4 md:mt-8 text-white/50 max-w-xl mx-auto text-xs md:text-base leading-relaxed" style={{ fontFamily: '"Spectral", serif' }}>
                 Chronicles of craftsmanship, sartorial elegance, and the enduring legacy of the Visakhapatnam standard.
               </p>
@@ -65,7 +65,7 @@ export default function BlogPage() {
                         <span className="text-white/20">|</span>
                         <span className="text-white/40">{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                       </div>
-                      <h2 className="text-xl md:text-4xl leading-snug text-white/90 group-hover:text-accent transition-colors duration-500 mb-3 md:mb-6" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+                      <h2 className="text-lg sm:text-xl md:text-3xl leading-snug text-white/90 group-hover:text-accent transition-colors duration-500 mb-2 md:mb-4" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
                         {post.title}
                       </h2>
                       <p className="text-white/50 text-xs md:text-base font-light leading-relaxed line-clamp-2 md:line-clamp-3 mb-4 md:mb-8" style={{ fontFamily: '"Spectral", serif' }}>
