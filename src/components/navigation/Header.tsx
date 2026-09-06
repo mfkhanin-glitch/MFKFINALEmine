@@ -137,8 +137,7 @@ export function Header() {
       name: 'MFK Couture',
       href: '/couture',
       dropdown: [
-        { name: 'Bridal Lehengas', href: '/couture/bridal-lehenga' },
-        { name: 'The Couture Atelier', href: '/couture' },
+        { name: 'Bridal Lehengas', href: '/couture' },
         { name: 'Bridal Appointment', href: '/contact?service=bridal-couture' },
       ]
     },

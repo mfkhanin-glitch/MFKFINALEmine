@@ -37,7 +37,7 @@ export default function MFKCoutureHubPage() {
             Handcrafted in Pure Silks, Velvet &amp; Real Zardozi in Visakhapatnam.
             A legacy of eighty-five years in bespoke mastery, now dedicated to the modern bride. Pure handloom silks, intricate zardozi, and architectural silhouettes sculpted to royal perfection in Visakhapatnam.
           </p>
-          <a href="/couture/bridal-lehenga">Explore Bridal Lehengas</a>
+          <a href="/couture">Explore Bridal Lehengas</a>
           <a href="/contact?service=bridal-couture">Book Private Fitting</a>
           <h2>Couture Pattern Sculpting</h2>
           <p>
