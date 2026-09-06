@@ -114,9 +114,7 @@ export default function AdminDashboard() {
     { id: 'custom-tailoring/sherwani', label: 'Custom Tailoring > Custom Royal Sherwani', section: 'custom' },
 
     // Custom Tailoring — Indo-Western
-    { id: 'custom-tailoring/indo-western', label: 'Custom Tailoring > Indo-Western (Hub)', section: 'custom' },
-    { id: 'custom-tailoring/indo-western-3pc', label: 'Custom Tailoring > Indo-Western > 3-Piece Open Coat', section: 'custom' },
-    { id: 'custom-tailoring/indo-western-classic', label: 'Custom Tailoring > Indo-Western > Classic Indo-Western', section: 'custom' },
+    { id: 'custom-tailoring/indo-western', label: 'Custom Tailoring > Indo-Western', section: 'custom' },
 
     // Custom Tailoring — Bandhgala
     { id: 'custom-tailoring/bandhgala', label: 'Custom Tailoring > Bandhgala / Jodhpuri Suit', section: 'custom' },
@@ -744,8 +742,7 @@ export default function AdminDashboard() {
       if (cat.id === 'custom-tailoring/suit' && (p.categoryId === 'custom-tailoring/two-piece-suit' || p.categoryId === 'suit')) return true;
       if (cat.id === 'custom-tailoring/sherwani' && (p.categoryId === 'custom-tailoring/sherwanis' || p.categoryId === 'sherwani')) return true;
       if (cat.id === 'custom-tailoring/bandhgala' && (p.categoryId === 'custom-tailoring/bandhgalas' || p.categoryId === 'bandhgala' || p.categoryId === 'bandhgala-jodhpuri')) return true;
-      if (cat.id === 'custom-tailoring/indo-western-3pc' && (p.categoryId === 'custom-tailoring/indo-western-3pc' || p.categoryId === 'custom-tailoring/indo-western')) return true;
-      if (cat.id === 'custom-tailoring/indo-western-classic' && (p.categoryId === 'custom-tailoring/indo-western-classic' || p.categoryId === 'custom-tailoring/indo-western')) return true;
+      if (cat.id === 'custom-tailoring/indo-western' && (p.categoryId === 'custom-tailoring/indo-western' || p.categoryId === 'custom-tailoring/indo-western-3pc' || p.categoryId === 'custom-tailoring/indo-western-classic' || p.categoryId === 'indo-western')) return true;
       return false;
     }).length;
     return acc;
@@ -778,8 +775,7 @@ export default function AdminDashboard() {
           (selectedCategoryFilter === 'custom-tailoring/suit' && (p.categoryId === 'custom-tailoring/two-piece-suit' || p.categoryId === 'suit')) ||
           (selectedCategoryFilter === 'custom-tailoring/sherwani' && (p.categoryId === 'custom-tailoring/sherwanis' || p.categoryId === 'sherwani')) ||
           (selectedCategoryFilter === 'custom-tailoring/bandhgala' && (p.categoryId === 'custom-tailoring/bandhgalas' || p.categoryId === 'bandhgala' || p.categoryId === 'bandhgala-jodhpuri')) ||
-          (selectedCategoryFilter === 'custom-tailoring/indo-western-3pc' && (p.categoryId === 'custom-tailoring/indo-western-3pc' || p.categoryId === 'custom-tailoring/indo-western')) ||
-          (selectedCategoryFilter === 'custom-tailoring/indo-western-classic' && (p.categoryId === 'custom-tailoring/indo-western-classic' || p.categoryId === 'custom-tailoring/indo-western'));
+          (selectedCategoryFilter === 'custom-tailoring/indo-western' && (p.categoryId === 'custom-tailoring/indo-western' || p.categoryId === 'custom-tailoring/indo-western-3pc' || p.categoryId === 'custom-tailoring/indo-western-classic' || p.categoryId === 'indo-western'));
       }
 
       return matchesSearch && matchesCategory;
@@ -955,9 +951,8 @@ export default function AdminDashboard() {
                     <optgroup label="Custom Tailoring — Custom Sherwani">
                       <option value="custom-tailoring/sherwani">Custom Tailoring &gt; Custom Sherwani</option>
                     </optgroup>
-                    <optgroup label="Custom Tailoring — Indo-Western">
-                      <option value="custom-tailoring/indo-western-3pc">Custom Tailoring &gt; Indo-Western &gt; 3-Piece Open Coat</option>
-                      <option value="custom-tailoring/indo-western-classic">Custom Tailoring &gt; Indo-Western &gt; Classic Indo-Western</option>
+                    <optgroup label="Custom Tailoring – Indo-Western">
+                      <option value="custom-tailoring/indo-western">Custom Tailoring &gt; Indo-Western</option>
                     </optgroup>
                     <optgroup label="Custom Tailoring — Bandhgala">
                       <option value="custom-tailoring/bandhgala">Custom Tailoring &gt; Bandhgala / Jodhpuri</option>

@@ -171,7 +171,7 @@
       "section": "custom",
       "sectionLabel": "Tailoring Category",
       "title": "Indo-Western",
-      "subtitle": "Three-Piece Open Coat or Classic Fusion draping.",
+      "subtitle": "Contemporary Ceremonial Fusion Attire",
       "badge": "Primary Choice",
       "href": "/custom-tailoring",
       "coverImage": "/images/indo-western-cover.jpg",
@@ -254,36 +254,6 @@
       "desc": "Structured, masculine and distinctive crossover jacket with peak lapels.",
       "displayOrder": 17,
       "productCount": 6
-    },
-    {
-      "id": "custom-tailoring/indo-western-3pc",
-      "slug": "indo-western-3pc",
-      "section": "custom",
-      "sectionLabel": "Tailoring Sub-Model",
-      "title": "3-Piece Open Coat",
-      "subtitle": "Layered open-front achkan jacket over tailored kurta and churidar.",
-      "badge": "Indo-Western Model",
-      "href": "/custom-tailoring",
-      "coverImage": "/uploads/1788182521382-791110367.jpg",
-      "hubImage": "/uploads/1788182521382-791110367.jpg",
-      "desc": "Layered open-front achkan jacket over tailored kurta and churidar.",
-      "displayOrder": 18,
-      "productCount": 3
-    },
-    {
-      "id": "custom-tailoring/indo-western-classic",
-      "slug": "indo-western-classic",
-      "section": "custom",
-      "sectionLabel": "Tailoring Sub-Model",
-      "title": "Classic Indo-Western",
-      "subtitle": "Asymmetrical button stance, mandarin collar, and contemporary cutaway.",
-      "badge": "Indo-Western Model",
-      "href": "/custom-tailoring",
-      "coverImage": "/uploads/1788182702947-773809645.jpg",
-      "hubImage": "/uploads/1788182702947-773809645.jpg",
-      "desc": "Asymmetrical button stance, mandarin collar, and contemporary cutaway.",
-      "displayOrder": 19,
-      "productCount": 2
     }
   ]
 }

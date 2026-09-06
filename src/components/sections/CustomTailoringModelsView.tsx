@@ -66,8 +66,6 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
       (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
       (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
       (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
-      (silId === 'indo-western-3pc' && (c.id === 'custom-tailoring/indo-western-3pc')) ||
-      (silId === 'indo-western-classic' && (c.id === 'custom-tailoring/indo-western-classic'))
     );
     return found?.coverImage || found?.hubImage || fallback;
   };
@@ -81,8 +79,6 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
       (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
       (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
       (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
-      (silId === 'indo-western-3pc' && (c.id === 'custom-tailoring/indo-western-3pc')) ||
-      (silId === 'indo-western-classic' && (c.id === 'custom-tailoring/indo-western-classic'))
     );
     return found?.title || fallback;
   };

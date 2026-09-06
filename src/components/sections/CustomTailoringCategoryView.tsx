@@ -40,8 +40,9 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
   const getCategoryCover = (choiceId: string, fallback: string) => {
     const found = categories.find(c => 
       c.id === `custom-tailoring/${choiceId}` || 
-      c.slug === choiceId ||
-      c.id === choiceId
+      (c.section === 'custom' && (c.slug === choiceId || c.id === choiceId))
+    ) || categories.find(c => 
+      c.id === choiceId || c.slug === choiceId
     );
     return found?.coverImage || found?.hubImage || fallback;
   };
@@ -49,8 +50,9 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
   const getCategoryTitle = (choiceId: string, fallback: string) => {
     const found = categories.find(c => 
       c.id === `custom-tailoring/${choiceId}` || 
-      c.slug === choiceId ||
-      c.id === choiceId
+      (c.section === 'custom' && (c.slug === choiceId || c.id === choiceId))
+    ) || categories.find(c => 
+      c.id === choiceId || c.slug === choiceId
     );
     return found?.title || fallback;
   };
