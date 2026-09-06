@@ -41,9 +41,19 @@ export function Testimonials() {
   return (
     <section className="py-12 md:py-20 px-6 md:px-12 bg-[#0a0a09] overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-10 md:mb-16 text-center">
-          <span className="gold-text uppercase tracking-[0.4em] text-[10px] block mb-2 font-body" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Client Appreciations</span>
+        <div className="mb-10 md:mb-16 text-center space-y-3">
+          <span className="gold-text uppercase tracking-[0.4em] text-[10px] block font-body font-medium" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Client Appreciations</span>
           <h2 className="text-3xl md:text-5xl font-serif font-light text-[#E8E0D0] italic" style={{ fontFamily: '"Playfair Display", serif' }}>Voices of Excellence</h2>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-accent text-accent" />
+              ))}
+            </div>
+            <span className="text-[#E8E0D0]/80 tracking-[0.15em] uppercase font-mono text-[10.5px] sm:text-xs">
+              4.9 Rating <span className="text-white/30">|</span> <span className="text-accent font-semibold">1,000+ Verified Reviews on Google Maps</span>
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
@@ -87,7 +97,7 @@ export function Testimonials() {
             className="text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-accent transition-colors font-body border-b border-white/10 pb-1"
             style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
           >
-            Verify all reviews on Google
+            Verify 1,000+ Reviews on Google Maps →
           </a>
         </div>
       </div>
