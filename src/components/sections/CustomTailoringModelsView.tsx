@@ -65,7 +65,7 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
       (silId === 'suit' && (c.id === 'custom-tailoring/two-piece-suit' || c.id === 'custom-tailoring/suit')) ||
       (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
       (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
-      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
+      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo'))
     );
     return found?.coverImage || found?.hubImage || fallback;
   };
@@ -78,7 +78,7 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
       (silId === 'suit' && (c.id === 'custom-tailoring/two-piece-suit' || c.id === 'custom-tailoring/suit')) ||
       (silId === 'three-piece' && (c.id === 'custom-tailoring/three-piece-suits' || c.id === 'custom-tailoring/three-piece')) ||
       (silId === 'double-breasted' && (c.id === 'custom-tailoring/double-breasted-suits' || c.id === 'custom-tailoring/double-breasted')) ||
-      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo')) ||
+      (silId === 'tuxedo' && (c.id === 'custom-tailoring/tuxedos' || c.id === 'custom-tailoring/tuxedo'))
     );
     return found?.title || fallback;
   };
@@ -144,7 +144,7 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
                 </h3>
                 <div>
                   <span className="inline-block text-[9px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
-                    Select →
+                    Select â†’
                   </span>
                 </div>
               </div>
