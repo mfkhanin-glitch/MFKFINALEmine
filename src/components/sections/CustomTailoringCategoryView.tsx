@@ -71,12 +71,19 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
   };
 
   return (
-    <div className="w-full text-[#E8E0D0] transition-all space-y-10 sm:space-y-14">
-      {/* Funnel Navigation Bar */}
-      <CustomTailoringStepHeader />
+    <div className="w-full text-[#E8E0D0] transition-all space-y-6 sm:space-y-8">
+      {/* Top Eyebrow Heading above 1. Category, 2. Fabric Panel */}
+      <div className="text-center pt-1 sm:pt-2">
+        <h2 className="text-xs sm:text-sm md:text-base font-serif uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[#D4AF37] font-medium">
+          Art of Fine Tailoring
+        </h2>
+      </div>
+
+      {/* Funnel Navigation Bar (1. Category, 2. Fabric, 3. Customise, 4. Measurements) */}
+      <CustomTailoringStepHeader className="mb-2 sm:mb-4" />
 
       {/* Header */}
-      <div className="text-center space-y-2 max-w-2xl mx-auto px-2">
+      <div className="text-center space-y-2 sm:space-y-3 max-w-2xl mx-auto px-2">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#E8E0D0] tracking-tight">
           What are you looking for?
         </h1>
@@ -91,7 +98,7 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
           <div
             key={choice.id}
             onClick={() => handleSelect(choice)}
-            className="group relative aspect-square rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-3.5 sm:p-6 bg-black/40"
+            className="group relative aspect-[3/4] sm:aspect-square rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-4 sm:p-6 bg-black/40 shadow-xl"
           >
             <Image
               src={getCategoryCover(choice.id, choice.image)}

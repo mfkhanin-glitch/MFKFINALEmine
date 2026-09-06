@@ -284,51 +284,6 @@
       "desc": "Asymmetrical button stance, mandarin collar, and contemporary cutaway.",
       "displayOrder": 19,
       "productCount": 2
-    },
-    {
-      "id": "custom-tailoring/custom-shirts",
-      "slug": "custom-shirts",
-      "section": "custom",
-      "sectionLabel": "Custom Garment",
-      "title": "Shirts",
-      "subtitle": "200s Egyptian Giza Cotton & Single-Needle Precision.",
-      "badge": "Tailoring Wardrobe",
-      "href": "/custom-tailoring",
-      "coverImage": "/uploads/1788182799556-336261766.jpg",
-      "hubImage": "/uploads/1788182799556-336261766.jpg",
-      "desc": "100% Giza 87 Egyptian cotton, removable collar stays, hand-stitched French cuffs, and personalized monogramming.",
-      "displayOrder": 20,
-      "productCount": 0
-    },
-    {
-      "id": "custom-tailoring/custom-trousers",
-      "slug": "custom-trousers",
-      "section": "custom",
-      "sectionLabel": "Custom Garment",
-      "title": "Trousers",
-      "subtitle": "Side Adjusters, Pleats & Hand-Cut Extended Waistbands.",
-      "badge": "Tailoring Wardrobe",
-      "href": "/custom-tailoring",
-      "coverImage": "/images/fitting-classic.jpg",
-      "hubImage": "/images/fitting-classic.jpg",
-      "desc": "Extended Gurkha waistbands, side adjusters without belt loops, internal shirt grip tape, and hand-turned turn-up cuffs.",
-      "displayOrder": 21,
-      "productCount": 0
-    },
-    {
-      "id": "custom-tailoring/custom-blazers",
-      "slug": "custom-blazers",
-      "section": "custom",
-      "sectionLabel": "Custom Garment",
-      "title": "Blazers",
-      "subtitle": "Unstructured Smart Tailoring & Lightweight Worsted Tweeds.",
-      "badge": "Tailoring Wardrobe",
-      "href": "/custom-tailoring",
-      "coverImage": "/images/formals-blazer.jpg",
-      "hubImage": "/images/formals-blazer.jpg",
-      "desc": "Unstructured soft shoulders, patch and flap pocket styling, horn buttons, and high-twist travel wool.",
-      "displayOrder": 22,
-      "productCount": 0
     }
   ]
 }

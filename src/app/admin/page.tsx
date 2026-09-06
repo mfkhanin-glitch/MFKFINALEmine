@@ -20,8 +20,40 @@ export default function AdminDashboard() {
   // Inquiries state
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'inquiries' | 'blogs' | 'measurements'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'fabrics' | 'inquiries' | 'blogs' | 'measurements'>('inventory');
   
+  // Fabric Collections state
+  const [fabrics, setFabrics] = useState<any[]>([]);
+  const [loadingFabrics, setLoadingFabrics] = useState(false);
+  const [editingFabric, setEditingFabric] = useState<any | null>(null);
+  const [isCreatingFabric, setIsCreatingFabric] = useState(false);
+  const [fabricSearchTerm, setFabricSearchTerm] = useState('');
+  const [fabricCollectionFilter, setFabricCollectionFilter] = useState<'all' | 'suiting' | 'ethnic'>('all');
+  const [fabricSilhouetteFilter, setFabricSilhouetteFilter] = useState<string>('all');
+  const [isFabricSaving, setIsFabricSaving] = useState(false);
+  const [deletingFabricId, setDeletingFabricId] = useState<string | null>(null);
+  const [fabricUploadProgress, setFabricUploadProgress] = useState(false);
+  const [fabricCustomUrl, setFabricCustomUrl] = useState('');
+  const fabricFileInputRef = useRef<HTMLInputElement>(null);
+
+  const [fabricForm, setFabricForm] = useState({
+    id: '',
+    refCode: '',
+    name: '',
+    collection: 'suiting' as 'suiting' | 'ethnic',
+    subCategory: 'Italian Structured Wools',
+    suitingOccasion: 'both' as 'formal' | 'party' | 'both',
+    image: '',
+    macroImage: '',
+    description: '',
+    composition: '',
+    origin: 'Biella, Italy',
+    weight: '290 GSM (All Season)',
+    pattern: '',
+    availability: 'In Stock' as 'In Stock' | 'Limited Edition' | 'Reserve',
+    compatibleSilhouettes: ['suit', 'tuxedo', 'three-piece', 'double-breasted'] as string[],
+  });
+
   // Category Covers state
   const [categoryCovers, setCategoryCovers] = useState<any[]>([]);
   const [loadingCategoryCovers, setLoadingCategoryCovers] = useState(false);
@@ -72,25 +104,22 @@ export default function AdminDashboard() {
 
   const categories = [
     // Custom Tailoring — Suits & Tuxedos
+    { id: 'custom-tailoring/suits', label: 'Custom Tailoring > Suits & Tuxedos (Hub)', section: 'custom' },
     { id: 'custom-tailoring/tuxedo', label: 'Custom Tailoring > Suits & Tuxedos > Tuxedo', section: 'custom' },
     { id: 'custom-tailoring/suit', label: 'Custom Tailoring > Suits & Tuxedos > Two-Piece Suit', section: 'custom' },
     { id: 'custom-tailoring/three-piece', label: 'Custom Tailoring > Suits & Tuxedos > Three-Piece Suit', section: 'custom' },
     { id: 'custom-tailoring/double-breasted', label: 'Custom Tailoring > Suits & Tuxedos > Double Breasted', section: 'custom' },
 
     // Custom Tailoring — Custom Sherwani
-    { id: 'custom-tailoring/sherwani', label: 'Custom Tailoring > Custom Sherwani', section: 'custom' },
+    { id: 'custom-tailoring/sherwani', label: 'Custom Tailoring > Custom Royal Sherwani', section: 'custom' },
 
     // Custom Tailoring — Indo-Western
+    { id: 'custom-tailoring/indo-western', label: 'Custom Tailoring > Indo-Western (Hub)', section: 'custom' },
     { id: 'custom-tailoring/indo-western-3pc', label: 'Custom Tailoring > Indo-Western > 3-Piece Open Coat', section: 'custom' },
     { id: 'custom-tailoring/indo-western-classic', label: 'Custom Tailoring > Indo-Western > Classic Indo-Western', section: 'custom' },
 
     // Custom Tailoring — Bandhgala
-    { id: 'custom-tailoring/bandhgala', label: 'Custom Tailoring > Bandhgala / Jodhpuri', section: 'custom' },
-
-    // Custom Tailoring — Wardrobe Garments
-    { id: 'custom-tailoring/custom-blazers', label: 'Custom Tailoring > Wardrobe > Blazers', section: 'custom' },
-    { id: 'custom-tailoring/custom-shirts', label: 'Custom Tailoring > Wardrobe > Shirts', section: 'custom' },
-    { id: 'custom-tailoring/custom-trousers', label: 'Custom Tailoring > Wardrobe > Trousers', section: 'custom' },
+    { id: 'custom-tailoring/bandhgala', label: 'Custom Tailoring > Bandhgala / Jodhpuri Suit', section: 'custom' },
 
     // Wedding Wear
     { id: 'wedding/designer-suits', label: 'Wedding Wear > Designer Suits', section: 'wedding' },
@@ -177,12 +206,163 @@ export default function AdminDashboard() {
     }
   };
 
+  const fetchFabrics = async () => {
+    setLoadingFabrics(true);
+    try {
+      const res = await fetch(`/api/fabrics?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        setFabrics(data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    setLoadingFabrics(false);
+  };
+
+  const handleOpenAddFabric = () => {
+    setIsCreatingFabric(true);
+    setEditingFabric(null);
+    setFabricForm({
+      id: `fab-${Date.now()}`,
+      refCode: 'MFK-' + Math.floor(100 + Math.random() * 900),
+      name: '',
+      collection: 'suiting',
+      subCategory: 'Italian Structured Wools',
+      suitingOccasion: 'both',
+      image: '',
+      macroImage: '',
+      description: '',
+      composition: 'Super 140s Wool / Rich Blends',
+      origin: 'Biella, Italy',
+      weight: '280 GSM (All Season)',
+      pattern: 'Solid / Structured',
+      availability: 'In Stock',
+      compatibleSilhouettes: ['suit', 'tuxedo', 'three-piece', 'double-breasted'],
+    });
+  };
+
+  const handleOpenEditFabric = (fabric: any) => {
+    setEditingFabric(fabric);
+    setIsCreatingFabric(false);
+    setFabricForm({
+      id: fabric.id,
+      refCode: fabric.refCode || '',
+      name: fabric.name || '',
+      collection: fabric.collection || 'suiting',
+      subCategory: fabric.subCategory || '',
+      suitingOccasion: fabric.suitingOccasion || 'both',
+      image: fabric.image || '',
+      macroImage: fabric.macroImage || fabric.image || '',
+      description: fabric.description || '',
+      composition: fabric.composition || '',
+      origin: fabric.origin || '',
+      weight: fabric.weight || '',
+      pattern: fabric.pattern || '',
+      availability: fabric.availability || 'In Stock',
+      compatibleSilhouettes: fabric.compatibleSilhouettes || (fabric.collection === 'ethnic' ? ['sherwani', 'indo-western', 'bandhgala'] : ['suit', 'tuxedo', 'three-piece', 'double-breasted']),
+    });
+  };
+
+  const handleSaveFabric = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!fabricForm.name.trim() || !fabricForm.image.trim()) {
+      alert('Please provide at least a fabric name and swatch image.');
+      return;
+    }
+
+    setIsFabricSaving(true);
+    try {
+      const payload = {
+        ...fabricForm,
+        macroImage: fabricForm.macroImage || fabricForm.image,
+      };
+
+      let res;
+      if (editingFabric) {
+        res = await fetch('/api/fabrics', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } else {
+        res = await fetch('/api/fabrics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      }
+
+      if (res.ok) {
+        setEditingFabric(null);
+        setIsCreatingFabric(false);
+        await fetchFabrics();
+        alert('Fabric swatch saved successfully!');
+      } else {
+        const err = await res.json();
+        alert(err.error || 'Failed to save fabric.');
+      }
+    } catch (e: any) {
+      alert(e.message || 'Error saving fabric swatch');
+    }
+    setIsFabricSaving(false);
+  };
+
+  const handleDeleteFabric = async (id: string, name: string) => {
+    if (confirm(`Are you sure you want to delete fabric "${name}"?`)) {
+      try {
+        const res = await fetch(`/api/fabrics?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+        if (res.ok) {
+          fetchFabrics();
+        } else {
+          alert('Failed to delete fabric.');
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  };
+
+  const handleFabricImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setFabricUploadProgress(true);
+    try {
+      const uploadData = new FormData();
+      uploadData.append('file', file);
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: uploadData
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Upload failed');
+      }
+
+      const data = await res.json();
+      setFabricForm(prev => ({
+        ...prev,
+        image: data.url,
+        macroImage: prev.macroImage || data.url
+      }));
+    } catch (err: any) {
+      alert('Error uploading fabric swatch: ' + err.message);
+    } finally {
+      setFabricUploadProgress(false);
+      if (fabricFileInputRef.current) fabricFileInputRef.current.value = '';
+    }
+  };
+
   useEffect(() => {
     fetchProducts();
     fetchCategoryCovers();
     fetchInquiries();
     fetchBlogs();
     fetchMeasurements();
+    fetchFabrics();
   }, []);
 
 
@@ -615,6 +795,24 @@ export default function AdminDashboard() {
       return 0;
     });
 
+  const filteredFabrics = fabrics
+    .filter((f) => {
+      if (fabricCollectionFilter !== 'all' && f.collection !== fabricCollectionFilter) return false;
+      if (fabricSilhouetteFilter !== 'all' && !(f.compatibleSilhouettes || []).includes(fabricSilhouetteFilter)) return false;
+      if (fabricSearchTerm.trim()) {
+        const q = fabricSearchTerm.toLowerCase();
+        const mName = (f.name || '').toLowerCase().includes(q);
+        const mRef = (f.refCode || '').toLowerCase().includes(q);
+        const mSub = (f.subCategory || '').toLowerCase().includes(q);
+        const mComp = (f.composition || '').toLowerCase().includes(q);
+        const mOrigin = (f.origin || '').toLowerCase().includes(q);
+        const mPattern = (f.pattern || '').toLowerCase().includes(q);
+        if (!mName && !mRef && !mSub && !mComp && !mOrigin && !mPattern) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+
   return (
     <div className="pb-16">
       {/* Tab switcher */}
@@ -635,6 +833,15 @@ export default function AdminDashboard() {
         >
           <span>🖼️ Category Covers</span>
           <span className="text-[10px] opacity-80">({categoryCovers.length})</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('fabrics')}
+          className={`px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-2 ${
+            activeTab === 'fabrics' ? 'bg-accent text-black' : 'text-white/50 border border-white/20 hover:text-white hover:border-white/40'
+          }`}
+        >
+          <span>🧵 Fabric Collections</span>
+          <span className="text-[10px] opacity-80">({fabrics.length})</span>
         </button>
         <button
           onClick={() => setActiveTab('inquiries')}
@@ -1933,6 +2140,634 @@ export default function AdminDashboard() {
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════════════════════════════════════ */}
+        {/* 🧵 FABRIC COLLECTIONS TAB                                          */}
+        {/* ═══════════════════════════════════════════════════════════════════ */}
+        {activeTab === 'fabrics' && (
+          <div className="space-y-8">
+            {/* Header & Quick Action */}
+            <div className="bg-[#111] border border-white/10 p-6 md:p-8 rounded-xl shadow-lg">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs uppercase tracking-[0.25em] text-accent font-bold">
+                      Custom Tailoring Funnel
+                    </span>
+                    <span className="px-2 py-0.5 bg-accent/10 border border-accent/20 text-accent text-[10px] font-mono rounded">
+                      Step 2: Fabric Selection
+                    </span>
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-serif text-white mt-1">
+                    Fabric Swatches &amp; Materials Library
+                  </h2>
+                  <p className="text-xs md:text-sm text-white/50 mt-1 max-w-2xl leading-relaxed">
+                    Manage the authentic mills (Cavalero, Canetti, J.Hampstead, Raymond Luxury, Banarasi Silks), GSM weights, and textures displayed to customers when designing custom Suits, Tuxedos, Royal Sherwanis, Indo-Western, and Bandhgalas.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    onClick={handleOpenAddFabric}
+                    className="px-6 py-3 bg-accent text-black font-bold text-xs uppercase tracking-widest hover:bg-white transition-all shadow-md flex items-center gap-2 rounded-sm cursor-pointer"
+                  >
+                    <span>+</span>
+                    <span>Add New Fabric Swatch</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Metrics Summary Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10">
+                <div className="bg-black/50 border border-white/5 p-3 rounded">
+                  <span className="text-[10px] uppercase tracking-wider text-white/40 block">Total Fabrics</span>
+                  <span className="text-xl font-serif text-white font-bold">{fabrics.length}</span>
+                </div>
+                <div className="bg-black/50 border border-white/5 p-3 rounded">
+                  <span className="text-[10px] uppercase tracking-wider text-white/40 block">Suiting &amp; Tuxedos</span>
+                  <span className="text-xl font-serif text-accent font-bold">
+                    {fabrics.filter(f => f.collection === 'suiting').length}
+                  </span>
+                </div>
+                <div className="bg-black/50 border border-white/5 p-3 rounded">
+                  <span className="text-[10px] uppercase tracking-wider text-white/40 block">Royal Ethnic Wear</span>
+                  <span className="text-xl font-serif text-amber-200 font-bold">
+                    {fabrics.filter(f => f.collection === 'ethnic').length}
+                  </span>
+                </div>
+                <div className="bg-black/50 border border-white/5 p-3 rounded">
+                  <span className="text-[10px] uppercase tracking-wider text-white/40 block">In-Stock Swatches</span>
+                  <span className="text-xl font-serif text-emerald-400 font-bold">
+                    {fabrics.filter(f => f.availability === 'In Stock').length}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Filter Controls Bar */}
+            <div className="bg-[#141414] border border-white/10 p-5 rounded-xl space-y-4">
+              <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                
+                {/* Search Bar */}
+                <div className="relative flex-1">
+                  <input
+                    type="text"
+                    value={fabricSearchTerm}
+                    onChange={(e) => setFabricSearchTerm(e.target.value)}
+                    placeholder="Search fabrics by name, ref code (e.g. ST-CAV-140), mill origin, composition..."
+                    className="w-full bg-black border border-white/20 text-white pl-4 pr-10 py-2.5 text-xs outline-none focus:border-accent font-medium rounded-sm"
+                  />
+                  {fabricSearchTerm && (
+                    <button
+                      onClick={() => setFabricSearchTerm('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-xs"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+
+                {/* Collection Filter Buttons */}
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                  <button
+                    onClick={() => setFabricCollectionFilter('all')}
+                    className={`px-3.5 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm transition-colors whitespace-nowrap ${
+                      fabricCollectionFilter === 'all'
+                        ? 'bg-accent text-black'
+                        : 'bg-black/60 border border-white/10 text-white/60 hover:text-white'
+                    }`}
+                  >
+                    All Collections ({fabrics.length})
+                  </button>
+                  <button
+                    onClick={() => setFabricCollectionFilter('suiting')}
+                    className={`px-3.5 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm transition-colors whitespace-nowrap ${
+                      fabricCollectionFilter === 'suiting'
+                        ? 'bg-accent text-black'
+                        : 'bg-black/60 border border-white/10 text-white/60 hover:text-white'
+                    }`}
+                  >
+                    Suiting &amp; Tuxedos ({fabrics.filter(f => f.collection === 'suiting').length})
+                  </button>
+                  <button
+                    onClick={() => setFabricCollectionFilter('ethnic')}
+                    className={`px-3.5 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm transition-colors whitespace-nowrap ${
+                      fabricCollectionFilter === 'ethnic'
+                        ? 'bg-accent text-black'
+                        : 'bg-black/60 border border-white/10 text-white/60 hover:text-white'
+                    }`}
+                  >
+                    Royal Ethnic ({fabrics.filter(f => f.collection === 'ethnic').length})
+                  </button>
+                </div>
+              </div>
+
+              {/* Silhouette Compatibility Filter Row */}
+              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/5 text-xs">
+                <span className="text-white/40 uppercase tracking-wider text-[10px] mr-1">Silhouette Filter:</span>
+                {[
+                  { id: 'all', label: 'All Silhouettes' },
+                  { id: 'suit', label: 'Two-Piece Suit' },
+                  { id: 'tuxedo', label: 'Tuxedo' },
+                  { id: 'three-piece', label: 'Three-Piece' },
+                  { id: 'double-breasted', label: 'Double-Breasted' },
+                  { id: 'sherwani', label: 'Custom Sherwani' },
+                  { id: 'indo-western', label: 'Indo-Western' },
+                  { id: 'bandhgala', label: 'Bandhgala / Jodhpuri' },
+                ].map(sil => (
+                  <button
+                    key={sil.id}
+                    onClick={() => setFabricSilhouetteFilter(sil.id)}
+                    className={`px-2.5 py-1 text-[11px] rounded transition-all ${
+                      fabricSilhouetteFilter === sil.id
+                        ? 'bg-white/20 text-white font-bold border border-white/30'
+                        : 'bg-black/40 text-white/50 border border-white/5 hover:text-white/80'
+                    }`}
+                  >
+                    {sil.label}
+                  </button>
+                ))}
+
+                {(fabricSearchTerm || fabricCollectionFilter !== 'all' || fabricSilhouetteFilter !== 'all') && (
+                  <button
+                    onClick={() => {
+                      setFabricSearchTerm('');
+                      setFabricCollectionFilter('all');
+                      setFabricSilhouetteFilter('all');
+                    }}
+                    className="ml-auto text-[11px] text-accent hover:underline"
+                  >
+                    Reset Filters
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Fabrics Grid Listing */}
+            {loadingFabrics ? (
+              <div className="py-20 text-center text-white/40">
+                <div className="inline-block w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mb-3"></div>
+                <p className="text-xs uppercase tracking-widest">Loading fabric swatches...</p>
+              </div>
+            ) : filteredFabrics.length === 0 ? (
+              <div className="py-20 text-center bg-[#111] border border-white/10 rounded-xl p-8">
+                <p className="text-lg font-serif text-white/80 mb-2">No fabric swatches matched your criteria</p>
+                <p className="text-xs text-white/40 mb-6">Try clearing search terms or changing silhouette filters.</p>
+                <button
+                  onClick={() => {
+                    setFabricSearchTerm('');
+                    setFabricCollectionFilter('all');
+                    setFabricSilhouetteFilter('all');
+                  }}
+                  className="px-5 py-2 bg-accent text-black text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors"
+                >
+                  Clear All Filters
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between text-xs text-white/40 font-mono px-1">
+                  <span>Showing {filteredFabrics.length} of {fabrics.length} fabric swatches</span>
+                  <span>Interactive 5-Step Custom Funnel Ready</span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {filteredFabrics.map((fabric) => (
+                    <div
+                      key={fabric.id}
+                      className="bg-[#121212] border border-white/10 rounded-xl overflow-hidden hover:border-accent/40 transition-all duration-300 flex flex-col group shadow-lg"
+                    >
+                      {/* Swatch Image Area */}
+                      <div className="relative aspect-[4/3] bg-[#1a1a1a] overflow-hidden">
+                        <img
+                          src={fabric.image || '/images/placeholder.jpg'}
+                          alt={fabric.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = '/images/placeholder.jpg';
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+
+                        {/* Top Badges */}
+                        <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+                          <span className="px-2 py-0.5 bg-black/80 backdrop-blur-sm border border-accent/40 text-accent font-mono text-[10px] uppercase font-bold tracking-wider rounded">
+                            {fabric.refCode || 'MFK-FAB'}
+                          </span>
+                          <span className={`px-2 py-0.5 text-[9px] uppercase font-bold tracking-widest rounded ${
+                            fabric.availability === 'In Stock'
+                              ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-500/40'
+                              : 'bg-amber-950/90 text-amber-300 border border-amber-500/40'
+                          }`}>
+                            {fabric.availability || 'In Stock'}
+                          </span>
+                        </div>
+
+                        {/* Collection Pill bottom left */}
+                        <div className="absolute bottom-3 left-3">
+                          <span className="px-2 py-0.5 bg-black/85 text-white/90 text-[10px] uppercase tracking-wider font-semibold rounded backdrop-blur-sm border border-white/10">
+                            {fabric.collection === 'suiting' ? '👔 Suiting' : '👑 Ethnic'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Card Content */}
+                      <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                          <div className="text-[10px] uppercase tracking-widest text-accent/80 font-bold mb-1">
+                            {fabric.subCategory || 'Fine Tailoring Material'}
+                          </div>
+                          <h3 className="text-sm font-serif font-semibold text-white group-hover:text-accent transition-colors line-clamp-2">
+                            {fabric.name}
+                          </h3>
+                        </div>
+
+                        {/* Attribute Specs */}
+                        <div className="space-y-1.5 text-[11px] text-white/60 pt-2 border-t border-white/5">
+                          {fabric.composition && (
+                            <div className="flex items-start gap-1.5">
+                              <span className="text-white/30 text-[10px] uppercase w-12 shrink-0">Cloth:</span>
+                              <span className="text-white/80 line-clamp-1">{fabric.composition}</span>
+                            </div>
+                          )}
+                          {fabric.origin && (
+                            <div className="flex items-start gap-1.5">
+                              <span className="text-white/30 text-[10px] uppercase w-12 shrink-0">Origin:</span>
+                              <span className="text-white/80">{fabric.origin}</span>
+                            </div>
+                          )}
+                          {fabric.weight && (
+                            <div className="flex items-start gap-1.5">
+                              <span className="text-white/30 text-[10px] uppercase w-12 shrink-0">Weight:</span>
+                              <span className="text-white/80">{fabric.weight}</span>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Compatible Silhouettes Tags */}
+                        {fabric.compatibleSilhouettes && fabric.compatibleSilhouettes.length > 0 && (
+                          <div className="flex flex-wrap gap-1 pt-2 border-t border-white/5">
+                            {fabric.compatibleSilhouettes.slice(0, 4).map((sil: string) => (
+                              <span
+                                key={sil}
+                                className="px-1.5 py-0.5 bg-white/5 text-white/50 text-[9px] uppercase tracking-wider rounded font-mono"
+                              >
+                                {sil}
+                              </span>
+                            ))}
+                            {fabric.compatibleSilhouettes.length > 4 && (
+                              <span className="px-1.5 py-0.5 bg-white/5 text-white/30 text-[9px] rounded font-mono">
+                                +{fabric.compatibleSilhouettes.length - 4}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Actions */}
+                        <div className="flex items-center gap-2 pt-3 border-t border-white/10">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEditFabric(fabric)}
+                            className="flex-1 py-2 bg-accent text-black text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors rounded-sm cursor-pointer shadow-sm text-center"
+                          >
+                            Edit Swatch
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteFabric(fabric.id, fabric.name)}
+                            className="px-3 py-2 bg-red-950/30 border border-red-500/20 text-red-400 hover:bg-red-900/50 hover:border-red-500/50 text-xs transition-colors rounded-sm cursor-pointer"
+                            title="Delete fabric swatch"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ── ADD / EDIT FABRIC MODAL ── */}
+            {(isCreatingFabric || editingFabric) && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+                <div className="bg-[#111] border border-accent/40 rounded-2xl w-full max-w-4xl p-6 md:p-8 space-y-6 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative max-h-[90vh] overflow-y-auto">
+                  
+                  {/* Modal Header */}
+                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-bold block">
+                        {isCreatingFabric ? 'New Custom Tailoring Material' : 'Edit Material Specification'}
+                      </span>
+                      <h3 className="text-2xl font-serif text-white mt-0.5">
+                        {isCreatingFabric ? 'Add Fabric Swatch' : fabricForm.name || 'Edit Swatch'}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsCreatingFabric(false);
+                        setEditingFabric(null);
+                      }}
+                      className="text-white/50 hover:text-white p-2 text-xl font-mono cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Modal Form Body */}
+                  <form onSubmit={handleSaveFabric} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                      {/* Left Column: Image, SKU, Collection, SubCategory */}
+                      <div className="space-y-5">
+                        
+                        {/* Swatch Image Preview & Upload */}
+                        <div className="space-y-2">
+                          <label className="text-xs uppercase tracking-widest text-white/70 block font-semibold">
+                            Fabric Swatch Image <span className="text-accent">*</span>
+                          </label>
+
+                          <div className="relative aspect-[4/3] bg-black border border-white/20 rounded-lg overflow-hidden flex items-center justify-center group">
+                            {fabricForm.image ? (
+                              <img
+                                src={fabricForm.image}
+                                alt="Swatch Preview"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="text-center p-4 text-white/30 text-xs">
+                                <span className="block text-2xl mb-1">🧵</span>
+                                No swatch image selected
+                              </div>
+                            )}
+
+                            {fabricUploadProgress && (
+                              <div className="absolute inset-0 bg-black/80 flex items-center justify-center gap-2 text-accent text-xs font-mono">
+                                <span className="animate-spin inline-block w-4 h-4 border-2 border-accent border-t-transparent rounded-full" />
+                                Uploading Swatch...
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Upload Buttons / Custom URL */}
+                          <div className="flex gap-2">
+                            <input
+                              type="file"
+                              ref={fabricFileInputRef}
+                              accept="image/*"
+                              onChange={handleFabricImageUpload}
+                              className="hidden"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => fabricFileInputRef.current?.click()}
+                              disabled={fabricUploadProgress}
+                              className="flex-1 py-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs uppercase tracking-wider font-semibold rounded-sm transition-colors cursor-pointer"
+                            >
+                              Upload Image File
+                            </button>
+                          </div>
+
+                          <div className="space-y-1 pt-1">
+                            <input
+                              type="text"
+                              value={fabricForm.image}
+                              onChange={(e) => setFabricForm({ ...fabricForm, image: e.target.value })}
+                              placeholder="Or paste relative / absolute image URL"
+                              className="w-full bg-black border border-white/20 text-white p-2 text-xs font-mono outline-none focus:border-accent"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Ref Code & Stock Status */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-1">
+                            <label className="text-xs uppercase tracking-widest text-white/60 block">
+                              Ref Code / SKU <span className="text-accent">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={fabricForm.refCode}
+                              onChange={(e) => setFabricForm({ ...fabricForm, refCode: e.target.value })}
+                              placeholder="e.g. ST-CAV-140"
+                              className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent font-mono uppercase"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <label className="text-xs uppercase tracking-widest text-white/60 block">Stock Availability</label>
+                            <select
+                              value={fabricForm.availability}
+                              onChange={(e: any) => setFabricForm({ ...fabricForm, availability: e.target.value })}
+                              className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent"
+                            >
+                              <option value="In Stock">In Stock</option>
+                              <option value="Limited Edition">Limited Edition</option>
+                              <option value="Reserve">Reserve Mill Batch</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        {/* Collection Category & Occasion */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-1">
+                            <label className="text-xs uppercase tracking-widest text-white/60 block">Collection Pillar</label>
+                            <select
+                              value={fabricForm.collection}
+                              onChange={(e: any) => {
+                                const newCol = e.target.value;
+                                setFabricForm({
+                                  ...fabricForm,
+                                  collection: newCol,
+                                  compatibleSilhouettes: newCol === 'ethnic'
+                                    ? ['sherwani', 'indo-western', 'bandhgala']
+                                    : ['suit', 'tuxedo', 'three-piece', 'double-breasted']
+                                });
+                              }}
+                              className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent font-semibold"
+                            >
+                              <option value="suiting">Suits &amp; Tuxedos</option>
+                              <option value="ethnic">Royal Ethnic Wear</option>
+                            </select>
+                          </div>
+
+                          <div className="space-y-1">
+                            <label className="text-xs uppercase tracking-widest text-white/60 block">Occasion Suitability</label>
+                            <select
+                              value={fabricForm.suitingOccasion}
+                              onChange={(e: any) => setFabricForm({ ...fabricForm, suitingOccasion: e.target.value })}
+                              className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent"
+                            >
+                              <option value="both">Both (All-Occasion)</option>
+                              <option value="formal">Formal &amp; Boardroom</option>
+                              <option value="party">Evening &amp; Gala</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        {/* Sub Category */}
+                        <div className="space-y-1">
+                          <label className="text-xs uppercase tracking-widest text-white/60 block">Fabric Sub-Category</label>
+                          <input
+                            type="text"
+                            value={fabricForm.subCategory}
+                            onChange={(e) => setFabricForm({ ...fabricForm, subCategory: e.target.value })}
+                            placeholder="e.g. Italian Structured Wools, Royal Velvet, Heritage Silk"
+                            className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent"
+                          />
+                        </div>
+
+                      </div>
+
+                      {/* Right Column: Name, Composition, Specs, Compatible Silhouettes */}
+                      <div className="space-y-5">
+                        
+                        {/* Fabric Title */}
+                        <div className="space-y-1">
+                          <label className="text-xs uppercase tracking-widest text-white/70 block font-semibold">
+                            Fabric Title / Name <span className="text-accent">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={fabricForm.name}
+                            onChange={(e) => setFabricForm({ ...fabricForm, name: e.target.value })}
+                            placeholder="e.g. CAVALERO ITALY SUPER 140s GLEN CHECK"
+                            className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent font-serif uppercase tracking-wider"
+                          />
+                        </div>
+
+                        {/* Composition & Origin */}
+                        <div className="space-y-1">
+                          <label className="text-xs uppercase tracking-widest text-white/60 block">Composition &amp; Mill</label>
+                          <input
+                            type="text"
+                            value={fabricForm.composition}
+                            onChange={(e) => setFabricForm({ ...fabricForm, composition: e.target.value })}
+                            placeholder="e.g. 100% Super 140s Extra Fine Australian Wool by Cavalero Italy"
+                            className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-1">
+                            <label className="text-xs uppercase tracking-widest text-white/60 block">Mill Origin</label>
+                            <input
+                              type="text"
+                              value={fabricForm.origin}
+                              onChange={(e) => setFabricForm({ ...fabricForm, origin: e.target.value })}
+                              placeholder="e.g. Biella, Italy / England"
+                              className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent"
+                            />
+                          </div>
+
+                          <div className="space-y-1">
+                            <label className="text-xs uppercase tracking-widest text-white/60 block">GSM / Weight</label>
+                            <input
+                              type="text"
+                              value={fabricForm.weight}
+                              onChange={(e) => setFabricForm({ ...fabricForm, weight: e.target.value })}
+                              placeholder="e.g. 290 GSM (All Season)"
+                              className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Weave Pattern */}
+                        <div className="space-y-1">
+                          <label className="text-xs uppercase tracking-widest text-white/60 block">Pattern / Weave</label>
+                          <input
+                            type="text"
+                            value={fabricForm.pattern}
+                            onChange={(e) => setFabricForm({ ...fabricForm, pattern: e.target.value })}
+                            placeholder="e.g. Midnight Glen Check, Fine Chalk Pinstripe, Plain Twill"
+                            className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent"
+                          />
+                        </div>
+
+                        {/* Compatible Silhouettes Multi-Select */}
+                        <div className="space-y-2">
+                          <label className="text-xs uppercase tracking-widest text-white/70 block font-semibold">
+                            Compatible Silhouettes (Where This Fabric Appears)
+                          </label>
+                          <div className="grid grid-cols-2 gap-2 bg-black/50 p-3 border border-white/10 rounded">
+                            {[
+                              { id: 'suit', label: 'Two-Piece Suit' },
+                              { id: 'tuxedo', label: 'Tuxedo' },
+                              { id: 'three-piece', label: 'Three-Piece Suit' },
+                              { id: 'double-breasted', label: 'Double-Breasted' },
+                              { id: 'sherwani', label: 'Custom Sherwani' },
+                              { id: 'indo-western', label: 'Indo-Western' },
+                              { id: 'bandhgala', label: 'Bandhgala / Jodhpuri' },
+                            ].map((sil) => {
+                              const checked = (fabricForm.compatibleSilhouettes || []).includes(sil.id);
+                              return (
+                                <label
+                                  key={sil.id}
+                                  className="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={checked}
+                                    onChange={() => {
+                                      const current = fabricForm.compatibleSilhouettes || [];
+                                      const updated = checked
+                                        ? current.filter(s => s !== sil.id)
+                                        : [...current, sil.id];
+                                      setFabricForm({ ...fabricForm, compatibleSilhouettes: updated });
+                                    }}
+                                    className="accent-[#C4AC5E]"
+                                  />
+                                  <span>{sil.label}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {/* Description / Tailoring notes */}
+                        <div className="space-y-1">
+                          <label className="text-xs uppercase tracking-widest text-white/60 block">Description / Hand-feel</label>
+                          <textarea
+                            rows={3}
+                            value={fabricForm.description}
+                            onChange={(e) => setFabricForm({ ...fabricForm, description: e.target.value })}
+                            placeholder="Craftsmanship hand-feel, drape, and tailoring recommendations..."
+                            className="w-full bg-black border border-white/20 text-white p-2.5 text-xs outline-none focus:border-accent leading-relaxed"
+                          />
+                        </div>
+
+                      </div>
+                    </div>
+
+                    {/* Modal Actions */}
+                    <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsCreatingFabric(false);
+                          setEditingFabric(null);
+                        }}
+                        className="px-5 py-2.5 border border-white/20 text-white/70 hover:text-white hover:border-white/40 text-xs uppercase tracking-widest transition-colors cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={isFabricSaving || fabricUploadProgress}
+                        className="px-8 py-2.5 bg-accent text-black text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        {isFabricSaving ? 'Saving Swatch...' : isCreatingFabric ? 'Add Fabric Swatch' : 'Save Swatch Changes'}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
           </div>
         )}
 

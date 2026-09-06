@@ -13,7 +13,7 @@ import { useTailoringFunnel } from '@/context/TailoringFunnelContext';
 import { CustomTailoringStepHeader } from './CustomTailoringStepHeader';
 
 // Module-level cache to ensure instantaneous subsequent navigations with zero flicker
-let globalProductsCache: any[] | null = null;
+let globalFabricsCache: FunnelFabric[] | null = null;
 
 export function CustomTailoringFabricsView() {
   const router = useRouter();
@@ -26,8 +26,8 @@ export function CustomTailoringFabricsView() {
     isLoaded
   } = useTailoringFunnel();
 
-  const [dynamicProducts, setDynamicProducts] = useState<any[]>(globalProductsCache || []);
-  const [loading, setLoading] = useState<boolean>(!globalProductsCache);
+  const [dynamicFabrics, setDynamicFabrics] = useState<FunnelFabric[]>(globalFabricsCache || []);
+  const [loading, setLoading] = useState<boolean>(!globalFabricsCache);
 
   // If user lands directly without a silhouette, default gracefully
   useEffect(() => {
@@ -36,19 +36,19 @@ export function CustomTailoringFabricsView() {
     }
   }, [isLoaded, selectedSilhouette, setSelectedSilhouette]);
 
-  // Fetch live fabrics synchronized with Admin Dashboard in the background without layout shifts
+  // Fetch live fabrics synchronized with Admin Dashboard (/api/fabrics)
   useEffect(() => {
     let isMounted = true;
-    fetch('/api/products')
+    fetch(`/api/fabrics?t=${Date.now()}`)
       .then((res) => res.json())
       .then((data) => {
-        if (isMounted && Array.isArray(data)) {
-          globalProductsCache = data;
-          setDynamicProducts(data);
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          globalFabricsCache = data;
+          setDynamicFabrics(data);
         }
       })
       .catch((err) => {
-        console.error("Error fetching live fabrics from admin inventory:", err);
+        console.error("Error fetching live fabrics from /api/fabrics:", err);
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -62,39 +62,18 @@ export function CustomTailoringFabricsView() {
   const activeSil = selectedSilhouette || FUNNEL_SILHOUETTES[0];
   const activeSilId = activeSil.id;
 
-  // 1. Primary stable curated fabrics for this silhouette (instantaneous, never glitches)
-  const curatedFabrics = FUNNEL_FABRICS.filter((fab) => {
-    return fab.compatibleSilhouettes.includes(activeSilId);
+  // Fabrics pool: use dynamically loaded admin fabrics if available, otherwise static FUNNEL_FABRICS
+  const pool = (dynamicFabrics && dynamicFabrics.length > 0) ? dynamicFabrics : FUNNEL_FABRICS;
+
+  const fabricsToDisplay = pool.filter((fab) => {
+    if (fab.compatibleSilhouettes && Array.isArray(fab.compatibleSilhouettes)) {
+      return fab.compatibleSilhouettes.includes(activeSilId);
+    }
+    // Fallback match based on collection category
+    if (activeSil.category === 'suiting' && fab.collection === 'suiting') return true;
+    if (activeSil.category === 'ethnic' && fab.collection === 'ethnic') return true;
+    return false;
   });
-
-  // 2. Filter any genuinely new custom fabrics added via admin dashboard (appended seamlessly)
-  const extraAdminFabrics = dynamicProducts.filter((p: any) => {
-    const cat = p.categoryId || p.category || '';
-    const isSilhouetteMatch = 
-      cat === activeSilId || 
-      cat === `custom-tailoring/${activeSilId}` ||
-      (activeSilId === 'double-breasted' && (cat === 'custom-tailoring/double-breasted' || cat === 'custom-tailoring/double-breasted-suits' || cat === 'double-breasted')) ||
-      (activeSilId === 'tuxedo' && (cat === 'custom-tailoring/tuxedo' || cat === 'custom-tailoring/tuxedos' || cat === 'tuxedo')) ||
-      (activeSilId === 'three-piece' && (cat === 'custom-tailoring/three-piece' || cat === 'custom-tailoring/three-piece-suits' || cat === 'three-piece')) ||
-      (activeSilId === 'suit' && (cat === 'custom-tailoring/suit' || cat === 'custom-tailoring/two-piece-suit' || cat === 'suit')) ||
-      (activeSilId === 'sherwani' && (cat === 'custom-tailoring/sherwani' || cat === 'custom-tailoring/sherwanis' || cat === 'sherwani')) ||
-      (activeSilId.includes('indo-western') && (cat === 'custom-tailoring/indo-western' || cat === 'custom-tailoring/indo-western-3pc' || cat === 'custom-tailoring/indo-western-classic' || cat === 'indo-western')) ||
-      (activeSilId.includes('bandhgala') && (cat === 'custom-tailoring/bandhgala' || cat === 'custom-tailoring/bandhgalas' || cat === 'custom-tailoring/bandhgala-jodhpuri' || cat === 'bandhgala')) ||
-      cat === 'custom-tailoring/fabrics';
-
-    if (!isSilhouetteMatch) return false;
-
-    // Do not duplicate fabrics already present in the curated list
-    const isAlreadyInCurated = curatedFabrics.some(
-      cf => cf.name.toLowerCase().trim() === (p.name || '').toLowerCase().trim() ||
-            cf.id === p.id ||
-            cf.refCode.toLowerCase().trim() === (p.id || '').toLowerCase().trim()
-    );
-    return !isAlreadyInCurated;
-  });
-
-  // Stable, instant display: curated fabrics first, then custom admin fabrics
-  const fabricsToDisplay = [...curatedFabrics, ...extraAdminFabrics];
 
   const handleSelectFabric = (fab: any) => {
     const normalized: FunnelFabric = {
@@ -110,8 +89,8 @@ export function CustomTailoringFabricsView() {
       origin: fab.origin || 'Master Mills',
       weight: fab.weight || 'All-Season Drape',
       pattern: fab.pattern || 'Fine Weave',
-      availability: 'In Stock',
-      compatibleSilhouettes: [activeSilId]
+      availability: fab.availability || 'In Stock',
+      compatibleSilhouettes: fab.compatibleSilhouettes || [activeSilId]
     };
     setSelectedFabric(normalized);
   };

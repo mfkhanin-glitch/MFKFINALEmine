@@ -29,7 +29,7 @@ export function TailoringOptionCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`group relative flex flex-col items-center w-full text-center p-1.5 sm:p-3.5 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer ${
+      className={`group relative flex flex-col items-center w-full text-center p-1 sm:p-3.5 rounded-lg sm:rounded-2xl transition-all duration-300 cursor-pointer ${
         isSelected
           ? 'bg-[#12100b] shadow-[0_0_20px_rgba(212,175,55,0.28)] ring-1.5 sm:ring-2 ring-[#D4AF37] -translate-y-0.5'
           : 'bg-[#080808]/90 hover:bg-[#0e0d0a] ring-1 ring-[#D4AF37]/25 hover:ring-[#D4AF37]/60 hover:-translate-y-0.5'
@@ -39,10 +39,10 @@ export function TailoringOptionCard({
       <div
         className={`relative w-full ${
           isWaistcoat ? 'aspect-[3/4]'
-          : isWaist ? 'aspect-[4/3]'
           : isTrouserStyle ? 'aspect-[3/4]'
+          : isWaist ? 'aspect-[16/10]'
           : 'aspect-square'
-        } rounded-lg sm:rounded-xl overflow-hidden flex items-center justify-center bg-[#050505] transition-all duration-300 ${
+        } rounded-md sm:rounded-xl overflow-hidden flex items-center justify-center bg-[#050505] transition-all duration-300 ${
           isSelected
             ? 'ring-1.5 sm:ring-2 ring-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)]'
             : 'ring-1 ring-[#D4AF37]/20 group-hover:ring-[#D4AF37]/50'
@@ -65,27 +65,12 @@ export function TailoringOptionCard({
       </div>
 
       {/* 2. Option Name Below the Visual (Uppercase Classical Serif) */}
-      <div className="mt-2 sm:mt-3.5 space-y-0.5 w-full px-0.5 sm:px-1">
-        <h4
-          className={`${
-            isWaist ? 'text-[11px] sm:text-sm' : 'text-[10px] sm:text-sm'
-          } font-serif uppercase tracking-wider sm:tracking-widest transition-colors leading-tight ${
-            isWaist ? 'line-clamp-1' : 'line-clamp-2'
-          } ${
-            isSelected
-              ? 'text-[#F3D98B] font-semibold'
-              : 'text-[#E8E0D0] group-hover:text-white'
-          }`}
-        >
-          {name}
+      <div className="mt-1.5 sm:mt-3 w-full px-0.5 sm:px-1 flex items-center justify-center min-h-[2.2em] sm:min-h-[2.4em]">
+        <h4 className="text-[10px] sm:text-xs md:text-sm font-serif uppercase tracking-wider sm:tracking-widest transition-colors leading-tight line-clamp-2 text-center select-none">
+          <span className={isSelected ? 'text-[#F3D98B] font-semibold' : 'text-[#E8E0D0] group-hover:text-white'}>
+            {name}
+          </span>
         </h4>
-
-        {/* 3. Short Description Below the Option Name (Italic / Warm Gold Tone) */}
-        <p className={`text-[9px] sm:text-xs font-serif text-[#D4AF37]/80 leading-tight ${
-          isWaist ? 'line-clamp-1' : 'line-clamp-2'
-        }`}>
-          {desc}
-        </p>
       </div>
     </button>
   );

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTailoringFunnel } from '@/context/TailoringFunnelContext';
 
-export function CustomTailoringStepHeader() {
+export function CustomTailoringStepHeader({ className = '' }: { className?: string } = {}) {
   const pathname = usePathname();
   const { selectedSilhouette, selectedFabric } = useTailoringFunnel();
 
@@ -41,15 +41,15 @@ export function CustomTailoringStepHeader() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto mb-8 sm:mb-12">
-      <div className="flex items-center justify-between px-2 sm:px-4 py-2.5 rounded-full border border-white/10 bg-black/60 backdrop-blur-md">
+    <div className={`max-w-4xl mx-auto ${className || 'mb-6 sm:mb-10'}`}>
+      <div className="flex items-center justify-between px-1.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full border border-white/10 bg-black/60 backdrop-blur-md">
         {steps.map((item) => {
           if (item.isUnlocked) {
             return (
               <Link
                 key={item.id}
                 href={item.href}
-                className={`text-[10px] sm:text-xs tracking-wider uppercase font-medium px-2.5 sm:px-3 py-1 rounded-full transition-all ${
+                className={`whitespace-nowrap text-[9px] xs:text-[10px] sm:text-xs tracking-wider uppercase font-medium px-2 sm:px-3 py-1 rounded-full transition-all ${
                   item.isActive
                     ? 'bg-accent text-black font-semibold shadow-md'
                     : 'text-white/80 hover:text-white cursor-pointer'
@@ -63,7 +63,7 @@ export function CustomTailoringStepHeader() {
           return (
             <span
               key={item.id}
-              className="text-[10px] sm:text-xs tracking-wider uppercase font-medium px-2.5 sm:px-3 py-1 rounded-full text-white/30 cursor-not-allowed select-none"
+              className="whitespace-nowrap text-[9px] xs:text-[10px] sm:text-xs tracking-wider uppercase text-white/30 px-2 sm:px-3 py-1 cursor-not-allowed"
             >
               {item.label}
             </span>

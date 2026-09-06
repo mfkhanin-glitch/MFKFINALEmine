@@ -26,8 +26,8 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
     setOnlineMeasurements 
   } = useTailoringFunnel();
 
-  // Determine intelligent category default based on funnel state
-  const isEthnicDefault = (
+  // Determine intelligent category default based on funnel state - Suits first by default
+  const isEthnicDefault = Boolean(
     categoryOverride === 'sherwani' ||
     selectedPrimaryChoice?.id === 'sherwani' ||
     selectedPrimaryChoice?.id === 'indo-western' ||
@@ -35,8 +35,11 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
   );
 
   const [activeTab, setActiveTab] = useState<'suit' | 'sherwani'>(
-    categoryOverride || (onlineMeasurements.garmentCategory as 'suit' | 'sherwani') || (isEthnicDefault ? 'sherwani' : 'suit')
+    categoryOverride || (isEthnicDefault ? 'sherwani' : 'suit')
   );
+
+  // Visual display mode: toggle between anatomical blueprint diagram and high-res finished garment cover
+  const [visualMode, setVisualMode] = useState<'diagram' | 'garment'>('diagram');
 
   // Sync category if funnel selection changes
   useEffect(() => {
@@ -210,57 +213,110 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-start">
         
         {/* ════ LEFT COLUMN: Guide Image & Size Reference Tables ════ */}
-        <div className="lg:col-span-5 space-y-3 sm:space-y-6">
+        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-3 sm:space-y-4">
           
-          {/* Guide Visual Box with Zoom action */}
-          <div className="space-y-1.5 sm:space-y-2">
+          {/* Guide Visual Box with Zoom action & View Switcher */}
+          <div className="space-y-2">
             <div className="flex items-center justify-between text-xs text-white/60">
               <span className="uppercase tracking-widest text-[10px] font-semibold text-accent flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
-                Measurement Diagram
+                {visualMode === 'diagram' ? 'Measurement Diagram' : 'Finished Garment View'}
               </span>
-              <button
-                type="button"
-                onClick={() => setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg')}
-                className="text-[10px] text-white/50 hover:text-accent flex items-center gap-1 transition-colors"
-              >
-                <ZoomIn className="w-3 h-3" />
-                Tap to Enlarge
-              </button>
+
+              {/* View Switcher: Diagram Blueprint vs Finished Bespoke Cover */}
+              <div className="flex items-center bg-black/60 border border-white/15 rounded-lg p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setVisualMode('diagram')}
+                  className={`px-2 py-0.5 text-[9px] uppercase tracking-wider font-semibold rounded transition-all ${
+                    visualMode === 'diagram' ? 'bg-accent text-black shadow' : 'text-white/60 hover:text-white'
+                  }`}
+                >
+                  Blueprint
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisualMode('garment')}
+                  className={`px-2 py-0.5 text-[9px] uppercase tracking-wider font-semibold rounded transition-all ${
+                    visualMode === 'garment' ? 'bg-accent text-black shadow' : 'text-white/60 hover:text-white'
+                  }`}
+                >
+                  Garment
+                </button>
+              </div>
             </div>
 
+            {/* Well-fitted Visual Container (Zero Awkward Gaps) */}
             <div 
-              onClick={() => setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg')}
-              className="group relative w-full bg-[#0a0a09] border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-accent/40 transition-all shadow-xl"
+              onClick={() => {
+                if (visualMode === 'diagram') {
+                  setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg');
+                } else {
+                  setZoomedImage(activeTab === 'suit' ? '/images/designer-suit-collections.jpg' : '/images/sherwani-collections.jpg');
+                }
+              }}
+              className="group relative w-full aspect-[4/3] sm:aspect-[14/11] bg-gradient-to-b from-[#110f0d] to-[#070605] border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-accent/40 transition-all shadow-xl flex items-center justify-center p-2.5 sm:p-3.5"
             >
-              {activeTab === 'suit' ? (
-                <Image 
-                  src="/images/suit-measurement-guide.png"
-                  alt="Suit Measurement Guide"
-                  width={1024}
-                  height={740}
-                  unoptimized
-                  className="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500"
-                />
+              {visualMode === 'diagram' ? (
+                <div className="relative w-full h-full">
+                  <Image 
+                    src={activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg'}
+                    alt={activeTab === 'suit' ? 'Suit Measurement Guide Diagram MF Khan Vizag' : 'Sherwani Measurement Guide Diagram MF Khan Vizag'}
+                    fill
+                    unoptimized
+                    className="object-contain select-none group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </div>
               ) : (
-                <Image 
-                  src="/images/measurements/sherwani-custom-guide.jpg"
-                  alt="Sherwani Measurement Guide"
-                  width={605}
-                  height={1024}
-                  unoptimized
-                  className="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500"
-                />
+                <div className="relative w-full h-full">
+                  <Image 
+                    src={activeTab === 'suit' ? '/images/designer-suit-collections.jpg' : '/images/sherwani-collections.jpg'}
+                    alt={activeTab === 'suit' ? 'MF Khan Bespoke Suits and Tuxedos Visakhapatnam' : 'MF Khan Royal Sherwani and Wedding Wear Visakhapatnam Manyavar Alternative'}
+                    fill
+                    unoptimized
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs text-white">
+                    <span className="text-[10px] uppercase tracking-wider text-accent font-mono font-medium">
+                      {activeTab === 'suit' ? 'Bespoke Suiting Standard' : 'Royal Ceremonial Drape'}
+                    </span>
+                    <span className="text-[9px] bg-black/60 backdrop-blur-md px-2 py-0.5 rounded border border-white/15 text-white/80">
+                      MF Khan Atelier
+                    </span>
+                  </div>
+                </div>
               )}
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs">
+
+              {/* Hover overlay hint */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs pointer-events-none">
                 <ZoomIn className="w-4 h-4 text-accent" />
-                <span className="uppercase tracking-wider text-[11px] font-medium">Expand Anatomical Diagram</span>
+                <span className="uppercase tracking-wider text-[11px] font-medium">
+                  {visualMode === 'diagram' ? 'Tap to Enlarge Blueprint' : 'Tap to View Garment High-Res'}
+                </span>
               </div>
+            </div>
+
+            <div className="flex items-center justify-between text-[10px] text-white/40 px-1">
+              <span>* Measure snugly over clothing or body tape</span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (visualMode === 'diagram') {
+                    setZoomedImage(activeTab === 'suit' ? '/images/suit-measurement-guide.png' : '/images/measurements/sherwani-custom-guide.jpg');
+                  } else {
+                    setZoomedImage(activeTab === 'suit' ? '/images/designer-suit-collections.jpg' : '/images/sherwani-collections.jpg');
+                  }
+                }}
+                className="text-accent hover:underline flex items-center gap-1"
+              >
+                <ZoomIn className="w-3 h-3" /> Fullscreen Zoom
+              </button>
             </div>
           </div>
 
-          {/* Reference Size Tables (Collapsible on mobile to save vertical height) */}
-          <details className="group border border-white/10 rounded-lg p-2.5 sm:p-4 bg-[#111]/40 transition-all">
+          {/* Reference Size Tables (Open by default for seamless alignment) */}
+          <details open className="group border border-white/10 rounded-lg p-2.5 sm:p-4 bg-[#111]/40 transition-all">
             <summary className="cursor-pointer text-[11px] sm:text-xs font-serif text-accent flex items-center justify-between uppercase tracking-wider py-0.5 select-none">
               <span>Standard Size Reference Chart</span>
               <span className="text-[10px] text-white/50 group-open:rotate-180 transition-transform">▼</span>

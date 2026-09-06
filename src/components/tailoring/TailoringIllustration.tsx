@@ -118,12 +118,22 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   '2 button jacket + 5 button vest': '/images/tailoring/button-2.jpg',
   '1-button-db-vest': '/images/tailoring/button-db-satin.jpg',
   '1 button jacket + db vest': '/images/tailoring/button-db-satin.jpg',
-  '6x2': '/images/tailoring/button-db-satin.jpg',
-  '6 × 2 button': '/images/tailoring/button-db-satin.jpg',
+  '6x2': '/images/tailoring/button-db-6x2.jpg',
+  '6 × 2 button': '/images/tailoring/button-db-6x2.jpg',
+  '6x2 button': '/images/tailoring/button-db-6x2.jpg',
+  '6x2 configuration': '/images/tailoring/button-db-6x2.jpg',
+  '6 × 2 configuration': '/images/tailoring/button-db-6x2.jpg',
+  '6x2-configuration': '/images/tailoring/button-db-6x2.jpg',
+  '1. 6x2 configuration (formal standard)': '/images/tailoring/button-db-6x2.jpg',
   '6x1': '/images/tailoring/button-db-satin.jpg',
   '6 × 1 button': '/images/tailoring/button-db-satin.jpg',
-  '4x2': '/images/tailoring/button-db-satin.jpg',
-  '4 × 2 button': '/images/tailoring/button-db-satin.jpg',
+  '4x2': '/images/tailoring/button-db-4x2.jpg',
+  '4 × 2 button': '/images/tailoring/button-db-4x2.jpg',
+  '4x2 button': '/images/tailoring/button-db-4x2.jpg',
+  '4x2 configuration': '/images/tailoring/button-db-4x2.jpg',
+  '4 × 2 configuration': '/images/tailoring/button-db-4x2.jpg',
+  '4x2-configuration': '/images/tailoring/button-db-4x2.jpg',
+  '3. 4x2 configuration (vintage/reduced)': '/images/tailoring/button-db-4x2.jpg',
 
   // Pockets
   'flap': '/images/tailoring/pocket-flap.jpg',
@@ -153,15 +163,24 @@ const REALISTIC_IMAGE_MAP: Record<string, string> = {
   'double vents': '/images/tailoring/vent-double.jpg',
   'double side vents': '/images/tailoring/vent-double.jpg',
   'side vents': '/images/tailoring/vent-double.jpg',
+  'double vents (side vents)': '/images/tailoring/vent-double.jpg',
+  '2. double vents (side vents)': '/images/tailoring/vent-double.jpg',
   'single': '/images/tailoring/vent-single.jpg',
   'single vent': '/images/tailoring/vent-single.jpg',
+  'single vents': '/images/tailoring/vent-single.jpg',
   'single center vent': '/images/tailoring/vent-single.jpg',
   'single central vent': '/images/tailoring/vent-single.jpg',
+  'central vent': '/images/tailoring/vent-single.jpg',
+  'single vent (central vent)': '/images/tailoring/vent-single.jpg',
+  '1. single vent (central vent)': '/images/tailoring/vent-single.jpg',
   'no-vent': '/images/tailoring/vent-no-vent.jpg',
   'no vent': '/images/tailoring/vent-no-vent.jpg',
+  'no vents': '/images/tailoring/vent-no-vent.jpg',
   'no-vent (closed back)': '/images/tailoring/vent-no-vent.jpg',
+  'no vent (closed back)': '/images/tailoring/vent-no-vent.jpg',
   'no vent closed back': '/images/tailoring/vent-no-vent.jpg',
   'closed back': '/images/tailoring/vent-no-vent.jpg',
+  '3. no vent (closed back)': '/images/tailoring/vent-no-vent.jpg',
 
   // Collars
   'classic-mandarin': '/images/tailoring/collar-mandarin.jpg',
@@ -312,15 +331,34 @@ export function TailoringIllustration({
   const imageSrc = REALISTIC_IMAGE_MAP[normType];
   if (imageSrc) {
     const isWaistcoat = category === 'waistcoat';
+    const isInfographicCard = category === 'vent' || (category === 'button' && (normType.includes('6x2') || normType.includes('4x2')));
+    const isTrouserStyle = category === 'trouser' || normType.includes('pleat') || normType.includes('flat') || normType.includes('breech');
+    const isTrouserWaist = category === 'trouserWaist' || normType.includes('loop') || normType.includes('adjuster') || normType.includes('extended') || normType.includes('waist');
+
+    const getScaleClass = () => {
+      if (isTrouserWaist) {
+        return isHighlighted ? 'scale-[1.03]' : 'scale-[1.0]';
+      }
+      if (isTrouserStyle) {
+        return isHighlighted ? 'scale-[1.28]' : 'scale-[1.2]';
+      }
+      return isHighlighted ? 'scale-[1.03]' : '';
+    };
+
+    const getObjectFit = () => {
+      if (isTrouserWaist) return 'object-cover';
+      if (isInfographicCard) return 'object-contain';
+      if (isWaistcoat) return 'object-cover object-top';
+      return 'object-cover';
+    };
+
     return (
       <div className={`relative w-full h-full flex items-center justify-center overflow-hidden rounded-lg bg-[#050505] ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={imageSrc}
+          src={`${imageSrc}?v=2`}
           alt={type}
-          className={`w-full h-full ${isWaistcoat ? 'object-cover object-top' : 'object-cover'} transition-transform duration-300 ${
-            isHighlighted ? 'scale-[1.03]' : ''
-          }`}
+          className={`w-full h-full ${getObjectFit()} ${getScaleClass()} transition-transform duration-300`}
           loading="eager"
         />
         {/* Subtle Gold Shimmer Overlay when selected */}

@@ -97,7 +97,7 @@ Notes: ${consultationForm.additionalNotes || 'None'}`
   };
 
   return (
-    <div className="w-full text-[#E8E0D0] transition-all space-y-8 sm:space-y-12 max-w-6xl mx-auto">
+    <div className="w-full text-[#E8E0D0] transition-all space-y-4 sm:space-y-6 max-w-6xl mx-auto">
       {/* Funnel Navigation Bar */}
       <CustomTailoringStepHeader />
 

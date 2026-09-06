@@ -50,6 +50,123 @@ export interface FunnelSilhouette {
     1. FABRICS DATABASE (Strictly Curated per Silhouette)
 ─────────────────────────────────────────────────────────────── */
 export const FUNNEL_FABRICS: FunnelFabric[] = [
+  // ── New Curated Luxury Suiting & Tuxedo Collection (SEO Optimized) ──
+  {
+    id: 'fab-suit-cavalero-check',
+    refCode: 'ST-CAV-140',
+    name: 'CAVALERO ITALY SUPER 140s GLEN CHECK',
+    collection: 'suiting',
+    subCategory: 'Italian Structured Wools',
+    suitingOccasion: 'both',
+    image: '/images/custom-tailoring/mf-khan-vizag-cavalero-italy-navy-check-wool-fabric.jpg',
+    macroImage: '/images/custom-tailoring/mf-khan-vizag-cavalero-italy-navy-check-wool-fabric.jpg',
+    description: 'Exquisite Italian Super 140s worsted wool featuring a subtle deep midnight windowpane glen check with a smooth, luxurious hand feel.',
+    composition: '100% Super 140s Extra Fine Australian Wool by Cavalero Italy',
+    origin: 'Biella, Italy',
+    weight: '290 GSM (All Season)',
+    pattern: 'Midnight Glen Check',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['suit', 'tuxedo', 'three-piece', 'double-breasted'],
+    silhouetteSuitabilityNotes: {
+      'suit': 'Sophisticated modern executive suit with subtle architectural grid lines.',
+      'tuxedo': 'Contemporary fashion-forward evening dinner suit with dark tonal check depth.',
+      'three-piece': 'Impeccable 3-piece structure with matching patterned vest.',
+      'double-breasted': 'Commands authority with horizontal and vertical check alignment across the crossover front.'
+    }
+  },
+  {
+    id: 'fab-suit-canetti-pinstripe',
+    refCode: 'ST-CAN-150',
+    name: 'CANETTI ITALY SUPER 150s NAVY PINSTRIPE',
+    collection: 'suiting',
+    subCategory: 'Chalkstripes & Flannels',
+    suitingOccasion: 'formal',
+    image: '/images/custom-tailoring/mf-khan-visakhapatnam-canetti-italy-navy-pinstripe-suit-fabric.jpg',
+    macroImage: '/images/custom-tailoring/mf-khan-visakhapatnam-canetti-italy-navy-pinstripe-suit-fabric.jpg',
+    description: 'Pure Italian luxury worsted cloth woven with razor-sharp micro chalk pinstripes on deep navy wool for commanding presence.',
+    composition: '100% Super 150s Pure Wool by Canetti Italy',
+    origin: 'Biella, Italy',
+    weight: '295 GSM (All Season)',
+    pattern: 'Fine Chalk Pinstripe',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['suit', 'tuxedo', 'three-piece', 'double-breasted'],
+    silhouetteSuitabilityNotes: {
+      'suit': 'The classic boardroom power suit with elongating vertical pinstripes.',
+      'double-breasted': 'Unrivalled sartorial power for double-breasted 6×2 tailoring.',
+      'three-piece': 'Sharp bespoke British-Italian hybrid formalwear.',
+      'tuxedo': 'Statement pinstriped dinner jacket with satin silk peak lapels.'
+    }
+  },
+  {
+    id: 'fab-suit-jhampstead-herringbone',
+    refCode: 'ST-JH-130',
+    name: 'J.HAMPSTEAD ITALY SUPER TAILORED HERRINGBONE',
+    collection: 'suiting',
+    subCategory: 'Italian Structured Wools',
+    suitingOccasion: 'both',
+    image: '/images/custom-tailoring/mf-khan-vizag-j-hampstead-italy-taupe-herringbone-suit-fabric.jpg',
+    macroImage: '/images/custom-tailoring/mf-khan-vizag-j-hampstead-italy-taupe-herringbone-suit-fabric.jpg',
+    description: 'Subtle micro-herringbone twill weave in distinguished earthy olive-taupe wool, delivering exceptional fluid drape and wrinkle recovery.',
+    composition: 'Superfine Pure Wool by J.Hampstead Italy',
+    origin: 'Italy / England',
+    weight: '285 GSM (All Climate)',
+    pattern: 'Micro Herringbone Twill',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['suit', 'tuxedo', 'three-piece', 'double-breasted'],
+    silhouetteSuitabilityNotes: {
+      'suit': 'Sophisticated earthy neutral that transitions effortlessly from day meetings to evening receptions.',
+      'three-piece': 'Rich textural depth across jacket, trousers, and 5-button waistcoat.',
+      'double-breasted': 'Soft, fluid drape that falls cleanly across broader silhouettes.',
+      'tuxedo': 'Earthy cocktail smoking jacket alternative paired with contrasting black satin lapels.'
+    }
+  },
+  {
+    id: 'fab-suit-como-jacquard',
+    refCode: 'ST-CMO-200',
+    name: 'COMO MICRO-GEOMETRIC DIAMOND JACQUARD',
+    collection: 'suiting',
+    subCategory: 'Barathea Evening Weaves',
+    suitingOccasion: 'party',
+    image: '/images/custom-tailoring/mf-khan-visakhapatnam-micro-geometric-jacquard-tuxedo-fabric.jpg',
+    macroImage: '/images/custom-tailoring/mf-khan-visakhapatnam-micro-geometric-jacquard-tuxedo-fabric.jpg',
+    description: 'Luminous micro-diamond geometric brocade woven with silk-rich yarn, reflecting light gracefully for gala tuxedos and celebratory dinner jackets.',
+    composition: '70% Fine Merino Wool, 30% Mulberry Silk Brocade',
+    origin: 'Como, Italy',
+    weight: '320 GSM (Formal Evening)',
+    pattern: 'Micro Diamond Brocade',
+    availability: 'Limited Edition',
+    compatibleSilhouettes: ['tuxedo', 'suit', 'three-piece', 'double-breasted'],
+    silhouetteSuitabilityNotes: {
+      'tuxedo': 'Red-carpet gala statement jacket paired with jet-black satin shawl or peak lapels.',
+      'double-breasted': 'Dramatic evening crossover jacket for grand receptions.',
+      'suit': 'Luxury cocktail reception suit with refined textured luster.',
+      'three-piece': 'Opulent 3-piece formal ensemble with statement texture.'
+    }
+  },
+  {
+    id: 'fab-suit-raymond-green',
+    refCode: 'ST-RAY-120',
+    name: 'RAYMOND INSTYLO ALL WEATHER FOREST GREEN',
+    collection: 'suiting',
+    subCategory: 'Italian Structured Wools',
+    suitingOccasion: 'both',
+    image: '/images/custom-tailoring/mf-khan-vizag-raymond-instylo-forest-green-suit-fabric.jpg',
+    macroImage: '/images/custom-tailoring/mf-khan-vizag-raymond-instylo-forest-green-suit-fabric.jpg',
+    description: 'Deep bottle green / forest green micro-textured all-weather worsted cloth with superior crease resistance and smooth breathable drape.',
+    composition: 'Poly-Wool All Weather Performance Blend by Raymond',
+    origin: 'Raymond Mills',
+    weight: '270 GSM (All Weather)',
+    pattern: 'Micro Textured Weave',
+    availability: 'In Stock',
+    compatibleSilhouettes: ['suit', 'tuxedo', 'three-piece', 'double-breasted'],
+    silhouetteSuitabilityNotes: {
+      'suit': 'Contemporary bottle green corporate and cocktail suit.',
+      'tuxedo': 'Rich jewel-tone forest green tuxedo with black satin silk contrast trim.',
+      'three-piece': 'Striking 3-piece wedding suit with distinguished color authority.',
+      'double-breasted': 'Bold, modern sartorial statement with peaked lapels and horn buttons.'
+    }
+  },
+
   // ── Suiting: Chalkstripes & Flannels ──
   {
     id: 'fab-suit-02',
@@ -151,7 +268,7 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     subCategory: 'Italian Structured Wools',
     suitingOccasion: 'formal',
     image: '/images/fitting-tailored.jpg',
-    macroImage: '/images/handwork-canvas.jpg',
+    macroImage: '/images/handwork-lapel1.jpg',
     description: 'Two-tone pick-and-pick weave offering a subtle luster and unmatched boardroom drape.',
     composition: '100% Super 130s Pure Wool',
     origin: 'Biella, Italy',
@@ -286,7 +403,7 @@ export const FUNNEL_FABRICS: FunnelFabric[] = [
     subCategory: 'Super 150s Luxury Worsted',
     suitingOccasion: 'party',
     image: '/images/fitting-classic.jpg',
-    macroImage: '/images/handwork-canvas.jpg',
+    macroImage: '/images/handwork-button.jpg',
     description: 'Silky handfeel with natural stretch and subtle sheen, engineered for tropical black-tie galas and luxury receptions.',
     composition: '85% Super 150s Wool, 15% Mulberry Silk',
     origin: 'Biella, Italy',
@@ -647,8 +764,8 @@ export const FUNNEL_SILHOUETTES: FunnelSilhouette[] = [
         { id: 'db-shawl', name: 'Shawl Lapel', desc: 'Graceful, continuous curve on a modern, sleek double-breasted design.' },
       ],
       buttonConfigs: [
-        { id: '6x2', name: '6 × 2 Button', desc: 'Classic authoritative double-breasted stance.' },
-        { id: '4x2', name: '4 × 2 Button', desc: 'Compact modern formal proportions.' },
+        { id: '6x2', name: '6 × 2 Configuration', desc: 'Formal standard commanding double-breasted stance.' },
+        { id: '4x2', name: '4 × 2 Configuration', desc: 'Vintage / reduced compact double-breasted stance.' },
       ],
       pockets: [
         { id: 'flap', name: 'Flap Pockets', desc: 'Traditional structured pocketing.' },
