@@ -125,7 +125,6 @@ export function Header() {
       name: 'Wedding',
       href: '/wedding',
       dropdown: [
-        { name: 'Groom Experience', href: '/groom' },
         { name: 'Designer Suits', href: '/wedding/designer-suits' },
         { name: 'Indo-Western', href: '/wedding/indo-western' },
         { name: 'Sherwani', href: '/wedding/sherwani' },
