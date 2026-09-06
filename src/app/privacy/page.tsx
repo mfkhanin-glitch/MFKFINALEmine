@@ -1,19 +1,13 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Lock, Eye, FileText, ArrowLeft, Mail, Phone, MapPin } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | MF.Khan International',
-  description: 'Learn how MF.Khan International collects, protects, and handles your personal information for custom tailoring, appointments, and store inquiries.',
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com/privacy',
-  },
-  openGraph: {
-    title: 'Privacy Policy | MF.Khan International',
-    description: 'Our commitment to protecting your privacy and personal data at MF.Khan International.',
-    url: 'https://www.mfkhaninternational.com/privacy',
-  },
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/privacy');
+}
 
 export default function PrivacyPolicyPage() {
   return (

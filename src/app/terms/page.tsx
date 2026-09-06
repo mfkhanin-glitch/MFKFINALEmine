@@ -1,19 +1,13 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { FileText, Award, Scale, CheckCircle2, ArrowLeft, Phone, MapPin, Scissors } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | MF.Khan International',
-  description: 'Terms of Service and custom tailoring guidelines for MF.Khan International, Vizag’s premier destination for custom menswear since 1940.',
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com/terms',
-  },
-  openGraph: {
-    title: 'Terms of Service | MF.Khan International',
-    description: 'Fine tailoring and store terms for MF.Khan International.',
-    url: 'https://www.mfkhaninternational.com/terms',
-  },
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/terms');
+}
 
 export default function TermsOfServicePage() {
   return (

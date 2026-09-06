@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'MF Khan | Mohammed Faizulla Khan — Luxury Menswear Heritage Since 1940, Visakhapatnam',
-  description: "MF Khan — the name, the man, the house. Since 1940, Mohammed Faizulla Khan's legacy has defined luxury tailoring in Visakhapatnam. Discover the story behind the standard.",
-};
+
 
 export default function HeritageLayout({ children }: { children: React.ReactNode }) {
   const schema = [

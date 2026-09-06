@@ -1,3 +1,4 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { Hero } from '@/components/sections/Hero';
 import { CollectionsPreview } from '@/components/sections/CollectionsPreview';
@@ -12,35 +13,11 @@ import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { BlogPreview } from '@/components/sections/BlogPreview';
 import { LuxuryDivider } from '@/components/ui/LuxuryDivider';
 
-export const metadata: Metadata = {
-  title: "MF.Khan International | Wedding Suits & Sherwanis, Vizag",
-  description: "MF.Khan International — Vizag's most trusted destination for luxury wedding suits, designer sherwanis, Indo-Western wear, and tuxedos since 1940. 9,000 sq ft showroom at Rednam Gardens, Visakhapatnam.",
-  keywords: [
-    'mf khan', 'mf.khan', 'mf khan international', 'mf.khan international', 'mf khan vizag',
-    'mf khan visakhapatnam', 'mf khan wedding suits', 'mf khan sherwani', 'mf khan suit shop',
-    'mf khan rednam gardens', 'mfkhan', 'mfkhaninternational',
-    'sherwani vizag', 'sherwani visakhapatnam', 'designer sherwani vizag',
-    'indo western vizag', 'indo western visakhapatnam',
-    'embroidery suits vizag', 'hand embroidery suits vizag',
-    'designer suits vizag', 'designer suits visakhapatnam',
-    'wedding suits vizag', 'best wedding suits in visakhapatnam',
-    'custom tailoring vizag', 'fine tailoring vizag', 'wedding sherwani visakhapatnam',
-    'suit shop in vizag', 'custom made suits visakhapatnam',
-    'manyavar vizag', 'manyavar alternative vizag', 'manyavar near me visakhapatnam',
-    'ethnic wear vizag', 'ethnic wear visakhapatnam', 'ethnic menswear vizag'
-  ],
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com',
-  },
-  openGraph: {
-    title: "MF.Khan International | Wedding Suits, Sherwanis & Tuxedos in Vizag",
-    description: "MF.Khan International — Vizag's most trusted destination for luxury wedding suits, designer sherwanis, and fine tailoring since 1940.",
-    url: 'https://www.mfkhaninternational.com',
-    siteName: 'MF.Khan International',
-    images: ['/og-home.jpg'],
-    type: 'website',
-  }
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/');
+}
 
 
 const faqSchema = {

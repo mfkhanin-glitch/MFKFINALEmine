@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Wedding Sherwanis in Visakhapatnam | MF.Khan International',
-  description: 'MF.Khan International presents an exclusive wedding sherwani collection for Visakhapatnam grooms seeking traditional elegance with modern tailoring. Since 1940, our master craftsmen have created sherwanis in heavy silk, rich velvet, and intricate hand-embroidery for three generations of wedding ceremonies across Vizag.',
-  keywords: ['wedding sherwani vizag', 'groom sherwani visakhapatnam', 'best sherwani shop vizag', 'traditional wedding wear vizag', 'hand embroidered sherwani vizag'],
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/wedding/sherwani');
+}
 
 export default function SherwaniLayout({ children }: { children: React.ReactNode }) {
   const schemas = [

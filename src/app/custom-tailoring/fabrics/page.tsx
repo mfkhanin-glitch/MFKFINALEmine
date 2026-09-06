@@ -1,17 +1,12 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { CustomTailoringFabricsView } from '@/components/sections/CustomTailoringFabricsView';
 
-export const metadata: Metadata = {
-  title: 'Custom Tailoring Fabrics | Italian Wool, Silk & Cashmere - MF.Khan Vizag',
-  description: 'Explore the luxury fabric library at MF.Khan International Visakhapatnam. Select from Super 120s to Super 160s Italian wool, English worsteds, pure Banarasi brocades, and raw silks.',
-  keywords: [
-    'custom tailoring fabrics vizag', 'italian wool fabric visakhapatnam', 'suit cloth vizag',
-    'fine suiting fabrics', 'sherwani fabric visakhapatnam', 'mf khan fabrics'
-  ],
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com/custom-tailoring/fabrics',
-  },
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/custom-tailoring/fabrics');
+}
 
 export default function CustomTailoringFabricsPage() {
   return <CustomTailoringFabricsView />;

@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Pattu Dhoti & Pattu Pancha in Visakhapatnam | MF.Khan International',
-  description: "MF.Khan International presents an exclusive pattu-pancha and pattu-dhoti collection in Visakhapatnam, crafted from pure silk with authentic gold zari borders and meticulous hand-weaving. Since 1940, we have dressed three generations across Vizag in traditional South Indian ceremonial wear for weddings and festivals.",
-  keywords: ['pattu dhoti vizag', 'pattu pancha visakhapatnam', 'silk dhoti shop vizag', 'traditional south indian wear vizag', 'gold zari dhoti vizag'],
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/wedding/pattu-dhoti');
+}
 
 export default function PattuDhotiLayout({ children }: { children: React.ReactNode }) {
   const schemas = [

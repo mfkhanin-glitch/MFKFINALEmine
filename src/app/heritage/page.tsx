@@ -1,47 +1,12 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { HeritageMain } from '@/components/sections/HeritageMain';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'MF.Khan Heritage | 85-Year Menswear Legacy Since 1940',
-  },
-  description: 'The definitive history of Mohammed Faizulla Khan and the 85-year heritage of MF.Khan in Visakhapatnam. From Kurupam Market in 1940 to the 9,000 sq ft flagship at Rednam Gardens.',
-  keywords: [
-    'mf khan heritage', 'mf.khan heritage', 'mf khan history', 'history of mf khan', 
-    'mohammed faizulla khan', 'mf khan legacy', 'mf.khan legacy', 'mf khan vizag history',
-    'oldest tailoring store vizag', 'heritage menswear visakhapatnam',
-    'kurupam market history', 'rednam gardens flagship store', 'mf khan international heritage'
-  ],
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com/heritage',
-  },
-  openGraph: {
-    title: 'The MF.Khan Heritage | Luxury Menswear Legacy Since 1940',
-    description: 'Explore the official 85-year history of Vizag’s premier luxury menswear house, founded by Mohammed Faizulla Khan.',
-    url: 'https://www.mfkhaninternational.com/heritage',
-    images: [
-      {
-        url: 'https://www.mfkhaninternational.com/images/archive/faizulla-khan.jpg',
-        width: 800,
-        height: 1000,
-        alt: 'Mohammed Faizulla Khan - Founder of MF.Khan 1940',
-      },
-      {
-        url: 'https://www.mfkhaninternational.com/images/archive/kurupam-store.jpg',
-        width: 1200,
-        height: 900,
-        alt: 'MF.Khan Original Storefront 1940 Kurupam Market',
-      }
-    ],
-    type: 'article',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'MF.Khan Heritage | 85 Years of Quality Since 1940',
-    description: 'The official narrative of Mohammed Faizulla Khan and the 85-year menswear legacy in Visakhapatnam.',
-    images: ['https://www.mfkhaninternational.com/images/archive/faizulla-khan.jpg'],
-  }
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/heritage');
+}
 
 export default function HeritagePage() {
   return (

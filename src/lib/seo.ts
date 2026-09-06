@@ -125,7 +125,9 @@ export async function getPageMetadata(
     : (typeof seo.keywords === 'string' ? seo.keywords.split(',').map(s => s.trim()) : undefined);
 
   return {
-    title: seo.meta_title,
+    title: {
+      absolute: seo.meta_title,
+    },
     description: seo.meta_description,
     keywords: keywordsArray,
     alternates: {

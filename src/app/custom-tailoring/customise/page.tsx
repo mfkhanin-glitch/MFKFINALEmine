@@ -1,17 +1,12 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { CustomTailoringCustomiseView } from '@/components/sections/CustomTailoringCustomiseView';
 
-export const metadata: Metadata = {
-  title: 'Customise Lapels, Pockets & Monogram | Custom Tailoring - MF.Khan Vizag',
-  description: 'Personalize every sartorial detail of your custom suit or sherwani at MF.Khan International Visakhapatnam. Select lapel styles, button arrangements, pocket designs, vents, and custom monogramming.',
-  keywords: [
-    'custom suit lapels vizag', 'custom suit customisation', 'tailoring monogram vizag',
-    'custom pocket styles', 'double vented suit visakhapatnam'
-  ],
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com/custom-tailoring/customise',
-  },
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/custom-tailoring/customise');
+}
 
 export default function CustomTailoringCustomisePage() {
   return <CustomTailoringCustomiseView />;

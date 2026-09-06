@@ -1,3 +1,4 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
@@ -8,26 +9,9 @@ import { getCategories } from '@/lib/categories-store';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: 'MF.Khan | Wedding Collection, Vizag',
-  description: 'Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Custom tailored groom sherwanis, designer suits, and ceremonial wear since 1940.',
-  keywords: [
-    'wedding collection vizag', 'groom sherwani visakhapatnam', 'wedding suits shop vizag',
-    'reception wear for men vizag', 'indo western wedding wear vizag', 'mf khan wedding suits',
-    'manyavar alternative vizag', 'best ethnic wedding wear visakhapatnam'
-  ],
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com/wedding',
-  },
-  openGraph: {
-    title: 'MF.Khan | Wedding Collection, Vizag',
-    description: 'Explore MF.Khan International’s luxury wedding collection in Visakhapatnam. Custom tailored groom sherwanis, designer suits, and ceremonial wear since 1940.',
-    url: 'https://www.mfkhaninternational.com/wedding',
-    siteName: 'MF.Khan International',
-    images: ['/images/sherwani-collections.jpg'],
-    type: 'website',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/wedding');
+}
 
 export default async function WeddingPage() {
   const allCategories = await getCategories();

@@ -1,36 +1,13 @@
+import { getPageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Star, MapPin, ExternalLink, ShieldCheck, CheckCircle2, MessageSquare, Award, Clock } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'MF.Khan International Reviews | 1,000+ Verified Google Maps Ratings Vizag',
-  description: 'Read 1,000+ verified 5-star Google reviews for MF.Khan International Visakhapatnam. Top-rated on Google Maps with 1,000+ verified reviews for bespoke wedding suits, royal sherwanis, and bridal couture since 1940.',
-  keywords: [
-    'mfkhan international reviews',
-    'mf khan international reviews',
-    'mf khan vizag reviews',
-    'mf khan reviews',
-    'mf khan google reviews',
-    'mf khan google maps rating',
-    'mf khan tailoring reviews',
-    'best suit tailor in vizag reviews',
-    'wedding suit vizag reviews',
-    'sherwani vizag reviews',
-    'mf khan customer feedback',
-    'mf khan rednam gardens reviews'
-  ],
-  alternates: {
-    canonical: 'https://www.mfkhaninternational.com/reviews',
-  },
-  openGraph: {
-    title: 'MF.Khan International Reviews — 1,000+ Verified Google Maps Ratings',
-    description: 'Over 1,000+ verified customer reviews on Google Maps with 5-star excellence. Visakhapatnam’s trusted master tailors for luxury weddings and formal wear since 1940.',
-    url: 'https://www.mfkhaninternational.com/mfkhan-international-reviews',
-    siteName: 'MF.Khan International',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return await getPageMetadata('/reviews');
+}
 
 const verifiedReviews = [
   {
