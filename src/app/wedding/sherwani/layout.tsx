@@ -1,3 +1,4 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 
 export const revalidate = 60;
