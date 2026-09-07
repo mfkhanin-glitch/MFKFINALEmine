@@ -179,14 +179,14 @@ export function saveLocalProducts(products: ProductItem[]): boolean {
 export async function getProducts(categoryParam?: string): Promise<ProductItem[]> {
   const localList = getLocalProducts();
 
-  // If Supabase is not configured, return local list directly
+  // 1. If Supabase is not configured, return local bundled list
   if (!supabase) {
     return categoryParam
       ? localList.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
       : localList;
   }
 
-  // 1. Try Supabase Storage Snapshot: products-config.json
+  // 2. Try Supabase Storage Snapshot (isolated cloud configuration)
   try {
     const { data: fileData, error: storageErr } = await supabase.storage
       .from(STORAGE_BUCKET)
@@ -196,8 +196,8 @@ export async function getProducts(categoryParam?: string): Promise<ProductItem[]
       const text = await fileData.text();
       const parsed = JSON.parse(text);
       const storageList = Array.isArray(parsed) ? parsed : (parsed.products || []);
-      if (storageList.length > 0) {
-        const cloudProducts = storageList.map((p) => normalizeProduct(p));
+      if (storageList && storageList.length > 0) {
+        const cloudProducts = storageList.map((p: any) => normalizeProduct(p));
         globalForProducts.productsCache = cloudProducts;
         return categoryParam
           ? cloudProducts.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
@@ -205,39 +205,16 @@ export async function getProducts(categoryParam?: string): Promise<ProductItem[]
       }
     }
   } catch (storageErr) {
-    // Storage snapshot not yet created or temporary network hiccup
+    // Storage fallback bypass
   }
 
-  // 2. Try Supabase Table: public.products (only if storage snapshot was empty)
-  try {
-    let query = supabase.from('products').select('*');
-    if (categoryParam) {
-      query = query.eq('categoryId', categoryParam);
-    }
-    const { data, error } = await query;
-    if (!error && data && data.length > 0) {
-      const dbProducts = data.map((p) => normalizeProduct(p));
-      globalForProducts.productsCache = dbProducts;
-      return categoryParam
-        ? dbProducts.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
-        : dbProducts;
-    }
-  } catch (tableErr) {
-    console.warn('Notice: products table query bypassed:', tableErr);
-  }
-
-  // 3. Fallback to local products
+  // 3. Clean local file fallback (never resurrected stale DB table)
+  globalForProducts.productsCache = localList;
   return categoryParam
     ? localList.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
     : localList;
 }
 
-/**
- * Persists the entire products snapshot across:
- * 1. In-memory cache
- * 2. Local file system (if writable)
- * 3. Supabase Storage bucket 'products-config.json' (instant persistence across all Vercel lambdas)
- */
 export async function persistProductsSnapshot(products: ProductItem[]): Promise<boolean> {
   // 1. Update in-memory & local file
   saveLocalProducts(products);
