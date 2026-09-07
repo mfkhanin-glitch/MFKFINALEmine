@@ -151,6 +151,7 @@ export default function AdminDashboard() {
         await fetchProducts();
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent('products-updated'));
+        try { localStorage.setItem('products-updated-at', String(Date.now())); } catch(e) {}
         }
       } else {
         alert('Sync error: ' + (data.error || 'Failed to sync'));
@@ -435,6 +436,7 @@ export default function AdminDashboard() {
       await fetchProducts();
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('products-updated'));
+        try { localStorage.setItem('products-updated-at', String(Date.now())); } catch(e) {}
       }
     } catch (err: any) {
       alert(err?.message || "An error occurred while saving.");
@@ -483,6 +485,7 @@ export default function AdminDashboard() {
       await fetchProducts();
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('products-updated'));
+        try { localStorage.setItem('products-updated-at', String(Date.now())); } catch(e) {}
       }
       alert(`Piece ${pieceName} was successfully deleted from inventory.`);
     } catch (err: any) {
@@ -551,6 +554,7 @@ export default function AdminDashboard() {
         await fetchProducts();
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent('products-updated'));
+        try { localStorage.setItem('products-updated-at', String(Date.now())); } catch(e) {}
         }
       } else {
         const errorData = await res.json().catch(() => ({}));
@@ -1993,6 +1997,7 @@ export default function AdminDashboard() {
                         setCategoryCustomUrl('');
                         if (typeof window !== 'undefined') {
                           window.dispatchEvent(new CustomEvent('categories-updated'));
+        try { localStorage.setItem('categories-updated-at', String(Date.now())); } catch(e) {}
                         }
                         alert("Category cover updated and saved successfully!");
                       } else {

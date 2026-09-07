@@ -30,8 +30,10 @@ export function useCollectionProducts(category: string) {
     };
 
     window.addEventListener('products-updated', handleProductsUpdated);
+    window.addEventListener('storage', handleProductsUpdated);
     return () => {
       window.removeEventListener('products-updated', handleProductsUpdated);
+      window.removeEventListener('storage', handleProductsUpdated);
     };
   }, [category]);
 
@@ -139,8 +141,10 @@ export function useCategoryInfo(categoryId: string) {
     };
 
     window.addEventListener('categories-updated', handleCategoriesUpdated);
+    window.addEventListener('storage', handleCategoriesUpdated);
     return () => {
       window.removeEventListener('categories-updated', handleCategoriesUpdated);
+      window.removeEventListener('storage', handleCategoriesUpdated);
     };
   }, []);
 
