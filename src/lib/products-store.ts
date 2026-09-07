@@ -195,40 +195,20 @@ export async function getProducts(categoryParam?: string): Promise<ProductItem[]
     if (!storageErr && fileData) {
       const text = await fileData.text();
       const parsed = JSON.parse(text);
-      const storageList: any[] = Array.isArray(parsed) ? parsed : (parsed.products || []);
-            if (storageList.length > 0) {
-        const storeMap = new Map(storageList.map((p: any) => [String(p.id).trim(), normalizeProduct(p)]));
-        
-        // Merge: Base is localList (data/products.json), augmented by cloud edits
-        const merged: ProductItem[] = localList.map(localItem => {
-          const fromStore = storeMap.get(localItem.id);
-          return fromStore ? { ...localItem, ...fromStore } : localItem;
-        });
-
-        // Also append any new pieces added directly in Supabase
-        storageList.forEach((storeItem: any) => {
-          const cleanId = String(storeItem.id).trim();
-          if (!merged.some(m => m.id === cleanId)) {
-            merged.push(normalizeProduct(storeItem));
-          }
-        });
-
-        // If local inventory has pieces not yet in Supabase storage, sync them to cloud storage!
-        if (merged.length > storageList.length) {
-          persistProductsSnapshot(merged).catch(err => console.warn("Background cloud sync notice:", err));
-        }
-
-        globalForProducts.productsCache = merged;
+      const storageList = Array.isArray(parsed) ? parsed : (parsed.products || []);
+      if (storageList.length > 0) {
+        const cloudProducts = storageList.map((p) => normalizeProduct(p));
+        globalForProducts.productsCache = cloudProducts;
         return categoryParam
-          ? merged.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
-          : merged;
+          ? cloudProducts.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
+          : cloudProducts;
       }
     }
   } catch (storageErr) {
     // Storage snapshot not yet created or temporary network hiccup
   }
 
-  // 2. Try Supabase Table: public.products
+  // 2. Try Supabase Table: public.products (only if storage snapshot was empty)
   try {
     let query = supabase.from('products').select('*');
     if (categoryParam) {
@@ -236,29 +216,14 @@ export async function getProducts(categoryParam?: string): Promise<ProductItem[]
     }
     const { data, error } = await query;
     if (!error && data && data.length > 0) {
-      const dbMap = new Map(data.map((p: any) => [String(p.id).trim(), normalizeProduct(p)]));
-      
-      // Merge: DB items take precedence over local
-      const merged: ProductItem[] = localList.map(localItem => {
-        const fromDb = dbMap.get(localItem.id);
-        return fromDb ? { ...localItem, ...fromDb } : localItem;
-      });
-
-      // Also append new products added only in DB
-      data.forEach((dbItem: any) => {
-        const cleanId = String(dbItem.id).trim();
-        if (!merged.some(m => m.id === cleanId)) {
-          merged.push(normalizeProduct(dbItem));
-        }
-      });
-
-      globalForProducts.productsCache = merged;
+      const dbProducts = data.map((p) => normalizeProduct(p));
+      globalForProducts.productsCache = dbProducts;
       return categoryParam
-        ? merged.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
-        : merged;
+        ? dbProducts.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
+        : dbProducts;
     }
   } catch (tableErr) {
-    console.warn("Notice: products table query bypassed:", tableErr);
+    console.warn('Notice: products table query bypassed:', tableErr);
   }
 
   // 3. Fallback to local products
