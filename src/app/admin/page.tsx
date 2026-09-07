@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from 'react';
 import { SeoManagerTab } from '@/components/admin/SeoManagerTab';
+import { FooterManagerTab } from '@/components/admin/FooterManagerTab';
 import { MasterToolkitTab } from '@/components/admin/MasterToolkitTab';
 
 export default function AdminDashboard() {
@@ -22,7 +23,7 @@ export default function AdminDashboard() {
   // Inquiries state
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'fabrics' | 'inquiries' | 'blogs' | 'measurements' | 'seo' | 'toolkit'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'categories' | 'fabrics' | 'inquiries' | 'blogs' | 'measurements' | 'seo' | 'footer' | 'toolkit'>('inventory');
   
   // Fabric Collections state
   const [fabrics, setFabrics] = useState<any[]>([]);
@@ -2672,6 +2673,7 @@ export default function AdminDashboard() {
 
 
         {/* Google SEO & Links Tab */}
+        {activeTab === 'footer' && <FooterManagerTab />}
         {activeTab === 'seo' && <SeoManagerTab />}
         {/* Master Toolkit & Hacks Tab */}
         {activeTab === 'toolkit' && <MasterToolkitTab />}
