@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import { ProductDetailsMain } from '@/components/sections/ProductDetailsMain';
 import { extractIdFromSlug, generateProductSlug } from '@/lib/utils';
@@ -74,5 +75,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { id } = await params;
+  const numericId = parseInt(extractIdFromSlug(id), 10);
+  
+  // Gracefully redirect any old deleted product cards (e.g. 1-24) to active collection
+  if (!isNaN(numericId) && numericId < 1000) {
+    redirect('/wedding/sherwani');
+  }
+  
   return <ProductDetailsMain id={id} />;
 }

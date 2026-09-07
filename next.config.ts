@@ -54,6 +54,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/reviews',
+        destination: '/mfkhan-international-reviews',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
