@@ -1,6 +1,6 @@
 ﻿'use client';
 import { useState, useEffect } from 'react';
-import { DEFAULT_FOOTER_DATA, FooterData } from '@/lib/footer-store';
+import { DEFAULT_FOOTER_DATA, FooterData } from '@/lib/footer-constants';
 import { Check, Save, RotateCcw, Building2, Phone, Clock, Share2, FileText } from 'lucide-react';
 
 export function FooterManagerTab() {

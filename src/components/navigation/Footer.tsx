@@ -5,7 +5,7 @@ import { MapPin, Phone } from 'lucide-react';
 import { PrimaryBrandLogo } from '../brand/PrimaryBrandLogo';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { DEFAULT_FOOTER_DATA, FooterData } from '@/lib/footer-store';
+import { DEFAULT_FOOTER_DATA, FooterData } from '@/lib/footer-constants';
 
 export function Footer() {
   const [year, setYear] = useState<number | null>(null);
