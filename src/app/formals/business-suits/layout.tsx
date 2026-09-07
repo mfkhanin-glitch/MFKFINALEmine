@@ -28,7 +28,7 @@ export default function FormalSuitsLayout({ children }: { children: React.ReactN
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Business Suits",
+          "name": "Formal Suits",
           "item": "https://www.mfkhaninternational.com/formals/business-suits"
         }
       ]

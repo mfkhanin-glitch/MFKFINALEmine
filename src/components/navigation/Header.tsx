@@ -140,18 +140,18 @@ export function Header() {
         { name: 'Bridal Appointment', href: '/contact?service=bridal-couture' },
       ]
     },
+  ];
+
+  const rightLinks: NavLinkItem[] = [
     {
       name: 'Formals',
       href: '/formals',
       dropdown: [
-        { name: 'Business Suits', href: '/formals/business-suits' },
+        { name: 'Formal Suits', href: '/formals/business-suits' },
         { name: 'Blazers', href: '/formals/blazers' },
         { name: 'Shirts', href: '/formals/shirts' },
       ]
     },
-  ];
-
-  const rightLinks: NavLinkItem[] = [
     {
       name: 'Custom Tailoring',
       href: '/custom-tailoring',
@@ -180,11 +180,11 @@ export function Header() {
         )}
       >
         <div
-          className="mx-auto w-full transition-all duration-500 pointer-events-auto flex items-center justify-between max-w-6xl bg-black/90 backdrop-blur-3xl border border-white/10 py-3 md:py-3.5 px-6 md:px-8 shadow-2xl rounded-full"
+          className="mx-auto w-full transition-all duration-500 pointer-events-auto flex items-center justify-between max-w-7xl bg-black/90 backdrop-blur-3xl border border-white/10 py-3 md:py-3.5 px-6 md:px-8 shadow-2xl rounded-full relative"
         >
           {/* Left Links */}
-          <div className="flex-1 flex justify-start items-center">
-            <nav className="hidden md:flex gap-4 md:gap-8 items-center">
+          <div className="flex-1 flex justify-start items-center pr-12 lg:pr-20">
+            <nav className="hidden md:flex gap-3.5 lg:gap-6 xl:gap-7 items-center">
               {leftLinks.map((link) => (
                 <div key={link.name} className="relative group">
                   <Link
@@ -218,18 +218,18 @@ export function Header() {
             </nav>
           </div>
 
-          {/* Center Logo Stack */}
+          {/* Center Logo Stack - Perfectly Centered */}
           <Link 
             href="/" 
-            className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center justify-center flex-shrink-0 px-2 sm:px-4 md:px-8 py-1 transition-opacity duration-300 hover:opacity-95"
+            className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center flex-shrink-0 px-4 py-1 transition-opacity duration-300 hover:opacity-95 z-20"
             aria-label="MF.Khan International Home"
           >
             <PrimaryBrandLogo />
           </Link>
 
           {/* Right Links */}
-          <div className="flex-1 flex justify-end items-center">
-            <nav className="hidden md:flex gap-4 md:gap-8 items-center">
+          <div className="flex-1 flex justify-end items-center pl-12 lg:pl-20">
+            <nav className="hidden md:flex gap-3.5 lg:gap-6 xl:gap-7 items-center">
               {rightLinks.map((link) => (
                 <div key={link.name} className="relative group text-right">
                   <div className="flex items-center justify-end group">
@@ -238,8 +238,8 @@ export function Header() {
                       className="flex items-center gap-1 text-xs uppercase tracking-[0.2em] font-medium text-white/90 hover:text-accent transition-colors duration-300 py-4 whitespace-nowrap"
                       style={{ fontFamily: '"Times New Roman", serif' }}
                     >
-                      {link.dropdown && link.dropdown.length > 0 && <ChevronDown className="w-3 h-3 group-hover:rotate-180 transition-transform duration-300" />}
                       {link.name}
+                      {link.dropdown && link.dropdown.length > 0 && <ChevronDown className="w-3 h-3 group-hover:rotate-180 transition-transform duration-300" />}
                     </Link>
                   </div>
 
