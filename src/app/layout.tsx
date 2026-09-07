@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     'manyavar near me visakhapatnam', 'ethnic menswear vizag', 'wedding ethnic wear vizag'
   ],
   alternates: {
-    canonical: 'https://www.mfkhaninternational.com',
     languages: {
       'en-IN': 'https://www.mfkhaninternational.com',
     },

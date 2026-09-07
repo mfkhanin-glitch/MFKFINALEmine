@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getProducts } from '@/lib/products-store';
+import { generateProductSlug } from '@/lib/utils';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.mfkhaninternational.com';
@@ -105,7 +106,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/blog',
       '/bridal-lehengas-vizag',
       '/mfkhan-international-reviews',
-      '/reviews',
       '/blog/bridal-lehengas-vizag',
       '/contact',
       '/privacy',
@@ -123,7 +123,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const products = await getProducts();
     productRoutes = products.map((product) => ({
-      url: `${baseUrl}/collection/${product.id}`,
+      url: `${baseUrl}/collection/${generateProductSlug(product.name, product.id)}`,
       lastModified: product.updatedAt ? new Date(product.updatedAt).toISOString() : new Date(product.createdAt || new Date()).toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.6,

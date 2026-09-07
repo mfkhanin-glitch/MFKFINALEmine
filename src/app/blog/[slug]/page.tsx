@@ -97,32 +97,32 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
           "@type": "ListItem",
           "position": index + 1,
           "name": crumb.name,
-          "item": crumb.url.startsWith('http') ? crumb.url : `https://mfkhaninternational.com${crumb.url}`
+          "item": crumb.url.startsWith('http') ? crumb.url : `https://www.mfkhaninternational.com${crumb.url}`
         }))
       },
       {
         "@type": "Article",
         "headline": post.title,
         "description": post.excerpt || post.meta_description,
-        "image": images.length > 0 ? images.map((img: string) => img.startsWith('http') ? img : `https://mfkhaninternational.com${img}`) : undefined,
+        "image": images.length > 0 ? images.map((img: string) => img.startsWith('http') ? img : `https://www.mfkhaninternational.com${img}`) : undefined,
         "datePublished": post.date,
         "dateModified": post.updatedAt || post.date,
         "author": {
           "@type": "Organization",
           "name": "M.F. Khan International",
-          "url": "https://mfkhaninternational.com"
+          "url": "https://www.mfkhaninternational.com"
         },
         "publisher": {
           "@type": "Organization",
           "name": "MFK Couture by MFKhan International",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://mfkhaninternational.com/finalfav.png"
+            "url": "https://www.mfkhaninternational.com/finalfav.png"
           }
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": post.canonical_url || `https://mfkhaninternational.com/blog/${slug}`
+          "@id": post.canonical_url || `https://www.mfkhaninternational.com/blog/${slug}`
         }
       }
     ]
