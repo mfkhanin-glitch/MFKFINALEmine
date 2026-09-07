@@ -143,7 +143,7 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
       <div className="absolute top-[40%] left-[20%] text-white/10 font-mono text-xs">+</div>
       <div className="absolute bottom-[20%] right-[15%] text-white/10 font-mono text-xs">+</div>
       
-      <article className="pt-20 sm:pt-24 md:pt-32 pb-20 md:pb-32 px-4 sm:px-6 md:px-12 relative z-10">
+      <article className="pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-32 px-4 sm:px-6 md:px-12 relative z-10">
         <div className="max-w-[1400px] mx-auto">
           
           {/* Breadcrumb Navigation */}
@@ -170,15 +170,44 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
           </FadeIn>
 
           {/* Massive Header / H1 */}
-          <FadeIn delay={100} className="mb-8 md:mb-20">
-            <h1 className="text-2xl sm:text-4xl md:text-[70px] lg:text-[85px] text-[#E8E0D0] font-light leading-[1.15] md:leading-[1.1] tracking-tight max-w-[1250px]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+          <FadeIn delay={100} className="mb-6 md:mb-20">
+            <h1 className="text-3xl sm:text-5xl md:text-[70px] lg:text-[85px] text-[#E8E0D0] font-light leading-[1.15] md:leading-[1.1] tracking-tight max-w-[1250px]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
               {post.title}
             </h1>
+
+            {/* Mobile / Tablet Compact Meta & Action Bar (< lg) */}
+            <div className="lg:hidden flex flex-wrap items-center justify-between gap-3 py-3.5 mt-6 border-y border-white/10 font-mono text-[10px] tracking-widest text-white/60">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="text-accent">{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric' }).replace(/\//g, '.')}</span>
+                <span className="text-white/20">•</span>
+                <span>{readingTime} MIN READ</span>
+                <span className="text-white/20">•</span>
+                <span className="text-[#E8E0D0] uppercase border border-white/10 px-1.5 py-0.5 text-[9px]">{post.category || 'JOURNAL'}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button 
+                  onClick={handleCopyLink}
+                  className="flex items-center gap-1.5 border border-accent/40 rounded-full px-2.5 py-1 hover:bg-accent/10 transition-colors"
+                  title="Copy Link"
+                >
+                  {copied ? <Check className="w-2.5 h-2.5 text-green-400" /> : <Copy className="w-2.5 h-2.5 text-accent" />}
+                  <span className="text-[9px] font-bold text-white font-mono">{copied ? 'Copied' : 'Link'}</span>
+                </button>
+                <button 
+                  onClick={handleShare}
+                  className="flex items-center gap-1.5 border border-white/20 rounded-full px-2.5 py-1 hover:bg-white/5 transition-colors"
+                  title="Share"
+                >
+                  <Share2 className="w-2.5 h-2.5 text-white" />
+                  <span className="text-[9px] font-bold text-white font-mono">Share</span>
+                </button>
+              </div>
+            </div>
           </FadeIn>
 
           <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 lg:gap-32">
             {/* Left Sidebar - Technical Metadata */}
-            <FadeIn delay={200} className="space-y-12">
+            <FadeIn delay={200} className="space-y-12 hidden lg:block">
               <div className="space-y-6">
                 <h3 className="text-[10px] uppercase tracking-[0.3em] font-mono text-white/40 mb-8 border-b border-white/10 pb-4">/ METADATA</h3>
                 
@@ -256,7 +285,7 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
               
               {/* Images Block */}
               {images.length > 0 && (
-                <div className={`grid gap-4 md:gap-8 mb-16 ${images.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
+                <div className={`grid gap-3 sm:gap-4 md:gap-8 mb-10 md:mb-16 ${images.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                   {images.slice(0, 2).map((imgUrl: string, idx: number) => (
                     <div key={idx} className="relative border border-white/10 bg-[#0d0606] p-2">
                       <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0a0a09] px-2 text-[8px] font-mono text-white/40 uppercase tracking-widest">
@@ -277,7 +306,7 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
               )}
 
               {post.excerpt && (
-                <p className="text-sm sm:text-base md:text-2xl text-accent font-light leading-relaxed mb-8 md:mb-12 border-l-2 border-accent pl-4 md:pl-6" style={{ fontFamily: '"Spectral", serif' }}>
+                <p className="text-base sm:text-xl md:text-2xl text-accent font-light leading-relaxed mb-8 md:mb-12 border-l-2 border-accent pl-4 md:pl-6" style={{ fontFamily: '"Spectral", serif' }}>
                   {post.excerpt}
                 </p>
               )}
@@ -297,6 +326,27 @@ export default function BlogPostPage({ initialSlug }: { initialSlug?: string } =
                 style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
                 dangerouslySetInnerHTML={{ __html: post.content }} 
               />
+              {/* Mobile Bottom Metadata & Atelier Explorer (< lg only) */}
+              <div className="lg:hidden mt-12 pt-8 border-t border-white/10 space-y-8">
+                <div className="space-y-4">
+                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-mono text-white/40 mb-3">/ EXPLORE ATELIER</h4>
+                  <div className="grid grid-cols-1 gap-2.5">
+                    <Link href="/couture" className="text-xs font-mono text-accent hover:underline flex items-center justify-between p-3 border border-white/10 bg-white/[0.02]">
+                      <span>MFK COUTURE (FOR HER)</span>
+                      <span>&rarr;</span>
+                    </Link>
+                    <Link href="/wedding" className="text-xs font-mono text-white/70 hover:text-white flex items-center justify-between p-3 border border-white/10 bg-white/[0.02]">
+                      <span>WEDDING SUITS (FOR HIM)</span>
+                      <span>&rarr;</span>
+                    </Link>
+                    <Link href="/contact" className="text-xs font-mono text-white/70 hover:text-white flex items-center justify-between p-3 border border-white/10 bg-white/[0.02]">
+                      <span>BOOK BESPOKE CONSULTATION</span>
+                      <span>&rarr;</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
               {/* Related Articles Segment */}
               {relatedPosts.length > 0 && (
                 <div className="mt-32 pt-16 border-t border-white/10">
