@@ -918,6 +918,15 @@ export default function AdminDashboard() {
           Google SEO &amp; Links
         </button>
         <button
+          onClick={() => setActiveTab('footer')}
+          className={`px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-2 ${
+            activeTab === 'footer' ? 'bg-accent text-black' : 'text-white/50 border border-white/20 hover:text-white hover:border-white/40'
+          }`}
+        >
+          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Footer &amp; Brand Info
+        </button>
+        <button
           onClick={() => setActiveTab('toolkit')}
           className={`px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-2 ${
             activeTab === 'toolkit' ? 'bg-accent text-black shadow-lg ring-1 ring-accent' : 'text-accent border border-accent/40 hover:bg-accent/15 hover:text-white'

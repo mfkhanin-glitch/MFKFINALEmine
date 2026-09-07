@@ -1,4 +1,4 @@
-﻿export interface FooterData {
+export interface FooterData {
   description: string;
   tagline: string;
   address: string;

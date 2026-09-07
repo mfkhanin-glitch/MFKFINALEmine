@@ -1,4 +1,4 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getFooterData, saveFooterData, FooterData } from '@/lib/footer-store';
 import { supabase } from '@/lib/supabase/client';
 
