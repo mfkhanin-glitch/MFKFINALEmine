@@ -76,14 +76,14 @@
       "productCount": 6
     },
     {
-      "id": "formals/business-suits",
-      "slug": "business-suits",
+      "id": "formals/suits",
+      "slug": "suits",
       "section": "formals",
       "sectionLabel": "Formal Wear",
       "title": "Formal Suits",
       "subtitle": "Engineered for executive presence and sharp silhouette.",
       "badge": "Formal",
-      "href": "/formals/business-suits",
+      "href": "/formals/suits",
       "coverImage": "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp",
       "hubImage": "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp",
       "desc": "Hand-crafted two-piece and three-piece formal suits in super 120s to 180s wool.",

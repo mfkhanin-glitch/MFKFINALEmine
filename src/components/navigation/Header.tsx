@@ -144,7 +144,7 @@ export function Header() {
       name: 'Formals',
       href: '/formals',
       dropdown: [
-        { name: 'Formal Suits', href: '/formals/business-suits' },
+        { name: 'Formal Suits', href: '/formals/suits' },
         { name: 'Blazers', href: '/formals/blazers' },
         { name: 'Shirts', href: '/formals/shirts' },
       ]

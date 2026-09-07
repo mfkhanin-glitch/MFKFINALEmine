@@ -36,6 +36,7 @@ export const categoryPrefixes: Record<string, string> = {
   'couture/bridal-lehenga': '50',
   'couture/lehengas': '50',
   'couture': '50',
+  'formals/suits': '20',
   'formals/business-suits': '20',
   'formals/blazers': '21',
   'formals/shirts': '22',

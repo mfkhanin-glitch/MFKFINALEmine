@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FormalsPage() {
   const allCategories = await getCategories();
   const formalsCategories = [
-    allCategories.find(c => c.id === 'formals/business-suits') || { title: 'Formal Suits', href: '/formals/business-suits', desc: 'The authoritative uniform', hubImage: '/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp', coverImage: '/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp' },
+    allCategories.find(c => c.id === 'formals/suits' || c.id === 'formals/business-suits') || { title: 'Formal Suits', href: '/formals/suits', desc: 'The authoritative uniform', hubImage: '/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp', coverImage: '/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp' },
     allCategories.find(c => c.id === 'formals/blazers') || { title: 'Blazers', href: '/formals/blazers', desc: 'Versatile structured elegance', hubImage: '/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-01.webp', coverImage: '/images/formals/blazers/mf-khan-annual-gala-sovereign-blazer-vizag-shot-01.webp' },
     allCategories.find(c => c.id === 'formals/shirts') || { title: 'Shirts', href: '/formals/shirts', desc: 'The foundational standard', hubImage: '/images/formals/shirts/mf-khan-evening-soiree-luxury-formal-shirt-visakhapatnam-shot-01.webp', coverImage: '/images/formals/shirts/mf-khan-evening-soiree-luxury-formal-shirt-visakhapatnam-shot-01.webp' }
   ];

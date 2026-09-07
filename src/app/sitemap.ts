@@ -92,7 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/wedding/jodhpuri-suits',
       '/groom',
       '/formals',
-      '/formals/business-suits',
+      '/formals/suits',
       '/formals/blazers',
       '/formals/shirts',
       '/custom-tailoring',
