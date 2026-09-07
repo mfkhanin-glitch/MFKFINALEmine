@@ -103,7 +103,7 @@ const DEFAULT_CATEGORIES: Record<string, { title: string; subtitle: string; badg
   "wedding/sherwani": { title: "Sherwani", subtitle: "The pinnacle of traditional elegance.", badge: "Wedding" },
   "wedding/pattu-dhoti": { title: "Pattu-Dhoti", subtitle: "Traditional South Indian ceremonial silk attire.", badge: "Wedding" },
   "wedding/jodhpuri-suits": { title: "Jodhpuri Suits", subtitle: "Regal bandhgala tailoring commanding royalty.", badge: "Wedding" },
-  "formals/business-suits": { title: "Business Suits", subtitle: "Engineered for executive presence and sharp silhouette.", badge: "Formal" },
+  "formals/business-suits": { title: "Formal Suits", subtitle: "Engineered for executive presence and sharp silhouette.", badge: "Formal" },
   "formals/blazers": { title: "Blazers", subtitle: "Versatile sophistication for smart formal & cocktail wear.", badge: "Formal" },
   "formals/shirts": { title: "Shirts", subtitle: "Pure Egyptian and Giza cotton tailored to precision.", badge: "Formal" },
   "custom-tailoring": { title: "Custom Tailoring", subtitle: "Choose what inspires you. We tailor the rest since 1940.", badge: "Flagship Hub" },

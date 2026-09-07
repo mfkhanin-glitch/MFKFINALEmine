@@ -133,7 +133,7 @@ export default function AdminDashboard() {
     { id: 'couture/bridal-lehenga', label: "MFK Couture > Bridal Lehenga", section: 'couture' },
 
     // Formal Wear
-    { id: 'formals/business-suits', label: 'Formal Wear > Business Suits', section: 'formals' },
+    { id: 'formals/business-suits', label: 'Formal Wear > Formal Suits', section: 'formals' },
     { id: 'formals/blazers', label: 'Formal Wear > Blazers', section: 'formals' },
     { id: 'formals/shirts', label: 'Formal Wear > Shirts', section: 'formals' },
   ];
@@ -1057,7 +1057,7 @@ export default function AdminDashboard() {
                       <option value="couture/bridal-lehenga">MFK Couture &gt; Bridal Lehenga</option>
                     </optgroup>
                     <optgroup label="Formal Wear Collections">
-                      <option value="formals/business-suits">Formal Wear &gt; Business Suits</option>
+                      <option value="formals/business-suits">Formal Wear &gt; Formal Suits</option>
                       <option value="formals/blazers">Formal Wear &gt; Blazers</option>
                       <option value="formals/shirts">Formal Wear &gt; Shirts</option>
                     </optgroup>

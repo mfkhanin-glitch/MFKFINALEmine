@@ -140,9 +140,6 @@ export function Header() {
         { name: 'Bridal Appointment', href: '/contact?service=bridal-couture' },
       ]
     },
-  ];
-
-  const rightLinks: NavLinkItem[] = [
     {
       name: 'Formals',
       href: '/formals',
@@ -152,6 +149,9 @@ export function Header() {
         { name: 'Shirts', href: '/formals/shirts' },
       ]
     },
+  ];
+
+  const rightLinks: NavLinkItem[] = [
     {
       name: 'Custom Tailoring',
       href: '/custom-tailoring',
@@ -183,8 +183,8 @@ export function Header() {
           className="mx-auto w-full transition-all duration-500 pointer-events-auto flex items-center justify-between max-w-7xl bg-black/90 backdrop-blur-3xl border border-white/10 py-3 md:py-3.5 px-6 md:px-8 shadow-2xl rounded-full relative"
         >
           {/* Left Links */}
-          <div className="flex-1 flex justify-start items-center pr-12 lg:pr-20">
-            <nav className="hidden md:flex gap-3.5 lg:gap-6 xl:gap-7 items-center">
+          <div className="flex-1 flex justify-start items-center">
+            <nav className="hidden md:flex gap-3 lg:gap-5 xl:gap-6 items-center">
               {leftLinks.map((link) => (
                 <div key={link.name} className="relative group">
                   <Link
@@ -198,7 +198,7 @@ export function Header() {
 
                   {/* Dropdown purely CSS driven */}
                   {link.dropdown && link.dropdown.length > 0 && (
-                    <div className="absolute top-full left-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
+                    <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
                       <div className="w-56 bg-black/95 backdrop-blur-xl border border-white/10 rounded-none p-2 shadow-2xl">
                         {link.dropdown.map(subItem => (
                           <Link
@@ -228,8 +228,8 @@ export function Header() {
           </Link>
 
           {/* Right Links */}
-          <div className="flex-1 flex justify-end items-center pl-12 lg:pl-20">
-            <nav className="hidden md:flex gap-3.5 lg:gap-6 xl:gap-7 items-center">
+          <div className="flex-1 flex justify-end items-center">
+            <nav className="hidden md:flex gap-3.5 lg:gap-5 xl:gap-6 items-center">
               {rightLinks.map((link) => (
                 <div key={link.name} className="relative group text-right">
                   <div className="flex items-center justify-end group">
@@ -245,7 +245,7 @@ export function Header() {
 
                   {/* Dropdown purely CSS driven */}
                   {link.dropdown && link.dropdown.length > 0 && (
-                    <div className="absolute top-full right-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
+                    <div className="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
                       <div className="w-56 bg-black/95 backdrop-blur-xl border border-white/10 rounded-none p-2 shadow-2xl text-left">
                         {link.dropdown.map(subItem => (
                           <Link
