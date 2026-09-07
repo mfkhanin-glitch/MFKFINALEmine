@@ -11,6 +11,11 @@ export default function BusinessSuitsPage() {
   const sortedItems = [...items].sort((a, b) => {
     const numA = parseInt(String(a.id || '').replace(/\D/g, ''), 10) || 0;
     const numB = parseInt(String(b.id || '').replace(/\D/g, ''), 10) || 0;
+    // Keep recently added suits (2006-2060) 1st in order, followed by original items (2001-2005)
+    const isRecentA = numA >= 2006;
+    const isRecentB = numB >= 2006;
+    if (isRecentA && !isRecentB) return -1;
+    if (!isRecentA && isRecentB) return 1;
     return numA - numB;
   });
 
