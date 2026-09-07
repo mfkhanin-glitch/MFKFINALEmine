@@ -43,7 +43,7 @@
       "hubImage": "/images/sherwani-collections.jpg",
       "desc": "Heavy silk, rich velvet, and intricate hand-embroidery tailored for royal grooms.",
       "displayOrder": 3,
-      "productCount": 24
+      "productCount": 34
     },
     {
       "id": "wedding/pattu-dhoti",
@@ -73,7 +73,7 @@
       "hubImage": "/images/jodhpuri-suits-cover.jpg",
       "desc": "Royal closed-neck bandhgala jackets crafted in opulent velvet and structured fabrics.",
       "displayOrder": 5,
-      "productCount": 24
+      "productCount": 6
     },
     {
       "id": "formals/business-suits",
