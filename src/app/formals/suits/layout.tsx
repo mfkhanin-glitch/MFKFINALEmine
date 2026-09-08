@@ -36,7 +36,7 @@ export default function FormalSuitsLayout({ children }: { children: React.ReactN
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "Formal Men's Suits in Visakhapatnam â€” MF.Khan International",
+      "name": "Formal Men's Suits in Visakhapatnam — MF.Khan International",
       "description": "MF.Khan International has been tailoring formal men's suits in Visakhapatnam since 1940. Our suiting collection offers half-canvas and full-canvas construction.",
       "url": "https://www.mfkhaninternational.com/formals/suits",
       "provider": {

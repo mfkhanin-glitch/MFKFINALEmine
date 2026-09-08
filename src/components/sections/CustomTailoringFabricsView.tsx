@@ -15,7 +15,11 @@ import { CustomTailoringStepHeader } from './CustomTailoringStepHeader';
 // Module-level cache to ensure instantaneous subsequent navigations with zero flicker
 let globalFabricsCache: FunnelFabric[] | null = null;
 
-export function CustomTailoringFabricsView() {
+interface CustomTailoringFabricsViewProps {
+  initialFabrics?: FunnelFabric[];
+}
+
+export function CustomTailoringFabricsView({ initialFabrics }: CustomTailoringFabricsViewProps = {}) {
   const router = useRouter();
   const { 
     selectedPrimaryChoice,
@@ -26,8 +30,16 @@ export function CustomTailoringFabricsView() {
     isLoaded
   } = useTailoringFunnel();
 
-  const [dynamicFabrics, setDynamicFabrics] = useState<FunnelFabric[]>(globalFabricsCache || []);
-  const [loading, setLoading] = useState<boolean>(!globalFabricsCache);
+  if (initialFabrics && initialFabrics.length > 0 && !globalFabricsCache) {
+    globalFabricsCache = initialFabrics;
+  }
+
+  const [dynamicFabrics, setDynamicFabrics] = useState<FunnelFabric[]>(
+    initialFabrics && initialFabrics.length > 0 ? initialFabrics : (globalFabricsCache || [])
+  );
+  const [loading, setLoading] = useState<boolean>(
+    (!initialFabrics || initialFabrics.length === 0) && !globalFabricsCache
+  );
 
   // If user lands directly without a silhouette, default gracefully
   useEffect(() => {
@@ -36,28 +48,30 @@ export function CustomTailoringFabricsView() {
     }
   }, [isLoaded, selectedSilhouette, setSelectedSilhouette]);
 
-  // Fetch live fabrics synchronized with Admin Dashboard (/api/fabrics)
+  // Fetch live fabrics synchronized with Admin Dashboard (/api/fabrics) only if not provided by SSR
   useEffect(() => {
-    let isMounted = true;
-    fetch(`/api/fabrics?t=${Date.now()}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          globalFabricsCache = data;
-          setDynamicFabrics(data);
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching live fabrics from /api/fabrics:", err);
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
+    if (dynamicFabrics.length === 0) {
+      let isMounted = true;
+      fetch('/api/fabrics')
+        .then((res) => res.json())
+        .then((data) => {
+          if (isMounted && Array.isArray(data) && data.length > 0) {
+            globalFabricsCache = data;
+            setDynamicFabrics(data);
+          }
+        })
+        .catch((err) => {
+          console.error("Error fetching live fabrics from /api/fabrics:", err);
+        })
+        .finally(() => {
+          if (isMounted) setLoading(false);
+        });
 
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+      return () => {
+        isMounted = false;
+      };
+    }
+  }, [dynamicFabrics.length]);
 
   const activeSil = selectedSilhouette || FUNNEL_SILHOUETTES[0];
   const activeSilId = activeSil.id;

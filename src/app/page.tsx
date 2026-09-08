@@ -1,5 +1,6 @@
 import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
+import { getCategories } from '@/lib/categories-store';
 import { Hero } from '@/components/sections/Hero';
 import { CollectionsPreview } from '@/components/sections/CollectionsPreview';
 import { GenderSelector } from '@/components/sections/GenderSelector';
@@ -67,7 +68,9 @@ const faqSchema = {
   ]
 };
 
-export default function Home() {
+export default async function Home() {
+  const categories = await getCategories();
+
   return (
     <div className="flex flex-col bg-[#0a0a09]">
       <Hero />
@@ -75,7 +78,7 @@ export default function Home() {
       <GenderSelector />
 
       <FadeIn>
-        <CollectionsPreview />
+        <CollectionsPreview initialCategories={categories} />
       </FadeIn>
 
       <LuxuryDivider />

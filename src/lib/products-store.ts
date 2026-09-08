@@ -201,7 +201,7 @@ export async function getProducts(categoryParam?: string): Promise<ProductItem[]
         const cloudProducts = storageList.map((p: any) => normalizeProduct(p));
         globalForProducts.productsCache = cloudProducts;
         return categoryParam
-          ? cloudProducts.filter(p => isCategoryMatch(p.categoryId || p.category, categoryParam))
+          ? cloudProducts.filter((p: any) => isCategoryMatch(p.categoryId || p.category, categoryParam))
           : cloudProducts;
       }
     }

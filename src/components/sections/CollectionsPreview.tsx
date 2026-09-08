@@ -8,24 +8,33 @@ import defaultCategoriesData from '../../../data/categories.json';
 
 const defaultCategories = defaultCategoriesData.categories || [];
 
-export function CollectionsPreview() {
-  const [categories, setCategories] = useState<any[]>(defaultCategories);
+interface CollectionsPreviewProps {
+  initialCategories?: any[];
+}
+
+export function CollectionsPreview({ initialCategories }: CollectionsPreviewProps = {}) {
+  const [categories, setCategories] = useState<any[]>(
+    initialCategories && initialCategories.length > 0 ? initialCategories : defaultCategories
+  );
 
   useEffect(() => {
-    let isMounted = true;
-    fetch(`/api/categories?t=${Date.now()}`)
-      .then(res => res.json())
-      .then(data => {
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          setCategories(data);
-        }
-      })
-      .catch(() => {});
+    // Only fetch if categories were not provided by the server
+    if (!categories || categories.length === 0) {
+      let isMounted = true;
+      fetch('/api/categories')
+        .then(res => res.json())
+        .then(data => {
+          if (isMounted && Array.isArray(data) && data.length > 0) {
+            setCategories(data);
+          }
+        })
+        .catch(() => {});
 
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+      return () => {
+        isMounted = false;
+      };
+    }
+  }, [categories]);
 
   const featuredSlugs = ['wedding/designer-suits', 'wedding/sherwani', 'wedding/indo-western', 'custom-tailoring'];
   
@@ -35,7 +44,7 @@ export function CollectionsPreview() {
     if (slug === 'wedding/designer-suits') return { id: slug, href: '/wedding/designer-suits', title: 'Designer Suits', badge: 'Premium', coverImage: '/images/designer-suit-collections.jpg', hubImage: '/images/designer-suit-collections.jpg' };
     if (slug === 'wedding/sherwani') return { id: slug, href: '/wedding/sherwani', title: 'Sherwani', badge: 'Traditional', coverImage: '/images/sherwani-collections.jpg', hubImage: '/images/sherwani-collections.jpg' };
     if (slug === 'wedding/indo-western') return { id: slug, href: '/wedding/indo-western', title: 'Indo Western', badge: 'Fusion', coverImage: '/uploads/1788159265578-447178530.jpg', hubImage: '/uploads/1788159265578-447178530.jpg' };
-    return { id: slug, href: '/custom-tailoring', title: 'Custom Tailoring', badge: 'Fine Tailoring', coverImage: '/images/custom-tailoring/tailoring_photo_5.jpg', hubImage: '/images/custom-tailoring/tailoring_photo_5.jpg' };
+    return { id: slug, href: '/custom-tailoring', title: 'Custom Tailoring', badge: 'Fine Tailoring', coverImage: 'https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788690547601-174835470.jpg', hubImage: 'https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788690547601-174835470.jpg' };
   });
 
   return (

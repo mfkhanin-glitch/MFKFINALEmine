@@ -13,7 +13,7 @@
       "hubImage": "/images/designer-suit-collections.jpg",
       "desc": "Impeccable modern wedding suits tailored to contemporary silhouettes with traditional craftsmanship.",
       "displayOrder": 1,
-      "productCount": 34
+      "productCount": 41
     },
     {
       "id": "wedding/indo-western",
@@ -28,7 +28,7 @@
       "hubImage": "/uploads/1788159265578-447178530.jpg",
       "desc": "Asymmetrical cuts, bandhgala jackets, and layered achkans in rich silk and fine velvet.",
       "displayOrder": 2,
-      "productCount": 24
+      "productCount": 37
     },
     {
       "id": "wedding/sherwani",
@@ -43,7 +43,7 @@
       "hubImage": "/images/sherwani-collections.jpg",
       "desc": "Heavy silk, rich velvet, and intricate hand-embroidery tailored for royal grooms.",
       "displayOrder": 3,
-      "productCount": 34
+      "productCount": 32
     },
     {
       "id": "wedding/pattu-dhoti",
@@ -88,7 +88,7 @@
       "hubImage": "/images/formals/business-suits/mf-khan-sovereign-business-suit-vizag-shot-01.webp",
       "desc": "Hand-crafted two-piece and three-piece formal suits in super 120s to 180s wool.",
       "displayOrder": 6,
-      "productCount": 5
+      "productCount": 60
     },
     {
       "id": "formals/blazers",
@@ -129,8 +129,8 @@
       "subtitle": "Choose what inspires you. We tailor the rest since 1940.",
       "badge": "Flagship Hub",
       "href": "/custom-tailoring",
-      "coverImage": "/uploads/1788184615108-743009711.jpg",
-      "hubImage": "/uploads/1788184615108-743009711.jpg",
+      "coverImage": "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788690547601-174835470.jpg",
+      "hubImage": "https://chacotebtlxydtaivexb.supabase.co/storage/v1/object/public/uploads/1788690547601-174835470.jpg",
       "desc": "Vizag's definitive custom tailoring atelier. Master craftsmanship and personalized fine tailoring journeys.",
       "displayOrder": 9,
       "productCount": 0
@@ -171,7 +171,7 @@
       "section": "custom",
       "sectionLabel": "Tailoring Category",
       "title": "Indo-Western",
-      "subtitle": "Contemporary Ceremonial Fusion Attire",
+      "subtitle": "Three-Piece Open Coat or Classic Fusion draping.",
       "badge": "Primary Choice",
       "href": "/custom-tailoring",
       "coverImage": "/images/indo-western-cover.jpg",

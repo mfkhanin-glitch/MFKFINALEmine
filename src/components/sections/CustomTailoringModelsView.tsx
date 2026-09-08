@@ -29,15 +29,17 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
   const [categories, setCategories] = useState<any[]>(initialCategories || []);
 
   useEffect(() => {
-    fetch('/api/categories')
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          setCategories(data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+    if (!categories || categories.length === 0) {
+      fetch('/api/categories')
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data) && data.length > 0) {
+            setCategories(data);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [categories]);
 
   // If user lands directly without primary choice, default to Suits & Tuxedos
   // If choice has no subcategories (e.g. Indo-Western, Sherwani, Bandhgala), go straight to fabrics
@@ -144,7 +146,7 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
                 </h3>
                 <div>
                   <span className="inline-block text-[9px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
-                    Select â†’
+                    Select Model →
                   </span>
                 </div>
               </div>
