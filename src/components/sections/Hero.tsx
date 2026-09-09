@@ -69,7 +69,17 @@ export function Hero() {
     };
 
     window.addEventListener('loadingComplete', handleLoadingComplete);
-    return () => window.removeEventListener('loadingComplete', handleLoadingComplete);
+
+    // Safety fallback: if loadingComplete event is missed or delayed on mobile,
+    // ensure hero is always ready after 2.5s so the screen never stays blank maroon!
+    const safetyTimer = setTimeout(() => {
+      setIsReady(true);
+    }, 2500);
+
+    return () => {
+      window.removeEventListener('loadingComplete', handleLoadingComplete);
+      clearTimeout(safetyTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -95,7 +105,7 @@ export function Hero() {
           muted
           playsInline
           poster="/images/hero-poster.jpg"
-          preload="metadata"
+          preload="auto"
           className="object-cover w-full h-full opacity-85 scale-105 bg-[#0a0a09] pointer-events-none"
         >
           <source src="/hero-video.mp4" type="video/mp4" />
