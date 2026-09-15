@@ -16,7 +16,6 @@ export async function GET() {
       const count = products.filter(p => {
         const pCat = p.categoryId || p.category;
         if (pCat === cat.id) return true;
-        if (cat.id === 'wedding/jodhpuri-suits' && pCat === 'wedding/designer-shirts') return true;
         return false;
       }).length;
 

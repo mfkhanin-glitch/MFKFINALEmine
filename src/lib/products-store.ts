@@ -32,7 +32,7 @@ export const categoryPrefixes: Record<string, string> = {
   'wedding/sherwani': '12',
   'wedding/pattu-dhoti': '14',
   'wedding/designer-shirts': '13',
-  'wedding/jodhpuri-suits': '13',
+  'wedding/jodhpuri-suits': '15',
   'couture/bridal-lehenga': '50',
   'couture/lehengas': '50',
   'couture': '50',
@@ -64,8 +64,6 @@ export const categoryPrefixes: Record<string, string> = {
 export const isCategoryMatch = (pCat: string | undefined, queryCat: string): boolean => {
   if (!pCat) return false;
   if (pCat === queryCat) return true;
-  if (queryCat === 'wedding/jodhpuri-suits' && pCat === 'wedding/designer-shirts') return true;
-  if (queryCat === 'wedding/designer-shirts' && pCat === 'wedding/jodhpuri-suits') return true;
 
   const aliases: Record<string, string[]> = {
     'double-breasted': ['double-breasted', 'custom-tailoring/double-breasted', 'custom-tailoring/double-breasted-suits'],
@@ -198,7 +196,19 @@ export async function getProducts(categoryParam?: string): Promise<ProductItem[]
       const parsed = JSON.parse(text);
       const storageList = Array.isArray(parsed) ? parsed : (parsed.products || []);
       if (storageList && storageList.length > 0) {
-        const cloudProducts = storageList.map((p: any) => normalizeProduct(p));
+        const cleanStorageList = storageList.filter((p: any) => {
+          const idNum = parseInt(String(p.id || ''), 10);
+          if (idNum >= 1304 && idNum <= 1324) return false;
+          if (p.name && /jodhpuri suit no\.\s*(?:[4-9]|1[0-9]|2[0-4])/i.test(p.name)) return false;
+          return true;
+        });
+
+        // Auto-heal cloud storage snapshot if obsolete template items were present
+        if (cleanStorageList.length !== storageList.length) {
+          persistProductsSnapshot(cleanStorageList.map((p: any) => normalizeProduct(p))).catch(() => {});
+        }
+
+        const cloudProducts = cleanStorageList.map((p: any) => normalizeProduct(p));
         globalForProducts.productsCache = cloudProducts;
         return categoryParam
           ? cloudProducts.filter((p: any) => isCategoryMatch(p.categoryId || p.category, categoryParam))

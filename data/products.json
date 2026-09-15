@@ -3401,6 +3401,64 @@
       ]
     },
     {
+      "id": "1302",
+      "categoryId": "wedding/jodhpuri-suits",
+      "name": "Midnight Finesse",
+      "desc": "Signature royal bandhgala jodhpuri handcrafted in premium fabric with bespoke tailoring accents.",
+      "image": "/uploads/1788725500944-456468574.jpg",
+      "createdAt": "2026-04-08T07:47:53.021Z",
+      "images": [
+        "/uploads/1788725500944-456468574.jpg"
+      ],
+      "fid": "1302",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-15T07:43:06.676Z",
+      "imageAlt": "Midnight Finesse - Royal Jodhpuri Bandhgala | MF.Khan International Bespoke Tailoring Visakhapatnam Vizag",
+      "imagesAlt": [
+        "Midnight Finesse Front View Full Drape - Royal Jodhpuri Bandhgala MF.Khan International Vizag"
+      ],
+      "seoTitle": "Midnight Finesse | Royal Jodhpuri Bandhgala — MF.Khan International Vizag",
+      "seoDescription": "Signature royal bandhgala jodhpuri handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan",
+        "mf khan vizag",
+        "mf khan international",
+        "jodhpuri suits vizag",
+        "bandhgala suit visakhapatnam",
+        "manyavar alternative vizag",
+        "ethnic wear vizag"
+      ]
+    },
+    {
+      "id": "1303",
+      "categoryId": "wedding/jodhpuri-suits",
+      "name": "Ethnic Essence",
+      "desc": "Contemporary bespoke bandhgala Jodhpuri suit engineered with precision heritage tailoring.",
+      "image": "/uploads/1788725697303-898489929.jpg",
+      "createdAt": "2026-04-08T07:47:53.021Z",
+      "images": [
+        "/uploads/1788725697303-898489929.jpg"
+      ],
+      "fid": "1303",
+      "category": "wedding/jodhpuri-suits",
+      "updatedAt": "2026-09-15T07:43:06.677Z",
+      "imageAlt": "Ethnic Essence - Royal Jodhpuri Bandhgala | MF.Khan International Bespoke Tailoring Visakhapatnam Vizag",
+      "imagesAlt": [
+        "Ethnic Essence Front View Full Drape - Royal Jodhpuri Bandhgala MF.Khan International Vizag"
+      ],
+      "seoTitle": "Ethnic Essence | Royal Jodhpuri Bandhgala — MF.Khan International Vizag",
+      "seoDescription": "Contemporary bespoke bandhgala Jodhpuri suit engineered in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan",
+        "mf khan vizag",
+        "mf khan international",
+        "jodhpuri suits vizag",
+        "bandhgala suit visakhapatnam",
+        "manyavar alternative vizag",
+        "ethnic wear vizag"
+      ]
+    },
+    {
       "id": "1401",
       "categoryId": "wedding/pattu-dhoti",
       "name": "Classic Gold Zari Pattu-Dhoti",

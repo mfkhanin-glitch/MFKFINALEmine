@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase/client';
-import { getLocalBlogs, saveLocalBlogs } from '@/lib/blogs-store';
+import { getBlogs, persistBlogsSnapshot } from '@/lib/blogs-store';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,7 +9,7 @@ export async function DELETE(request: Request, context: any) {
     const { id: rawId } = await context.params;
     const id = decodeURIComponent(rawId);
 
-    const blogs = getLocalBlogs();
+    const blogs = await getBlogs();
     const index = blogs.findIndex((b: any) => 
       String(b.id) === String(id) || 
       String(b.slug) === String(id) ||
@@ -21,7 +21,7 @@ export async function DELETE(request: Request, context: any) {
     }
     
     blogs.splice(index, 1);
-    saveLocalBlogs(blogs);
+    await persistBlogsSnapshot(blogs);
 
     if (supabase) {
       try {
@@ -47,7 +47,7 @@ export async function PUT(request: Request, context: any) {
     const id = decodeURIComponent(rawId);
     const body = await request.json();
 
-    const blogs = getLocalBlogs();
+    const blogs = await getBlogs();
     const index = blogs.findIndex((b: any) => 
       String(b.id) === String(id) || 
       String(b.slug) === String(id) ||
@@ -68,9 +68,8 @@ export async function PUT(request: Request, context: any) {
       updatedAt: new Date().toISOString()
     };
     
-    // Always persist to local disk
     blogs[index] = updatedBlog;
-    saveLocalBlogs(blogs);
+    await persistBlogsSnapshot(blogs);
 
     // Sync to Supabase Database if configured
     if (supabase) {
