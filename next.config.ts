@@ -61,6 +61,16 @@ const nextConfig: NextConfig = {
         destination: '/mfkhan-international-reviews',
         permanent: true,
       },
+      {
+        source: '/formals/business-suits',
+        destination: '/formals/suits',
+        permanent: true,
+      },
+      {
+        source: '/couture/bridal-lehenga',
+        destination: '/bridal-lehengas-vizag',
+        permanent: true,
+      },
     ];
   },
 };
