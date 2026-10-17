@@ -13,7 +13,7 @@
       "hubImage": "/images/designer-suit-collections.jpg",
       "desc": "Impeccable modern wedding suits tailored to contemporary silhouettes with traditional craftsmanship.",
       "displayOrder": 1,
-      "productCount": 41
+      "productCount": 40
     },
     {
       "id": "wedding/indo-western",
@@ -43,7 +43,7 @@
       "hubImage": "/images/sherwani-collections.jpg",
       "desc": "Heavy silk, rich velvet, and intricate hand-embroidery tailored for royal grooms.",
       "displayOrder": 3,
-      "productCount": 32
+      "productCount": 58
     },
     {
       "id": "wedding/pattu-dhoti",
@@ -193,7 +193,7 @@
       "hubImage": "/images/jodhpuri-suits-cover.jpg",
       "desc": "Royal Mandarin collar bandhgala jackets and coordinated tailored trousers.",
       "displayOrder": 13,
-      "productCount": 5
+      "productCount": 2
     },
     {
       "id": "custom-tailoring/tuxedo",

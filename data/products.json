@@ -1,6 +1,766 @@
 {
   "products": [
     {
+      "id": "1181",
+      "fid": "1181",
+      "name": "The Sovereign Zardozi Pure Raw Silk Groom Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "An exquisite master-crafted solo groom sherwani sculpted in pure ivory raw silk, hand-embroidered with intricate zardozi, dabka, and micro-pearl bullion wire by MF.Khan master artisans.",
+      "price": 78000,
+      "fabric": "Pure Mulberry Raw Silk with Heritage Zardozi",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-sovereign-zardozi-raw-silk-groom-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-sovereign-zardozi-raw-silk-groom-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:25.604Z",
+      "updatedAt": "2026-09-06T20:08:25.616Z",
+      "imageAlt": "The Sovereign Zardozi Pure Raw Silk Groom Sherwani - Style Code MFK-1181 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Sovereign Zardozi Pure Raw Silk Groom Sherwani (Solo View) - Style Code MFK-1181 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Sovereign Zardozi Pure Raw Silk Groom Sherwani (MFK-1181) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "An exquisite master-crafted solo groom sherwani sculpted in pure ivory raw silk, hand-embroidered with intricate zardozi, dabka, and micro-pearl bullion wire by MF.Khan master artisans. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1181",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "sovereign zardozi raw silk groom sherwani"
+      ]
+    },
+    {
+      "id": "1182",
+      "fid": "1182",
+      "name": "The Imperial Shahzade Gold Filigree Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Regal ivory gold filigree sherwani featuring dense tone-on-tone hand zardozi and delicate gold wire jaal work, contoured to perfection for royal grand wedding entrances.",
+      "price": 82000,
+      "fabric": "Handwoven Banarasi Brocade & Metallic Bullion",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-imperial-shahzade-gold-filigree-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-imperial-shahzade-gold-filigree-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:26.396Z",
+      "updatedAt": "2026-09-06T20:08:26.396Z",
+      "imageAlt": "The Imperial Shahzade Gold Filigree Sherwani - Style Code MFK-1182 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Imperial Shahzade Gold Filigree Sherwani (Solo View) - Style Code MFK-1182 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Imperial Shahzade Gold Filigree Sherwani (MFK-1182) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Regal ivory gold filigree sherwani featuring dense tone-on-tone hand zardozi and delicate gold wire jaal work, contoured to perfection for royal grand wedding entrances. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1182",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "imperial shahzade gold filigree sherwani"
+      ]
+    },
+    {
+      "id": "1183",
+      "fid": "1183",
+      "name": "The Noor-e-Khaas Ivory Pearl Embroidered Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Luminous ivory silk sherwani adorned with handcrafted seed pearls and micro dabka work, exuding serene sophistication and monarchical grace.",
+      "price": 75000,
+      "fabric": "Pure Silk with Hand-Stitched Seed Pearls & Dabka",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-noor-e-khaas-ivory-pearl-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-noor-e-khaas-ivory-pearl-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:27.171Z",
+      "updatedAt": "2026-09-06T20:08:27.171Z",
+      "imageAlt": "The Noor-e-Khaas Ivory Pearl Embroidered Sherwani - Style Code MFK-1183 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Noor-e-Khaas Ivory Pearl Embroidered Sherwani (Solo View) - Style Code MFK-1183 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Noor-e-Khaas Ivory Pearl Embroidered Sherwani (MFK-1183) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Luminous ivory silk sherwani adorned with handcrafted seed pearls and micro dabka work, exuding serene sophistication and monarchical grace. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1183",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "noor e khaas ivory pearl sherwani"
+      ]
+    },
+    {
+      "id": "1184",
+      "fid": "1184",
+      "name": "The Alabaster Monarch Antique Zari Achkan",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Understated aristocratic achkan sherwani in pure alabaster silk, featuring clean sculpted lines, hand-embroidered collar details, and bespoke crest buttons.",
+      "price": 71000,
+      "fabric": "Textured Khadi Raw Silk with Antique Gold Borders",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-alabaster-monarch-antique-zari-achkan-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-alabaster-monarch-antique-zari-achkan-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:27.942Z",
+      "updatedAt": "2026-09-06T20:08:27.942Z",
+      "imageAlt": "The Alabaster Monarch Antique Zari Achkan - Style Code MFK-1184 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Alabaster Monarch Antique Zari Achkan (Solo View) - Style Code MFK-1184 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Alabaster Monarch Antique Zari Achkan (MFK-1184) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Understated aristocratic achkan sherwani in pure alabaster silk, featuring clean sculpted lines, hand-embroidered collar details, and bespoke crest buttons. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1184",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "alabaster monarch antique zari achkan"
+      ]
+    },
+    {
+      "id": "1185",
+      "fid": "1185",
+      "name": "The Badshahi Darbar Champagne Silk Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Opulent champagne silk groom sherwani woven on traditional heritage looms, finished with subtle geometric zardozi accents and full bespoke canvas.",
+      "price": 76000,
+      "fabric": "Champagne Tussar Silk with Fine Resham & Zari",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-badshahi-darbar-champagne-silk-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-badshahi-darbar-champagne-silk-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:28.752Z",
+      "updatedAt": "2026-09-06T20:08:28.752Z",
+      "imageAlt": "The Badshahi Darbar Champagne Silk Sherwani - Style Code MFK-1185 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Badshahi Darbar Champagne Silk Sherwani (Solo View) - Style Code MFK-1185 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Badshahi Darbar Champagne Silk Sherwani (MFK-1185) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Opulent champagne silk groom sherwani woven on traditional heritage looms, finished with subtle geometric zardozi accents and full bespoke canvas. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1185",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "badshahi darbar champagne silk sherwani"
+      ]
+    },
+    {
+      "id": "1186",
+      "fid": "1186",
+      "name": "The Taj Sovereign Rose Gold Handloom Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Contemporary royal rose gold brocade sherwani with soft metallic luster, detailed with artisanal hand-finishing and coordinated safa styling.",
+      "price": 74000,
+      "fabric": "Rose Gold Banarasi Silk with Micro Sequins",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-taj-sovereign-rose-gold-handloom-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-taj-sovereign-rose-gold-handloom-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:29.428Z",
+      "updatedAt": "2026-09-06T20:08:29.428Z",
+      "imageAlt": "The Taj Sovereign Rose Gold Handloom Sherwani - Style Code MFK-1186 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Taj Sovereign Rose Gold Handloom Sherwani (Solo View) - Style Code MFK-1186 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Taj Sovereign Rose Gold Handloom Sherwani (MFK-1186) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Contemporary royal rose gold brocade sherwani with soft metallic luster, detailed with artisanal hand-finishing and coordinated safa styling. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1186",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "taj sovereign rose gold handloom sherwani"
+      ]
+    },
+    {
+      "id": "1187",
+      "fid": "1187",
+      "name": "The Nizam-ul-Mulk Royal Velvet Zari Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Grand midnight velvet royal groom sherwani adorned with heavy gold zardozi along the collar, placket, and cuffs for an unforgettable wedding presence.",
+      "price": 88000,
+      "fabric": "Plush Micro-Velvet with Pure Gold Bullion",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-nizam-ul-mulk-royal-velvet-zari-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-nizam-ul-mulk-royal-velvet-zari-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:30.157Z",
+      "updatedAt": "2026-09-06T20:08:30.157Z",
+      "imageAlt": "The Nizam-ul-Mulk Royal Velvet Zari Sherwani - Style Code MFK-1187 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Nizam-ul-Mulk Royal Velvet Zari Sherwani (Solo View) - Style Code MFK-1187 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Nizam-ul-Mulk Royal Velvet Zari Sherwani (MFK-1187) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Grand midnight velvet royal groom sherwani adorned with heavy gold zardozi along the collar, placket, and cuffs for an unforgettable wedding presence. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1187",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "nizam ul mulk royal velvet zari sherwani"
+      ]
+    },
+    {
+      "id": "1188",
+      "fid": "1188",
+      "name": "The Dastaan-e-Vizag Heritage Embroidered Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Timeless heritage groom sherwani from the MF.Khan Visakhapatnam atelier, highlighting all-over handcrafted bullion motifs and crisp shoulder contours.",
+      "price": 79000,
+      "fabric": "Pure Matka Silk with Royal Zari Jaal",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-dastaan-e-vizag-heritage-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-dastaan-e-vizag-heritage-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:30.343Z",
+      "updatedAt": "2026-09-06T20:08:30.343Z",
+      "imageAlt": "The Dastaan-e-Vizag Heritage Embroidered Sherwani - Style Code MFK-1188 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Dastaan-e-Vizag Heritage Embroidered Sherwani (Solo View) - Style Code MFK-1188 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Dastaan-e-Vizag Heritage Embroidered Sherwani (MFK-1188) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Timeless heritage groom sherwani from the MF.Khan Visakhapatnam atelier, highlighting all-over handcrafted bullion motifs and crisp shoulder contours. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1188",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "dastaan e vizag heritage sherwani"
+      ]
+    },
+    {
+      "id": "1189",
+      "fid": "1189",
+      "name": "The Kohinoor Crest Antique Bullion Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Magnificent ivory silk sherwani studded with hand-threaded bullion wire and antique metallic embroidery, radiating supreme royal dignity.",
+      "price": 85000,
+      "fabric": "Handwoven Raw Silk with Pure Gold Bullion Wire",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-kohinoor-crest-antique-bullion-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-kohinoor-crest-antique-bullion-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:31.035Z",
+      "updatedAt": "2026-09-06T20:08:31.035Z",
+      "imageAlt": "The Kohinoor Crest Antique Bullion Sherwani - Style Code MFK-1189 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Kohinoor Crest Antique Bullion Sherwani (Solo View) - Style Code MFK-1189 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Kohinoor Crest Antique Bullion Sherwani (MFK-1189) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Magnificent ivory silk sherwani studded with hand-threaded bullion wire and antique metallic embroidery, radiating supreme royal dignity. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1189",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "kohinoor crest antique bullion sherwani"
+      ]
+    },
+    {
+      "id": "1190",
+      "fid": "1190",
+      "name": "The Sultanate Obsidian Velvet Monogrammed Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Deep obsidian black velvet evening sherwani tailored with structured chest canvas, antique metallic zardozi, and bespoke monogrammed buttons.",
+      "price": 86000,
+      "fabric": "Obsidian Micro-Velvet with Antique Brass Accents",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-sultanate-obsidian-velvet-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-sultanate-obsidian-velvet-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:31.742Z",
+      "updatedAt": "2026-09-06T20:08:31.742Z",
+      "imageAlt": "The Sultanate Obsidian Velvet Monogrammed Sherwani - Style Code MFK-1190 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Sultanate Obsidian Velvet Monogrammed Sherwani (Solo View) - Style Code MFK-1190 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Sultanate Obsidian Velvet Monogrammed Sherwani (MFK-1190) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Deep obsidian black velvet evening sherwani tailored with structured chest canvas, antique metallic zardozi, and bespoke monogrammed buttons. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1190",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "sultanate obsidian velvet sherwani"
+      ]
+    },
+    {
+      "id": "1191",
+      "fid": "1191",
+      "name": "The Maharaja Midnight Silk Zardozi Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Majestic midnight blue brocade sherwani embellished with hand-cut dabka and micro-pearl embroidery, delivering commanding grandeur.",
+      "price": 89000,
+      "fabric": "Midnight Blue Brocade Silk with Real Zardozi",
+      "occasion": "Royal Wedding Entrance, Baraat & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-maharaja-midnight-silk-zardozi-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-maharaja-midnight-silk-zardozi-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T20:08:32.445Z",
+      "updatedAt": "2026-09-06T20:08:32.445Z",
+      "imageAlt": "The Maharaja Midnight Silk Zardozi Sherwani - Style Code MFK-1191 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Maharaja Midnight Silk Zardozi Sherwani (Solo View) - Style Code MFK-1191 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Maharaja Midnight Silk Zardozi Sherwani (MFK-1191) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Majestic midnight blue brocade sherwani embellished with hand-cut dabka and micro-pearl embroidery, delivering commanding grandeur. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "mfk 1191",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "solo sherwani vizag",
+        "maharaja midnight silk zardozi sherwani"
+      ]
+    },
+    {
+      "id": "1251",
+      "fid": "1251",
+      "name": "The Shahjahan Pure Raw Silk Royal Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "An iconic master-crafted sherwani sculpted from pure ivory raw silk, hand-embroidered with intricate zardozi, dabka, and micro-pearl bullion wire by MF.Khan master artisans.",
+      "price": 68000,
+      "fabric": "Pure Handloom Raw Silk with Real Zardozi",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-shahjahan-raw-silk-royal-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-shahjahan-raw-silk-royal-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:26.354Z",
+      "updatedAt": "2026-09-06T19:41:26.366Z",
+      "imageAlt": "The Shahjahan Pure Raw Silk Royal Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Shahjahan Pure Raw Silk Royal Sherwani (Shot 1) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Shahjahan Pure Raw Silk Royal Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "An iconic master-crafted sherwani sculpted from pure ivory raw silk, hand-embroidered with intricate zardozi, dabka, and micro-pearl bullion wire by MF.Khan master artisans. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "shahjahan raw silk royal sherwani"
+      ]
+    },
+    {
+      "id": "1252",
+      "fid": "1252",
+      "name": "The Mehrunisa Ivory Pearl Zari Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Regal ivory sherwani featuring tone-on-tone hand zardozi and delicate pearl jaal work, contoured to perfection for royal grand wedding ceremonies.",
+      "price": 72000,
+      "fabric": "Bespoke Banarasi Silk with Micro Pearls",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-mehrunisa-ivory-pearl-zari-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-mehrunisa-ivory-pearl-zari-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:26.569Z",
+      "updatedAt": "2026-09-06T19:41:26.569Z",
+      "imageAlt": "The Mehrunisa Ivory Pearl Zari Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Mehrunisa Ivory Pearl Zari Sherwani (Shot 1) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Mehrunisa Ivory Pearl Zari Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Regal ivory sherwani featuring tone-on-tone hand zardozi and delicate pearl jaal work, contoured to perfection for royal grand wedding ceremonies. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "mehrunisa ivory pearl zari sherwani"
+      ]
+    },
+    {
+      "id": "1253",
+      "fid": "1253",
+      "name": "The Banafsha Imperial Wine Velvet Groom Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Deep imperial wine micro-velvet groom sherwani embellished with antique gold hand embroidery along the mandarin collar, chest placket, and royal cuffs.",
+      "price": 85000,
+      "fabric": "Micro-Velvet & Heritage Antique Gold Zari",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-banafsha-imperial-wine-velvet-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-banafsha-imperial-wine-velvet-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:26.860Z",
+      "updatedAt": "2026-09-06T19:41:26.860Z",
+      "imageAlt": "The Banafsha Imperial Wine Velvet Groom Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Banafsha Imperial Wine Velvet Groom Sherwani (Shot 1) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Banafsha Imperial Wine Velvet Groom Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Deep imperial wine micro-velvet groom sherwani embellished with antique gold hand embroidery along the mandarin collar, chest placket, and royal cuffs. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "banafsha imperial wine velvet sherwani"
+      ]
+    },
+    {
+      "id": "1254",
+      "fid": "1254",
+      "name": "The Noorani Champagne Handloom Silk Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Luminous champagne handloom silk sherwani presented with coordinated ceremonial drape. Handcrafted with subtle geometric zardozi accents.",
+      "price": 65000,
+      "fabric": "Handwoven Champagne Silk with Gold Dabka",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-noorani-champagne-silk-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-noorani-champagne-silk-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-noorani-champagne-silk-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:27.346Z",
+      "updatedAt": "2026-09-06T19:41:27.346Z",
+      "imageAlt": "The Noorani Champagne Handloom Silk Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Noorani Champagne Handloom Silk Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Noorani Champagne Handloom Silk Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Noorani Champagne Handloom Silk Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Luminous champagne handloom silk sherwani presented with coordinated ceremonial drape. Handcrafted with subtle geometric zardozi accents. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "noorani champagne silk sherwani"
+      ]
+    },
+    {
+      "id": "1255",
+      "fid": "1255",
+      "name": "The Firoza Emerald Heritage Embroidered Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Majestic deep emerald sherwani accented with hand-laid gold and resham threads. Features handcrafted antique buttons and architectural shoulder tailoring.",
+      "price": 78000,
+      "fabric": "Heritage Raw Silk with Emerald Resham & Zari",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-firoza-emerald-heritage-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-firoza-emerald-heritage-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-firoza-emerald-heritage-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:27.800Z",
+      "updatedAt": "2026-09-06T19:41:27.800Z",
+      "imageAlt": "The Firoza Emerald Heritage Embroidered Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Firoza Emerald Heritage Embroidered Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Firoza Emerald Heritage Embroidered Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Firoza Emerald Heritage Embroidered Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Majestic deep emerald sherwani accented with hand-laid gold and resham threads. Features handcrafted antique buttons and architectural shoulder tailoring. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "firoza emerald heritage sherwani"
+      ]
+    },
+    {
+      "id": "1256",
+      "fid": "1256",
+      "name": "The Zehra Antique Gold Zardozi Groom Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Opulent groom sherwani in muted antique gold hues, designed with traditional floral jaal motifs hand-cut by generational karigars.",
+      "price": 74000,
+      "fabric": "Pure Tussar Silk with Antique Metallic Bullion",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-zehra-antique-gold-zardozi-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-zehra-antique-gold-zardozi-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:28.112Z",
+      "updatedAt": "2026-09-06T19:41:28.112Z",
+      "imageAlt": "The Zehra Antique Gold Zardozi Groom Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Zehra Antique Gold Zardozi Groom Sherwani (Shot 1) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Zehra Antique Gold Zardozi Groom Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Opulent groom sherwani in muted antique gold hues, designed with traditional floral jaal motifs hand-cut by generational karigars. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "zehra antique gold zardozi sherwani"
+      ]
+    },
+    {
+      "id": "1257",
+      "fid": "1257",
+      "name": "The Dilruba Deep Navy Velvet Zari Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Rich navy velvet evening sherwani detailed with exquisite dual-tone bullion embroidery. Structured with full bespoke canvas for immaculate drape.",
+      "price": 82000,
+      "fabric": "Royal Navy Velvet with Dual-Tone Zardozi",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-dilruba-navy-velvet-zari-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-dilruba-navy-velvet-zari-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-dilruba-navy-velvet-zari-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:28.484Z",
+      "updatedAt": "2026-09-06T19:41:28.484Z",
+      "imageAlt": "The Dilruba Deep Navy Velvet Zari Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Dilruba Deep Navy Velvet Zari Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Dilruba Deep Navy Velvet Zari Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Dilruba Deep Navy Velvet Zari Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Rich navy velvet evening sherwani detailed with exquisite dual-tone bullion embroidery. Structured with full bespoke canvas for immaculate drape. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "dilruba navy velvet zari sherwani"
+      ]
+    },
+    {
+      "id": "1258",
+      "fid": "1258",
+      "name": "The Sitara Alabaster Banarasi Silk Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Ethereal alabaster brocade sherwani woven on heritage looms, contoured with delicate silver-gold motifs and concealed hand-stitched placket.",
+      "price": 62000,
+      "fabric": "Alabaster Banarasi Brocade with Silver Zari",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-sitara-alabaster-banarasi-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-sitara-alabaster-banarasi-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-sitara-alabaster-banarasi-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:28.825Z",
+      "updatedAt": "2026-09-06T19:41:28.825Z",
+      "imageAlt": "The Sitara Alabaster Banarasi Silk Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Sitara Alabaster Banarasi Silk Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Sitara Alabaster Banarasi Silk Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Sitara Alabaster Banarasi Silk Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Ethereal alabaster brocade sherwani woven on heritage looms, contoured with delicate silver-gold motifs and concealed hand-stitched placket. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "sitara alabaster banarasi sherwani"
+      ]
+    },
+    {
+      "id": "1259",
+      "fid": "1259",
+      "name": "The Dastaan Royal Maroon Heavy Karigari Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Timeless royal maroon velvet groom sherwani featuring dense all-over hand karigari, crafted for the groom commanding a grand royal entrance.",
+      "price": 88000,
+      "fabric": "Pure Silk Velvet with All-Over Zari Jaal",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-dastaan-maroon-heavy-karigari-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-dastaan-maroon-heavy-karigari-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-dastaan-maroon-heavy-karigari-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:29.299Z",
+      "updatedAt": "2026-09-06T19:41:29.299Z",
+      "imageAlt": "The Dastaan Royal Maroon Heavy Karigari Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Dastaan Royal Maroon Heavy Karigari Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Dastaan Royal Maroon Heavy Karigari Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Dastaan Royal Maroon Heavy Karigari Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Timeless royal maroon velvet groom sherwani featuring dense all-over hand karigari, crafted for the groom commanding a grand royal entrance. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "dastaan maroon heavy karigari sherwani"
+      ]
+    },
+    {
+      "id": "1260",
+      "fid": "1260",
+      "name": "The Afreen Rose Gold Brocade Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Contemporary royal rose gold brocade sherwani with soft metallic sheen, detailed with bespoke mother-of-pearl buttons and crisp silhouette.",
+      "price": 66000,
+      "fabric": "Rose Gold Banarasi Silk Brocade",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-afreen-rose-gold-brocade-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-afreen-rose-gold-brocade-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-afreen-rose-gold-brocade-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:29.699Z",
+      "updatedAt": "2026-09-06T19:41:29.699Z",
+      "imageAlt": "The Afreen Rose Gold Brocade Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Afreen Rose Gold Brocade Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Afreen Rose Gold Brocade Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Afreen Rose Gold Brocade Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Contemporary royal rose gold brocade sherwani with soft metallic sheen, detailed with bespoke mother-of-pearl buttons and crisp silhouette. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "afreen rose gold brocade sherwani"
+      ]
+    },
+    {
+      "id": "1261",
+      "fid": "1261",
+      "name": "The Nawabzada Ivory Zardozi Achkan Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Understated aristocratic achkan sherwani in pure ivory, emphasizing clean lines, hand-embroidered epaulette detailing, and artisanal collar finish.",
+      "price": 70000,
+      "fabric": "Handspun Khadi Raw Silk with Fine Dabka",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-nawabzada-ivory-zardozi-achkan-sherwani-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-nawabzada-ivory-zardozi-achkan-sherwani-vizag.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:29.977Z",
+      "updatedAt": "2026-09-06T19:41:29.977Z",
+      "imageAlt": "The Nawabzada Ivory Zardozi Achkan Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Nawabzada Ivory Zardozi Achkan Sherwani (Shot 1) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Nawabzada Ivory Zardozi Achkan Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Understated aristocratic achkan sherwani in pure ivory, emphasizing clean lines, hand-embroidered epaulette detailing, and artisanal collar finish. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "nawabzada ivory zardozi achkan sherwani"
+      ]
+    },
+    {
+      "id": "1262",
+      "fid": "1262",
+      "name": "The Mumtaz Mahal Gold Filigree Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Stately gold filigree sherwani featuring hand-cut dabka embroidery and micro-sequins reflecting ambient chandelier lighting for wedding receptions.",
+      "price": 79000,
+      "fabric": "Gold Filigree Weave Silk with Micro Sequins",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-mumtaz-gold-filigree-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-mumtaz-gold-filigree-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-mumtaz-gold-filigree-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:30.335Z",
+      "updatedAt": "2026-09-06T19:41:30.335Z",
+      "imageAlt": "The Mumtaz Mahal Gold Filigree Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Mumtaz Mahal Gold Filigree Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Mumtaz Mahal Gold Filigree Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Mumtaz Mahal Gold Filigree Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Stately gold filigree sherwani featuring hand-cut dabka embroidery and micro-sequins reflecting ambient chandelier lighting for wedding receptions. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "mumtaz gold filigree sherwani"
+      ]
+    },
+    {
+      "id": "1263",
+      "fid": "1263",
+      "name": "The Sultanate Crimson Velvet Royal Sherwani",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Crimson velvet royal sherwani tailored with structured chest canvas, hand-laid antique copper zardozi, and coordinated royal safa ensemble.",
+      "price": 86000,
+      "fabric": "Micro-Velvet with Antique Copper Bullion",
+      "occasion": "Wedding Day, Royal Groom Entrance & Baraat",
+      "image": "/images/wedding/sherwani/mf-khan-sultanate-crimson-velvet-sherwani-vizag-drape.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-sultanate-crimson-velvet-sherwani-vizag-drape.jpg",
+        "/images/wedding/sherwani/mf-khan-sultanate-crimson-velvet-sherwani-vizag-detail.jpg"
+      ],
+      "createdAt": "2026-09-06T19:41:30.802Z",
+      "updatedAt": "2026-09-06T19:41:30.802Z",
+      "imageAlt": "The Sultanate Crimson Velvet Royal Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Sultanate Crimson Velvet Royal Sherwani (Shot 1) - MF.Khan International Vizag",
+        "The Sultanate Crimson Velvet Royal Sherwani (Shot 2) - MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Sultanate Crimson Velvet Royal Sherwani | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Crimson velvet royal sherwani tailored with structured chest canvas, hand-laid antique copper zardozi, and coordinated royal safa ensemble. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "zardozi sherwani vizag",
+        "designer wedding sherwani",
+        "sultanate crimson velvet sherwani"
+      ]
+    },
+    {
       "id": "1264",
       "fid": "1264",
       "name": "The Qabeela Handwoven Tussar Silk Sherwani",
@@ -131,7 +891,7 @@
     {
       "id": "1268",
       "fid": "1268",
-      "name": "The Heritage Vizag Sovereign Ivory Sherwani",
+      "name": "The Heritage  Sovereign Ivory Sherwani",
       "categoryId": "wedding/sherwani",
       "category": "wedding/sherwani",
       "desc": "Signature heritage ivory sherwani from the MF.Khan Visakhapatnam atelier, finished with sculpted chest contours and hand-worked cuff borders.",
@@ -144,7 +904,7 @@
         "/images/wedding/sherwani/mf-khan-heritage-vizag-sovereign-ivory-sherwani-vizag-detail.jpg"
       ],
       "createdAt": "2026-09-06T19:41:32.215Z",
-      "updatedAt": "2026-09-06T19:41:32.215Z",
+      "updatedAt": "2026-09-08T20:06:52.178Z",
       "imageAlt": "The Heritage Vizag Sovereign Ivory Sherwani | MF.Khan International Royal Wedding Sherwani Vizag",
       "imagesAlt": [
         "The Heritage Vizag Sovereign Ivory Sherwani (Shot 1) - MF.Khan International Vizag",
@@ -1403,36 +2163,6 @@
         "tuxedo visakhapatnam",
         "reception suit vizag",
         "imperial charcoal three piece suit"
-      ]
-    },
-    {
-      "id": "1054",
-      "fid": "1054",
-      "name": "The Florentine Champagne Silk-Wool Shawl Lapel Tuxedo",
-      "categoryId": "wedding/designer-suits",
-      "category": "wedding/designer-suits",
-      "desc": "Spectacular champagne shawl lapel dinner jacket tailored for wedding receptions, sangeet galas, and high-prestige black-tie celebrations.",
-      "price": 52000,
-      "fabric": "Silk-Wool Blend with Champagne Luster",
-      "occasion": "Wedding Reception, Sangeet & Black Tie Gala",
-      "image": "/images/wedding/designer-suits/mf-khan-florentine-champagne-shawl-lapel-tuxedo-vizag.jpg",
-      "images": [
-        "/images/wedding/designer-suits/mf-khan-florentine-champagne-shawl-lapel-tuxedo-vizag.jpg"
-      ],
-      "createdAt": "2026-09-06T19:41:33.695Z",
-      "updatedAt": "2026-09-06T19:41:33.695Z",
-      "imageAlt": "The Florentine Champagne Silk-Wool Shawl Lapel Tuxedo | MF.Khan International Designer Wedding Suit Vizag",
-      "imagesAlt": [
-        "The Florentine Champagne Silk-Wool Shawl Lapel Tuxedo (Shot 1) - MF.Khan International Vizag"
-      ],
-      "seoTitle": "The Florentine Champagne Silk-Wool Shawl Lapel Tuxedo | Designer Wedding Suit — MF.Khan Vizag",
-      "seoDescription": "Spectacular champagne shawl lapel dinner jacket tailored for wedding receptions, sangeet galas, and high-prestige black-tie celebrations. Tailored with genuine canvassed chest construction in Visakhapatnam. Bespoke excellence since 1940.",
-      "seoKeywords": [
-        "mf khan wedding suit",
-        "designer suit vizag",
-        "tuxedo visakhapatnam",
-        "reception suit vizag",
-        "florentine champagne shawl lapel tuxedo"
       ]
     },
     {
@@ -3404,7 +4134,7 @@
       "id": "1302",
       "categoryId": "wedding/jodhpuri-suits",
       "name": "Midnight Finesse",
-      "desc": "Signature royal bandhgala jodhpuri handcrafted in premium fabric with bespoke tailoring accents.",
+      "desc": "Signature Detail Collection 2026",
       "image": "/uploads/1788725500944-456468574.jpg",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
@@ -3412,17 +4142,18 @@
       ],
       "fid": "1302",
       "category": "wedding/jodhpuri-suits",
-      "updatedAt": "2026-09-15T07:43:06.676Z",
-      "imageAlt": "Midnight Finesse - Royal Jodhpuri Bandhgala | MF.Khan International Bespoke Tailoring Visakhapatnam Vizag",
+      "updatedAt": "2026-09-06T20:12:15.211Z",
+      "imageAlt": "Jodhpuri Suit No. 2 - Royal Jodhpuri Bandhgala | MF Khan International Bespoke Tailoring Visakhapatnam Vizag",
       "imagesAlt": [
-        "Midnight Finesse Front View Full Drape - Royal Jodhpuri Bandhgala MF.Khan International Vizag"
+        "Jodhpuri Suit No. 2 (Front View Full Drape) - Royal Jodhpuri Bandhgala MF Khan International Vizag"
       ],
-      "seoTitle": "Midnight Finesse | Royal Jodhpuri Bandhgala — MF.Khan International Vizag",
-      "seoDescription": "Signature royal bandhgala jodhpuri handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoTitle": "Jodhpuri Suit No. 2 | Royal Jodhpuri Bandhgala — MF Khan International Vizag",
+      "seoDescription": "Signature Detail Collection 2026 Handcrafted in Visakhapatnam at the MF Khan flagship atelier. Quality conscious tailoring since 1940.",
       "seoKeywords": [
         "mf khan",
         "mf khan vizag",
         "mf khan international",
+        "visakhapatnam tailoring",
         "jodhpuri suits vizag",
         "bandhgala suit visakhapatnam",
         "manyavar alternative vizag",
@@ -3433,7 +4164,7 @@
       "id": "1303",
       "categoryId": "wedding/jodhpuri-suits",
       "name": "Ethnic Essence",
-      "desc": "Contemporary bespoke bandhgala Jodhpuri suit engineered with precision heritage tailoring.",
+      "desc": "Signature Detail Collection 2026",
       "image": "/uploads/1788725697303-898489929.jpg",
       "createdAt": "2026-04-08T07:47:53.021Z",
       "images": [
@@ -3441,17 +4172,18 @@
       ],
       "fid": "1303",
       "category": "wedding/jodhpuri-suits",
-      "updatedAt": "2026-09-15T07:43:06.677Z",
-      "imageAlt": "Ethnic Essence - Royal Jodhpuri Bandhgala | MF.Khan International Bespoke Tailoring Visakhapatnam Vizag",
+      "updatedAt": "2026-09-06T20:15:15.166Z",
+      "imageAlt": "Jodhpuri Suit No. 3 - Royal Jodhpuri Bandhgala | MF Khan International Bespoke Tailoring Visakhapatnam Vizag",
       "imagesAlt": [
-        "Ethnic Essence Front View Full Drape - Royal Jodhpuri Bandhgala MF.Khan International Vizag"
+        "Jodhpuri Suit No. 3 (Front View Full Drape) - Royal Jodhpuri Bandhgala MF Khan International Vizag"
       ],
-      "seoTitle": "Ethnic Essence | Royal Jodhpuri Bandhgala — MF.Khan International Vizag",
-      "seoDescription": "Contemporary bespoke bandhgala Jodhpuri suit engineered in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoTitle": "Jodhpuri Suit No. 3 | Royal Jodhpuri Bandhgala — MF Khan International Vizag",
+      "seoDescription": "Signature Detail Collection 2026 Handcrafted in Visakhapatnam at the MF Khan flagship atelier. Quality conscious tailoring since 1940.",
       "seoKeywords": [
         "mf khan",
         "mf khan vizag",
         "mf khan international",
+        "visakhapatnam tailoring",
         "jodhpuri suits vizag",
         "bandhgala suit visakhapatnam",
         "manyavar alternative vizag",
@@ -4528,36 +5260,6 @@
       ]
     },
     {
-      "id": "3702",
-      "categoryId": "custom-tailoring/bandhgala",
-      "name": "Italian Houndstooth Flannel",
-      "desc": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers.",
-      "image": "/images/executive-charcoal.png",
-      "images": [
-        "/images/executive-charcoal.png"
-      ],
-      "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z",
-      "fid": "3702",
-      "category": "custom-tailoring/bandhgala",
-      "imageAlt": "Italian Houndstooth Flannel - Royal Jodhpuri Bandhgala | MF Khan International Bespoke Tailoring Visakhapatnam Vizag",
-      "imagesAlt": [
-        "Italian Houndstooth Flannel (Front View Full Drape) - Royal Jodhpuri Bandhgala MF Khan International Vizag"
-      ],
-      "seoTitle": "Italian Houndstooth Flannel | Royal Jodhpuri Bandhgala — MF Khan International Vizag",
-      "seoDescription": "Micro houndstooth flannel with rich depth of color, tailored for winter soirees and executive crossovers. Handcrafted in Visakhapatnam at the MF Khan flagship atelier. Quality conscious tailoring since 1940.",
-      "seoKeywords": [
-        "mf khan",
-        "mf khan vizag",
-        "mf khan international",
-        "visakhapatnam tailoring",
-        "jodhpuri suits vizag",
-        "bandhgala suit visakhapatnam",
-        "manyavar alternative vizag",
-        "ethnic wear vizag"
-      ]
-    },
-    {
       "id": "3703",
       "categoryId": "custom-tailoring/bandhgala",
       "name": "Royal Jamdani Jacquard",
@@ -4576,36 +5278,6 @@
       ],
       "seoTitle": "Royal Jamdani Jacquard | Royal Jodhpuri Bandhgala — MF Khan International Vizag",
       "seoDescription": "Textured matte jacquard weave with self-embossed floral geometry, designed for Indo-Western and Bandhgala silhouettes. Handcrafted in Visakhapatnam at the MF Khan flagship atelier. Quality conscious tailoring since 1940.",
-      "seoKeywords": [
-        "mf khan",
-        "mf khan vizag",
-        "mf khan international",
-        "visakhapatnam tailoring",
-        "jodhpuri suits vizag",
-        "bandhgala suit visakhapatnam",
-        "manyavar alternative vizag",
-        "ethnic wear vizag"
-      ]
-    },
-    {
-      "id": "3704",
-      "categoryId": "custom-tailoring/bandhgala",
-      "name": "Royal Emerald Velvet",
-      "desc": "Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party smoking jackets.",
-      "image": "/images/fabric-velvet.jpg",
-      "images": [
-        "/images/fabric-velvet.jpg"
-      ],
-      "createdAt": "2026-08-31T12:36:06.921Z",
-      "updatedAt": "2026-08-31T12:36:06.921Z",
-      "fid": "3704",
-      "category": "custom-tailoring/bandhgala",
-      "imageAlt": "Royal Emerald Velvet - Royal Jodhpuri Bandhgala | MF Khan International Bespoke Tailoring Visakhapatnam Vizag",
-      "imagesAlt": [
-        "Royal Emerald Velvet (Front View Full Drape) - Royal Jodhpuri Bandhgala MF Khan International Vizag"
-      ],
-      "seoTitle": "Royal Emerald Velvet | Royal Jodhpuri Bandhgala — MF Khan International Vizag",
-      "seoDescription": "Lustrous micro-cotton velvet with a plush pile for cocktail jackets, evening tuxedos, and party smoking jackets. Handcrafted in Visakhapatnam at the MF Khan flagship atelier. Quality conscious tailoring since 1940.",
       "seoKeywords": [
         "mf khan",
         "mf khan vizag",
@@ -4645,36 +5317,6 @@
         "wedding suits vizag",
         "designer tuxedos visakhapatnam",
         "manyavar alternative vizag"
-      ]
-    },
-    {
-      "id": "3705",
-      "categoryId": "custom-tailoring/bandhgala",
-      "name": "Matte Charcoal Silk Linen",
-      "desc": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western.",
-      "image": "/images/Arkive17june-1559 copy.jpg",
-      "images": [
-        "/images/Arkive17june-1559 copy.jpg"
-      ],
-      "createdAt": "2026-08-31T13:48:17.093Z",
-      "updatedAt": "2026-08-31T13:48:17.104Z",
-      "fid": "3705",
-      "category": "custom-tailoring/bandhgala",
-      "imageAlt": "Matte Charcoal Silk Linen - Royal Jodhpuri Bandhgala | MF Khan International Bespoke Tailoring Visakhapatnam Vizag",
-      "imagesAlt": [
-        "Matte Charcoal Silk Linen (Front View Full Drape) - Royal Jodhpuri Bandhgala MF Khan International Vizag"
-      ],
-      "seoTitle": "Matte Charcoal Silk Linen | Royal Jodhpuri Bandhgala — MF Khan International Vizag",
-      "seoDescription": "Understated organic silk-linen hybrid with subtle slub texture, ideal for minimalist sherwanis, bandhgalas, and Indo-Western. Handcrafted in Visakhapatnam at the MF Khan flagship atelier. Quality conscious tailoring since 1940.",
-      "seoKeywords": [
-        "mf khan",
-        "mf khan vizag",
-        "mf khan international",
-        "visakhapatnam tailoring",
-        "jodhpuri suits vizag",
-        "bandhgala suit visakhapatnam",
-        "manyavar alternative vizag",
-        "ethnic wear vizag"
       ]
     },
     {
@@ -5342,6 +5984,38 @@
       ]
     },
     {
+      "id": "1232",
+      "fid": "1232",
+      "name": "The Nawabi Sage Green Royal Jamdani Sherwani (Style Code MFK-5408)",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "A connoisseur's choice in rich brocade silk with delicate leaf jaal and hand-finished plackets, styled alongside a soft sage green silk shawl. Style Code: MFK-5408. Includes matching custom-tailored churidar / trousers and complimentary designer stole (Sage Mint Green Silk Shawl with Micro Zari Butis). Handcrafted by master craftsmen at MF.Khan International, Visakhapatnam.",
+      "price": 81000,
+      "fabric": "Pure Brocade Silk with Floral Boota Weave (Sage Mint Green Silk Shawl with Micro Zari Butis)",
+      "occasion": "Royal Wedding Entrance, Baraat, Pheras & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-the-nawabi-sage-green-royal-jamdani-sherwani-5408-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-the-nawabi-sage-green-royal-jamdani-sherwani-5408-vizag.jpg"
+      ],
+      "createdAt": "2026-09-07T02:15:00.000Z",
+      "updatedAt": "2026-09-07T02:15:00.000Z",
+      "imageAlt": "The Nawabi Sage Green Royal Jamdani Sherwani - Style Code MFK-5408 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Nawabi Sage Green Royal Jamdani Sherwani (Full Studio View) - Style Code MFK-5408 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Nawabi Sage Green Royal Jamdani Sherwani (MFK-5408) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "A connoisseur's choice in rich brocade silk with delicate leaf jaal and hand-finished plackets, styled alongside a soft sage green silk shawl. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "5408",
+        "mfk-5408",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "wedding sherwani vizag",
+        "the nawabi sage green royal jamdani sherwani"
+      ]
+    },
+    {
       "id": "1233",
       "fid": "1233",
       "name": "The Grandeur Blush Pink Stole Zardozi Sherwani (Style Code MFK-5409)",
@@ -5467,6 +6141,38 @@
         "groom sherwani visakhapatnam",
         "wedding sherwani vizag",
         "the lilac twilight lattice zardozi groom sherwani"
+      ]
+    },
+    {
+      "id": "1237",
+      "fid": "1237",
+      "name": "The Sovereign Burgundy Wine Velvet Stole Sherwani (Style Code MFK-5413)",
+      "categoryId": "wedding/sherwani",
+      "category": "wedding/sherwani",
+      "desc": "Handcrafted in heavy tussar silk with heritage resham florals, styled with a deep royal wine velvet stole for evening pheras and grand receptions. Style Code: MFK-5413. Includes matching custom-tailored churidar / trousers and complimentary designer stole (Royal Wine Velvet Stole with Antique Bullion Border). Handcrafted by master craftsmen at MF.Khan International, Visakhapatnam.",
+      "price": 91000,
+      "fabric": "Textured Ivory Tussar Silk with Fine Resham Work (Royal Wine Velvet Stole with Antique Bullion Border)",
+      "occasion": "Royal Wedding Entrance, Baraat, Pheras & Grand Reception",
+      "image": "/images/wedding/sherwani/mf-khan-the-sovereign-burgundy-wine-velvet-stole-sherwani-5413-vizag.jpg",
+      "images": [
+        "/images/wedding/sherwani/mf-khan-the-sovereign-burgundy-wine-velvet-stole-sherwani-5413-vizag.jpg"
+      ],
+      "createdAt": "2026-09-07T02:15:00.000Z",
+      "updatedAt": "2026-09-07T02:15:00.000Z",
+      "imageAlt": "The Sovereign Burgundy Wine Velvet Stole Sherwani - Style Code MFK-5413 | MF.Khan International Royal Wedding Sherwani Vizag",
+      "imagesAlt": [
+        "The Sovereign Burgundy Wine Velvet Stole Sherwani (Full Studio View) - Style Code MFK-5413 | MF.Khan International Vizag"
+      ],
+      "seoTitle": "The Sovereign Burgundy Wine Velvet Stole Sherwani (MFK-5413) | Royal Groom Sherwani — MF.Khan Vizag",
+      "seoDescription": "Handcrafted in heavy tussar silk with heritage resham florals, styled with a deep royal wine velvet stole for evening pheras and grand receptions. Handcrafted in Visakhapatnam at the MF.Khan flagship atelier. Bespoke master tailoring since 1940.",
+      "seoKeywords": [
+        "mf khan sherwani",
+        "5413",
+        "mfk-5413",
+        "royal sherwani vizag",
+        "groom sherwani visakhapatnam",
+        "wedding sherwani vizag",
+        "the sovereign burgundy wine velvet stole sherwani"
       ]
     },
     {

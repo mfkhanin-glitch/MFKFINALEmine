@@ -82,7 +82,7 @@ export function HeritageMain() {
               </FadeIn>
               <FadeIn delay={200}>
                 <p>
-                  Mohammed Faizulla Khan was born into a family whose place in the Visakhapatnam region predates the city's modern identity. Generations prior, the family received an Eenaam — an imperial land grant of 2,400 acres in the Yendada region of Visakhapatnam — from the Emperor Aurangzeb. For centuries, the family was established in the Panja district, among the foundational communities of coastal Andhra.
+                  Mohammed Faizulla Khan was born into a family whose place in the Visakhapatnam region predates the city's modern identity. Generations prior, the family received an Eenaam — an imperial land grant of 2,400 acres in the Yarada region of Visakhapatnam — from the Emperor Aurangzeb. For centuries, the family was established in the Panja district, among the foundational communities of coastal Andhra.
                 </p>
               </FadeIn>
             </div>
