@@ -48,13 +48,13 @@ export function CollectionsPreview({ initialCategories }: CollectionsPreviewProp
   });
 
   return (
-    <section id="home-collections" className="pt-8 pb-16 px-6 md:px-12 bg-[#0a0a09]">
+    <section id="home-collections" className="pb-16 px-6 md:px-12 bg-[#0a0a09]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-baseline mb-6 gap-6">
           <div className="space-y-4">
             <h2 className="text-3xl md:text-5xl font-serif font-light text-[#E8E0D0]">The Collections</h2>
           </div>
-          <Link href="/wedding" className="group flex items-center gap-3 text-white/40 font-bold hover:text-accent transition-colors uppercase tracking-[0.3em] text-[10px]">
+          <Link href="/wedding" className="group flex min-h-11 items-center gap-3 text-white/75 font-bold hover:text-accent transition-colors uppercase tracking-[0.3em] text-[10px]">
             Explore All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
@@ -71,7 +71,7 @@ export function CollectionsPreview({ initialCategories }: CollectionsPreviewProp
                   src={card.coverImage || card.hubImage || '/placeholder.png'}
                   alt={`${card.title} - MF.Khan International Visakhapatnam`}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  sizes="(max-width: 767px) calc((100vw - 56px) / 2), (max-width: 1376px) calc((100vw - 144px) / 4), 308px"
                   quality={90}
                   className="object-cover transition-transform duration-1000 group-hover:scale-110"
                 />

@@ -1,3 +1,4 @@
+import { PageSchema } from '@/components/seo/PageSchema';
 import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { FadeIn } from '@/components/animations/FadeIn';
@@ -22,11 +23,13 @@ export default async function FormalsPage() {
   ];
 
   return (
+    <>
+    <PageSchema pagePath="/formals" name="Formal Wear" type="CollectionPage" />
     <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <div className="text-center space-y-3 mb-8 md:mb-14">
           <h1 className="text-2xl sm:text-3xl md:text-5xl font-serif font-light text-[#E8E0D0]">Formal Wear, Tailored for Precision</h1>
-          <p className="text-sm sm:text-base md:text-lg text-white/70 tracking-wide font-light max-w-2xl mx-auto" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Structured garments for professionals leading the room.</p>
+          <p className="text-sm sm:text-base md:text-lg text-white/70 tracking-wide font-light max-w-2xl mx-auto" style={{ fontFamily: '"Spectral", serif' }}>Structured garments for professionals leading the room.</p>
         </div>
 
         <FadeIn className="grid grid-cols-2 lg:flex lg:flex-row w-full gap-2 md:gap-4 mb-32 h-auto lg:h-[70vh]">
@@ -77,5 +80,6 @@ export default async function FormalsPage() {
         </FadeIn>
       </div>
     </div>
+    </>
   );
 }

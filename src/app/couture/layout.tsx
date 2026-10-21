@@ -1,12 +1,13 @@
+import type { Metadata } from 'next';
 import { getPageMetadata } from '@/lib/seo';
-import { Metadata } from 'next';
+import { CollectionContent } from '@/components/seo/CollectionContent';
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  return await getPageMetadata('/couture');
+  return getPageMetadata('/couture');
 }
 
-export default function CoutureLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default function CollectionLayout({ children }: { children: React.ReactNode }) {
+  return <CollectionContent category="couture/bridal-lehenga" pagePath="/couture" name="MFK Couture">{children}</CollectionContent>;
 }

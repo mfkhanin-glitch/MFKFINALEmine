@@ -116,24 +116,24 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
       </div>
 
       <div className="text-center space-y-2 max-w-xl mx-auto px-2">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-serif text-white leading-tight">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-serif text-white leading-tight">
           Select Your {activeChoice.title} Model
-        </h2>
+        </h1>
       </div>
 
       {/* Sub-Category Cards Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
         {availableSilhouettes.map((sil) => (
-          <div
+          <button
+            type="button"
             key={sil.id}
             onClick={() => handleSelectModel(sil)}
-            className="group relative aspect-[3/4] rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-3.5 sm:p-5 bg-black/40"
+            className="text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 group relative aspect-[3/4] rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-3.5 sm:p-5 bg-black/40"
           >
             <Image
               src={getSubCategoryCover(sil.id, sil.image)}
               alt={`${getSubCategoryTitle(sil.id, sil.name)} - MF Khan Visakhapatnam`}
               fill
-              unoptimized
               sizes="(max-width: 640px) 50vw, 25vw"
               className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
             />
@@ -145,13 +145,13 @@ export function CustomTailoringModelsView({ initialCategories }: CustomTailoring
                   {getSubCategoryTitle(sil.id, sil.name)}
                 </h3>
                 <div>
-                  <span className="inline-block text-[9px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
+                  <span className="inline-block text-[11px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
                     Select Model →
                   </span>
                 </div>
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </div>

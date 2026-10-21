@@ -86,7 +86,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div
         className="min-h-screen bg-black flex flex-col items-center justify-center gap-10 p-6"
-        style={{ fontFamily: '"Times New Roman", serif' }}
+        style={{ fontFamily: '"Cormorant Garamond", serif' }}
       >
         {/* Brand Logo */}
         <div className="py-2 flex items-center justify-center">
@@ -142,7 +142,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div
       className="min-h-screen bg-[#0a0a09] text-white flex flex-col"
-      style={{ fontFamily: '"Times New Roman", serif' }}
+      style={{ fontFamily: '"Cormorant Garamond", serif' }}
     >
       {/* Admin Top Bar — logo centred, sign-out right */}
       <div className="flex items-center justify-between px-8 py-5 border-b border-white/8 bg-black/60 backdrop-blur-sm">

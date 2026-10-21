@@ -13,7 +13,7 @@ export function ExperienceSection() {
         <div className="text-center mb-8 md:mb-14 space-y-2 md:space-y-3">
           <span 
             className="gold-text uppercase tracking-[0.35em] text-[9px] md:text-xs font-bold block"
-            style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
+            style={{ fontFamily: '"Spectral", serif' }}
           >
             Two Paths to Perfection
           </span>

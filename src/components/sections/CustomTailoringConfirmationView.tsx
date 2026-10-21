@@ -59,7 +59,7 @@ export function CustomTailoringConfirmationView() {
     }
 
     const text = `Hello MF Khan International,
-I have configured a custom tailoring order on your website.
+I would like to enquire about this custom tailoring design.
 
 *Reference Code:* ${designRefCode}
 *Garment:* ${activeSil.name} (${selectedPrimaryChoice?.title || 'Custom Tailoring'})
@@ -70,7 +70,7 @@ I have configured a custom tailoring order on your website.
 *Contact:* ${consultationForm.phone || 'Provided via Web'}
 *Fitting Mode:* ${fittingInfo}
 
-Please confirm my order booking and trial dates.`;
+Please confirm pricing, availability and fitting dates.`;
 
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/919988393389?text=${encoded}`, '_blank');
@@ -85,13 +85,13 @@ Please confirm my order booking and trial dates.`;
 
       <div className="space-y-2">
         <span className="text-[10px] uppercase font-mono tracking-widest text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
-          Order Reference: {designRefCode}
+          Design Reference: {designRefCode}
         </span>
         <h1 className="text-2xl sm:text-4xl font-serif text-[#E8E0D0] leading-tight">
-          Your Custom Tailored Order is <span className="text-accent">Reserved</span>
+          Your Tailoring <span className="text-accent">Selection</span>
         </h1>
         <p className="text-xs sm:text-sm text-white/70 max-w-md mx-auto leading-relaxed">
-          Our Master Tailor at the Visakhapatnam Flagship Atelier has received your garment specifications.
+          Review your selection below and discuss it with our Visakhapatnam atelier. Pricing, appointment dates and your order are confirmed directly with the atelier.
         </p>
       </div>
 

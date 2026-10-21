@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useInitialCollectionProducts } from '@/context/CollectionProductsContext';
 
 // Global client-side memory cache across page navigations
 const categoryProductsCache = new Map<string, any[]>();
@@ -17,10 +18,11 @@ export function invalidateProductsCache(category?: string) {
 }
 
 export function useCollectionProducts(category: string) {
+  const initialProducts = useInitialCollectionProducts(category);
   // Synchronously initialize with cached data to prevent back-navigation layout flash
   const cachedData = categoryProductsCache.get(category);
-  const [items, setItems] = useState<any[]>(cachedData || []);
-  const [loading, setLoading] = useState<boolean>(!cachedData);
+  const [items, setItems] = useState<any[]>(initialProducts || cachedData || []);
+  const [loading, setLoading] = useState<boolean>(!initialProducts && !cachedData);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   useEffect(() => {
@@ -41,7 +43,7 @@ export function useCollectionProducts(category: string) {
     let isMounted = true;
 
     async function fetchProducts() {
-      if (!categoryProductsCache.has(category)) {
+      if (!categoryProductsCache.has(category) && !initialProducts) {
         setLoading(true);
       }
 
@@ -61,7 +63,7 @@ export function useCollectionProducts(category: string) {
             })
             .catch((err) => {
               console.warn(`[useCollectionProducts] Failed to fetch ${category}:`, err);
-              return categoryProductsCache.get(category) || [];
+              return categoryProductsCache.get(category) || initialProducts || [];
             })
             .finally(() => {
               pendingFetches.delete(category);

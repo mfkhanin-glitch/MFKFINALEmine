@@ -1,8 +1,9 @@
 "use client";
 
 import Link from 'next/link';
-import { MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
 import { PrimaryBrandLogo } from '../brand/PrimaryBrandLogo';
+import { DeliveryGlobe } from '../brand/DeliveryGlobe';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { DEFAULT_FOOTER_DATA, FooterData } from '@/lib/footer-constants';
@@ -32,55 +33,18 @@ export function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-16">
         {/* Brand Column */}
         <div className="space-y-10">
-          <Link href="/" className="flex flex-col items-start gap-4">
-            <PrimaryBrandLogo className="origin-left scale-[0.85] sm:scale-95" />
+          <Link href="/" aria-label="MF.Khan International home" className="brand-logo-control flex flex-col items-start gap-4">
+            <PrimaryBrandLogo interactive className="origin-left scale-[0.85] sm:scale-95" />
           </Link>
           <p className="text-white/60 text-[10px] uppercase tracking-[0.2em] max-w-xs leading-relaxed font-serif">
             {footerData.tagline || 'Quality conscious since 1940'}
           </p>
         </div>
 
-        {/* Map Location */}
-        <div className="md:col-span-2">
-          <h4 className="text-sm mb-6 gold-text uppercase tracking-[0.2em]" style={{ fontFamily: '"Playfair Display", serif', fontWeight: 400 }}>Experience Our Showroom</h4>
-          <div className="relative w-full h-[280px] rounded-[2px] overflow-hidden border border-white/5 group shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-            <Link
-              href="https://maps.app.goo.gl/CvW6fPhqtD71xzRN8"
-              target="_blank"
-              className="absolute inset-0 z-30 cursor-pointer"
-              aria-label="View on Google Maps"
-            />
-            {/* High-End Visual Finish Layer */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-accent/[0.03] to-white/[0.05] pointer-events-none z-10 transition-opacity duration-1000 group-hover:opacity-0"></div>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3800.089849319808!2d83.30396007463568!3d17.72084478322645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3943aed9b1eaef%3A0x51b161c6a4d0adb6!2sMFKhan%20International!5e0!3m2!1sen!2sin!4v1713045208477!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{
-                border: 0,
-                filter: 'grayscale(1) invert(0.98) brightness(0.8) contrast(1.1) sepia(0.2) saturate(2)',
-                pointerEvents: 'none'
-              }}
-              allowFullScreen={true}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="transition-all duration-1000 group-hover:filter-none opacity-90 group-hover:opacity-100"
-            ></iframe>
-            {/* Custom Luxury Pin */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20 group-hover:opacity-0 transition-opacity duration-500">
-              <div className="flex flex-col items-center">
-                <div className="px-5 py-2.5 bg-black/95 border border-accent/30 rounded-full mb-3 shadow-2xl flex items-center justify-center backdrop-blur-md">
-                  <span className="text-[8px] gold-text uppercase tracking-[0.4em] whitespace-nowrap font-mono leading-none">MF.KHAN INTERNATIONAL</span>
-                </div>
-                <div className="relative">
-                  <div className="w-8 h-8 rounded-full border border-accent bg-accent/10 flex items-center justify-center animate-ping absolute inset-0 opacity-20"></div>
-                  <div className="w-8 h-8 rounded-full border border-accent bg-black/40 flex items-center justify-center relative">
-                    <div className="w-2.5 h-2.5 rounded-full bg-accent shadow-[0_0_15px_#E8E0D0]"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* Showroom and worldwide delivery */}
+        <div className="md:col-span-2 min-w-0">
+          <h4 className="text-sm mb-6 gold-text uppercase tracking-[0.2em]" style={{ fontFamily: '"Cormorant Garamond", serif', fontWeight: 400 }}>Experience Our Showroom</h4>
+          <DeliveryGlobe />
         </div>
 
         {/* Contact & Hours */}
@@ -98,8 +62,8 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-accent hover:text-white font-mono transition-colors mb-3 group"
                 >
-                  <MapPin size={10} className="text-accent group-hover:text-white transition-colors" />
-                  <span className="underline underline-offset-4 decoration-accent/40 group-hover:decoration-white">Get Directions on Google Maps ↗</span>
+                  <span className="underline underline-offset-4 decoration-accent/40 group-hover:decoration-white">Get Directions on Google Maps</span>
+                  <ArrowUpRight size={11} aria-hidden="true" className="shrink-0 text-accent group-hover:text-white transition-colors" />
                 </a>
                 <div className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-mono mt-1 mb-1">Timings</div>
                 <p className="text-[10px] uppercase tracking-widest text-white/70 font-mono">
@@ -183,7 +147,7 @@ export function Footer() {
 
       {/* SEO Footer */}
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5">
-        <p className="text-[#E8E0D0]/40 text-xs leading-relaxed max-w-4xl" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
+        <p className="text-[#E8E0D0]/40 text-xs leading-relaxed max-w-4xl" style={{ fontFamily: '"Spectral", serif' }}>
           {footerData.description}
         </p>
       </div>
@@ -192,7 +156,7 @@ export function Footer() {
         <p>© {year || 2024} MF.Khan International.</p>
         <div className="flex flex-wrap gap-6 md:gap-10">
           <Link href="/groom" className="hover:text-accent transition-colors">Groom Experience</Link>
-          <Link href="/measurements" className="hover:text-accent transition-colors">Measurement Guide</Link>
+          <Link href="/custom-tailoring/measurements" prefetch={false} className="hover:text-accent transition-colors">Measurement Guide</Link>
           <Link href="/blog" className="hover:text-accent transition-colors">Journal</Link>
           <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-accent transition-colors">Terms of Service</Link>

@@ -18,7 +18,7 @@ export function ProductThumbnail({
   item, 
   fill = true, 
   className = "",
-  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
+  sizes = "(max-width: 1023px) calc((100vw - 72px) / 2), (max-width: 1280px) calc((100vw - 192px) / 4), 272px",
   priority = false
 }: ProductThumbnailProps) {
   const previewImg = item.images && item.images.length > 0 ? item.images[0] : item.image;
@@ -38,7 +38,7 @@ export function ProductThumbnail({
     );
   }
 
-  const isUpload = previewImg?.startsWith('/uploads/') || previewImg?.startsWith('data:');
+  const isDataImage = previewImg?.startsWith('data:');
   const cacheBust = item.updatedAt ? `?v=${new Date(item.updatedAt).getTime()}` : '';
   const finalSrc = previewImg ? (previewImg.includes('?') ? previewImg : `${previewImg}${cacheBust}`) : '/placeholder.png';
   const imageAlt = item.imageAlt || item.seoAlt || (item.name ? `${item.name} | MF Khan International Bespoke Tailoring Visakhapatnam` : 'MF Khan International Bespoke Tailoring Visakhapatnam');
@@ -50,7 +50,7 @@ export function ProductThumbnail({
       fill={fill}
       sizes={fill ? sizes : undefined}
       priority={priority}
-      unoptimized={isUpload}
+      unoptimized={isDataImage}
       quality={90}
       className={`object-cover ${className}`}
     />

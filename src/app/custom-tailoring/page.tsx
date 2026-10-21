@@ -1,3 +1,4 @@
+import { PageSchema } from '@/components/seo/PageSchema';
 import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { getCategories } from '@/lib/categories-store';
@@ -12,5 +13,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CustomTailoringPage() {
   const categories = await getCategories();
 
-  return <CustomTailoringCategoryView initialCategories={categories} />;
+  return <><PageSchema pagePath="/custom-tailoring" name="Custom Tailoring in Visakhapatnam" type="CollectionPage" /><CustomTailoringCategoryView initialCategories={categories} /></>;
 }

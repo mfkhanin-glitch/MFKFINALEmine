@@ -1,0 +1,7 @@
+// Transparent cutouts from the store's original campaign photographs.
+export const signatureLooks = [
+  { id: 'silver-tuxedo', name: 'Silver Embroidered Tuxedo', category: 'Designer suits', image: '/images/signature-gallery/silver-tuxedo-real-cutout.png', source: '/images/Arkive17june-1377 copy.jpg', alt: 'Original campaign model wearing a black tuxedo with silver geometric embroidery', href: '/wedding/designer-suits', link: 'Explore designer suits' },
+  { id: 'gold-bandhgala', name: 'Gold Embroidered Bandhgala', category: 'Occasion wear', image: '/images/signature-gallery/gold-bandhgala-real-cutout.png', source: '/images/Arkive17june-1559 copy.jpg', alt: 'Original campaign model wearing a black bandhgala with gold embroidery', href: '/wedding/jodhpuri-suits', link: 'Explore Jodhpuri suits' },
+  { id: 'velvet-tuxedo', name: 'The Velvet Evening Tuxedo', category: 'Evening wear', image: '/images/signature-gallery/velvet-tuxedo-real-cutout.png', source: '/images/Arkive17june-1690 copy.jpg', alt: 'Original campaign model wearing a black velvet three-piece tuxedo with silver curved embroidery', href: '/wedding/designer-suits', link: 'Explore evening suits' },
+  { id: 'campaign-trio', name: 'The Signature Occasion Edit', category: 'The collection', image: '/images/signature-gallery/campaign-trio-real-cutout.png', source: '/images/Arkive17june-2371 copy.jpg', alt: 'Three original campaign models wearing a striped evening jacket, a maroon band-collar jacket and an olive jacket', href: '/wedding', link: 'Explore the wedding collection' },
+] as const;

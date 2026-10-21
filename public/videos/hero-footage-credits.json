@@ -1,0 +1,37 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "prepared": "2026-10-19",
+  "footage": [
+    {
+      "files": ["hero-silk-loop.mp4", "hero-silk-mobile.mp4"],
+      "title": "Close-Up Video of a Black Silk Cloth",
+      "creator": "Mikhail Nilov",
+      "source": "https://www.pexels.com/video/close-up-video-of-a-black-silk-cloth-7677322/",
+      "edits": "Crossfaded loop seam, web encoding, dedicated portrait crop for mobile."
+    },
+    {
+      "files": ["hero-cutting-loop.mp4"],
+      "title": "Person Cutting Black Fabric With Scissors",
+      "creator": "Videogrammer .com",
+      "source": "https://www.pexels.com/video/person-cutting-black-fabric-with-scissors-5815282/",
+      "edits": "Crossfaded loop seam, web encoding, audio removed.",
+      "note": "Stock craft detail; not footage of MF.Khan employees or premises."
+    },
+    {
+      "files": ["hero-cutting-mobile.mp4"],
+      "title": "A Tailor Cutting a Fabric",
+      "creator": "Tima Miroshnichenko",
+      "source": "https://www.pexels.com/video/a-tailor-cutting-a-fabric-6764960/",
+      "edits": "33.56-second portrait edit, crossfaded loop seam, 480 x 854 H.264 web encode, audio removed.",
+      "note": "Stock craft detail; not footage of MF.Khan employees or premises."
+    },
+    {
+      "files": ["hero-cutting-desktop.mp4"],
+      "title": "Cutting Fabric with Scissors Close up",
+      "creator": "Videogrammer .com",
+      "source": "https://www.pexels.com/video/cutting-fabric-with-scissors-close-up-5815204/",
+      "edits": "12.64-second landscape edit, crossfaded loop seam, 1600 x 900 H.264 web encode, audio removed.",
+      "note": "Stock craft detail; not footage of MF.Khan employees or premises."
+    }
+  ]
+}

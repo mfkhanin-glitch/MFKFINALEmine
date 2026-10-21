@@ -179,10 +179,12 @@ export function CustomTailoringFabricsView({ initialFabrics }: CustomTailoringFa
             const imgSrc = fab.image || fab.images?.[0] || '/images/fabric-wool.jpg';
 
             return (
-              <div 
+              <button
+                type="button"
+                aria-pressed={isSelected}
                 key={fab.id || `fab-${idx}`}
                 onClick={() => handleSelectFabric(fab)}
-                className="flex flex-col group cursor-pointer"
+                className="flex flex-col group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
               >
                 {/* Photo Card with Wedding Collection Styling */}
                 <div className={`relative w-full aspect-[2/3] overflow-hidden rounded-xl border transition-all duration-500 bg-[#111] mb-3 ${
@@ -194,10 +196,9 @@ export function CustomTailoringFabricsView({ initialFabrics }: CustomTailoringFa
                     src={imgSrc} 
                     alt={`${fab.name} - MF.Khan Visakhapatnam`}
                     fill
-                    unoptimized
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     className="object-cover object-center opacity-100 group-hover:scale-105 transition-all duration-700"
-                    priority={idx < 4}
+                    priority={idx < 2}
                   />
 
                   {/* Elegant Hover / Selected Overlay */}
@@ -219,13 +220,13 @@ export function CustomTailoringFabricsView({ initialFabrics }: CustomTailoringFa
 
                 {/* ONLY the Title below the photo - Classy & Easy */}
                 <div className="flex flex-col items-center text-center space-y-1 px-1 mt-1">
-                  <h3 className={`text-[10px] sm:text-xs md:text-sm font-mono uppercase tracking-[0.15em] leading-snug line-clamp-2 transition-colors text-center ${
+                  <h3 className={`text-xs md:text-sm font-ui uppercase tracking-[0.15em] leading-snug line-clamp-2 transition-colors text-center ${
                     isSelected ? 'text-accent font-semibold' : 'text-[#E8E0D0] group-hover:text-accent'
                   }`}>
                     {fab.name}
                   </h3>
                 </div>
-              </div>
+              </button>
             );
           })}
 

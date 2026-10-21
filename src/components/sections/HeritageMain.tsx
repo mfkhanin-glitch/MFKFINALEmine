@@ -1,6 +1,5 @@
 "use client";
 
-import { Header } from '@/components/navigation/Header';
 import Image from 'next/image';
 import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
@@ -10,9 +9,8 @@ import { PrimaryBrandLogo } from '@/components/brand/PrimaryBrandLogo';
 export function HeritageMain() {
   return (
     <div className="min-h-screen flex flex-col bg-[#1a0505]">
-      <Header />
 
-      <main className="flex-grow pt-24 md:pt-32">
+      <div className="flex-grow pt-24 md:pt-32">
         {/* ── HERO SECTION ── */}
         <section className="relative px-6 md:px-12 pt-8 md:pt-16 pb-20 overflow-hidden bg-[#1a0505]">
           <div className="max-w-5xl mx-auto text-center space-y-12">
@@ -389,7 +387,7 @@ export function HeritageMain() {
           </div>
         </section>
 
-      </main>
+      </div>
     </div>
   );
 }

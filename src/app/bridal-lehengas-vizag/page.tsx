@@ -1,14 +1,10 @@
-import { getPageMetadata } from '@/lib/seo';
-import { Metadata } from 'next';
-import BlogPostPage from '@/app/blog/[slug]/page';
+import { BlogArticle } from '@/components/sections/BlogArticle';
+import { getArticleMetadata } from '@/lib/journal-seo';
 
 export const revalidate = 60;
-
-export async function generateMetadata(): Promise<Metadata> {
-  return await getPageMetadata('/bridal-lehengas-vizag');
+export async function generateMetadata() {
+  return getArticleMetadata('bridal-lehengas-vizag');
 }
-
-// Next.js page component rendering the bridal lehengas blog article
 export default function BridalLehengasVizagPage() {
-  return <BlogPostPage initialSlug="bridal-lehengas-vizag" />;
+  return <BlogArticle slug="bridal-lehengas-vizag" requestedPath="/bridal-lehengas-vizag" />;
 }

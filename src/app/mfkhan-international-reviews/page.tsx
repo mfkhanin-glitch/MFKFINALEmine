@@ -1,3 +1,4 @@
+import { PageSchema } from '@/components/seo/PageSchema';
 import { getPageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -88,101 +89,12 @@ const verifiedReviews = [
   }
 ];
 
-// Rich Structured Data Schema for Googlebot / Search Engine Crawlers
-const jsonLdSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["LocalBusiness", "MensClothingStore"],
-      "@id": "https://www.mfkhaninternational.com/#store",
-      "name": "MF.Khan International",
-      "image": "https://www.mfkhaninternational.com/og-home.jpg",
-      "url": "https://www.mfkhaninternational.com",
-      "telephone": "+91-891-2564288",
-      "priceRange": "$$$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Rednam Gardens, Jail Road",
-        "addressLocality": "Visakhapatnam",
-        "addressRegion": "Andhra Pradesh",
-        "postalCode": "530002",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 17.7208,
-        "longitude": 83.3039
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5",
-        "reviewCount": "1050",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": verifiedReviews.map(r => ({
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": r.author
-        },
-        "datePublished": "2025-10-15",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": r.rating,
-          "bestRating": 5,
-          "worstRating": 1
-        },
-        "reviewBody": r.quote,
-        "publisher": {
-          "@type": "Organization",
-          "name": "Google Maps"
-        }
-      }))
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.mfkhaninternational.com/mfkhan-international-reviews#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is MF.Khan International's rating on Google Maps?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "MF.Khan International is top-rated with 5-star excellence on Google Maps based on over 1,000+ authentic client reviews in Visakhapatnam."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What do customer reviews say about wedding suits at MF.Khan Vizag?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Customer reviews highlight MF.Khan's bespoke craftsmanship, laser-precise fitting, world-class Italian fabrics (Canetti, Scabal, Loro Piana), and punctual delivery for wedding grooms and bridal families."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are the reviews for MF.Khan International genuine and verified?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, all 1,000+ reviews are submitted by real customers on Google Maps who have experienced MF.Khan's bespoke tailoring and wedding collections in Visakhapatnam."
-          }
-        }
-      ]
-    }
-  ]
-};
-
 export default function ReviewsPage() {
   const googleMapsSearchUrl = "https://www.google.com/search?q=mf+khan+international+reviews+vizag";
 
   return (
     <>
-      {/* INJECT JSON-LD SCHEMA FOR SEARCH BOTS */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
-      />
+      <PageSchema pagePath="/mfkhan-international-reviews" name="MF.Khan International Client Reviews" />
 
       <main className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09] relative text-[#E8E0D0]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -198,7 +110,7 @@ export default function ReviewsPage() {
 
             <h1 
               className="text-3xl sm:text-5xl md:text-6xl font-serif font-light text-[#F3ECE0] uppercase tracking-[0.12em]"
-              style={{ fontFamily: '"Playfair Display", serif' }}
+              style={{ fontFamily: '"Cormorant Garamond", serif' }}
             >
               MF.Khan International Reviews
             </h1>

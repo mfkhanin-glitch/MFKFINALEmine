@@ -198,7 +198,7 @@ export default function ReviewsPage() {
 
             <h1 
               className="text-3xl sm:text-5xl md:text-6xl font-serif font-light text-[#F3ECE0] uppercase tracking-[0.12em]"
-              style={{ fontFamily: '"Playfair Display", serif' }}
+              style={{ fontFamily: '"Cormorant Garamond", serif' }}
             >
               MF.Khan International Reviews
             </h1>

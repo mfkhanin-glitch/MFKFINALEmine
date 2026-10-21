@@ -1,3 +1,4 @@
+import { PageSchema } from '@/components/seo/PageSchema';
 import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { FadeIn } from '@/components/animations/FadeIn';
@@ -24,6 +25,8 @@ export default async function WeddingPage() {
   ];
 
   return (
+    <>
+    <PageSchema pagePath="/wedding" name="Wedding Collections" type="CollectionPage" />
     <div className="min-h-screen pt-32 sm:pt-36 md:pt-44 pb-24 bg-[#0a0a09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <div className="text-center space-y-3 mb-8 md:mb-14">
@@ -71,5 +74,6 @@ export default async function WeddingPage() {
         </FadeIn>
       </div>
     </div>
+    </>
   );
 }

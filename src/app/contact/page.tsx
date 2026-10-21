@@ -1,3 +1,4 @@
+import { PageSchema } from '@/components/seo/PageSchema';
 import { getPageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { ContactMain } from '@/components/sections/ContactMain';
@@ -9,5 +10,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ContactPage() {
-  return <ContactMain />;
+  return <><PageSchema pagePath="/contact" name="Contact MF.Khan International" type="ContactPage" /><ContactMain /></>;
 }

@@ -4,10 +4,12 @@ import { useState, useEffect } from 'react';
 import { FadeIn } from '@/components/animations/FadeIn';
 import Link from 'next/link';
 import Image from 'next/image';
+import { LocalDate } from '@/components/ui/LocalDate';
+import { getBlogPath } from '@/lib/seo-config';
 
-export function BlogPreview() {
-  const [featuredPosts, setFeaturedPosts] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+export function BlogPreview({ initialPosts }: { initialPosts?: any[] }) {
+  const [featuredPosts, setFeaturedPosts] = useState<any[]>(initialPosts || []);
+  const [loading, setLoading] = useState(!initialPosts);
 
   useEffect(() => {
     fetch(`/api/blogs?t=${Date.now()}`, { cache: 'no-store' })
@@ -27,7 +29,7 @@ export function BlogPreview() {
             <span className="gold-text uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] md:text-[10px] font-bold">The Journal</span>
             <h2 className="text-2xl md:text-5xl font-serif font-light text-[#E8E0D0]">Sartorial Insights</h2>
           </div>
-          <Link href="/blog" className="text-[10px] md:text-xs uppercase tracking-[0.15em] md:tracking-[0.2em] text-white/40 hover:text-accent transition-colors border-b border-white/10 pb-0.5 md:pb-1 whitespace-nowrap">
+          <Link href="/blog" className="text-[10px] md:text-xs uppercase tracking-[0.15em] md:tracking-[0.2em] text-white/75 hover:text-accent transition-colors border-b border-white/10 pb-0.5 md:pb-1 whitespace-nowrap">
             View All Posts
           </Link>
         </div>
@@ -42,7 +44,7 @@ export function BlogPreview() {
               const previewImg = post.images && post.images.length > 0 ? post.images[0] : (post.image || "/images/fabric-silk.jpg");
               return (
                 <FadeIn key={idx} delay={idx * 100} className="group">
-                  <Link href={`/blog/${post.slug}`} className="block space-y-2 md:space-y-5">
+                  <Link href={getBlogPath(post)} className="block space-y-2 md:space-y-5">
                     <div className="relative aspect-square md:aspect-[16/10] overflow-hidden border border-white/5 rounded-sm bg-[#111]">
                       <Image
                         src={previewImg}
@@ -53,7 +55,7 @@ export function BlogPreview() {
                     </div>
                     <div className="space-y-1 md:space-y-3">
                       <span className="text-[8px] md:text-[10px] uppercase tracking-wider md:tracking-widest text-accent font-bold block truncate">
-                        {new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                        <LocalDate value={post.date} />
                       </span>
                       <h3 className="text-xs sm:text-sm md:text-2xl font-serif text-[#E8E0D0] group-hover:text-white transition-colors leading-tight line-clamp-2">
                         {post.title}

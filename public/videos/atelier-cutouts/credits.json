@@ -1,0 +1,63 @@
+{
+  "source": "Original MF.Khan atelier reels in this project",
+  "processing": "Temporal person matting, modest exposure lift, fixed crop, forward/reverse loop. MP4 stores RGB above a grayscale alpha matte for browser compositing.",
+  "model": "https://github.com/PeterL1n/RobustVideoMatting",
+  "clips": [
+    {
+      "reel": 1,
+      "width": 480,
+      "height": 980,
+      "frames": 56,
+      "duration": 2.8,
+      "bytes": 618981,
+      "crop": [
+        121,
+        173,
+        663,
+        1280
+      ]
+    },
+    {
+      "reel": 2,
+      "width": 480,
+      "height": 1288,
+      "frames": 34,
+      "duration": 1.7,
+      "bytes": 411478,
+      "crop": [
+        108,
+        61,
+        562,
+        1280
+      ]
+    },
+    {
+      "reel": 3,
+      "width": 480,
+      "height": 1350,
+      "frames": 54,
+      "duration": 2.7,
+      "bytes": 1198486,
+      "crop": [
+        201,
+        254,
+        566,
+        1280
+      ]
+    },
+    {
+      "reel": 4,
+      "width": 480,
+      "height": 742,
+      "frames": 46,
+      "duration": 2.3,
+      "bytes": 872712,
+      "crop": [
+        50,
+        434,
+        597,
+        1280
+      ]
+    }
+  ]
+}

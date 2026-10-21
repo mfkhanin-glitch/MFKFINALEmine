@@ -1,99 +1,78 @@
 "use client";
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ChevronDown, Heart, Search, Plus, Minus, ArrowRight } from 'lucide-react';
+import { useState, useEffect, useRef, useCallback, type CSSProperties } from 'react';
+import { ChevronDown, Heart, Search, Plus, Minus } from 'lucide-react';
 import { useWishlist } from '@/context/WishlistContext';
-import { Button } from '@/components/ui/button';
+import * as Dialog from '@radix-ui/react-dialog';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 import { generateProductSlug } from '@/lib/utils';
 import { PrimaryBrandLogo } from '@/components/brand/PrimaryBrandLogo';
-import { safeSessionStorage } from '@/lib/safeStorage';
+
+function MenuToggleIcon({ open }: { open: boolean }) {
+  return <span className="navigation-menu-icon" data-open={open} aria-hidden="true"><span /><span /><span /></span>;
+}
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuIconOpen, setMenuIconOpen] = useState(false);
+  const [menuPosition, setMenuPosition] = useState({ left: 20, top: 22 });
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [expandedLink, setExpandedLink] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [products, setProducts] = useState<any[]>([]);
-  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const lastScrollYRef = useRef(0);
-  const [isVisible, setIsVisible] = useState(true);
-  const autoCloseTimer = useRef<NodeJS.Timeout | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const searchAreaRef = useRef<HTMLDivElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
 
   const pathname = usePathname();
   const { items } = useWishlist();
 
+  const updateMenuPosition = useCallback(() => {
+    const bounds = menuTriggerRef.current?.getBoundingClientRect();
+    if (bounds) setMenuPosition({ left: bounds.left, top: bounds.top });
+  }, []);
+
+  function handleMenuOpenChange(open: boolean) {
+    if (open) {
+      updateMenuPosition();
+    }
+    setMobileMenuOpen(open);
+  }
+
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      setMenuIconOpen(false);
+      return;
+    }
+    // Paint the matching three lines before morphing the dialog's control in place.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setMenuIconOpen(true));
+    });
+    window.addEventListener('resize', updateMenuPosition);
+    window.visualViewport?.addEventListener('resize', updateMenuPosition);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', updateMenuPosition);
+      window.visualViewport?.removeEventListener('resize', updateMenuPosition);
+    };
+  }, [mobileMenuOpen, updateMenuPosition]);
+
   // Automatically close mobile menu whenever route/pathname changes
   useEffect(() => {
     setMobileMenuOpen(false);
+    setIsSearchOpen(false);
+    setSearchQuery("");
   }, [pathname]);
 
-  // Directional scroll effect - optimized with ref and passive listener
   useEffect(() => {
-    const isHomePage = pathname === '/';
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const prevScrollY = lastScrollYRef.current;
-          
-          if (isHomePage) {
-            setIsHeaderVisible(true);
-          } else {
-            if (currentScrollY < 60) {
-              setIsHeaderVisible(true);
-            } else if (currentScrollY > prevScrollY && currentScrollY > 100) {
-              // Scrolling DOWN -> vanish on non-homepage routes
-              setIsHeaderVisible(false);
-            } else if (currentScrollY < prevScrollY) {
-              // Scrolling UP -> reveal
-              setIsHeaderVisible(true);
-            }
-          }
-          
-          lastScrollYRef.current = currentScrollY;
-          setIsScrolled(currentScrollY > 80);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [pathname]);
-
-  // Reset auto-close timer
-  const resetAutoClose = () => {
-    if (autoCloseTimer.current) clearTimeout(autoCloseTimer.current);
-    if (isSearchOpen && searchQuery === "") {
-      autoCloseTimer.current = setTimeout(() => {
-        setIsSearchOpen(false);
-      }, 1500);
-    }
-  };
-
-  useEffect(() => {
-    const handleLoadingComplete = () => {
-      // Nav bar comes in immediately after the minimal loader fades
-      setTimeout(() => setIsVisible(true), 200);
-    };
-
-    window.addEventListener('loadingComplete', handleLoadingComplete);
-
-    // Initial check if already loaded
-    if (safeSessionStorage.getItem("mfk_loaded_v4")) {
-      setIsVisible(true);
-    }
-
-    // Fetch products for ID searching
-    fetch('/api/products')
+    if (!isSearchOpen || products.length > 0) return;
+    // Download the catalogue only when search is opened.
+    const controller = new AbortController();
+    fetch('/api/products', { signal: controller.signal })
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) {
@@ -102,15 +81,25 @@ export function Header() {
       })
       .catch(() => { });
 
-    return () => {
-      window.removeEventListener('loadingComplete', handleLoadingComplete);
-      if (autoCloseTimer.current) clearTimeout(autoCloseTimer.current);
-    };
-  }, []);
+    return () => controller.abort();
+  }, [isSearchOpen, products.length]);
 
   useEffect(() => {
-    resetAutoClose();
-  }, [isSearchOpen, searchQuery]);
+    if (!isSearchOpen) return;
+    searchInputRef.current?.focus();
+    const closeOutside = (event: PointerEvent) => {
+      if (!searchAreaRef.current?.contains(event.target as Node)) setIsSearchOpen(false);
+    };
+    window.addEventListener('pointerdown', closeOutside);
+    return () => window.removeEventListener('pointerdown', closeOutside);
+  }, [isSearchOpen]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1536px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
 
   interface NavLinkItem {
     name: string;
@@ -119,7 +108,6 @@ export function Header() {
   }
 
   const leftLinks: NavLinkItem[] = [
-    { name: 'Home', href: '/' },
     { name: 'Heritage', href: '/heritage' },
     {
       name: 'Wedding',
@@ -164,33 +152,31 @@ export function Header() {
     { name: 'Contact', href: '/contact' },
   ];
 
-  const allLinks: NavLinkItem[] = [...leftLinks, ...rightLinks];
+  const allLinks: NavLinkItem[] = [{ name: 'Home', href: '/' }, ...leftLinks, ...rightLinks];
 
   // Hide header entirely on admin pages
   if (pathname && pathname.startsWith('/admin')) return null;
 
   return (
-    <>
-      <header 
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50 pointer-events-none pt-6 px-6 md:px-12 transition-all duration-500 ease-out transform",
-          (isHeaderVisible && isVisible) || pathname === '/' || mobileMenuOpen || isSearchOpen
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-full opacity-0"
-        )}
-      >
-        <div
-          className="mx-auto w-full transition-all duration-500 pointer-events-auto flex items-center justify-between max-w-7xl bg-black/90 backdrop-blur-3xl border border-white/10 py-3 md:py-3.5 px-6 md:px-8 shadow-2xl rounded-full relative"
-        >
+    <Dialog.Root open={mobileMenuOpen} onOpenChange={handleMenuOpenChange}>
+      <header className="site-header absolute inset-x-0 top-0 z-50" data-home={pathname === '/'}>
+        <div className="header-shell w-full flex items-center justify-between relative">
           {/* Left Links */}
           <div className="flex-1 flex justify-start items-center">
-            <nav className="hidden md:flex gap-3 lg:gap-5 xl:gap-6 items-center">
+            <Dialog.Trigger asChild><button
+              ref={menuTriggerRef}
+              className="header-menu-trigger navigation-menu-toggle 2xl:hidden" aria-label="Open menu"
+            >
+              <MenuToggleIcon open={false} />
+            </button></Dialog.Trigger>
+            <nav className="hidden 2xl:flex gap-5 items-center">
               {leftLinks.map((link) => (
                 <div key={link.name} className="relative group">
                   <Link
                     href={link.href}
-                    className="flex items-center gap-1 text-xs uppercase tracking-[0.2em] font-medium text-white/90 hover:text-accent transition-colors duration-300 py-4 whitespace-nowrap"
-                    style={{ fontFamily: '"Times New Roman", serif' }}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="flex items-center gap-1 text-xs tracking-[0.02em] font-medium text-white/90 hover:text-accent transition-colors duration-300 py-4 whitespace-nowrap"
+                    style={{ fontFamily: 'var(--font-ui)' }}
                   >
                     {link.name}
                     {link.dropdown && link.dropdown.length > 0 && <ChevronDown className="w-3 h-3 group-hover:rotate-180 transition-transform duration-300" />}
@@ -198,14 +184,14 @@ export function Header() {
 
                   {/* Dropdown purely CSS driven */}
                   {link.dropdown && link.dropdown.length > 0 && (
-                    <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
-                      <div className="w-56 bg-black/95 backdrop-blur-xl border border-white/10 rounded-none p-2 shadow-2xl">
+                    <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-focus-within:opacity-100 group-hover:visible group-focus-within:visible translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto z-50">
+                      <div className="w-56 bg-background/95 backdrop-blur-xl border border-accent/30 rounded-none p-2 shadow-2xl">
                         {link.dropdown.map(subItem => (
                           <Link
                             key={subItem.name}
                             href={subItem.href}
-                            className="block px-4 py-3 text-xs uppercase tracking-[0.1em] text-white/70 hover:text-accent hover:bg-white/5 transition-all w-full"
-                            style={{ fontFamily: '"Times New Roman", serif' }}
+                            className="block px-4 py-3 text-xs tracking-[0.02em] text-white/70 hover:text-accent hover:bg-white/5 transition-all w-full"
+                            style={{ fontFamily: 'var(--font-ui)' }}
                           >
                             {subItem.name}
                           </Link>
@@ -219,24 +205,25 @@ export function Header() {
           </div>
 
           {/* Center Logo Stack - Perfectly Centered */}
-          <Link 
-            href="/" 
-            className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center flex-shrink-0 px-4 py-1 transition-opacity duration-300 hover:opacity-95 z-20"
-            aria-label="MF.Khan International Home"
+          <Link
+            href="/"
+            className="brand-logo-control header-brand absolute left-1/2 flex items-center justify-center flex-shrink-0 py-1 z-20"
+            aria-label="MF.Khan International home"
           >
-            <PrimaryBrandLogo />
+            <PrimaryBrandLogo interactive className="header-brand-art" />
           </Link>
 
           {/* Right Links */}
           <div className="flex-1 flex justify-end items-center">
-            <nav className="hidden md:flex gap-3.5 lg:gap-5 xl:gap-6 items-center">
+            <nav className="hidden 2xl:flex gap-5 items-center">
               {rightLinks.map((link) => (
                 <div key={link.name} className="relative group text-right">
                   <div className="flex items-center justify-end group">
                     <Link
                       href={link.href}
-                      className="flex items-center gap-1 text-xs uppercase tracking-[0.2em] font-medium text-white/90 hover:text-accent transition-colors duration-300 py-4 whitespace-nowrap"
-                      style={{ fontFamily: '"Times New Roman", serif' }}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                      className="flex items-center gap-1 text-xs tracking-[0.02em] font-medium text-white/90 hover:text-accent transition-colors duration-300 py-4 whitespace-nowrap"
+                      style={{ fontFamily: 'var(--font-ui)' }}
                     >
                       {link.name}
                       {link.dropdown && link.dropdown.length > 0 && <ChevronDown className="w-3 h-3 group-hover:rotate-180 transition-transform duration-300" />}
@@ -245,14 +232,14 @@ export function Header() {
 
                   {/* Dropdown purely CSS driven */}
                   {link.dropdown && link.dropdown.length > 0 && (
-                    <div className="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
-                      <div className="w-56 bg-black/95 backdrop-blur-xl border border-white/10 rounded-none p-2 shadow-2xl text-left">
+                    <div className="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-focus-within:opacity-100 group-hover:visible group-focus-within:visible translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto z-50">
+                      <div className="w-56 bg-background/95 backdrop-blur-xl border border-accent/30 rounded-none p-2 shadow-2xl text-left">
                         {link.dropdown.map(subItem => (
                           <Link
                             key={subItem.name}
                             href={subItem.href}
-                            className="block px-4 py-3 text-xs uppercase tracking-[0.1em] text-white/70 hover:text-accent hover:bg-white/5 transition-all w-full"
-                            style={{ fontFamily: '"Times New Roman", serif' }}
+                            className="block px-4 py-3 text-xs tracking-[0.02em] text-white/70 hover:text-accent hover:bg-white/5 transition-all w-full"
+                            style={{ fontFamily: 'var(--font-ui)' }}
                           >
                             {subItem.name}
                           </Link>
@@ -266,32 +253,36 @@ export function Header() {
               <div className="flex items-center gap-6 ml-4 mt-[1px]">
                 {/* Expandable Search Option - now pushes other items */}
                 <div
+                  ref={searchAreaRef}
                   className="flex items-center bg-transparent relative group/search"
-                  onMouseMove={resetAutoClose}
                 >
                   <div
                     className={cn(
                       "flex flex-col transition-all duration-500 ease-in-out border-b overflow-visible",
-                      isSearchOpen ? "w-[160px] border-accent opacity-100 mr-2" : "w-0 border-transparent opacity-0 pointer-events-none"
+                      isSearchOpen ? "absolute top-full right-0 mt-3 w-72 border-accent bg-background p-4 opacity-100" : "hidden"
                     )}
                   >
                     <input
                       type="text"
+                      aria-label="Search styles or product IDs"
+                      tabIndex={isSearchOpen ? 0 : -1}
                       placeholder="STYLE / UNIQUE ID..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="bg-transparent border-none outline-none text-[10px] tracking-[0.2em] text-white w-full py-1 placeholder:text-white/30 font-medium whitespace-nowrap"
-                      style={{ fontFamily: '"Times New Roman", serif' }}
-                      onFocus={() => {
-                        setIsSearchOpen(true);
-                        resetAutoClose();
+                      className="bg-transparent border-none outline-none text-xs tracking-[0.02em] text-white w-full py-1 placeholder:text-white/60 font-medium whitespace-nowrap"
+                      style={{ fontFamily: 'var(--font-ui)' }}
+                      ref={searchInputRef}
+                      onKeyDown={event => {
+                        if (event.key === 'Escape') {
+                          setIsSearchOpen(false);
+                          searchButtonRef.current?.focus();
+                        }
                       }}
-                      autoFocus={isSearchOpen}
                     />
 
                     {/* Search Results Dropdown */}
                     {isSearchOpen && searchQuery.length > 1 && (
-                      <div className="absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border border-white/10 mt-2 p-2 shadow-2xl z-[60] max-h-64 overflow-y-auto min-w-[200px]">
+                      <div className="absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border border-accent/30 mt-2 p-2 shadow-2xl z-[60] max-h-64 overflow-y-auto min-w-[200px]">
                         {/* Nav Links Results */}
                         {allLinks
                           .flatMap(l => [l, ...(l.dropdown || [])])
@@ -304,8 +295,8 @@ export function Header() {
                                 setIsSearchOpen(false);
                                 setSearchQuery("");
                               }}
-                              className="block px-3 py-2 text-[10px] uppercase tracking-[0.1em] text-white hover:text-accent hover:bg-white/5 transition-all border-b border-white/5"
-                              style={{ fontFamily: '"Times New Roman", serif' }}
+                              className="block px-3 py-2 text-xs tracking-[0.02em] text-white hover:text-accent hover:bg-white/5 transition-all border-b border-white/5"
+                              style={{ fontFamily: 'var(--font-ui)' }}
                             >
                               {result.name}
                               <span className="block text-[8px] opacity-40">Navigate to Page</span>
@@ -327,8 +318,8 @@ export function Header() {
                                 setIsSearchOpen(false);
                                 setSearchQuery("");
                               }}
-                              className="block px-3 py-2 text-[10px] uppercase tracking-[0.1em] text-white hover:text-accent hover:bg-white/5 transition-all border-b border-white/5"
-                              style={{ fontFamily: '"Times New Roman", serif' }}
+                              className="block px-3 py-2 text-xs tracking-[0.02em] text-white hover:text-accent hover:bg-white/5 transition-all border-b border-white/5"
+                              style={{ fontFamily: 'var(--font-ui)' }}
                             >
                               <span className="gold-text">MFK-{product.id}</span>
                               <span className="block text-[9px] opacity-80">{product.name}</span>
@@ -338,18 +329,14 @@ export function Header() {
                     )}
                   </div>
                   <button
+                    ref={searchButtonRef}
                     onClick={() => setIsSearchOpen(!isSearchOpen)}
-                    onMouseEnter={() => setIsSearchOpen(true)}
-                    className="text-white hover:text-accent transition-colors duration-300 p-2"
-                    title="Search"
+                    className="text-white hover:text-accent transition-colors duration-200 p-3"
+                    title="Search" aria-label="Search" aria-expanded={isSearchOpen}
                   >
                     <Search className="w-4 h-4" />
                   </button>
                 </div>
-
-                <a href="https://wa.me/919988393389" target="_blank" rel="noopener noreferrer" className="text-white hover:text-accent transition-colors duration-300 pointer-events-auto" title="CONTACT US">
-                  {/* Icon removed as requested */}
-                </a>
 
                 <Link href="/wishlist" className="relative group text-white hover:text-accent transition-colors" title="Wishlist">
                   <Heart className="w-4 h-4" />
@@ -363,67 +350,43 @@ export function Header() {
             </nav>
 
             {/* Mobile Toggle */}
-            <div className="flex items-center gap-4 md:hidden">
-              <Link href="/wishlist" className="relative text-white hover:text-accent transition-colors">
+            <div className="flex items-center gap-3 2xl:hidden">
+              <Link href="/wishlist" aria-label={`Wishlist${items.length ? `, ${items.length} saved items` : ''}`} className="header-mobile-wishlist relative inline-flex min-h-11 min-w-11 items-center justify-center text-white hover:text-accent transition-colors">
                 <Heart className="w-5 h-5" />
                 {items.length > 0 && (
-                  <span className="absolute -top-1 -right-2 bg-accent text-black text-[9px] font-bold px-1.5 py-0.5 rounded-full min-w-[16px] text-center">
+                  <span className="absolute top-0 right-0 bg-accent text-black text-[9px] font-bold px-1.5 py-0.5 rounded-full min-w-[16px] text-center">
                     {items.length}
                   </span>
                 )}
               </Link>
-              <button
-                className="flex-shrink-0 p-2 text-white hover:text-accent transition-colors"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Menu Sidebar */}
-      <div
-        className={cn(
-          "md:hidden fixed inset-0 z-[100] transition-all duration-500",
-          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        )}
-      >
-        {/* Overlay */}
-        <div
-          className="absolute inset-0 bg-black/80 backdrop-blur-md"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-
-        {/* Sidebar */}
-        <div
-          className={cn(
-            "fixed top-0 left-0 bottom-0 w-[85%] max-w-sm bg-[#0a0a09] border-r border-white/10 flex flex-col transition-transform duration-500 shadow-2xl z-[110]",
-            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-          )}
+      <Dialog.Portal>
+        <Dialog.Overlay className="navigation-overlay fixed inset-0 z-[100] bg-black/80 backdrop-blur-md" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          onOpenAutoFocus={event => { event.preventDefault(); menuCloseRef.current?.focus({ preventScroll: true }); }}
+          style={{ '--navigation-toggle-left': `${menuPosition.left}px`, '--navigation-toggle-top': `${menuPosition.top}px` } as CSSProperties}
+          className="navigation-drawer font-ui fixed inset-y-0 left-0 z-[110] w-[85%] max-w-sm"
         >
+          <Dialog.Title className="sr-only">Navigation</Dialog.Title>
+          <button ref={menuCloseRef} onClick={() => setMobileMenuOpen(false)} aria-label="Close menu" className="navigation-menu-toggle navigation-menu-close">
+            <MenuToggleIcon open={menuIconOpen} />
+          </button>
+          <div className="navigation-panel flex h-full min-h-0 flex-col border-r border-white/10 bg-background shadow-2xl">
           {/* Sidebar Header */}
-          <div className="p-10 border-b border-white/5 bg-white/5 flex items-center justify-between">
-            <Link href="/contact" className="flex items-center gap-4 group">
-              <div className="w-10 h-10 flex-shrink-0 rounded-full border border-accent/20 flex items-center justify-center bg-accent/5 group-hover:bg-accent/20 transition-colors">
-                <ArrowRight className="w-4 h-4 text-accent" />
-              </div>
-              <div className="text-left">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold mb-1">Welcome to</p>
-                <span className="text-xs uppercase tracking-[0.2em] text-[#E8E0D0] font-bold group-hover:text-accent transition-colors">MF.Khan International</span>
-              </div>
+          <div className="min-h-[148px] shrink-0 py-8 pl-[88px] pr-6 border-b border-white/5 bg-white/5 flex items-center justify-end">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)} aria-label="MF.Khan International home" className="brand-logo-control flex min-w-0 flex-col items-end gap-1">
+              <span className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold">Welcome to</span>
+              <PrimaryBrandLogo interactive className="drawer-brand-art" />
             </Link>
-            <button
-              onClick={() => setMobileMenuOpen(false)}
-              className="absolute top-8 right-8 p-3 text-white/60 hover:text-white bg-white/5 rounded-full"
-            >
-              <X className="w-6 h-6" />
-            </button>
           </div>
 
           {/* Links Section */}
-          <div className="flex-grow overflow-y-auto hide-scrollbar px-6 py-8">
+          <div className="min-h-0 flex-grow overflow-y-auto hide-scrollbar px-6 py-8">
             <div className="flex flex-col">
               {allLinks.map((link) => {
                 const isExpanded = expandedLink === link.name;
@@ -434,16 +397,19 @@ export function Header() {
                     <div className="flex items-center justify-between py-5">
                       <Link
                         href={link.href}
+                    aria-current={pathname === link.href ? "page" : undefined}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="text-sm tracking-[0.2em] text-[#E8E0D0] uppercase font-medium hover:text-accent transition-colors"
-                        style={{ fontFamily: '"Times New Roman", serif' }}
+                        className="navigation-primary-link text-[#E8E0D0] hover:text-accent transition-colors"
                       >
                         {link.name}
                       </Link>
                       {hasDropdown && (
                         <button
                           onClick={() => setExpandedLink(isExpanded ? null : link.name)}
-                          className="p-2 text-white/40"
+                          aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${link.name}`}
+                          aria-expanded={isExpanded}
+                          aria-controls={`mobile-${link.name.replace(/\s+/g, '-').toLowerCase()}`}
+                          className="min-h-11 min-w-11 -my-1.5 flex items-center justify-center text-white/40"
                         >
                           {isExpanded ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                         </button>
@@ -453,6 +419,8 @@ export function Header() {
                     {/* Collapsible Sub-menu */}
                     {hasDropdown && (
                       <div
+                        id={`mobile-${link.name.replace(/\s+/g, '-').toLowerCase()}`}
+                        hidden={!isExpanded}
                         className={cn(
                           "overflow-hidden transition-all duration-300",
                           isExpanded ? "max-h-[500px] pb-6 opacity-100" : "max-h-0 opacity-0"
@@ -464,7 +432,7 @@ export function Header() {
                               key={sub.name}
                               href={sub.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="text-[10px] uppercase tracking-[0.2em] text-white/60 hover:text-accent font-medium flex items-center gap-3"
+                              className="navigation-sub-link text-white/60 hover:text-accent flex items-center gap-3"
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-accent/30" />
                               {sub.name}
@@ -482,7 +450,7 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-5 border-b border-white/5 flex items-center justify-between group"
               >
-                <span className="text-sm tracking-[0.2em] text-[#E8E0D0] uppercase font-medium flex items-center gap-3">
+                <span className="navigation-primary-label text-[#E8E0D0] flex items-center gap-3">
                   <Heart className="w-4 h-4 text-accent" />
                   Wishlist
                 </span>
@@ -494,7 +462,7 @@ export function Header() {
           </div>
 
           {/* Sidebar Footer */}
-          <div className="p-6 border-t border-white/10 bg-[#050505]">
+          <div className="shrink-0 p-6 border-t border-white/10 bg-background">
             {/* Inquiry */}
             <div className="flex items-center gap-4">
               <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
@@ -506,8 +474,9 @@ export function Header() {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

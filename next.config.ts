@@ -1,6 +1,7 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
+  distDir: process.env.MFK_BUILD_DIR || '.next',
   /* config options here */
   compress: true,
   poweredByHeader: false,
@@ -54,21 +55,19 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    return ['/admin/:path*', '/api/:path*'].map(source => ({
+      source,
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+    }));
+  },
   async redirects() {
     return [
+      { source: '/couture/bridal-lehenga', destination: '/couture', permanent: true },
+      { source: '/formals/business-suits', destination: '/formals/suits', permanent: true },
       {
         source: '/reviews',
         destination: '/mfkhan-international-reviews',
-        permanent: true,
-      },
-      {
-        source: '/formals/business-suits',
-        destination: '/formals/suits',
-        permanent: true,
-      },
-      {
-        source: '/couture/bridal-lehenga',
-        destination: '/bridal-lehengas-vizag',
         permanent: true,
       },
     ];

@@ -1,14 +1,13 @@
-"use client";
+
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { LuxuryDivider } from '@/components/ui/LuxuryDivider';
 
 export function GenderSelector() {
   return (
-    <section className="pt-2 sm:pt-4 pb-4 sm:pb-6 bg-[#0a0a09] relative z-20 overflow-hidden">
+    <section className="audience-section pt-2 sm:pt-4 bg-[#0a0a09] relative z-20 overflow-hidden">
       {/* Seamless transition from Hero - matching symmetrical luxury cards */}
-      <div className="max-w-3xl mx-auto flex flex-row items-stretch justify-center gap-2.5 sm:gap-6 px-3 sm:px-6 mb-3 sm:mb-4">
+      <div className="max-w-3xl mx-auto flex flex-row items-stretch justify-center gap-2.5 sm:gap-6 px-3 sm:px-6">
         
         {/* FOR HIM BUTTON */}
         <Link
@@ -18,7 +17,7 @@ export function GenderSelector() {
           <div className="flex items-center justify-center gap-1 sm:gap-2">
             <span 
               className="text-[11px] sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.3em] font-medium text-[#E8E0D0] group-hover:text-accent transition-colors whitespace-nowrap"
-              style={{ fontFamily: '"Times New Roman", serif' }}
+              style={{ fontFamily: '"Cormorant Garamond", serif' }}
             >
               For Him
             </span>
@@ -37,7 +36,7 @@ export function GenderSelector() {
           <div className="flex items-center justify-center gap-1 sm:gap-2">
             <span 
               className="text-[11px] sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.3em] font-medium text-[#E8E0D0] group-hover:text-accent transition-colors whitespace-nowrap"
-              style={{ fontFamily: '"Times New Roman", serif' }}
+              style={{ fontFamily: '"Cormorant Garamond", serif' }}
             >
               For Her
             </span>
@@ -50,8 +49,6 @@ export function GenderSelector() {
 
       </div>
 
-      {/* Subtle Luxury Bottom Divider */}
-      <LuxuryDivider className="!py-1 opacity-40" />
     </section>
   );
 }

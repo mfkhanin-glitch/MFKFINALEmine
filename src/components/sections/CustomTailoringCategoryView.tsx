@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, MapPin, X, ExternalLink, Phone } from 'lucide-react';
+import { ArrowRight, MapPin, ExternalLink, Phone } from 'lucide-react';
 import { 
   PRIMARY_GARMENT_CHOICES, FUNNEL_SILHOUETTES,
   PrimaryGarmentCategoryItem 
@@ -17,6 +19,7 @@ interface CustomTailoringCategoryViewProps {
 
 export function CustomTailoringCategoryView({ initialCategories }: CustomTailoringCategoryViewProps) {
   const router = useRouter();
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const { 
     setSelectedPrimaryChoice, 
     setSelectedSilhouette, 
@@ -87,28 +90,28 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
       {/* Header */}
       <div className="text-center space-y-2 sm:space-y-3 max-w-2xl mx-auto px-2">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#E8E0D0] tracking-tight">
-          What are you looking for?
+          Custom Tailoring in Visakhapatnam
         </h1>
         <p className="text-xs sm:text-sm text-white/60 font-light">
-          Select a garment category to begin your custom tailoring journey.
+          Choose a garment to explore fabrics and styling, or contact our atelier for help getting started.
         </p>
       </div>
 
       {/* 4 Primary Choice Cards Grid in 2x2 Ratio & Grid */}
       <div className="grid grid-cols-2 gap-3 sm:gap-6 max-w-5xl mx-auto">
-        {PRIMARY_GARMENT_CHOICES.map((choice) => (
-          <div
+        {PRIMARY_GARMENT_CHOICES.map((choice, index) => (
+          <button
+            type="button"
             key={choice.id}
             onClick={() => handleSelect(choice)}
-            className="group relative aspect-[3/4] sm:aspect-square rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-4 sm:p-6 bg-black/40 shadow-xl"
+            className="text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 group relative aspect-[3/4] sm:aspect-square rounded-xl overflow-hidden border border-white/10 hover:border-white/40 transition-all duration-300 cursor-pointer flex flex-col justify-end p-4 sm:p-6 bg-black/40 shadow-xl"
           >
             <Image
               src={getCategoryCover(choice.id, choice.image)}
               alt={`Custom ${getCategoryTitle(choice.id, choice.title)} - MF Khan Visakhapatnam`}
               fill
-              unoptimized
-              priority
-              sizes="(max-width: 640px) 50vw, 50vw"
+              priority={index < 2}
+              sizes="(max-width: 768px) calc((100vw - 44px) / 2), 500px"
               className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent z-0" />
@@ -119,13 +122,13 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
                   {getCategoryTitle(choice.id, choice.title)}
                 </h3>
                 <div>
-                  <span className="inline-block text-[9px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
+                  <span className="inline-block text-[11px] sm:text-xs uppercase tracking-widest text-white/90 group-hover:text-white transition-colors">
                     {choice.hasSubCategories ? 'Select Model →' : 'Explore Fabrics →'}
                   </span>
                 </div>
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
@@ -133,6 +136,8 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
       <div className="max-w-md mx-auto pt-6 border-t border-white/5">
         <button
           type="button"
+          id="showroom-location-trigger"
+          aria-haspopup="dialog"
           onClick={() => setShowLocationModal(true)}
           className="w-full group p-4 sm:p-5 rounded-xl border border-white/10 hover:border-accent/80 bg-white/[0.02] hover:bg-white/[0.04] transition-all text-left flex items-center justify-between shadow-lg"
         >
@@ -151,22 +156,12 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
         </button>
       </div>
 
-      {/* SHOWROOM LOCATION MODAL */}
-      {showLocationModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="relative w-full max-w-lg bg-[#0e0e0c] border border-white/20 rounded-xl p-6 sm:p-8 space-y-6 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setShowLocationModal(false)}
-              className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
+      <Dialog open={showLocationModal} onOpenChange={setShowLocationModal}>
+        <DialogContent onOpenAutoFocus={(event) => { event.preventDefault(); titleRef.current?.focus(); }} onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById('showroom-location-trigger')?.focus(); }} className="w-[calc(100%_-_32px)] max-w-lg max-h-[85dvh] overflow-y-auto bg-[#0e0e0c] border-white/20 rounded-xl p-6 sm:p-8 space-y-3 [&>button]:!text-white [&>button]:!opacity-100 [&>button]:h-11 [&>button]:w-11 [&>button]:inline-flex [&>button]:items-center [&>button]:justify-center [&>button]:top-1 [&>button]:right-1">
             <div className="space-y-1">
               <span className="text-[10px] uppercase font-mono tracking-widest text-accent">Flagship Atelier</span>
-              <h3 className="text-xl sm:text-2xl font-serif text-white">Visit MF.Khan International</h3>
-              <p className="text-xs text-white/60">9,000 sq. ft. Luxury Menswear & Custom Tailoring Showroom</p>
+              <DialogTitle ref={titleRef} tabIndex={-1} className="pr-6 text-xl sm:text-2xl font-serif text-white focus:outline-none">Visit MF.Khan International</DialogTitle>
+              <DialogDescription className="text-sm text-white/70">9,000 sq. ft. Luxury Menswear & Custom Tailoring Showroom</DialogDescription>
             </div>
 
             <div className="space-y-3 text-xs text-white/80 border-t border-white/10 pt-4">
@@ -186,17 +181,17 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
               </div>
 
               <div className="p-3 bg-white/[0.02] border border-white/5 rounded space-y-1">
-                <span className="text-accent font-medium block">📍 Atelier Address</span>
+                <span className="text-accent font-medium block">Atelier Address</span>
                 <p className="text-white/70">MF Khan International, 10-12-1, Jail Rd, opposite SBI Main Branch, near Pages Book Shop, Rednam Alcazar, Rednam Gardens, Ram Nagar, Visakhapatnam, Andhra Pradesh 530002</p>
               </div>
 
               <div className="p-3 bg-white/[0.02] border border-white/5 rounded space-y-1">
-                <span className="text-accent font-medium block">⏰ Showroom Hours</span>
+                <span className="text-accent font-medium block">Showroom Hours</span>
                 <p className="text-white/70">Monday – Sunday: 10:00 AM – 9:30 PM (All 7 Days Open)</p>
               </div>
 
               <div className="p-3 bg-white/[0.02] border border-white/5 rounded space-y-1">
-                <span className="text-accent font-medium block">📞 Direct Atelier Concierge</span>
+                <span className="text-accent font-medium block">Direct Atelier Concierge</span>
                 <p className="text-white/70">+91 91821 67662</p>
               </div>
             </div>
@@ -220,9 +215,16 @@ export function CustomTailoringCategoryView({ initialCategories }: CustomTailori
                 <Phone className="w-3.5 h-3.5" />
               </a>
             </div>
-          </div>
+        </DialogContent>
+      </Dialog>
+      <section aria-labelledby="tailoring-questions" className="mx-auto max-w-3xl pt-8">
+        <h2 id="tailoring-questions" className="font-serif text-2xl text-center mb-5">Planning your garment</h2>
+        <div className="space-y-3 text-sm text-white/80 leading-relaxed">
+          <details className="border-b border-white/15 pb-3"><summary className="min-h-11 py-3 cursor-pointer text-accent">How do I arrange a fitting?</summary><p>Choose your garment, fabric and styling here, then request an atelier appointment. You can also <Link href="/contact" className="underline underline-offset-4 text-accent">contact our Rednam Gardens showroom</Link> for help with your selection. The atelier will confirm your appointment.</p></details>
+          <details className="border-b border-white/15 pb-3"><summary className="min-h-11 py-3 cursor-pointer text-accent">How much will it cost, and when will it be ready?</summary><p>Price and preparation time depend on your fabric, design and fitting requirements. Share your event date with the atelier and confirm the quote, fitting schedule and completion date before placing an order.</p></details>
+          <details className="border-b border-white/15 pb-3"><summary className="min-h-11 py-3 cursor-pointer text-accent">Can I enquire from outside Visakhapatnam?</summary><p>Yes. Contact the atelier with your location and the garment you have in mind to discuss measurements, fittings and delivery arrangements.</p></details>
         </div>
-      )}
+      </section>
     </div>
   );
 }

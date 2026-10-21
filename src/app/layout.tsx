@@ -1,13 +1,26 @@
+import { BusinessSchema } from '@/components/seo/BusinessSchema';
+import { SmoothScroll } from '@/components/navigation/SmoothScroll';
+import { SiteEntrance } from '@/components/animations/SiteEntrance';
+import { SiteLoader } from '@/components/animations/SiteLoader';
+import { SiteTouchArabesque } from '@/components/animations/SiteTouchArabesque';
+import { TailoringCursor } from '@/components/animations/TailoringCursor';
+import { SITE_NAME } from '@/lib/seo-config';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './fonts.css';
 import { Toaster } from "@/components/ui/toaster";
-import { LoadingScreen } from "@/components/navigation/LoadingScreen";
 import { Analytics } from "@vercel/analytics/react";
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.mfkhaninternational.com'),
-  applicationName: 'MF.Khan Vizag',
+  applicationName: SITE_NAME,
   title: {
     default: 'MF.Khan International | Wedding Suits & Sherwanis, Vizag',
     template: '%s'
@@ -29,26 +42,21 @@ export const metadata: Metadata = {
     'manyavar vizag', 'manyavar alternative vizag', 'ethnic wear vizag', 'ethnic wear visakhapatnam',
     'manyavar near me visakhapatnam', 'ethnic menswear vizag', 'wedding ethnic wear vizag'
   ],
-  alternates: {
-    languages: {
-      'en-IN': 'https://www.mfkhaninternational.com',
-    },
-  },
   icons: {
-    icon: '/finalfav.png',
-    apple: '/finalfav.png',
+    icon: { url: '/icons/mfk-96.png', sizes: '96x96', type: 'image/png' },
+    apple: { url: '/icons/mfk-180.png', sizes: '180x180', type: 'image/png' },
   },
   openGraph: {
     title: 'MF.Khan International | Luxury Menswear & Wedding Tailoring Since 1940',
     description: 'MF.Khan International — Vizag\'s largest menswear destination since 1940. Custom tailored wedding suits, designer sherwanis, and tuxedos at Rednam Gardens, Visakhapatnam.',
     url: 'https://www.mfkhaninternational.com',
-    siteName: 'MF.Khan Vizag',
+    siteName: SITE_NAME,
     images: [
       {
         url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'MF Khan International Flagship Showroom Vizag',
+        width: 1024,
+        height: 571,
+        alt: 'MF.Khan International ? fine tailoring since 1940',
       },
     ],
     locale: 'en_IN',
@@ -72,11 +80,13 @@ export const metadata: Metadata = {
     },
   },
   appleWebApp: {
-    title: 'MF.Khan Vizag',
+    capable: true,
+    title: SITE_NAME,
     statusBarStyle: 'black-translucent',
   },
   verification: {
-    google: 'google-site-verification-code',
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
   },
 };
 
@@ -91,124 +101,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html data-motion="full" lang="en" className="dark scroll-smooth" style={{ backgroundColor: '#1a0505', colorScheme: 'dark' }}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preload" as="image" href="/images/mfk-logo-transparent.png" fetchPriority="high" />
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500&display=swap" rel="stylesheet" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "ClothingStore",
-                "@id": "https://www.mfkhaninternational.com/#store",
-                "name": "MF Khan International",
-                "alternateName": [
-                  "MF.Khan",
-                  "MF Khan",
-                  "MFKhan",
-                  "M.F. Khan",
-                  "MF Khan Vizag",
-                  "MF.Khan International Visakhapatnam",
-                  "MF Khan Tailors"
-                ],
-                "image": "https://www.mfkhaninternational.com/og-image.jpg",
-                "logo": "https://www.mfkhaninternational.com/finalfav.png",
-                "url": "https://www.mfkhaninternational.com",
-                "telephone": "+918912564244",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "Old Jail Rd, opp. CMR Shopping Mall, Judge Court Junction, Rednam Gardens, Ram Nagar",
-                  "addressLocality": "Visakhapatnam",
-                  "addressRegion": "Andhra Pradesh",
-                  "postalCode": "530002",
-                  "addressCountry": "IN"
-                },
-                "geo": {
-                  "@type": "GeoCoordinates",
-                  "latitude": "17.7167",
-                  "longitude": "83.3000"
-                },
-                "openingHoursSpecification": {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                  "opens": "10:00",
-                  "closes": "21:30"
-                },
-                "priceRange": "₹₹₹",
-                "description": "MF Khan International is Vizag's largest and most trusted menswear destination — a 9,000 sq ft flagship at Rednam Gardens, Visakhapatnam. Founded by Mohammed Faizulla Khan in 1940, MF Khan International offers custom tailored wedding suits, designer sherwanis, Indo-Western wear, tuxedos, and international luxury fabrics.",
-                "foundingDate": "1940",
-                "founder": {
-                  "@type": "Person",
-                  "name": "Mohammed Faizulla Khan"
-                },
-                "currenciesAccepted": "INR",
-                "paymentAccepted": "Cash, Credit Card, UPI, Net Banking",
-                "knowsAbout": [
-                  "Wedding suits Visakhapatnam",
-                  "Designer Sherwanis Vizag",
-                  "Fine tailoring Vizag",
-                  "Custom tailoring Visakhapatnam",
-                  "Luxury menswear Visakhapatnam",
-                  "Indo-Western wear Vizag",
-                  "Tuxedo tailoring Vizag",
-                  "Custom wedding attire Andhra Pradesh",
-                  "Pattu Dhoti and Kurta Vizag",
-                  "Jodhpuri Royal Suits Visakhapatnam",
-                  "Raymond and Siyaram Luxury Fabrics Vizag"
-                ],
-                "hasOfferCatalog": {
-                  "@type": "OfferCatalog",
-                  "name": "Men's Luxury & Wedding Collection",
-                  "itemListElement": [
-                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Tailored Wedding Suits & Tuxedos" } },
-                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hand-Embroidered Royal Sherwanis" } },
-                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Indo-Western & Fusion Ceremonial Wear" } },
-                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Tailored Business Suits & Blazers" } },
-                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "South Indian Pattu-Dhoti Ceremonial Sets" } }
-                  ]
-                }
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "name": "MF Khan International",
-                "alternateName": ["MF Khan", "MF.Khan", "MFKhan", "MF.Khan International"],
-                "url": "https://www.mfkhaninternational.com",
-                "logo": "https://www.mfkhaninternational.com/finalfav.png",
-                "foundingDate": "1940",
-                "founder": {
-                  "@type": "Person",
-                  "name": "Mohammed Faizulla Khan"
-                },
-                "contactPoint": {
-                  "@type": "ContactPoint",
-                  "telephone": "+919182167662",
-                  "contactType": "customer service",
-                  "areaServed": "IN",
-                  "availableLanguage": ["English", "Hindi", "Telugu"]
-                },
-                "sameAs": [
-                  "https://www.instagram.com/mfkhaninternational",
-                  "https://www.facebook.com/saniaMfkhanInternational",
-                  "https://www.linkedin.com/company/mfkhan-international",
-                  "https://in.pinterest.com/mfkhaninternational",
-                  "https://x.com/mfkhan_suits",
-                  "https://www.youtube.com/@Mfkhaninternational",
-                  "https://www.threads.com/@mfkhaninternational",
-                  "https://share.google/s9jqHFoARC3iieIYi"
-                ]
-              }
-            ])
-          }}
-        />
+        <style>{`html,body{background:#1a0505}body{margin:0}#site-loader{opacity:1;transition:opacity 800ms cubic-bezier(.22,.61,.36,1);animation:site-loader-safety 800ms 6s forwards}#site-loader[data-leaving]{opacity:0;animation:none}@keyframes site-loader-safety{to{opacity:0;visibility:hidden}}`}</style>
+        <noscript><style>{'#site-loader{display:none!important}'}</style></noscript>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <link rel="preload" href="/fonts/cormorant-garamond-normal-300-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/spectral-normal-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <BusinessSchema />
       </head>
-      <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-white">
-        <LoadingScreen />
-        <div className="flex flex-col min-h-screen">
+      <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-white" style={{ backgroundColor: '#1a0505' }}>
+        <SiteLoader />
+        <SmoothScroll />
+        <SiteEntrance>
+          <SiteTouchArabesque />
           <WishlistProvider>
             <Header />
             <main className="flex-grow">
@@ -217,9 +123,10 @@ export default function RootLayout({
             <Footer />
             <FloatingChatbot />
           </WishlistProvider>
-        </div>
+        </SiteEntrance>
         <Toaster />
-        <Analytics />
+        <TailoringCursor />
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   );

@@ -457,7 +457,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                     { id: 'jacketWaist', label: 'Waist', placeholder: unit === 'cm' ? '88 cm' : '34"' },
                   ].map((f) => (
                     <div key={f.id} className="space-y-1">
-                      <Label htmlFor={f.id} className="text-[9px] sm:text-[10px] uppercase tracking-widest text-white/70 block truncate">
+                      <Label htmlFor={f.id} className="text-[11px] uppercase tracking-wide text-white/80 block">
                         {f.label}
                       </Label>
                       <Input
@@ -465,7 +465,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                         value={(onlineMeasurements as any)[f.id] || ''}
                         onChange={(e) => handleFieldChange(f.id as any, e.target.value)}
                         placeholder={f.placeholder}
-                        className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-8 sm:h-10 px-2.5 sm:px-3"
+                        className="bg-black/60 border-white/15 focus:border-accent text-base sm:text-sm text-white placeholder:text-white/60 h-11 px-2.5 sm:px-3"
                       />
                     </div>
                   ))}
@@ -493,7 +493,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                     { id: 'pantsLength', label: 'Trouser Length', placeholder: unit === 'cm' ? '102 cm' : '40"' },
                   ].map((f) => (
                     <div key={f.id} className="space-y-1">
-                      <Label htmlFor={f.id} className="text-[9px] sm:text-[10px] uppercase tracking-widest text-white/70 block truncate">
+                      <Label htmlFor={f.id} className="text-[11px] uppercase tracking-wide text-white/80 block">
                         {f.label}
                       </Label>
                       <Input
@@ -501,7 +501,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                         value={(onlineMeasurements as any)[f.id] || ''}
                         onChange={(e) => handleFieldChange(f.id as any, e.target.value)}
                         placeholder={f.placeholder}
-                        className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-8 sm:h-10 px-2.5 sm:px-3"
+                        className="bg-black/60 border-white/15 focus:border-accent text-base sm:text-sm text-white placeholder:text-white/60 h-11 px-2.5 sm:px-3"
                       />
                     </div>
                   ))}
@@ -534,7 +534,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                   { id: 'height', label: 'Height', placeholder: unit === 'in' ? '5ft 10in' : '178 cm' },
                 ].map((f) => (
                   <div key={f.id} className="space-y-1">
-                    <Label htmlFor={f.id} className={`text-[9px] sm:text-[10px] uppercase tracking-widest block truncate ${f.highlight ? 'text-accent font-semibold' : 'text-white/70'}`}>
+                    <Label htmlFor={f.id} className={`text-[11px] uppercase tracking-wide block ${f.highlight ? 'text-accent font-semibold' : 'text-white/70'}`}>
                       {f.label}
                     </Label>
                     <Input
@@ -542,7 +542,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
                       value={(onlineMeasurements as any)[f.id] || ''}
                       onChange={(e) => handleFieldChange(f.id as any, e.target.value)}
                       placeholder={f.placeholder}
-                      className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/20 h-8 sm:h-10 px-2.5 sm:px-3"
+                      className="bg-black/60 border-white/15 focus:border-accent text-base sm:text-sm text-white placeholder:text-white/60 h-11 px-2.5 sm:px-3"
                     />
                   </div>
                 ))}
@@ -560,7 +560,7 @@ export function DigitalMeasurementPortalView({ categoryOverride }: DigitalMeasur
               value={onlineMeasurements.fittingNotes || ''}
               onChange={(e) => handleFieldChange('fittingNotes', e.target.value)}
               placeholder="Posture, shoulder slope, fit details..."
-              className="bg-black/60 border-white/15 focus:border-accent text-xs text-white placeholder:text-white/30 h-16 sm:h-24 p-2 sm:p-3"
+              className="bg-black/60 border-white/15 focus:border-accent text-base sm:text-sm text-white placeholder:text-white/60 h-16 sm:h-24 p-2 sm:p-3"
             />
           </div>
 

@@ -43,16 +43,16 @@ export function ProcessSteps() {
         <div className="text-center mb-8 md:mb-14 space-y-2">
           <span
             className="gold-text italic block"
-            style={{ fontFamily: '"Times New Roman", serif', fontSize: 'clamp(24px, 3vw, 40px)', fontWeight: 400 }}
+            style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: 'clamp(24px, 3vw, 40px)', fontWeight: 400 }}
           >
             The Journey
           </span>
-          <h3 className="text-2xl md:text-4xl font-serif font-light tracking-tight max-w-2xl mx-auto leading-tight text-[#E8E0D0]">
+          <h2 className="text-2xl md:text-4xl font-serif font-light tracking-tight max-w-2xl mx-auto leading-tight text-[#E8E0D0]">
             The Art of Hand-Crafted Tailoring
-          </h3>
+          </h2>
           <p
             className="text-[#E8E0D0]/60 leading-relaxed text-xs md:text-sm max-w-xl mx-auto font-light pt-1"
-            style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
+            style={{ fontFamily: '"Spectral", serif' }}
           >
             At our Rednam Gardens Jail Road atelier in Visakhapatnam, the process of creating a garment for you begins long before the first cut.
           </p>
@@ -63,15 +63,15 @@ export function ProcessSteps() {
             <div key={idx} className="group space-y-1.5 md:space-y-2 bg-white/[0.01] p-4 rounded-sm border border-white/5 hover:border-accent/30 transition-colors">
               <div className="flex items-baseline gap-3">
                 <span className="text-accent font-serif text-xl md:text-2xl font-light">0{idx + 1}</span>
-                <h4 className="text-lg md:text-xl font-light tracking-wide text-white group-hover:text-accent transition-colors duration-300" style={{ fontFamily: '"Playfair Display", serif' }}>
+                <h3 className="text-lg md:text-xl font-light tracking-wide text-white group-hover:text-accent transition-colors duration-300" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
                   {step.title}
-                </h4>
+                </h3>
               </div>
               <div className="pl-7 md:pl-8 space-y-1">
-                <p className="text-[9px] md:text-xs uppercase tracking-[0.15em] text-white/70 font-medium" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
+                <p className="text-xs uppercase tracking-[0.15em] text-white/70 font-medium" style={{ fontFamily: '"Spectral", serif' }}>
                   {step.desc}
                 </p>
-                <p className="text-[#E8E0D0]/50 text-xs md:text-xs leading-relaxed font-light italic" style={{ fontFamily: '"Times New Roman", serif' }}>
+                <p className="text-[#E8E0D0]/75 text-xs md:text-xs leading-relaxed font-light italic" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
                   {step.detail}
                 </p>
               </div>

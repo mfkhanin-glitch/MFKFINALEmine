@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
           </div>
           <h1 
             className="text-3xl md:text-5xl font-serif gold-text tracking-wide mb-4"
-            style={{ fontFamily: '"Cinzel", "Playfair Display", serif' }}
+            style={{ fontFamily: '"Cormorant Garamond", serif' }}
           >
             Privacy Policy
           </h1>

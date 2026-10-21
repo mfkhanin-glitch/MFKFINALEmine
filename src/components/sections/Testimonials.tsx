@@ -42,8 +42,8 @@ export function Testimonials() {
     <section className="py-12 md:py-20 px-6 md:px-12 bg-[#0a0a09] overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="mb-10 md:mb-16 text-center space-y-3">
-          <span className="gold-text uppercase tracking-[0.4em] text-[10px] block font-body font-medium" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Client Appreciations</span>
-          <h2 className="text-3xl md:text-5xl font-serif font-light text-[#E8E0D0] italic" style={{ fontFamily: '"Playfair Display", serif' }}>Voices of Excellence</h2>
+          <span className="gold-text uppercase tracking-[0.4em] text-[10px] block font-body font-medium" style={{ fontFamily: '"Spectral", serif' }}>Client Appreciations</span>
+          <h2 className="text-3xl md:text-5xl font-serif font-light text-[#E8E0D0] italic" style={{ fontFamily: '"Cormorant Garamond", serif' }}>Voices of Excellence</h2>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
             <div className="flex items-center gap-1">
               {[...Array(5)].map((_, i) => (
@@ -66,17 +66,17 @@ export function Testimonials() {
               </div>
 
               <blockquote className="mb-6">
-                <p className="text-[#E8E0D0]/90 text-sm md:text-base leading-relaxed font-light font-serif italic" style={{ fontFamily: '"Playfair Display", serif' }}>
+                <p className="text-[#E8E0D0]/90 text-sm md:text-base leading-relaxed font-light font-serif italic" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
                   "{t.quote}"
                 </p>
               </blockquote>
 
               <div className="flex items-center justify-between pt-4 border-t border-white/5">
                 <div>
-                  <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-white font-body" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
+                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-white font-body" style={{ fontFamily: '"Spectral", serif' }}>
                     {t.author}
-                  </h4>
-                  <p className="text-[9px] tracking-[0.1em] uppercase text-white/30 font-medium font-body" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
+                  </h3>
+                  <p className="text-[11px] tracking-[0.1em] uppercase text-white/70 font-medium font-body" style={{ fontFamily: '"Spectral", serif' }}>
                     {t.source}
                   </p>
                 </div>
@@ -94,8 +94,8 @@ export function Testimonials() {
             href="https://www.google.com/search?sca_esv=c9874bb074d0c29e&sxsrf=ANbL-n6zmbMmYSYqcfa4jCS2SnhETyZ2uA:1777023005117&si=AL3DRZHrmvnFAVQPOO2Bzhf8AX9KZZ6raUI_dT7DG_z0kV2_x_K4xYLX8sT1-mZSIdy57WkOTHsGgjcdDzhiTXbNHyAP5NVCu0K-WcS6TZd83VBaSw5eKGpKbnH3pk8z_8OaYaegEbaeXT5jlssM-TUOHyq1M6nA_w%3D%3D&q=MFKhan+International+Reviews&sa=X&ved=2ahUKEwi19ejHloaUAxUYqZUCHaqACB8Q0bkNegQIQxAH&biw=1280&bih=678&dpr=1.5"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-accent transition-colors font-body border-b border-white/10 pb-1"
-            style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
+            className="inline-flex min-h-11 items-center text-xs uppercase tracking-[0.2em] text-white/75 hover:text-accent transition-colors font-body border-b border-white/10 pb-1"
+            style={{ fontFamily: '"Spectral", serif' }}
           >
             Verify 1,000+ Reviews on Google Maps →
           </a>

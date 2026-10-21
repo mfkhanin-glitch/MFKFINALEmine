@@ -11,12 +11,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        ui: ['"Spectral"', 'serif'],
+        sans: ['"Spectral"', 'serif'],
         body: ['"Spectral"', 'serif'],
         serif: ['"Cormorant Garamond"', 'serif'],
         cursive: ['"Cormorant Garamond"', 'serif'],
-        cinzel: ['"Cinzel"', 'serif'],
-        mono: ['"Cinzel"', 'serif'],
-        code: ['"Cinzel"', 'serif'],
+        cinzel: ['"Cormorant Garamond"', 'serif'],
+        mono: ['"Spectral"', 'serif'],
+        code: ['"Spectral"', 'serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
